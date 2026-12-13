@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "kind": "pinephone-a64-twi0-empty-bus-model",
+  "vendor_commit": "fa46f926f7e469f4bacf6c1fa28d02c3dca247da",
+  "vendor_tree": "08ec96df7f5f41ad70111db6d8d958e6eb290838",
+  "patch_sha256": "6df23a5271eac20c84f200e735da97909d4b14669bf1ac455b2e502c1c579b16",
+  "physical_controller_address": "0x01c2ac00",
+  "documented_empty_bus_statuses": ["0xf8", "0x08", "0x20", "0x48"],
+  "guest_probe_modes_passed": 18,
+  "guest_probe_modes_total": 18,
+  "secure_and_nonsecure_views_checked": true,
+  "goodix_target_modeled": false,
+  "twi_data_phase_modeled": false,
+  "twi_irq_modeled": false,
+  "unchanged_lcd_initializer_first_failure": "ST7703 DSI packet completion timeout at stage 34",
+  "panel_initialization_passed": false,
+  "physical_phone_accessed": false,
+  "private_evidence": [
+    {
+      "path": "work/qemu-twi0-probe-003/report.json",
+      "sha256": "e5a0c0d162f97dbbefa091dd969d1dd659d1f234d658493f6d079b63cc52bb54"
+    },
+    {
+      "path": "work/qemu-twi0-probe-003/review.md",
+      "sha256": "86171efdc8e0715389c6cc74502eabdfd1262b2267f0facd3cde506e9f95cba0"
+    }
+  ]
+}

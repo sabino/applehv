@@ -1,0 +1,96 @@
+{
+  "date_utc": "2026-09-24",
+  "issue": "AHV-004",
+  "target": {
+    "board": "N45AP",
+    "product": "iPod1,1",
+    "os": "1.1.4",
+    "build": "4A102"
+  },
+  "status": "cable-present-guest-usb-endpoint-0-armed-no-host-transport",
+  "qemu_branch": "applehv/4a102-usb",
+  "synthetic_checks": [
+    {
+      "private_file": "work/mbx-research-001/qtest-power-003.json",
+      "passed": true,
+      "observations": 16,
+      "sha256": "a0d227f258f0dec865a66152928cdfd932f2b7c3c7e4a108769d9324e0dff976"
+    },
+    {
+      "private_file": "work/mbx-research-001/qtest-usb-cable-004.json",
+      "passed": true,
+      "observations": 20,
+      "sha256": "fde506ee2ee991db12a5b10884e45c7c28dcdfe2d26df80e09ce602f37ebd8a4"
+    },
+    {
+      "private_file": "work/mbx-research-001/qtest-usb-setup-003.json",
+      "passed": true,
+      "observations": 33,
+      "sha256": "cf15005848b37271430064e3ee6283563194363ecd10a02e5eda1dc37d29b8f6"
+    }
+  ],
+  "guest_run": {
+    "private_directory": "work/ipod-4a102-run-023",
+    "exit_code": 0,
+    "duration_seconds": 75,
+    "qemu_trace_counts": {
+      "ipod_touch_usb_read": 134,
+      "ipod_touch_usb_write": 174,
+      "ipod_touch_usb_endpoint": 7
+    },
+    "processes_observed": [
+      "SpringBoard",
+      "launchd",
+      "lockdownd"
+    ],
+    "serial_sha256": "e7e6aa4ce0625e4873c700f85cfa52503f466b1785b32e81dbd2cb5ce42f9606",
+    "trace_sha256": "deec18d71ec8a702f1c1953e3889925461ebf2ba135cebc35d349231f6b90aae",
+    "screenshot_sha256": "a5e81087b34b76e86db88aecfe25e4666c26056ed8aa14867105195d728f67b5",
+    "setup_screen_visually_verified": true,
+    "usb_stack_connected_message": true,
+    "endpoint_zero_out_dma_address": "0x08baa740",
+    "later_idle_sleep": true,
+    "qemu_binary_sha256": "53bf4483bcef08839e7d0a86ebac59c1e42a5ae979931585d24c56cf1e7e79d9"
+  },
+  "descriptor_responses": 0,
+  "lockdown_requests": 0,
+  "activation_state_changed": false,
+  "phone_firmware_booted": false,
+  "pinephone_accessed": false,
+  "current_qemu_binary_sha256": "10b512b87b0f74ec745804da9f6edc74a208bf609788e4da66142e0ea1247f9c",
+  "diagnostic_host_api": {
+    "reset_event": true,
+    "eight_byte_ep0_setup": true,
+    "guest_response_fabricated": false,
+    "data_and_status_stages": false,
+    "synthetic_setup_dma_and_irq_passed": true
+  },
+  "guest_setup_probes": [
+    {
+      "private_directory": "work/ipod-4a102-run-024",
+      "binary_sha256": "ffff0e3691fad58d3b7e41956ab919c2f862894a5851ff9f18b3e50d4d96bdc0",
+      "error": "Stock guest did not arm EP0 for setup within 45 seconds",
+      "host_reset_delivered": false,
+      "clock_after_reset": null,
+      "out_control_after_reset": null,
+      "qemu_trace_sha256": "330bc703bdb1999636f355c213bf305e564c522c3b26474c06515b75dd58fbcf",
+      "serial_sha256": "9004b34bcdf654cdbb913c24ae3023d773703c1d7a541b25e41a7d1555bcb3db"
+    },
+    {
+      "private_directory": "work/ipod-4a102-run-025",
+      "binary_sha256": "40e8e517eb8d3f6d12942d3b1b51e4edb8b2334c5de84f98e63c38bdc63e98e1",
+      "error": "Stock guest did not ungate and arm EP0 after host reset",
+      "host_reset_delivered": true,
+      "clock_after_reset": "0x3",
+      "out_control_after_reset": "0x84008000",
+      "qemu_trace_sha256": "a054ac60181e479ad6175073cebb397168051a8d03dac65e049879c5a35d8d45",
+      "serial_sha256": "616f1561fddd57bd6972e8dded4b3dc08fc1d86239c728907ca798d91fb4b187"
+    }
+  ],
+  "device_descriptor_requests_accepted_by_guest": 0,
+  "qemu_commits": [
+    "374e9c2",
+    "a6d3fbd"
+  ],
+  "host_usb_setup_packets_delivered_to_real_guest": 0
+}

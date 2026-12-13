@@ -1,0 +1,30 @@
+--- a/arch/arm64/src/common/arm64_head.S
++++ b/arch/arm64/src/common/arm64_head.S
+@@ -325,13 +325,22 @@
+ 
+ jump_to_c_entry:
+     ldr     x16, =0x12000
+-    ldr     w17, =0x01000003
+-    str     w17, [x16, #48]
++    ldr     w17, [x16, #12]      /* Continue after EL3 journal events */
++    cmp     w17, #508
++    b.hs    1f                    /* First-window journal is full */
++    add     x15, x16, #32
++    add     x15, x15, x17, lsl #3
++    str     wzr, [x15, #4]       /* Torn record is not committed */
++    ldr     w14, =0x01000003
++    str     w14, [x15]           /* Stage 3 record */
++    dmb     sy
++    add     w17, w17, #1
++    str     w17, [x15, #4]       /* Commit = sequence + 1 */
++    dmb     sy
++    str     w17, [x16, #12]      /* Publish next sequence */
++1:
+     mov     w17, #3
+-    str     w17, [x16, #52]
+-    dmb     sy
+     str     w17, [x16, #20]
+-    str     w17, [x16, #12]      /* Stage 3: EL1 entered */
+ 
+     PRINT(jump_to_c_entry, "- Boot to C runtime for OS Initialize\r\n")
+     ret x25

@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "build": "7E18",
+  "kernel_sha256": "f36a88d611d3b906ae858f377e21853b40b214b2bea99cb2f988e380698e6ce9",
+  "base": 3229466624,
+  "limit": 3229483008,
+  "symbols": [
+    {
+      "name": "current_proc",
+      "target": 3222620697,
+      "prefix_sha256": "723345803eb0f896adc79361b630ff856d9494691ded8348c008e0ee99dfad20",
+      "sites": [
+        3222428908,
+        3222429060
+      ]
+    },
+    {
+      "name": "funnel",
+      "target": 3221393681,
+      "prefix_sha256": "06a6921deb27302687dd5f4b47184f95a22c3549e8298b95315eed4c10c998cd",
+      "sites": [
+        3222428922,
+        3222429018
+      ]
+    },
+    {
+      "name": "notification",
+      "target": 3222956501,
+      "prefix_sha256": "9854af6801f9de9ef088b98587ab14343345b1514dee60188b46e038acf6cc87",
+      "sites": [
+        3222428926
+      ]
+    },
+    {
+      "name": "prepare",
+      "target": 3222617997,
+      "prefix_sha256": "44afc2c4383fc839e0c404cb6fce2dda1ee9425f83fa09ebcec79212acab19b3",
+      "sites": [
+        3222428936
+      ]
+    },
+    {
+      "name": "if_down",
+      "target": 3221882325,
+      "prefix_sha256": "60b3d541e3e3940d8754df3f4d96cb92c32f821591cc3412b2067768f4ff17e6",
+      "sites": [
+        3222428964
+      ]
+    },
+    {
+      "name": "host_reboot",
+      "target": 3221361849,
+      "prefix_sha256": "7cf57174d41a0614624850eb315928ea25fab434a70eebdde0b591a61ac52fd9",
+      "sites": [
+        3222429008
+      ]
+    },
+    {
+      "name": "proc_find",
+      "target": 3222414921,
+      "prefix_sha256": "cbcb374ec396004ae9c16d97efb318e2108cfb34a660468ec06f693cc3ab39fb",
+      "sites": [
+        3222429068
+      ]
+    },
+    {
+      "name": "psignal",
+      "target": 3222434425,
+      "prefix_sha256": "afb3d389b90ba1f0a2837c04746e86dd3a2d98fd6be6bc47ac5445e5361ebfe6",
+      "sites": [
+        3222429084
+      ]
+    },
+    {
+      "name": "proc_rele",
+      "target": 3222414699,
+      "prefix_sha256": "7cc8e302ee6128b6200a4c18aea0af5f1d5f869d21f278783086eddd66a7a17d",
+      "sites": [
+        3222429090,
+        3222429478
+      ]
+    },
+    {
+      "name": "proc_scan",
+      "target": 3222414723,
+      "prefix_sha256": "fe3c8cf9ac78603a36add2735c9acc511bae021b9b5f9e628b1b5d2f127b9695",
+      "sites": [
+        3222429152,
+        3222429340,
+        3222429420
+      ]
+    },
+    {
+      "name": "delay",
+      "target": 3221335229,
+      "prefix_sha256": "11e383b7cd1b2d8c8b0aa3cacfcd06eb4b458a9c4d64e55f59c4c1ad3db2b762",
+      "sites": [
+        3222429164,
+        3222429352,
+        3222429558,
+        3222429598
+      ]
+    },
+    {
+      "name": "sync",
+      "target": 3221798741,
+      "prefix_sha256": "f8a4384b13a1adb4e508c30e9599333250ceabcf6130fb227da171133f423921",
+      "sites": [
+        3222429308,
+        3222429504
+      ]
+    },
+    {
+      "name": "task_suspend",
+      "target": 3221391527,
+      "prefix_sha256": "d2005f23155106b136f0b110f7767d5b2c472c42c441b3fef2ef0c4903f5f194",
+      "sites": [
+        3222429522
+      ]
+    },
+    {
+      "name": "unmount",
+      "target": 3221783305,
+      "prefix_sha256": "4a9d9d435e0dd87a439d126a32f06911e62cd9854d9292ae38519c828b99e467",
+      "sites": [
+        3222429534
+      ]
+    },
+    {
+      "name": "busy_buffers",
+      "target": 3221722777,
+      "prefix_sha256": "8fcbc398912e7216fdd0eb809ff94ce3ab2c703c64201a7ea2d9dd5409d1d593",
+      "sites": [
+        3222429566
+      ]
+    },
+    {
+      "name": "log",
+      "target": 3221366805,
+      "prefix_sha256": "842f0c1031ab9543c3a859d14e34f633614b7fd7101a54e68bc1c6492fa82dc7",
+      "sites": []
+    },
+    {
+      "name": "current_thread",
+      "target": 3221657824,
+      "prefix_sha256": "eab0d9a2c46dc6e37dcdac416ed9dba9716796d5cc6ad6909fc98ff553d8f4c4",
+      "sites": []
+    },
+    {
+      "name": "boot",
+      "target": 3222428889,
+      "prefix_sha256": "d749645cf894a4ae3ee6506d72bdb7b877aff2b3ae09815d4b4c1e6823c54dc8",
+      "sites": []
+    },
+    {
+      "name": "pe_halt",
+      "target": 3222890425,
+      "prefix_sha256": "ffb54fec881088507f1e090aca08b92d07f47b40eb37d63c6a991717b18fcfa3",
+      "sites": [
+        3221657510
+      ]
+    },
+    {
+      "name": "map_io",
+      "target": 3221657149,
+      "prefix_sha256": "d3b1ceb4207c3dd5132bceed4c2855ecdc2102df8674959d98ece45e9b86871a",
+      "sites": []
+    },
+    {
+      "name": "map_device",
+      "target": 3221622245,
+      "prefix_sha256": "a08af5c73a606f489d00c2b7a18b5f1056f4f39bb66c1edb7c4c494361d17892",
+      "sites": []
+    }
+  ],
+  "native": {
+    "images": {
+      "policy": {
+        "base": 3229810688,
+        "bytes": 65536,
+        "sha256": "958be2883c97f71363b55121edb63f8b3ac71c373d74c2e6bcf63f8a4126f80c"
+      },
+      "storage": {
+        "base": 3229679616,
+        "bytes": 65536,
+        "sha256": "9a4dab499e6a041bacfb634564eab61e995425e091d935c62ef1f77436ef55f2"
+      }
+    },
+    "symbols": [
+      {
+        "name": "drain",
+        "image": "policy",
+        "address": 3229828580,
+        "prefix_sha256": "c9cc6425896a6e1f3b5d70c7881ec159172f370555196d922950b4f9f664ea86"
+      },
+      {
+        "name": "request",
+        "image": "policy",
+        "address": 3229828852,
+        "prefix_sha256": "14dd1bb307a382dcd2481b80a518f5a082ce4b05b044c653f0f0fb29e38103db"
+      },
+      {
+        "name": "hvc_reset",
+        "image": "policy",
+        "address": 3229830156,
+        "prefix_sha256": "9679bea819ff96d0fe4a57262f7c714360fda9d5018b021730857f3824ea5cbd"
+      },
+      {
+        "name": "storage_drain",
+        "image": "storage",
+        "address": 3229680377,
+        "prefix_sha256": "38470980b5244fc11e689b4aceb98b6d8ff295157c5b48d32fb4adb0b7b3e4ac"
+      }
+    ],
+    "state": 3229868096
+  }
+}

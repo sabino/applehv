@@ -1,0 +1,323 @@
+{
+  "date": "2026-10-07",
+  "issue": "AHV-036",
+  "kind": "Original exact-build kernel SYN/connect-boundary observer",
+  "passed": false,
+  "hardware_executed": true,
+  "hardware_acceptance_complete": false,
+  "profile": "iphone313-emmc-usb-kernel-snapshot1",
+  "manifest_sha256": "3d5185c0d1c7391b827d22582b86152a63ccacf013602bdbf9c45f2f1de9e411",
+  "original_kernel_sha256": "f36a88d611d3b906ae858f377e21853b40b214b2bea99cb2f988e380698e6ce9",
+  "actual_xnu": "1357.5.30",
+  "observer": {
+    "virtual_base": "0xc0890000",
+    "physical_base": "0x50890000",
+    "bytes": 22176,
+    "slot_bytes": 65536,
+    "headroom": 43360,
+    "sha256": "79ec7c6f3d55d9be2af4d5d24b03626cba1ddaaa2426c38546c19a304825fe34",
+    "guard_checks": 44,
+    "guard_addresses": 38,
+    "static_initial_executable_mapping_proof": true,
+    "current_hardware_mapping_measured": false
+  },
+  "scope": [
+    "Guarded stock Mux sole sock_connect literal; original connect arguments and result unchanged",
+    "Referenced bounded PID1..256 and FD0..255; explicit unexamined higher bounds",
+    "Held process/fileproc refs, protected true SO_ACCEPTCONN scalar and sock_getsockname",
+    "Referenced lo0 flags and AF_INET address list with balanced release",
+    "Original successful exec/image, scoped identity-query and two exit-prepare observers installed at boot",
+    "SYN begin/end copied lifecycle summaries; immutable timestamped events, UART deferred to cutoff"
+  ],
+  "limits": [
+    "Snapshot spans measured interval; not atomic whole-OS state",
+    "No retrospective exit code from older unobserved runs",
+    "Exit prepare observes committed status, not completed reaping; fallback-zero has unknown cause",
+    "Observed PID/version exec instances yield qualified lower-bound restarts; overflow/contention is explicit",
+    "Old socket mutex waits can sleep; watchdog/RTC configured, but automatic recovery was not observed in this trial",
+    "No signature/FairPlay bypass or Apple userland text, identity, CPU, host daemon policy or disk-region changes"
+  ],
+  "tests": {
+    "ctests": 65,
+    "python_tests": 770,
+    "skips": 0,
+    "lifecycle_asan_ubsan_scenarios": 18,
+    "snapshot_asan_ubsan_scenarios": 7,
+    "actual_arm_thumb_r8_r9_forwarding": true,
+    "closed_module_no_imports_no_relocations": true,
+    "stage_dry_publish_restore": true,
+    "audit_pass": true,
+    "offline_snapshot_parser_fixtures": 40
+  },
+  "safety": {
+    "boot_watchdog_seconds": 16,
+    "finite_pet_seconds": 180,
+    "RTC_T_F": true,
+    "guest_writes_RAM_only": true,
+    "physical_os_writes": false,
+    "production_profiles_unchanged": true
+  },
+  "evidence": {
+    "work/usb-mux-handshake-20261007-001/kernel-snapshot2/receipt.json": "865839eeacc3063b16aeb5ecf1640700efc01f1e11167f3ddb2cf2ec5a3c12ac",
+    "work/usb-mux-handshake-20261007-001/kernel-snapshot2/make-test.log": "f9e07dd9a0f21cc1f2f2e678e77097385ca5a5f7d171194f036eceeafd86e3b6",
+    "work/usb-mux-handshake-20261007-001/kernel-snapshot2/audit1.json": "a637533bfe70b98df3f871c44b4c50b5edb55a21cf07173c98de77892b70ae29",
+    "work/usb-mux-handshake-20261007-001/kernel-snapshot-usb1/build-receipt.json": "9ead7c5a4d3c8f671c6c7d807ed4423c14571b571fd7ac3565e5d9fdca004e33",
+    "work/usb-mux-handshake-20261007-001/kernel-snapshot-usb1/profile-build-receipt1.json": "03c4eefd2ccecac87bf9aa282093243c6c199d7123acec3dca4cddba5986a199",
+    "work/usb-mux-handshake-20261007-001/kernel-snapshot-usb1/usb-kernel-snapshot1-router1.json": "ca768d1f70178794377481f692b6906c76a23921ac6a0dee38568b9395f1ea88",
+    "work/usb-mux-handshake-20261007-001/kernel-lifecycle-research/implementation1/receipt.json": "5335934eb8acc0c09dd54de8c9833387ee105bdb14c33ac437e41047b5e5c21d",
+    "work/usb-mux-handshake-20261007-001/kernel-snapshot-research/snapshot-guards.json": "e3678d50ad4462bcf9780275167a5a1a98013ad3e4b51ae64974b153169e52b4",
+    "work/usb-mux-handshake-20261007-001/build_kernel_snapshot2.py": "66072186e24a9a25ac01698cd6587db72c59552a77bf0f2a9fcf80f0b62bf342",
+    "work/usb-mux-handshake-20261007-001/build_kernel_snapshot_profile1.py": "56f059d67418152fb7a327a8f021e5c92ba107211fa84310ccc6a95486f1229f",
+    "work/emmc-boot-20261006-001/usb-kernel-snapshot-run1/report.json": "4eee785494eeb822e6cd9c0fb137f714ad4f39ac7fa51bc20d90bb38c2511e8b",
+    "work/emmc-boot-20261006-001/usb-kernel-snapshot-run1/uart-live.raw": "f000f2ea221776ce0e3cc940b0ca8d9245d51f8ead9d8bfae8c71f39c74055d7",
+    "work/emmc-boot-20261006-001/usb-kernel-snapshot-run1/usbmon.jsonl": "7bfabd04a2a8166608c33bfdb2a2234c4d5ef10bf7082ac0fcd5ad81b4fab798",
+    "work/usb-mux-handshake-20261007-001/kernel-snapshot-analysis/run1-analysis.json": "e2922b48c8e6c5a48d83bafe11abd74d6e7e46a0a9e6cc3503c458868d3a4411",
+    "work/usb-mux-handshake-20261007-001/kernel-snapshot-analysis/run1-parsed.json": "5007f032e7c9b080121726b108bfe436e5b1f56a3cda9946fb1276c87e96fd13",
+    "work/usb-mux-handshake-20261007-001/kernel-snapshot-analysis/parser-receipt1.json": "09043b5a1a3acb18df9881049e23c73684e36b7bdda63b6594b20d7dff5c60e0",
+    "work/usb-mux-handshake-20261007-001/kernel-listener-init-research/receipt.json": "2cd08fb19a52eac79cd13224a00488ae9d40d646ae50d7cc114200b8024ecdb1",
+    "work/usb-mux-handshake-20261007-001/kernel-snapshot-usb1/owner-reset1-release.json": "beac99142c1c4177a18fc9f4b2045fa1cd208e44b45ee5cddfdccef990b9bef0",
+    "work/emmc-boot-20261006-001/recovery-usb-kernel-snapshot1/report.json": "d166393a6ef848fc7b08decc1c517b70ad5c1c4f1807de9c55d1648a2fc77158"
+  },
+  "software_checks_passed": true,
+  "scoped_snapshot_passed": true,
+  "hardware_execution_valid_for_snapshot": true,
+  "result_scope": "Complete requested kernel snapshot; original USB trial failed automatic recovery and whole-capture acceptance",
+  "physical_snapshot": {
+    "requested_ipv4": "127.0.0.1",
+    "requested_port": 62078,
+    "connect_raw_result": 36,
+    "host_control_error": 61,
+    "boundary_ticks": 5829,
+    "boundary_ms_at_nominal_24MHz": 0.242875,
+    "interval_includes_census_and_original_connect": true,
+    "pid18": {
+      "found": 1,
+      "version": 18,
+      "exiting": 0,
+      "name": "lockdownd"
+    },
+    "processes": [
+      {
+        "pid": 18,
+        "version": 18,
+        "name": "lockdownd",
+        "exiting": 0,
+        "fd_attempts": 256,
+        "sockets": 2,
+        "socket_errors": 0,
+        "drop_errors": 0,
+        "higher_fds_unexamined": 1
+      }
+    ],
+    "sockets": [
+      {
+        "index": 0,
+        "pid": 18,
+        "version": 18,
+        "fd": 3,
+        "type_rc": 0,
+        "domain": 1,
+        "type": 2,
+        "protocol": 0,
+        "listen_rc": 0,
+        "accepting": 0,
+        "option_bytes": 4,
+        "name_rc": 0,
+        "drop_rc": 0,
+        "address": {
+          "kind": "socket",
+          "index": 0,
+          "rc": 0,
+          "length": 16,
+          "family": 1,
+          "ipv4_valid": 0,
+          "port": 0,
+          "ipv4": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "numeric_tcp_listener62078": false
+      },
+      {
+        "index": 1,
+        "pid": 18,
+        "version": 18,
+        "fd": 26,
+        "type_rc": 0,
+        "domain": 1,
+        "type": 1,
+        "protocol": 0,
+        "listen_rc": 0,
+        "accepting": 0,
+        "option_bytes": 4,
+        "name_rc": 0,
+        "drop_rc": 0,
+        "address": {
+          "kind": "socket",
+          "index": 1,
+          "rc": 0,
+          "length": 16,
+          "family": 1,
+          "ipv4_valid": 0,
+          "port": 0,
+          "ipv4": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "numeric_tcp_listener62078": false
+      }
+    ],
+    "numeric_tcp_listener62078_in_scanned_daemon": false,
+    "pid_limit": 256,
+    "fd_range": [
+      0,
+      255
+    ],
+    "absence_outside_scope_unknown": true,
+    "lo0": {
+      "find_rc": 0,
+      "flags": 32841,
+      "up": 1,
+      "list_rc": 0,
+      "address_count": 1,
+      "overflow": 0,
+      "release_rc": 0
+    },
+    "lo0_addresses": [
+      {
+        "kind": "lo0",
+        "index": 0,
+        "rc": 0,
+        "length": 16,
+        "family": 2,
+        "ipv4_valid": 1,
+        "port": 0,
+        "ipv4": [
+          127,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "connect_history": {
+      "begin": {
+        "edge": "begin",
+        "rc": 0,
+        "tick": 1913927204,
+        "count": 2,
+        "max_sequence": 2,
+        "attempted": 2,
+        "overflow": 0,
+        "contention": 0,
+        "exec_instances": 1,
+        "scoped_instances": 1,
+        "exec_restarts_lower_bound": 0,
+        "coverage_qualified": 1,
+        "start_flags": 1,
+        "available": true
+      },
+      "end": {
+        "edge": "end",
+        "rc": 0,
+        "tick": 1913933009,
+        "count": 2,
+        "max_sequence": 2,
+        "attempted": 2,
+        "overflow": 0,
+        "contention": 0,
+        "exec_instances": 1,
+        "scoped_instances": 1,
+        "exec_restarts_lower_bound": 0,
+        "coverage_qualified": 1,
+        "start_flags": 1,
+        "available": true
+      }
+    },
+    "printed_history_events": [
+      {
+        "sequence": 1,
+        "kind": 2,
+        "pid": 18,
+        "version": 18,
+        "tick": 1581362108,
+        "result": 0,
+        "raw_status": 0,
+        "name": "lockdownd",
+        "kind_name": "image_success",
+        "raw_status_hex": "00000000",
+        "line": 633,
+        "raw_status_interpreted": false
+      },
+      {
+        "sequence": 2,
+        "kind": 3,
+        "pid": 18,
+        "version": 18,
+        "tick": 1904740108,
+        "result": 0,
+        "raw_status": 0,
+        "name": "lockdownd",
+        "kind_name": "hw_machine_query",
+        "raw_status_hex": "00000000",
+        "line": 634,
+        "raw_status_interpreted": false
+      }
+    ],
+    "later_dump_event_count": 4,
+    "printed_prefix_limit": 2,
+    "later_unprinted_event_kinds_and_raw_status_unknown": true,
+    "old_trial_pid18_exit_status_unknown": true,
+    "scope": "Prospective captured boot through first stock Mux connect; sequential bounded references, not an atomic global census"
+  },
+  "physical_capture": {
+    "original_hardware_report_passed": false,
+    "whole_capture_complete": false,
+    "uart_release_acknowledged_in_original_report": false,
+    "automatic_jumpdrive_recovery_observed": false,
+    "parent_deadline_seconds": 230.059,
+    "host_complete_frames": 6,
+    "device_mux_packet_dump_observed": false,
+    "device_mux_frames_decoded": 0,
+    "six_host_device_matches": false,
+    "host_device_absolute_clock_alignment_proven": false,
+    "host_bulk_limits": {
+      "dropped_sum": 0,
+      "queued_at_close": 0,
+      "pairing_faults": {},
+      "unknown_ownership_events": 3,
+      "bulk_capture_counts": {
+        "admitted_bulk_events": 18,
+        "bulk_completion_identity_missing": 3,
+        "excluded_bulk_events": 43756,
+        "non_mux_bulk_events_discarded": 44,
+        "unknown_bulk_events_discarded": 1684
+      }
+    }
+  },
+  "recovery": {
+    "owner_returned_to_jumpdrive": true,
+    "own_uart_capture_released": true,
+    "mandatory_readback_pending": false,
+    "hardware_work_stopped": true,
+    "next_unattended_boot_requires_recovery_path_repair_and_verification": true,
+    "post_owner_reset_recovery_passed": true,
+    "protected_regions_byte_identical": true,
+    "region_count": 12,
+    "staged_file_count": 774,
+    "fat_fsck_exit": 0,
+    "root_data_fsck_exit": {
+      "root": 0,
+      "data": 0
+    },
+    "automount_resumed": true,
+    "physical_device_writes": false,
+    "sd_present": false
+  }
+}

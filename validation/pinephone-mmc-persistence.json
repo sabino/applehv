@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "synthetic_sd_card": true,
+  "apple_executed": false,
+  "physical_pinephone_executed": false,
+  "xnu_root_mounted": false,
+  "qemu_sha256": "dac1711a7266a9729c3b888c3a372c63359c5491aba07a47b770bfafcfd6d666",
+  "dtb_sha256": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+  "write_offset": 4194304,
+  "expected_sector_sha256": "4920e3f8643c6f32d41f9e70ca98d29097ad389437ae53504440c211fcc6b0e3",
+  "source_sha256": {
+    "scripts/run_pinephone_a32_mmc_persistence.py": "95ed2eced4827c2e2b0b85df7e7a3bc9b3e77557a4fbe2114a1e788d79f86dac",
+    "platform/baremetal/pinephone-a32-irq-probe/start.S": "080670e84a52b4d151316040571e57514bd0a6b2c29ab8cf9236f51d67e33b35",
+    "platform/baremetal/pinephone-a32-irq-probe/link.ld": "7581f2c6a9c9c286f7a4e2e93297edaa66e6bc07422adddaf7fc8aa4db35f204",
+    "platform/baremetal/pinephone-a32-irq-probe/a32.ld": "e69682794c2a462f457d2d70813cf931b158b15cde1cd1cc5a47dcf156ddaef1",
+    "platform/baremetal/pinephone-a32-mmc-probe/a32.S": "7a9ccdb5fcf1674ead9fee9c77f5ee8fa2f305e1e55c1ec3187a313964b8b79e",
+    "platform/baremetal/pinephone-a32-mmc-probe/probe.c": "87940c2d2f9b4f94cde3a359faf81ba956bcce776103cbdc9ac493aa8b5dedeb",
+    "platform/baremetal/pinephone-a32-mmc-probe/mmc_transport.c": "6eb5d5c2a1feffe3ff3d9488c51117e91aba81e3f90216cddf4094b907d179e0",
+    "platform/baremetal/pinephone-a32-mmc-probe/mmc_transport.h": "ba571b7678580657e300496177a1eb6c272235834500f2ffcff5ed79d619208f"
+  },
+  "baseline_passed": true,
+  "before_sector_sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560",
+  "before_card_sha256": "571663b106e2ef3ea4324a8e4b2bc5bc95ed7bd30fc35bc5d684e838a8297e78",
+  "expected_after_card_sha256": "606fc8fade18c9ede7d44f3ba6b44e263960a31465d1ff4cdf78fa833b40dfe6",
+  "write_image_sha256": "9129b878fa272a344944d8864adf9983cdd4d3a25edc4b7ca870fde981d7c24e",
+  "verify_image_sha256": "430c4de395920d2e0992cfabe5d798d79fad29ace63fc43d7063751fdc0d5c69",
+  "card_unchanged_before_write": true,
+  "host_sector_matches": true,
+  "actual_after_card_sha256": "606fc8fade18c9ede7d44f3ba6b44e263960a31465d1ff4cdf78fa833b40dfe6",
+  "only_target_sector_changed": true,
+  "card_unchanged_after_reboot": true,
+  "issue": "AHV-020",
+  "date": "2026-09-24",
+  "machine": "partial applehv-pinephone-contract, QEMU TCG Cortex-A53",
+  "private_evidence": "work/pinephone-mmc-persistence-003/report.json",
+  "repository_python_tests_passed": 121,
+  "repository_ctest_cases_passed": 3,
+  "boots": {
+    "before": {
+      "accepted": true,
+      "serial_sha256": "abe5dd6c03792de82bf67f4b5a89ddfa99aee16d2f8f8f6199aa2e39a236da87",
+      "mmc_irq_count": 1
+    },
+    "write": {
+      "accepted": true,
+      "serial_sha256": "149274d6baddacf6fb480e03c6e099298dd76f7ca6e0eb6c4ac31578749c99d1",
+      "mmc_irq_count": 5
+    },
+    "after": {
+      "accepted": true,
+      "serial_sha256": "2b13d3fbfc931bdef2ec1c257ab4534a9f9ad4f2d55a89e19c6fccaeac229f5d",
+      "mmc_irq_count": 1
+    }
+  },
+  "visible_xnu_diagnostic": {
+    "uart_bytes": 20494,
+    "uart_sha256": "95696edaf1f3977183eb3175230edf2f2815966fc8934cac3c03bb7696fd8e11",
+    "root_mount_marker_seen": false,
+    "launchd_observed": false,
+    "stopped_by_timeout": true,
+    "card_input_preserved": true,
+    "private_evidence": "work/native-xnu-visible-001/report.json"
+  },
+  "repository_audit_passed": true
+}

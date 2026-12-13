@@ -1,0 +1,468 @@
+From 0fca9e2f3049bb0a37f38eb49ae4f20972ffaa73 Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Wed, 23 Sep 2026 21:39:50 -0300
+Subject: [PATCH 07/11] Model MBX startup and render bounded BGRA fills on CPU
+
+
+diff --git a/hw/arm/ipod_touch.c b/hw/arm/ipod_touch.c
+index 0aef101..064ffe0 100644
+--- a/hw/arm/ipod_touch.c
++++ b/hw/arm/ipod_touch.c
+@@ -15,7 +15,7 @@
+ #include "hw/arm/exynos4210.h"
+ #include "hw/dma/pl080.h"
+ #include <openssl/aes.h>
+-#include "trace.h"
++#include "hw/arm/ipod_touch_mbx.h"
+ 
+ static void allocate_ram(MemoryRegion *top, const char *name, uint32_t addr, uint32_t size)
+ {
+@@ -129,38 +129,6 @@ static const MemoryRegionOps usb_phys_ops = {
+     .endianness = DEVICE_NATIVE_ENDIAN,
+ };
+ 
+-/*
+-MBX
+-*/
+-static uint64_t s5l8900_mbx_read(void *opaque, hwaddr addr, unsigned size)
+-{
+-    //fprintf(stderr, "%s: read from location 0x%08x\n", __func__, addr);
+-    switch(addr)
+-    {
+-        case 0x12c:
+-            return 0x100;
+-        case 0xf00:
+-            return (1 << 0x18) | 0x10000; // seems to be some kind of identifier
+-        case 0x1020:
+-            return 0x10000;
+-        default:
+-            break;
+-    }
+-    return 0;
+-}
+-
+-static void s5l8900_mbx_write(void *opaque, hwaddr addr, uint64_t val, unsigned size)
+-{
+-    trace_ipod_touch_mbx_write(addr, val, size);
+-    // do nothing
+-}
+-
+-static const MemoryRegionOps mbx_ops = {
+-    .read = s5l8900_mbx_read,
+-    .write = s5l8900_mbx_write,
+-    .endianness = DEVICE_NATIVE_ENDIAN,
+-};
+-
+ static void ipod_touch_memory_setup(MachineState *machine, MemoryRegion *sysmem, AddressSpace *nsas)
+ {
+     IPodTouchMachineState *nms = IPOD_TOUCH_MACHINE(machine);
+@@ -623,9 +591,12 @@ static void ipod_touch_machine_init(MachineState *machine)
+     memory_region_add_subregion(sysmem, ADM_MEM_BASE, &adm_state->iomem);
+ 
+     // init MBX
+-    iomem = g_new(MemoryRegion, 1);
+-    memory_region_init_io(iomem, OBJECT(nms), &mbx_ops, NULL, "mbx", 0x1000000);
+-    memory_region_add_subregion(sysmem, MBX_MEM_BASE, iomem);
++    dev = qdev_new(TYPE_IPOD_TOUCH_MBX);
++    object_property_add_child(OBJECT(nms), "mbx", OBJECT(dev));
++    sysbus_realize(SYS_BUS_DEVICE(dev), &error_fatal);
++    IPodTouchMBXState *mbx = IPOD_TOUCH_MBX(dev);
++    memory_region_add_subregion(sysmem, MBX_MEM_BASE, &mbx->iomem);
++    sysbus_connect_irq(SYS_BUS_DEVICE(dev), 0, s5l8900_get_irq(nms, 12));
+ 
+     // init the chip ID module
+     dev = qdev_new("ipodtouch.chipid");
+diff --git a/hw/arm/ipod_touch_mbx.c b/hw/arm/ipod_touch_mbx.c
+new file mode 100644
+index 0000000..786ce23
+--- /dev/null
++++ b/hw/arm/ipod_touch_mbx.c
+@@ -0,0 +1,328 @@
++/*
++ * Narrow S5L8900 MBX initialization model.
++ * Register names: Imagination's GPL mbx1defs.h and the public MBX register map.
++ * Transactions: observed N45AP 4A102 driver writes, not firmware modifications.
++ * CPU rendering supports only the observed BGRA8 rectangular fill batches.
++ * GART and fill-format reference: S5LBox core/src/soc/mbx.c at 6f203ba5
++ * (MIT, copyright 2026 j0shua-SYSON); independently checked against 4A102.
++ * Serialization of EVM allocator state into RAM remains unimplemented.
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++#include "qemu/osdep.h"
++#include "hw/arm/ipod_touch_mbx.h"
++#include "hw/irq.h"
++#include "qemu/log.h"
++#include "sysemu/reset.h"
++#include "exec/address-spaces.h"
++#include "trace.h"
++
++#define MBX_STATUS 0x12c
++#define MBX_ENABLE 0x130
++#define MBX_ACK 0x134
++#define MBX_CONTEXT 0x100
++#define MBX_EVM_DALLOC 0x40
++#define MBX_RING_BASE 0xa00000
++#define MBX_RING_SIZE 0x10000
++#define MBX_2D_HEADER 0xa0060500
++#define MBX_2D_SUBMIT 0xf0000000
++#define REG(s, off) ((s)->regs[(off) / 4])
++
++static void mbx_update_irq(IPodTouchMBXState *s)
++{
++    qemu_set_irq(s->irq, (s->status & REG(s, MBX_ENABLE) & 0x7ff) != 0);
++}
++
++static void mbx_pool_reset(IPodTouchMBXState *s)
++{
++    memset(s->pool_free, 0, sizeof(s->pool_free));
++    s->pool_ready = false;
++    s->pool_free_pages = 0;
++    s->pool_first = s->pool_last = 0;
++    s->pool_init_pending = false;
++}
++
++static void mbx_initialize_pool(IPodTouchMBXState *s, uint32_t tag)
++{
++    uint32_t first = REG(s, 0x828), last = REG(s, 0x82c);
++    uint32_t table = REG(s, 0x824), object = REG(s, 0x83c);
++
++    if (!s->pool_init_pending) {
++        return;
++    }
++
++    /* Only the observed initialization transaction is supported. The free
++     * list is represented internally; no draw or pixel completion is raised.
++     * Unknown tags/configurations must not masquerade as completed renders.
++     */
++    if (tag != 0x09000000 || !(REG(s, 0x1020) & 1) ||
++        REG(s, 0x838) != 1 || (table & 0xfff) || (object & 0xfff) ||
++        table >= 0x02000000 || object >= 0x02000000 ||
++        first > last || last >= ARRAY_SIZE(s->pool_free) ||
++        first != (object >> 12) + 1) {
++        qemu_log_mask(LOG_UNIMP, "MBX: unsupported pool initialization\n");
++        return;
++    }
++    mbx_pool_reset(s);
++    memset(s->pool_free + first, 1, last - first + 1);
++    s->pool_first = first;
++    s->pool_last = last;
++    s->pool_free_pages = last - first + 1;
++    s->pool_ready = true;
++    s->status |= MBX_EVM_DALLOC;
++    trace_ipod_touch_mbx_pool(first, last, s->pool_free_pages);
++}
++
++/* The board's 128 MiB DRAM window. Never follow guest pointers into MMIO. */
++static bool mbx_dram(uint32_t address, uint32_t length)
++{
++    return address >= 0x08000000 && address < 0x10000000 &&
++           length <= 0x10000000 - address;
++}
++
++static bool mbx_translate(IPodTouchMBXState *s, uint32_t va, uint32_t *pa)
++{
++    uint8_t bytes[4];
++    uint32_t table, pte;
++
++    if (!(REG(s, 0x1020) & 1) || va >= 0x02000000) {
++        return false;
++    }
++    table = REG(s, 0x1000 + (va >> 22) * 4);
++    if ((table & 0xfff) || !mbx_dram(table, 0x1000)) {
++        return false;
++    }
++    cpu_physical_memory_read(table + ((va >> 12) & 0x3ff) * 4, bytes, 4);
++    pte = ldl_le_p(bytes);
++    if ((pte & 0xfff) || !mbx_dram(pte, 0x1000)) {
++        return false;
++    }
++    *pa = pte + (va & 0xfff);
++    return true;
++}
++
++typedef struct MBXSpan {
++    uint32_t address;
++    uint32_t length;
++    uint32_t color;
++} MBXSpan;
++
++static bool mbx_stage_fill(IPodTouchMBXState *s, const uint32_t *w, GArray *spans)
++{
++    uint32_t left = w[8] >> 16, top = w[8] & 0xffff;
++    uint32_t right = w[9] >> 16, bottom = w[9] & 0xffff;
++
++    if (w[0] != MBX_2D_HEADER || w[2] != 0x94060500 || w[3] != 0 ||
++        w[4] != 0x30000000 || w[5] != 0x60800200 || w[6] != 0x8000f0f0 ||
++        (w[1] & 3) || w[1] >= 0x02000000 ||
++        right <= left || bottom <= top || right > 320 || bottom > 480) {
++        return false;
++    }
++    for (unsigned i = 10; i < 16; i++) {
++        if (w[i] != 0x70000000) {
++            return false;
++        }
++    }
++    /* Resolve every destination before changing RAM. Capture the physical
++     * spans so even aliased page-table writes cannot redirect this operation.
++     * No TLB is cached: mapping invalidations are immediately effective.
++     */
++    for (uint32_t y = top; y < bottom; y++) {
++        uint32_t va = w[1] + y * 1280 + left * 4;
++        uint32_t remaining = (right - left) * 4;
++        while (remaining) {
++            MBXSpan span;
++            if (!mbx_translate(s, va, &span.address)) {
++                return false;
++            }
++            span.length = MIN(remaining, 0x1000 - (va & 0xfff));
++            span.color = w[7];
++            g_array_append_val(spans, span);
++            va += span.length;
++            remaining -= span.length;
++        }
++    }
++    return true;
++}
++
++static bool mbx_fill_batch(IPodTouchMBXState *s)
++{
++    uint8_t color_row[320 * 4];
++    g_autoptr(GArray) spans = g_array_new(false, false, sizeof(MBXSpan));
++
++    if (s->packet_invalid || !s->packet_words || s->packet_words % 16) {
++        return false;
++    }
++    for (unsigned i = 0; i < s->packet_words; i += 16) {
++        if (!mbx_stage_fill(s, s->packet + i, spans)) {
++            return false;
++        }
++    }
++    for (unsigned i = 0; i < spans->len; i++) {
++        MBXSpan *span = &g_array_index(spans, MBXSpan, i);
++        for (unsigned j = 0; j < span->length; j += 4) {
++            stl_le_p(color_row + j, span->color);
++        }
++        cpu_physical_memory_write(span->address, color_row, span->length);
++    }
++    for (unsigned i = 0; i < s->packet_words; i += 16) {
++        const uint32_t *w = s->packet + i;
++        trace_ipod_touch_mbx_fill(w[1], w[8] >> 16, w[8] & 0xffff,
++                                 w[9] >> 16, w[9] & 0xffff, w[7]);
++    }
++    s->status |= 0x400; /* 2D_SYNC: pixels have actually been written. */
++    return true;
++}
++
++static void mbx_ring_write(IPodTouchMBXState *s, uint32_t offset, uint32_t value)
++{
++    s->ring[(offset - MBX_RING_BASE) / 4] = value;
++    if (offset == MBX_RING_BASE && value == MBX_2D_SUBMIT) {
++        if (!mbx_fill_batch(s)) {
++            trace_ipod_touch_mbx_reject(s->packet_start, s->packet_words);
++        }
++        s->packet_words = 0;
++        s->packet_invalid = false;
++    } else if (!s->packet_words) {
++        s->packet_start = offset;
++        s->packet[0] = value;
++        s->packet_words = 1;
++        s->packet_invalid = value != MBX_2D_HEADER;
++    } else if (s->packet_words < ARRAY_SIZE(s->packet) &&
++               offset == s->packet_start + s->packet_words * 4) {
++        s->packet[s->packet_words++] = value;
++    } else {
++        /* Wrapped packets and larger batches await their own decoder. */
++        s->packet_invalid = true;
++    }
++    mbx_update_irq(s);
++}
++
++static uint64_t mbx_read(void *opaque, hwaddr offset, unsigned size)
++{
++    IPodTouchMBXState *s = opaque;
++
++    if (offset >= MBX_RING_BASE && offset < MBX_RING_BASE + MBX_RING_SIZE) {
++        return s->ring[(offset - MBX_RING_BASE) / 4];
++    }
++    if (offset >= sizeof(s->regs)) {
++        return 0;
++    }
++    switch (offset) {
++    case MBX_STATUS:
++        return s->status;
++    case 0xf00:
++        return 0x01010000; /* Existing core identity, unchanged. */
++    case 0x1020:
++        /* MMU enable's acknowledgement is hardware-owned, including disable. */
++        return (REG(s, offset) & ~0x10000U) |
++               ((REG(s, offset) & 1) ? 0x10000 : 0);
++    default:
++        return REG(s, offset);
++    }
++}
++
++static void mbx_write(void *opaque, hwaddr offset, uint64_t value, unsigned size)
++{
++    IPodTouchMBXState *s = opaque;
++
++    trace_ipod_touch_mbx_write(offset, value, size);
++    if (offset >= MBX_RING_BASE && offset < MBX_RING_BASE + MBX_RING_SIZE) {
++        mbx_ring_write(s, offset, value);
++        return;
++    }
++    if (offset >= sizeof(s->regs)) {
++        return;
++    }
++    switch (offset) {
++    case MBX_STATUS:
++        s->status |= value & 0x7ff; /* Software event injection, used by recovery. */
++        break;
++    case MBX_ACK:
++        s->status &= ~value;
++        break;
++    case 0xf00:
++        return;
++    default:
++        REG(s, offset) = value;
++        break;
++    }
++    switch (offset) {
++    case 0x80:
++        if (value & 0x10) {
++            mbx_pool_reset(s);
++            s->packet_words = 0;
++            s->packet_invalid = false;
++            s->status = 0;
++        }
++        break;
++    case 0x81c:
++        /* 4A102 explicitly writes zero, then waits for TA_CONTEXT. */
++        if (value <= 1) {
++            mbx_pool_reset(s);
++            s->status |= MBX_CONTEXT;
++        }
++        break;
++    case 0x6d8:
++        mbx_initialize_pool(s, value);
++        break;
++    case 0x838:
++        s->pool_init_pending = value == 1;
++        break;
++    case 0x680:
++    case 0x800:
++        qemu_log_mask(LOG_UNIMP, "MBX: unimplemented draw submission at 0x%"
++                      HWADDR_PRIx "\n", offset);
++        break;
++    }
++    mbx_update_irq(s);
++}
++
++static const MemoryRegionOps mbx_ops = {
++    .read = mbx_read,
++    .write = mbx_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = { .min_access_size = 4, .max_access_size = 4 },
++    .impl = { .min_access_size = 4, .max_access_size = 4 },
++};
++
++static void mbx_reset(void *opaque)
++{
++    IPodTouchMBXState *s = opaque;
++
++    memset(s->regs, 0, sizeof(s->regs));
++    s->status = 0;
++    memset(s->ring, 0, sizeof(s->ring));
++    memset(s->packet, 0, sizeof(s->packet));
++    s->packet_words = 0;
++    s->packet_start = 0;
++    s->packet_invalid = false;
++    mbx_pool_reset(s);
++    mbx_update_irq(s);
++}
++
++static void mbx_init(Object *obj)
++{
++    IPodTouchMBXState *s = IPOD_TOUCH_MBX(obj);
++    SysBusDevice *sbd = SYS_BUS_DEVICE(obj);
++
++    memory_region_init_io(&s->iomem, obj, &mbx_ops, s, "mbx", 0x1000000);
++    sysbus_init_mmio(sbd, &s->iomem);
++    sysbus_init_irq(sbd, &s->irq);
++    object_property_add_uint32_ptr(obj, "pool-free-pages", &s->pool_free_pages,
++                                   OBJ_PROP_FLAG_READ);
++    qemu_register_reset(mbx_reset, s);
++}
++
++static const TypeInfo mbx_info = {
++    .name = TYPE_IPOD_TOUCH_MBX,
++    .parent = TYPE_SYS_BUS_DEVICE,
++    .instance_size = sizeof(IPodTouchMBXState),
++    .instance_init = mbx_init,
++};
++
++static void mbx_register_types(void)
++{
++    type_register_static(&mbx_info);
++}
++
++type_init(mbx_register_types)
+diff --git a/hw/arm/meson.build b/hw/arm/meson.build
+index b03bd7d..6b9933f 100644
+--- a/hw/arm/meson.build
++++ b/hw/arm/meson.build
+@@ -58,6 +58,6 @@ arm_ss.add(when: 'CONFIG_FSL_IMX7', if_true: files('fsl-imx7.c', 'mcimx7d-sabre.
+ arm_ss.add(when: 'CONFIG_ARM_SMMUV3', if_true: files('smmu-common.c', 'smmuv3.c'))
+ arm_ss.add(when: 'CONFIG_FSL_IMX6UL', if_true: files('fsl-imx6ul.c', 'mcimx6ul-evk.c'))
+ arm_ss.add(when: 'CONFIG_NRF51_SOC', if_true: files('nrf51_soc.c'))
+-arm_ss.add(when: 'CONFIG_IPOD_TOUCH', if_true: files('ipod_touch.c', 'ipod_touch_spi.c', 'ipod_touch_sysic.c', 'ipod_touch_aes.c', 'ipod_touch_sha1.c', 'ipod_touch_usb_otg.c', 'ipod_touch_8900_engine.c', 'ipod_touch_nand.c', 'ipod_touch_nand_ecc.c', 'ipod_touch_pcf50633_pmu.c', 'ipod_touch_adm.c', 'ipod_touch_chipid.c', 'ipod_touch_tvout.c', 'ipod_touch_lcd_panel.c', 'ipod_touch_multitouch.c', 'ipod_touch_lcd.c', 'ipod_touch_lis302dl.c', 'ipod_touch_aes.c', 'ipod_touch_sha1.c', 'ipod_touch_timer.c', 'ipod_touch_clock.c', 'ipod_touch_gpio.c', 'ipod_touch_sdio.c'))
++arm_ss.add(when: 'CONFIG_IPOD_TOUCH', if_true: files('ipod_touch.c', 'ipod_touch_spi.c', 'ipod_touch_sysic.c', 'ipod_touch_aes.c', 'ipod_touch_sha1.c', 'ipod_touch_usb_otg.c', 'ipod_touch_8900_engine.c', 'ipod_touch_nand.c', 'ipod_touch_nand_ecc.c', 'ipod_touch_pcf50633_pmu.c', 'ipod_touch_adm.c', 'ipod_touch_chipid.c', 'ipod_touch_tvout.c', 'ipod_touch_mbx.c', 'ipod_touch_lcd_panel.c', 'ipod_touch_multitouch.c', 'ipod_touch_lcd.c', 'ipod_touch_lis302dl.c', 'ipod_touch_aes.c', 'ipod_touch_sha1.c', 'ipod_touch_timer.c', 'ipod_touch_clock.c', 'ipod_touch_gpio.c', 'ipod_touch_sdio.c'))
+ 
+ hw_arch += {'arm': arm_ss}
+diff --git a/hw/arm/trace-events b/hw/arm/trace-events
+index 814f6b9..645e825 100644
+--- a/hw/arm/trace-events
++++ b/hw/arm/trace-events
+@@ -2,6 +2,9 @@
+ 
+ # ipod_touch.c
+ ipod_touch_mbx_write(uint64_t offset, uint64_t value, unsigned size) "offset=0x%"PRIx64" value=0x%"PRIx64" size=%u"
++ipod_touch_mbx_pool(uint32_t first, uint32_t last, uint32_t count) "first=%u last=%u free_pages=%u"
++ipod_touch_mbx_fill(uint32_t target, uint32_t left, uint32_t top, uint32_t right, uint32_t bottom, uint32_t color) "target=0x%x rect=%u,%u-%u,%u color=0x%x"
++ipod_touch_mbx_reject(uint32_t start, unsigned words) "unsupported 2D packet offset=0x%x words=%u"
+ 
+ # virt-acpi-build.c
+ virt_acpi_setup(void) "No fw cfg or ACPI disabled. Bailing out."
+diff --git a/include/hw/arm/ipod_touch_mbx.h b/include/hw/arm/ipod_touch_mbx.h
+new file mode 100644
+index 0000000..7862759
+--- /dev/null
++++ b/include/hw/arm/ipod_touch_mbx.h
+@@ -0,0 +1,28 @@
++#ifndef HW_IPOD_TOUCH_MBX_H
++#define HW_IPOD_TOUCH_MBX_H
++
++#include "hw/sysbus.h"
++
++#define TYPE_IPOD_TOUCH_MBX "ipodtouch.mbx"
++OBJECT_DECLARE_SIMPLE_TYPE(IPodTouchMBXState, IPOD_TOUCH_MBX)
++
++struct IPodTouchMBXState {
++    SysBusDevice parent_obj;
++    MemoryRegion iomem;
++    qemu_irq irq;
++    uint32_t regs[0x4000 / 4];
++    uint32_t status;
++    uint32_t pool_first;
++    uint32_t pool_last;
++    uint32_t pool_free_pages;
++    uint8_t pool_free[8192];
++    bool pool_ready;
++    bool pool_init_pending;
++    uint32_t ring[0x10000 / 4];
++    uint32_t packet[16 * 16];
++    uint32_t packet_start;
++    unsigned packet_words;
++    bool packet_invalid;
++};
++
++#endif

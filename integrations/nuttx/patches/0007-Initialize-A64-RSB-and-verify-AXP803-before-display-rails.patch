@@ -1,0 +1,199 @@
+--- a/arch/arm64/src/a64/a64_rsb.c
++++ b/arch/arm64/src/a64/a64_rsb.c
+@@ -45,6 +45,7 @@
+ #include <nuttx/arch.h>
+ #include "hardware/a64_memorymap.h"
+ #include "arm64_arch.h"
++#include "a64_pio.h"
+ #include "a64_rsb.h"
+ 
+ /****************************************************************************
+@@ -54,6 +55,24 @@
+ /* Timeout for RSB Transactions in milliseconds */
+ 
+ #define TRANS_TIMEOUT_MS 5
++#define INIT_TIMEOUT_MS 100
++
++/* A64 R_PRCM APB0 gate/reset; preserve other users of these registers. */
++
++#define R_PRCM_BASE   0x01f01400
++#define APB0_GATE     (R_PRCM_BASE + 0x28)
++#define APB0_RESET    (R_PRCM_BASE + 0xb0)
++#define APB0_PIO_RSB  ((1 << 0) | (1 << 3))
++
++#define RSB_CCR       (A64_RSB_ADDR + 0x04)
++#define RSB_DMCR      (A64_RSB_ADDR + 0x28)
++#define RSB_MODE_START (1u << 31)
++#define RSB_MODE_DATA  0x7c3e00
++#define RSB_SOFT_RESET (1 << 0)
++#define RSB_STATUS_MASK 0x7
++#define AXP803_DEVICE_ADDRESS 0x3a3
++#define AXP803_RUNTIME_ADDRESS 0x2d
++#define RSBCMD_SET_RTSADDR 0xe8
+ 
+ /* A64 Reduced Serial Bus Registers and Bit Definitions *********************/
+ 
+@@ -154,6 +173,7 @@
+ static int rsb_wait_status(void)
+ {
+   int ret;
++  uint32_t status;
+ 
+   /* Wait for transaction to complete or fail with error */
+ 
+@@ -167,7 +187,9 @@
+    * If TRANS_OVER (Bit 0) is 1, RSB Transfer has completed without error
+    */
+ 
+-  if (getreg32(RSB_STAT) == TRANS_OVER)
++  status = getreg32(RSB_STAT) & RSB_STATUS_MASK;
++  putreg32(status, RSB_STAT); /* Write-one-to-clear observed status. */
++  if (status == TRANS_OVER)
+     {
+       return OK;
+     }
+@@ -179,6 +201,65 @@
+ /****************************************************************************
+  * Public Functions
+  ****************************************************************************/
++
++int a64_rsb_init(void)
++{
++  const uint32_t pins = PIO_PERIPH2 | PIO_PULL_PULLUP |
++                        PIO_DRIVE_MEDHIGH | PIO_INT_NONE | PIO_PORT_PIOL;
++  int ret;
++  int i;
++  uint32_t status;
++
++  /* Direct FEL entry has no U-Boot PMIC bus setup.  Enable the shared R_PIO
++   * and RSB gates/resets without changing the state of other peripherals.
++   */
++
++  modreg32(APB0_PIO_RSB, APB0_PIO_RSB, APB0_GATE);
++  modreg32(APB0_PIO_RSB, APB0_PIO_RSB, APB0_RESET);
++  ret = a64_pio_config(pins | PIO_PIN0);
++  if (ret < 0)
++    {
++      return ret;
++    }
++
++  ret = a64_pio_config(pins | PIO_PIN1);
++  if (ret < 0)
++    {
++      return ret;
++    }
++
++  putreg32(RSB_SOFT_RESET, RSB_CTRL);
++  putreg32(0x0103, RSB_CCR); /* 24 MHz HOSC / (2 * (3 + 1)) = 3 MHz. */
++  putreg32(RSB_MODE_START | RSB_MODE_DATA, RSB_DMCR);
++  for (i = 0; i < INIT_TIMEOUT_MS; i++)
++    {
++      if ((getreg32(RSB_DMCR) & RSB_MODE_START) == 0)
++        {
++          break;
++        }
++
++      up_mdelay(1);
++    }
++
++  if (i == INIT_TIMEOUT_MS)
++    {
++      baterr("RSB device-mode timeout\n");
++      return ERROR;
++    }
++
++  status = getreg32(RSB_STAT) & RSB_STATUS_MASK;
++  putreg32(status, RSB_STAT);
++  if (status != TRANS_OVER)
++    {
++      baterr("RSB device-mode status: 0x%lx\n", (unsigned long)status);
++      return ERROR;
++    }
++
++  putreg32(RTA(AXP803_RUNTIME_ADDRESS) | AXP803_DEVICE_ADDRESS, RSB_DAR);
++  putreg32(RSBCMD_SET_RTSADDR, RSB_CMD);
++  putreg32(START_TRANS, RSB_CTRL);
++  return rsb_wait_status();
++}
+ 
+ /****************************************************************************
+  * Name: a64_rsb_read
+--- a/arch/arm64/src/a64/a64_rsb.h
++++ b/arch/arm64/src/a64/a64_rsb.h
+@@ -28,10 +28,13 @@
+  ****************************************************************************/
+ 
+ #include <nuttx/config.h>
++#include <stdint.h>
+ 
+ /****************************************************************************
+  * Public Function Prototypes
+  ****************************************************************************/
++
++int a64_rsb_init(void);
+ 
+ /****************************************************************************
+  * Name: a64_rsb_read
+--- a/boards/arm64/a64/pinephone/src/pinephone_pmic.c
++++ b/boards/arm64/a64/pinephone/src/pinephone_pmic.c
+@@ -46,6 +46,7 @@
+ #include "chip.h"
+ #include "arm64_internal.h"
+ #include "a64_rsb.h"
++#include "a64_boottrace.h"
+ #include "pinephone_pmic.h"
+ 
+ /****************************************************************************
+@@ -190,6 +191,29 @@
+ {
+   int ret;
+ 
++  a64_boottrace_stage(44);
++  ret = a64_rsb_init();
++  a64_boottrace_status(ret);
++  a64_boottrace_stage(45);
++  if (ret < 0)
++    {
++      return ret;
++    }
++
++  /* Confirm the addressed PMIC before changing any regulator setting. */
++
++  a64_boottrace_stage(46);
++  ret = a64_rsb_read(AXP803_RT_ADDR, 0x03);
++  a64_boottrace_status(ret);
++  a64_boottrace_stage(47);
++  if (ret < 0 || (ret & 0xcf) != 0x41)
++    {
++      baterr("AXP803 chip ID mismatch/read failure: %d\n", ret);
++      return ERROR;
++    }
++
++  a64_boottrace_stage(48);
++
+   /* Set DLDO1 Voltage to 3.3V. DLDO1 powers the Front Camera / USB HSIC /
+    * I2C Sensors.
+    */
+--- a/boards/arm64/a64/pinephone/src/pinephone_bringup.c
++++ b/boards/arm64/a64/pinephone/src/pinephone_bringup.c
+@@ -121,12 +121,14 @@
+     {
+       syslog(LOG_ERR, "ERROR: fb_register() failed: %d\n", ret);
+     }
+-
+-  /* Render the Test Pattern */
+-
+-  a64_boottrace_stage(14);
+-  pinephone_display_test_pattern();
+-  a64_boottrace_stage(15);
++  else
++    {
++      /* Render only after a framebuffer has actually been registered. */
++
++      a64_boottrace_stage(14);
++      pinephone_display_test_pattern();
++      a64_boottrace_stage(15);
++    }
+ #endif
+ 
+ #if defined(CONFIG_I2C) && defined(CONFIG_A64_TWI0)

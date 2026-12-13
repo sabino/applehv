@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-01",
+  "environment": "physical PinePhone, separate M68AP 4A102 profile",
+  "candidate_manifest_sha256": "d1a42aef3dccf41013cb8dbad2812de9e6d6d231108831a798721a9accd087c6",
+  "user_observations": {
+    "waiting_alert_absent": true,
+    "home_screen_unlock": true,
+    "settings_touch": true,
+    "photos_touch": true,
+    "screenshot_flash": false
+  },
+  "saved_screenshots": 0,
+  "panic_count": 0,
+  "markers": {
+    "watchdog_arm": 5.0,
+    "battery": 6.0,
+    "battery_service": 6.0,
+    "z2_ack": 8.0,
+    "z2_source": 8.0,
+    "z2_device_info": 8.5,
+    "z2_table3": 8.5,
+    "memread": 8.5,
+    "raw_bootload": 8.5,
+    "short_ack": 8.5,
+    "spinlock_enabled": 9.0,
+    "spinlock_installed": 9.0,
+    "gt_config": 10.5,
+    "touch_gate": 16.5,
+    "activation_started": 17.0,
+    "activation_SpringBoard": 17.0,
+    "activation_lockdownd": 17.5,
+    "client": 35.1,
+    "queue_enqueue": 54.1,
+    "dispatch": 54.1,
+    "touch_frame": 54.1,
+    "touch_down": 54.1,
+    "atn_signal": 54.1,
+    "frame_length": 54.1,
+    "frame_read": 54.1,
+    "encoded": 54.1,
+    "client_gate": 57.6,
+    "brightness": 57.6,
+    "screenshot_chord": 181.9,
+    "reboot_started": 328.3,
+    "mach_reboot": 332.3,
+    "jumpdrive": 345.3
+  },
+  "integrity": {
+    "complete_read_only_copies": true,
+    "root_unchanged": true,
+    "n45_root_data_and_gpt_unchanged": true,
+    "selector_restored_to_D": true,
+    "gadget_read_only": true,
+    "data_clean_bit": true,
+    "fsck_exit": 0
+  },
+  "volumes": {
+    "root": {
+      "bytes": 279535616,
+      "sha256": "14fbd2206049e6d48a17791a92c1ddda0ff82a71638f0b9bfdb4107dcc576b90"
+    },
+    "data": {
+      "bytes": 536870912,
+      "sha256": "93c4dea01614b188171e15528463639023d9fba30c70856dc8926a4808fb6993",
+      "fsck_exit": 0,
+      "attributes": "0x80000100"
+    }
+  },
+  "boot_files_verified": 39,
+  "n45_preserved": true,
+  "stock_profile_rollback_sha256": "912c71d319cc8114586c2425d605d2347584d092b3eda48870c59561da2ff3fb",
+  "private_evidence": "work/m68ap-physical-20261001-001",
+  "limits": [
+    "Screenshot capture remains unresolved; no TIFFs recovered.",
+    "Photos responding does not establish camera capture or saved-photo viewing.",
+    "Baseband, camera, audio and network hardware remain unaccepted."
+  ]
+}

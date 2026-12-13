@@ -1,0 +1,194 @@
+From ec60df0f3f586a999314fdf2ff40012357c54218 Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Fri, 25 Sep 2026 02:16:17 -0300
+Subject: [PATCH] Model PinePhone DSI-PHY setup register state
+
+---
+ hw/arm/virt.c | 108 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 108 insertions(+)
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index f6b1c3a..d8a3c77 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -2900,6 +2900,7 @@ typedef struct PinephoneContractMachineState {
+     MemoryRegion r_pwm;
+     MemoryRegion tcon0;
+     MemoryRegion dsi;
++    MemoryRegion dphy;
+     MemoryRegion rsb;
+     MemoryRegion secure_pio_alias;
+     MemoryRegion secure_ccu_alias;
+@@ -2908,6 +2909,7 @@ typedef struct PinephoneContractMachineState {
+     MemoryRegion secure_r_pwm_alias;
+     MemoryRegion secure_tcon0_alias;
+     MemoryRegion secure_dsi_alias;
++    MemoryRegion secure_dphy_alias;
+     MemoryRegion secure_rsb_alias;
+     MemoryRegion input_bridge;
+     MemoryRegion uart_space;
+@@ -2939,6 +2941,7 @@ typedef struct PinephoneContractMachineState {
+     uint32_t ccu_ahb_gate0;
+     uint32_t ccu_ahb_reset0;
+     uint32_t ccu_mmc2_clk;
++    uint32_t ccu_mipi_dsi_clk;
+     uint32_t prcm_apb0_gate;
+     uint32_t prcm_apb0_reset;
+     uint32_t r_pio_cfg0;
+@@ -2963,6 +2966,7 @@ typedef struct PinephoneContractMachineState {
+     uint32_t tcon0_tri2;
+     uint32_t tcon0_safe_period;
+     uint32_t dsi_regs[0x400 / 4];
++    uint32_t dphy_regs[0x60 / 4];
+     uint32_t rsb_ccr;
+     uint32_t rsb_status;
+     uint32_t rsb_addr;
+@@ -3204,6 +3208,8 @@ static uint64_t pinephone_contract_ccu_read(void *opaque, hwaddr offset,
+         return s->ccu_ahb_gate0;
+     case 0x90:
+         return s->ccu_mmc2_clk;
++    case 0x168:
++        return s->ccu_mipi_dsi_clk;
+     case 0x2c0:
+         return s->ccu_ahb_reset0;
+     default:
+@@ -3248,6 +3254,19 @@ static void pinephone_contract_ccu_write(void *opaque, hwaddr offset,
+     case 0x90:
+         s->ccu_mmc2_clk = value;
+         break;
++    case 0x168:
++        /* A64 MIPI_DSI clock: gate, PLL_VIDEO0/PLL_PERIPH0 selector,
++         * and four-bit divider. Invalid source settings do not latch. */
++        if (!(value & ~0x830fu) &&
++            (((value >> 8) & 3u) == 0 ||
++             ((value >> 8) & 3u) == 2)) {
++            s->ccu_mipi_dsi_clk = value;
++        } else {
++            qemu_log_mask(LOG_GUEST_ERROR,
++                          "applehv-pinephone-contract: unsupported MIPI_DSI clock value 0x%" PRIx64 "\n",
++                          value);
++        }
++        break;
+     case 0x2c0:
+         s->ccu_ahb_reset0 = value;
+         pinephone_contract_mmc2_bus_update(s);
+@@ -3730,6 +3749,82 @@ static const MemoryRegionOps pinephone_contract_dsi_ops = {
+     .impl = { .min_access_size = 4, .max_access_size = 4 },
+ };
+ 
++/* The A64 manual locates DSI-PHY here and defines its module clock. Linux's
++ * sun6i MIPI D-PHY driver names the fields below. The pinned NuttX driver
++ * exercises this TX setup; register readback does not represent analog lane
++ * power, signal timing, or successful DSI transmission. */
++static bool pinephone_contract_dphy_ready(PinephoneContractMachineState *s)
++{
++    return pinephone_contract_dsi_ready(s) &&
++           (s->ccu_mipi_dsi_clk & 0x8000u) != 0;
++}
++
++static bool pinephone_contract_dphy_mask(hwaddr offset, uint32_t *mask)
++{
++    switch (offset) {
++    case 0x00: *mask = 0x31u; return true; /* lane count and enable */
++    case 0x04: *mask = 0x10000000u; return true; /* continuous HS clock */
++    case 0x10: *mask = 0xffff00ffu; return true;
++    case 0x14: *mask = 0xffffffffu; return true;
++    case 0x18: *mask = 0xffu; return true;
++    case 0x1c: *mask = 0; return true; /* exercised zero timing word */
++    case 0x20: *mask = 0xffffu; return true;
++    case 0x4c: *mask = 0xffffffffu; return true;
++    case 0x50: *mask = 0xbf000000u; return true;
++    case 0x54: *mask = 0x0f000012u; return true;
++    case 0x58: *mask = 0xff040000u; return true;
++    case 0x5c: *mask = 0xffffffffu; return true;
++    default:
++        return false;
++    }
++}
++
++static MemTxResult pinephone_contract_dphy_read(void *opaque, hwaddr offset,
++                                                uint64_t *data, unsigned size,
++                                                MemTxAttrs attrs)
++{
++    PinephoneContractMachineState *s = opaque;
++    uint32_t mask;
++
++    (void)attrs;
++    if (size != 4 || !pinephone_contract_dphy_ready(s) ||
++        !pinephone_contract_dphy_mask(offset, &mask)) {
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "applehv-pinephone-contract: unsupported or gated DPHY read +0x%" HWADDR_PRIx "\n",
++                      offset);
++        return MEMTX_ERROR;
++    }
++    *data = s->dphy_regs[offset / 4];
++    return MEMTX_OK;
++}
++
++static MemTxResult pinephone_contract_dphy_write(void *opaque, hwaddr offset,
++                                                 uint64_t value, unsigned size,
++                                                 MemTxAttrs attrs)
++{
++    PinephoneContractMachineState *s = opaque;
++    uint32_t mask;
++
++    (void)attrs;
++    if (size != 4 || !pinephone_contract_dphy_ready(s) ||
++        !pinephone_contract_dphy_mask(offset, &mask) || (value & ~mask)) {
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "applehv-pinephone-contract: unsupported or gated DPHY write +0x%" HWADDR_PRIx " value 0x%" PRIx64 "\n",
++                      offset, value);
++        return MEMTX_ERROR;
++    }
++    s->dphy_regs[offset / 4] = value;
++    return MEMTX_OK;
++}
++
++static const MemoryRegionOps pinephone_contract_dphy_ops = {
++    .read_with_attrs = pinephone_contract_dphy_read,
++    .write_with_attrs = pinephone_contract_dphy_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = { .min_access_size = 4, .max_access_size = 4 },
++    .impl = { .min_access_size = 4, .max_access_size = 4 },
++};
++
+ /* RSB controller register layout and command values follow the Allwinner
+  * A80 RSB manual as used by the pinned NuttX and U-Boot sun8i_rsb drivers.
+  * The AXP803 register defaults and the narrow DLDO/GPIO0 sequence below
+@@ -4148,6 +4243,7 @@ static void pinephone_contract_reset(void *opaque)
+     s->tcon0_tri2 = 0;
+     s->tcon0_safe_period = 0;
+     memset(s->dsi_regs, 0, sizeof(s->dsi_regs));
++    memset(s->dphy_regs, 0, sizeof(s->dphy_regs));
+     pinephone_contract_rsb_reset(s);
+     s->axp803_output_ctrl2 = 0;
+     s->axp803_dldo1_voltage = 0x16;
+@@ -4155,6 +4251,7 @@ static void pinephone_contract_reset(void *opaque)
+     s->axp803_gpio0_ctrl = 7;
+     s->axp803_gpio0_voltage = 0x1a;
+     s->ccu_de_pll = 0x03006207;
++    s->ccu_mipi_dsi_clk = 0;
+     s->ccu_de_pll_enable_ns = -1;
+     s->button_mask = 0;
+     s->button_sequence = 0;
+@@ -4304,6 +4401,17 @@ static void pinephone_contract_init(MachineState *machine)
+         memory_region_add_subregion_overlap(secure_sysmem, 0x01ca0000,
+                                             &s->secure_dsi_alias, 1);
+     }
++    memory_region_init_io(&s->dphy, OBJECT(machine),
++                          &pinephone_contract_dphy_ops, s,
++                          "a64-pinephone-dsi-dphy-registers", 0x1000);
++    memory_region_add_subregion_overlap(get_system_memory(), 0x01ca1000,
++                                        &s->dphy, 1);
++    if (secure_sysmem) {
++        memory_region_init_alias(&s->secure_dphy_alias, OBJECT(machine),
++                                 "a64-secure-dphy", &s->dphy, 0, 0x1000);
++        memory_region_add_subregion_overlap(secure_sysmem, 0x01ca1000,
++                                            &s->secure_dphy_alias, 1);
++    }
+     memory_region_init_io(&s->rsb, OBJECT(machine),
+                           &pinephone_contract_rsb_ops, s,
+                           "a64-pinephone-rsb-axp803-id", 0x400);
+-- 
+2.55.0
+

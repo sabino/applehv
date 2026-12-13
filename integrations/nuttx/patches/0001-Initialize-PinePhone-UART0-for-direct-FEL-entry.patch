@@ -1,0 +1,31 @@
+diff --git i/arch/arm64/src/a64/a64_serial.c w/arch/arm64/src/a64/a64_serial.c
+index 34fc9850..b43edfa7 100644
+--- i/arch/arm64/src/a64/a64_serial.c
++++ w/arch/arm64/src/a64/a64_serial.c
+@@ -95,6 +95,11 @@
+ #  define CONFIG_UART0_TXBUFSIZE 256
+ #endif
+ 
++/* UART0 console on PinePhone PB8/PB9, function 4. */
++
++#define PIO_UART0_TX (PIO_PERIPH4 | PIO_PORT_PIOB | PIO_PIN8)
++#define PIO_UART0_RX (PIO_PERIPH4 | PIO_PORT_PIOB | PIO_PIN9)
++
+ /* UART0 is console and ttys0, follows U-Boot Bootloader */
+ 
+ #define CONSOLE_DEV     g_uart0port         /* UART0 is console */
+@@ -1396,7 +1401,13 @@ void arm64_earlyserialinit(void)
+ #endif /* CONFIG_A64_UART4 */
+ 
+ #ifdef CONSOLE_DEV
+-  /* Enable the console at UART0 */
++  /* Set UART0 clock, reset and pins when entered directly from FEL. */
++
++  ret = a64_uart_init(UART0_GATING, UART0_RST, PIO_UART0_TX, PIO_UART0_RX);
++  if (ret < 0)
++    {
++      _err("UART0 config failed, ret=%d\n", ret);
++    }
+ 
+   CONSOLE_DEV.isconsole = true;
+   a64_uart_setup(&CONSOLE_DEV);

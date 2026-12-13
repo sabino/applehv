@@ -1,0 +1,156 @@
+{
+  "date": "2026-10-07",
+  "issue": "AHV-036",
+  "kind": "opt-in quiet USB diagnostic build and staging",
+  "passed": true,
+  "physical_usb_acceptance_complete": false,
+  "hardware_boot_completed": true,
+  "profile": "iphone313-emmc-usb-quiet1",
+  "quiet_changes": [
+    "Suppress per-control submit/abort synchronous UART prints",
+    "Suppress routine POLL/TIMER prints while EP0 is active",
+    "Emit final numeric cadence snapshot after cleanup; retain startup/errors/frozen RAM trace"
+  ],
+  "protocol_changes": false,
+  "interrupt_route_changes": false,
+  "apple_userland_text_changes": 0,
+  "tests": {
+    "ctests": 65,
+    "python_tests": 758,
+    "zero_skips": true,
+    "full_suite_passed": true,
+    "repo_audit_passed": true,
+    "focused_arm_hook_and_wrapper_behaviors_passed": true
+  },
+  "build": {
+    "bytes": 106369,
+    "sha256": "59454eb7e83ed3f204621c7323e64f1bcd644542c127b31771fe089cc9f1a2ea",
+    "crc32": 1044828577,
+    "base": 3230007296,
+    "limit": 3230138368,
+    "module_end": 3230113668,
+    "allocation_bytes_including_bss": 106372,
+    "headroom": 24700,
+    "no_undefined": true,
+    "no_relocations": true
+  },
+  "compatibility": {
+    "default_all_objects_elf_flat_byte_identical": true,
+    "trace_without_quiet_all_objects_elf_flat_byte_identical": true,
+    "kernel_delta_bytes_from_prior_observe_profile": 0,
+    "accepted_input_rebuilt_identically": true
+  },
+  "staging": {
+    "passed": true,
+    "older_profiles_byte_identical": true,
+    "readonly_exports_restored": true,
+    "automount_resumed": true,
+    "bootloader_written": false,
+    "gpt_written": false,
+    "physical_os_writes": false,
+    "microsd_written": false
+  },
+  "evidence": {
+    "work/usb-quiet-20261007-001/build-receipt.json": "4cd79a9c85dae87f90ff6981da20506e555cb640388ba8413c1001c5dfae08e0",
+    "work/usb-quiet-20261007-001/profile-build-receipt.json": "bb4e442ef3ba9415ea4ee9f9b78abe2b8d715f1fea0ae2a55bf00ad0a01ee75c",
+    "work/usb-quiet-20261007-001/usb-quiet1-router1.json": "180b4601c0c94a1ef655395f7c55d9a14ba6aa3e9dbb06d0da3db7c73549feff",
+    "work/usb-quiet-20261007-001/make-test.log": "cc941afd32cff9a5fa16b3fe27b5cd20efb40da81afee9b06fc3341613e19a91",
+    "work/emmc-boot-20261006-001/stage-usb-quiet1/report.json": "10de005e8ce17c1f5ce55a2ba19f5b847afedbdf34b780f2763bedd71913c610",
+    "work/emmc-boot-20261006-001/usb-quiet-run3/report.json": "1b3e8cb496a28798f71d4f75822577be41db9eb4cb7c395e92a106bbb4332720",
+    "work/emmc-boot-20261006-001/usb-quiet-run3/uart-live.raw": "f76c8f0307a1b544fc59a4c161d5311a5588a7170dd39dbfdaea26dba6e72d1e",
+    "work/emmc-boot-20261006-001/usb-quiet-run3/usbmon.jsonl": "d812b5ab01cfed1da8a04b1ae523cbce0b4b7d458905d5a434caf2bdfa2880cb",
+    "work/emmc-boot-20261006-001/usb-quiet-run3/timeline.jsonl": "9d7daa854bdb87d9f03491e479df02208df57dadde3e2f90e332a23263e123bc",
+    "work/emmc-boot-20261006-001/recovery-usb-quiet3/report.json": "4dff0c02f471024b3122ad4bd17a11881720758a10a7925f2fe66a87c4f7a04d",
+    "work/emmc-boot-20261006-001/recovery-usb-quiet1-queued/report.json": "460bfa14c5dfa1424592968a4cd752c6c2900453e696cbff91fe939c0d95b4b7",
+    "work/usb-quiet-20261007-001/quiet3-analysis.md": "47b5730d67bd256f8a3427fb30cdc65c3271fc492c390f5268fe3275de921638",
+    "work/usb-quiet-20261007-001/quiet3-analysis.json": "a4aebb5b3a1445475a177ab213a53dc79c632e021d59c638353a8cff060eaab9",
+    "work/usb-quiet-20261007-001/SYNTHETIC-qualifier-config9/SYNTHETIC_receipt.json": "d9f94a43cc31181d64d67764687bfa9b198dbc56294ae084c97fee659e98943e"
+  },
+  "remaining": "Fix post-STALL stale DATAEND without weakening FIFO/ACK guards; then genuine configuration header/full descriptor, SET_CONFIGURATION, usbmux enumeration and local pairing/syslog/AFC. Reverify user usbmon access before each new trial.",
+  "authentication_admission_aborts": [
+    {
+      "run": "work/emmc-boot-20261006-001/usb-quiet-run1",
+      "phone_booted": false,
+      "reason": "desktop authentication expired before usbmon readiness; no RTC or reboot command"
+    },
+    {
+      "run": "work/emmc-boot-20261006-001/usb-quiet-run2",
+      "phone_booted": false,
+      "reason": "desktop authentication expired before usbmon readiness; no RTC or reboot command"
+    }
+  ],
+  "physical_trial": {
+    "run": "work/emmc-boot-20261006-001/usb-quiet-run3",
+    "evidence_capture_passed": true,
+    "host_enumerated": false,
+    "physical_usb_acceptance_complete": false,
+    "automatic_jumpdrive_recovery_seconds": 154.11,
+    "rtc_correct_on_os_boot": true,
+    "uart_reader_released": true,
+    "host_events": 16,
+    "host_loss": 0,
+    "device_trace_events": 390,
+    "device_overflow": 0,
+    "address_transition_succeeded": true,
+    "wire_address": 62,
+    "linux_devnum": 10,
+    "conditional_direct_faddr_irq_change_triggered": false,
+    "status_command_to_verified_faddr_ns": 1136083,
+    "stock_address_dispatch_ns": 8917,
+    "addressed_device_descriptor_status": 0,
+    "addressed_device_descriptor_bytes": 18,
+    "first_fatal_fault": {
+      "request": "GET_DESCRIPTOR(Configuration), length9",
+      "setup_sequence": 368,
+      "guard_sequence": 384,
+      "first_error_sequence": 385,
+      "csr0": 9,
+      "reason": "RXPKTRDY plus stale DATAEND rejected by strict dispatch-time held-SETUP abort guard",
+      "native_io_error": -5,
+      "configuration_fifo_bytes": 0,
+      "host_status": -71,
+      "host_bytes": 0
+    },
+    "timer": [
+      {
+        "callbacks": 9040,
+        "polls": 9040,
+        "intervals": 9039,
+        "lt500us": 0,
+        "lt1ms": 0,
+        "lt2ms": 8024,
+        "lt5ms": 1,
+        "ge5ms": 1014,
+        "max_interval_ns": 108920500,
+        "max_poll_ns": 13792458,
+        "error": -3
+      }
+    ],
+    "protocol_fix_executed": false
+  },
+  "recovery": {
+    "passed": true,
+    "device_writes": false,
+    "protected_regions_byte_identical": true,
+    "staged_file_tree_verified": true,
+    "region_count": 12,
+    "file_count": 629,
+    "fat_fsck_exit": 0,
+    "reserved_ignored": true,
+    "automount_resumed": true,
+    "bootloader_written": false,
+    "physical_os_writes": false,
+    "phone_sd_present": false
+  },
+  "synthetic_fault_replay": {
+    "fixture": "original register/packet model; no Apple execution",
+    "source_unchanged": true,
+    "observed_csr0": 9,
+    "configuration_header_bytes": 9,
+    "first_native_error": -5,
+    "held_fifo_guard_reproduced": true,
+    "address_sanitizer": true,
+    "undefined_sanitizer": true,
+    "leak_scan": false
+  }
+}

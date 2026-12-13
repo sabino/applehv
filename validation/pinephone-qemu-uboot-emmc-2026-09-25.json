@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "kind": "pinephone-qemu-uboot-direct-entry-with-emmc-snapshot",
+  "passed": false,
+  "status": "stopped-before-dram-map-or-mmc-discovery",
+  "boot_claims": {
+    "cold_boot": false,
+    "boot_from_emmc": false,
+    "uboot_prompt": false,
+    "dram_layout_validated": false,
+    "mmc_discovery_reached": false,
+    "physical_phone_used": false
+  },
+  "qemu": {
+    "machine": "applehv-pinephone-contract",
+    "machine_configuration": "virtualization=off,secure=off,gic-version=2",
+    "cpu": "cortex-a53",
+    "ram_bytes": 3221225472,
+    "executable": "vendor/qemu-ios/build-applehv-aarch64/qemu-system-aarch64",
+    "executable_sha256_at_run": null,
+    "source_revision_at_run": "5a13e9b99616624a07456468d24b0a3fe7164823"
+  },
+  "storage": {
+    "backing_image": "work/pinephone-emmc-image-002/pinephone-standalone.img",
+    "bytes": 31268536320,
+    "sha256_before": "6c10463991604c455e4c6de7361670f31aa18d5d43884cf07b1568fc46bb5632",
+    "sha256_after": "6c10463991604c455e4c6de7361670f31aa18d5d43884cf07b1568fc46bb5632",
+    "drive": "if=sd,index=1,format=raw,snapshot=on,cache=writethrough",
+    "snapshot_cow": true,
+    "mmc_reads_observed": false
+  },
+  "uboot": {
+    "version": "U-Boot 2026.01 (Sep 24 2026 - 19:41:40 -0300)",
+    "proper_elf_sha256": "62d2ed949416d78b9526047f7efa4a9af67b029c49c414e1c77c8789a122d8b5",
+    "loaded_binary_sha256": "52183591448d0a11da5b8478ab15659e57e6141000829fae24a4925379d05e61",
+    "combined_egon_spl_bundle_sha256": "64dd1c0d6f66fc9db449c00faaaf262c825581bede7a9dcc408800f9e22ef9e8",
+    "entry_method": "host loader placed U-Boot proper at 0x4a000000; BootROM and SPL were not executed",
+    "first_failure": {
+      "type": "unmapped physical memory write during early board_init_f reservation",
+      "address": "0x03fd4f80",
+      "configured_ram_range": "0x40000000..0x100000000",
+      "elr": "0x4a06ff50",
+      "symbol": "memset",
+      "lr": "0x4a022870",
+      "caller": "board_init_f+0x304",
+      "observed_uart_esr": "0x96000250"
+    },
+    "memory_layout_observed": {
+      "dram_size_reported": false,
+      "relocation_completed": false,
+      "final_stack_bounds_reported": false,
+      "malloc_reservation_completed": false,
+      "fdt_reserved_regions_reported": false
+    }
+  },
+  "evidence": [
+    {
+      "path": "work/qemu-emmc-uboot-002/report.md",
+      "sha256": "27a9adcbb1fb70db8e648f8c41fcb1a933d92ef3381167be5354f9fc599b1493"
+    },
+    {
+      "path": "work/qemu-emmc-uboot-002/uart.log",
+      "sha256": "68e70fcbba320927ec3483d13f1172c89e5ef4d2755ecd9ee3070046f7262ec3"
+    },
+    {
+      "path": "work/qemu-emmc-uboot-002/qemu.log",
+      "sha256": "5f8acf67c1a7982399f6a75cc16774507f52a7f6aa8d5bf16a0821448c7e1fee"
+    },
+    {
+      "path": "work/pinephone-emmc-image-002/manifest.json",
+      "sha256": "cdb1b3a0293abd8f7f8fafb5cb0ac2e5a7f22e35e4918667df391d2bb4e26156"
+    }
+  ],
+  "next_required_gate": "Execute the configured eGON SPL at its real supported entry under an Allwinner boot model or another validated loader handoff, then capture U-Boot bdinfo before claiming DRAM reservations."
+}

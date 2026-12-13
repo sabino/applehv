@@ -1,0 +1,308 @@
+From ac485502f2278d9f7c23307d6ac8c04c24471a73 Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Fri, 25 Sep 2026 09:31:42 -0300
+Subject: [PATCH] Model bounded PinePhone DSI DCS transmit completion
+
+---
+ hw/arm/virt.c | 191 ++++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 186 insertions(+), 5 deletions(-)
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 716c9a8..d474619 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -85,6 +85,7 @@
+ #include "hw/display/framebuffer.h"
+ #include "sysemu/blockdev.h"
+ #include "qemu/guest-random.h"
++#include "qemu/timer.h"
+ #include "ui/console.h"
+ #include "ui/pixel_ops.h"
+ 
+@@ -2993,6 +2994,10 @@ typedef struct PinephoneContractMachineState {
+     uint32_t tcon0_safe_period;
+     uint32_t dsi_regs[0x400 / 4];
+     uint32_t dphy_regs[0x60 / 4];
++    QEMUTimer *dsi_tx_timer;
++    bool dsi_tx_pending;
++    uint32_t dsi_tx_clock_generation;
++    uint32_t dsi_tx_start_generation;
+     uint32_t rsb_ccr;
+     uint32_t rsb_status;
+     uint32_t rsb_addr;
+@@ -3631,6 +3636,9 @@ static void pinephone_contract_ccu_write(void *opaque, hwaddr offset,
+         break;
+     }
+     case 0x60:
++        if ((s->ccu_ahb_gate0 ^ value) & 2u) {
++            s->dsi_tx_clock_generation++;
++        }
+         s->ccu_ahb_gate0 = value;
+         pinephone_contract_mmc2_bus_update(s);
+         break;
+@@ -3654,6 +3662,9 @@ static void pinephone_contract_ccu_write(void *opaque, hwaddr offset,
+         if (!(value & ~0x830fu) &&
+             (((value >> 8) & 3u) == 0 ||
+              ((value >> 8) & 3u) == 2)) {
++            if (s->ccu_mipi_dsi_clk != value) {
++                s->dsi_tx_clock_generation++;
++            }
+             s->ccu_mipi_dsi_clk = value;
+         } else {
+             qemu_log_mask(LOG_GUEST_ERROR,
+@@ -3662,6 +3673,9 @@ static void pinephone_contract_ccu_write(void *opaque, hwaddr offset,
+         }
+         break;
+     case 0x2c0:
++        if ((s->ccu_ahb_reset0 ^ value) & 2u) {
++            s->dsi_tx_clock_generation++;
++        }
+         s->ccu_ahb_reset0 = value;
+         pinephone_contract_mmc2_bus_update(s);
+         break;
+@@ -4047,14 +4061,126 @@ static const MemoryRegionOps pinephone_contract_tcon0_ops = {
+ 
+ /* A64 maps the A31-compatible DSI block at 0x01ca0000. The register names
+  * and field masks here follow the A31 manual and Linux sun6i_mipi_dsi.
+- * Only words exercised by the pinned NuttX initializer are exposed. This
+- * stores configuration but does not transmit packets or complete an
+- * instruction; INST_ST therefore remains set until software clears it. */
++ * Only words exercised by the pinned NuttX initializer are exposed. */
+ static bool pinephone_contract_dsi_ready(PinephoneContractMachineState *s)
+ {
+     return (s->ccu_ahb_gate0 & s->ccu_ahb_reset0 & 2u) != 0;
+ }
+ 
++static bool pinephone_contract_dsi_tx_ready(PinephoneContractMachineState *s)
++{
++    /* These are the actual NuttX A64 LP command path prerequisites. The
++     * D-PHY words establish configuration only, not analog lane behavior. */
++    return pinephone_contract_dsi_ready(s) &&
++           (s->ccu_mipi_dsi_clk & 0x8000u) != 0 &&
++           (s->dsi_regs[0] & 1u) != 0 &&
++           (s->dphy_regs[0] & 0x31u) == 0x31u &&
++           (s->dphy_regs[0x58 / 4] & 0xff040000u) == 0xff040000u;
++}
++
++static uint8_t pinephone_contract_dsi_ecc(uint32_t header)
++{
++    /* DSI 24-bit header parity masks from Linux sun6i_mipi_dsi.c. */
++    static const uint32_t parity[6] = {
++        0xf12cb7u, 0xf2555bu, 0x749a6du,
++        0xb8e38eu, 0xdf03f0u, 0xeffc00u,
++    };
++    uint8_t ecc = 0;
++    int i;
++
++    for (i = 0; i < 6; i++) {
++        ecc |= __builtin_parity(header & parity[i]) << i;
++    }
++    return ecc;
++}
++
++static uint16_t pinephone_contract_dsi_crc(const uint8_t *bytes, size_t count)
++{
++    /* MIPI DSI long-packet CRC-16, reflected CCITT with seed 0xffff. */
++    uint16_t crc = 0xffffu;
++    size_t i;
++    int bit;
++
++    for (i = 0; i < count; i++) {
++        crc ^= bytes[i];
++        for (bit = 0; bit < 8; bit++) {
++            crc = (crc >> 1) ^ ((crc & 1u) ? 0x8408u : 0);
++        }
++    }
++    return crc;
++}
++
++static bool pinephone_contract_dsi_packet_valid(PinephoneContractMachineState *s,
++                                                 size_t *packet_size)
++{
++    uint8_t packet[256];
++    size_t size = (s->dsi_regs[0x200 / 4] & 0xffu) + 1;
++    size_t i;
++    uint8_t type;
++    uint16_t payload_size;
++    uint16_t crc;
++
++    if (size < 4 || size > sizeof(packet)) {
++        return false;
++    }
++    for (i = 0; i < size; i++) {
++        packet[i] = s->dsi_regs[(0x300 + (i & ~3u)) / 4] >>
++                    ((i & 3u) * 8);
++    }
++    if (pinephone_contract_dsi_ecc(packet[0] | (packet[1] << 8) |
++                                   (packet[2] << 16)) != packet[3]) {
++        return false;
++    }
++    type = packet[0] & 0x3fu;
++    if (type == 0x05u || type == 0x15u) {
++        if (size != 4) {
++            return false;
++        }
++    } else if (type == 0x39u) {
++        payload_size = packet[1] | (packet[2] << 8);
++        if (!payload_size || size != (size_t)payload_size + 6) {
++            return false;
++        }
++        crc = pinephone_contract_dsi_crc(packet + 4, payload_size);
++        if (packet[size - 2] != (crc & 0xffu) ||
++            packet[size - 1] != (crc >> 8)) {
++            return false;
++        }
++    } else {
++        return false;
++    }
++    *packet_size = size;
++    return true;
++}
++
++static void pinephone_contract_dsi_tx_complete(void *opaque)
++{
++    PinephoneContractMachineState *s = opaque;
++
++    if (!s->dsi_tx_pending) {
++        return;
++    }
++    s->dsi_tx_pending = false;
++    if (s->dsi_tx_start_generation != s->dsi_tx_clock_generation ||
++        !pinephone_contract_dsi_tx_ready(s) ||
++        !(s->dsi_regs[0x10 / 4] & 1u)) {
++        s->dsi_regs[0x200 / 4] &= ~0x100u;
++        return;
++    }
++    /* A validated TX-only instruction reached END. Nothing models a panel
++     * response, RX, pixels, or a DSI PHY waveform. */
++    s->dsi_regs[0x200 / 4] =
++        (s->dsi_regs[0x200 / 4] & ~0x100u) | 0x200u;
++    s->dsi_regs[0x10 / 4] &= ~1u;
++}
++
++static void pinephone_contract_dsi_tx_abort(PinephoneContractMachineState *s)
++{
++    timer_del(s->dsi_tx_timer);
++    s->dsi_tx_pending = false;
++    s->dsi_regs[0x200 / 4] &= ~0x100u;
++}
++
+ static bool pinephone_contract_dsi_mask(hwaddr offset, uint32_t *mask)
+ {
+     switch (offset) {
+@@ -4122,11 +4248,13 @@ static MemTxResult pinephone_contract_dsi_write(void *opaque, hwaddr offset,
+ {
+     PinephoneContractMachineState *s = opaque;
+     uint32_t mask;
++    size_t packet_size;
+ 
+     (void)attrs;
+     if (size != 4 || !pinephone_contract_dsi_ready(s) ||
+         !pinephone_contract_dsi_mask(offset, &mask) ||
+         (value & ~mask) ||
++        (offset == 0x200 && (value & 0x100u)) ||
+         (offset == 0x40 && value != 0x30000002u) ||
+         (offset == 0x60 && value != 10) ||
+         (offset == 0x2f8 && value != 0xff)) {
+@@ -4135,15 +4263,55 @@ static MemTxResult pinephone_contract_dsi_write(void *opaque, hwaddr offset,
+                       offset, value);
+         return MEMTX_ERROR;
+     }
++    if (s->dsi_tx_pending &&
++        ((offset != 0x10 && !(offset == 0 && value == 0)) ||
++         (offset == 0x10 && (value & 1u) &&
++          value != s->dsi_regs[0x10 / 4]))) {
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "applehv-pinephone-contract: DSI TX configuration changed while pending +0x%" HWADDR_PRIx "\n",
++                      offset);
++        return MEMTX_ERROR;
++    }
++    if (offset == 0x10) {
++        if (!(value & 1u)) {
++            if (s->dsi_tx_pending) {
++                pinephone_contract_dsi_tx_abort(s);
++            }
++        } else if (!(s->dsi_regs[0x10 / 4] & 1u) &&
++                   s->dsi_regs[0x48 / 4] == 0x000f0004u) {
++            /* Linux and NuttX program LP11 -> LPDT -> END for DCS writes.
++             * The A31 CMD_CTL then supplies a bounded TX byte count. */
++            if (!pinephone_contract_dsi_tx_ready(s) ||
++                (value & 0x30000u) != 0x30000u ||
++                s->dsi_regs[0x20 / 4] != 0x1fu ||
++                s->dsi_regs[0x30 / 4] != 0x30100001u ||
++                !pinephone_contract_dsi_packet_valid(s, &packet_size)) {
++                qemu_log_mask(LOG_GUEST_ERROR,
++                              "applehv-pinephone-contract: invalid or unready DSI LP packet start\n");
++                return MEMTX_ERROR;
++            }
++            s->dsi_regs[0x200 / 4] |= 0x100u;
++            s->dsi_tx_pending = true;
++            s->dsi_tx_start_generation = s->dsi_tx_clock_generation;
++            /* A 100-us dispatch quantum plus 1 us per queued byte is a
++             * virtual scheduling policy, not measured silicon LP timing.
++             * A distinct event prevents an immediate-success status read. */
++            timer_mod(s->dsi_tx_timer,
++                      qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + 100000 +
++                          packet_size * 1000);
++        }
++    }
+     if (offset == 0x200) {
+-        /* Command flags are write-one-clear; low byte is packet size - 1.
+-         * No packet engine exists to create a TX/RX completion flag. */
++        /* Command flags are write-one-clear; low byte is packet size - 1. */
+         s->dsi_regs[offset / 4] &= ~(value & 0x06000200u);
+         s->dsi_regs[offset / 4] =
+             (s->dsi_regs[offset / 4] & ~0xffu) | (value & 0xffu);
+     } else {
+         s->dsi_regs[offset / 4] = value;
+     }
++    if (offset == 0 && !(value & 1u)) {
++        pinephone_contract_dsi_tx_abort(s);
++    }
+     return MEMTX_OK;
+ }
+ 
+@@ -4220,6 +4388,9 @@ static MemTxResult pinephone_contract_dphy_write(void *opaque, hwaddr offset,
+         return MEMTX_ERROR;
+     }
+     s->dphy_regs[offset / 4] = value;
++    if (s->dsi_tx_pending) {
++        s->dsi_tx_clock_generation++;
++    }
+     return MEMTX_OK;
+ }
+ 
+@@ -4634,6 +4805,10 @@ static void pinephone_contract_reset(void *opaque)
+ {
+     PinephoneContractMachineState *s = opaque;
+ 
++    pinephone_contract_dsi_tx_abort(s);
++    s->dsi_tx_clock_generation = 0;
++    s->dsi_tx_start_generation = 0;
++
+     s->pd_cfg2 = 0;
+     s->pd_data = 0;
+     s->pd_drive1 = 0x00015555;
+@@ -4716,6 +4891,8 @@ static void pinephone_contract_init(MachineState *machine)
+         exit(1);
+     }
+     machvirt_init(machine);
++    s->dsi_tx_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL,
++                                   pinephone_contract_dsi_tx_complete, s);
+     if (vms->secure) {
+         /* virt maps pflash0 directly in the secure view, above its fallback
+          * to system memory. The A64 GIC windows therefore need their own
+@@ -5035,6 +5212,10 @@ static void pinephone_contract_instance_finalize(Object *obj)
+                      TYPE_APPLEHV_PINEPHONE_CONTRACT);
+ 
+     qemu_unregister_reset(pinephone_contract_reset, s);
++    if (s->dsi_tx_timer) {
++        timer_del(s->dsi_tx_timer);
++        timer_free(s->dsi_tx_timer);
++    }
+     if (s->fb_section.mr) {
+         memory_region_set_log(s->fb_section.mr, false, DIRTY_MEMORY_VGA);
+         memory_region_unref(s->fb_section.mr);
+-- 
+2.55.0
+

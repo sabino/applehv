@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "private_stage_report": "work/native-xnu-serial-init-001/stage-report.json",
+  "private_qemu_report": "work/native-xnu-serial-init-run-002/report.json",
+  "private_physical_observation": "work/native-xnu-serial-init-physical-001/observation.json",
+  "diagnostic": {
+    "kernel_sha256": "a97907c7b13294df284062df3b09d5a1985567ba7b3deba2205c5905c676b3b7",
+    "console_module_sha256": "4936954fa07d5ce4c010c13e89cd889be76e098afc7f5e9687e18e8aa1123d5f",
+    "purple_after_printf_init_rows": [96, 111],
+    "cyan_before_pe_init_kprintf_rows": [224, 239],
+    "lime_before_serial_init_rows": [304, 319],
+    "blue_after_serial_init_rows": [336, 351],
+    "terminal_before_pe_init_kprintf_return": true,
+    "qemu_four_markers": true,
+    "qemu_report_sha256": "153187c584656f4d3cd94f7eeaf3004146104fdd17af38db17cbb9e82eac2429",
+    "stage_report_sha256": "6730085f104122119a8e479d26fe72bfe86525d854bff8780ec2882a18db2703"
+  },
+  "physical_observation": {
+    "camera_entry_frame_19_sha256": "3b4d39189ed9de514f9d83bc5b6a9ff3f5253e7ca59c1e5a1505c6a7443cbe81",
+    "camera_entry_frame_24_sha256": "58176f4592b8b67c773a327ec7b4fc70fc26147b4ff25e706ad564794c81912c",
+    "purple_marker_observed": true,
+    "cyan_marker_observed": true,
+    "lime_marker_observed": true,
+    "blue_marker_observed": false,
+    "original_serial_init_entry_supported": true,
+    "original_serial_init_return_supported": false,
+    "original_console_text_observed": false,
+    "usb_export_absent_at_sample": 8,
+    "usb_export_returned_at_sample": 40,
+    "selector_marker_after": "D",
+    "observation_sha256": "ddd886ad5a12a5311797a6a13c1b8e08594f4a5b307013d091c1e1ea107380eb"
+  },
+  "restoration": {
+    "kernel_sha256": "5b8e93c1df8573fa2029ac7aba7dca17a9a94b983c0e598b9693e9b223a3ab29",
+    "console_module_sha256": "30bd43589eda33ffb7702ad9c85d82a8045e6dd02a6189f3b4ed4b4e727a4411",
+    "all_host_partitions_unmounted": true,
+    "jumpdrive_returned": true
+  },
+  "interpretation": "The phone enters original serial_init but no return was observed. The next diagnostic belongs inside its UART map and driver init path."
+}

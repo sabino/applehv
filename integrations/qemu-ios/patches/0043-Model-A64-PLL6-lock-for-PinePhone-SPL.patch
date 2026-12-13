@@ -1,0 +1,124 @@
+From a52fdd3b6450989b482fb66f58b38d0f824c5847 Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Fri, 25 Sep 2026 09:55:04 -0300
+Subject: [PATCH] Model A64 PLL6 lock for PinePhone SPL
+
+---
+ hw/arm/virt.c | 83 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 83 insertions(+)
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 8610e3d..6dd6d49 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -2970,6 +2970,11 @@ typedef struct PinephoneContractMachineState {
+     uint32_t ccu_mipi_dsi_clk;
+     uint32_t ccu_apb2_gate;
+     uint32_t ccu_apb2_reset;
++    uint32_t ccu_cpux_pll;
++    uint32_t ccu_cpux_axi_cfg;
++    uint32_t ccu_pll_lock_ctrl;
++    uint32_t ccu_periph0_pll;
++    int64_t ccu_periph0_pll_enable_ns;
+     uint32_t twi0_data;
+     uint32_t twi0_cntr;
+     uint32_t twi0_stat;
+@@ -3631,6 +3636,25 @@ static uint64_t pinephone_contract_ccu_read(void *opaque, hwaddr offset,
+     PinephoneContractMachineState *s = opaque;
+ 
+     switch (offset) {
++    case 0x00:
++        return s->ccu_cpux_pll;
++    case 0x28:
++        /* U-Boot calls this PLL6; the A64 manual names it PLL_PERIPH0.
++         * Lock is read-only and becomes visible after a bounded virtual-time
++         * settle period when its lock detector was enabled by the guest.
++         * This models the register transition, not analog PLL behavior.
++         */
++        if (s->ccu_periph0_pll_enable_ns >= 0 &&
++            (s->ccu_pll_lock_ctrl & (1u << 5)) &&
++            qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) -
++                s->ccu_periph0_pll_enable_ns >= 1000000) {
++            return s->ccu_periph0_pll | (1u << 28);
++        }
++        return s->ccu_periph0_pll;
++    case 0x50:
++        return s->ccu_cpux_axi_cfg;
++    case 0x320:
++        return s->ccu_pll_lock_ctrl;
+     case 0x48:
+         /* PLL_DE LOCK is read-only.  A64's 24 MHz reference needs time to
+          * settle after enabling a valid PLL configuration.  The exact analog
+@@ -3668,6 +3692,60 @@ static void pinephone_contract_ccu_write(void *opaque, hwaddr offset,
+     PinephoneContractMachineState *s = opaque;
+ 
+     switch (offset) {
++    case 0x00:
++        /* Only the 408 MHz CPUX setup used by the source-pinned SPL path. */
++        if (value == 0x80001000u) {
++            s->ccu_cpux_pll = value;
++        } else {
++            qemu_log_mask(LOG_GUEST_ERROR,
++                          "applehv-pinephone-contract: unsupported CPUX PLL value 0x%" PRIx64 "\n",
++                          value);
++        }
++        break;
++    case 0x28: {
++        uint32_t writable = (uint32_t)value & ~(1u << 28);
++
++        /* The firmware writes 0x90041811, with bit 28 set in the literal
++         * despite LOCK being read-only. Ignore that bit and accept only the
++         * documented 1.2 GHz (2X) / 600 MHz (1X) PLL_PERIPH0 setup.
++         */
++        if (writable == 0x80041811u) {
++            s->ccu_periph0_pll = writable;
++            s->ccu_periph0_pll_enable_ns =
++                (writable & (1u << 31)) &&
++                (s->ccu_pll_lock_ctrl & (1u << 5)) ?
++                qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) : -1;
++        } else {
++            qemu_log_mask(LOG_GUEST_ERROR,
++                          "applehv-pinephone-contract: unsupported PLL_PERIPH0 value 0x%" PRIx64 "\n",
++                          value);
++        }
++        break;
++    }
++    case 0x50:
++        /* SPL switches CPUX to OSC24M before changing PLL1, then back to
++         * PLL1. Retain only those two source/divider values.
++         */
++        if (value == 0x00010102u || value == 0x00020102u) {
++            s->ccu_cpux_axi_cfg = value;
++        } else {
++            qemu_log_mask(LOG_GUEST_ERROR,
++                          "applehv-pinephone-contract: unsupported CPUX/AXI value 0x%" PRIx64 "\n",
++                          value);
++        }
++        break;
++    case 0x320:
++        /* U-Boot enables the documented lock detectors for all PLLs with
++         * 0x1fff; other fields/modes are outside this bounded model.
++         */
++        if (!(value & ~0x1fffu)) {
++            s->ccu_pll_lock_ctrl = value;
++        } else {
++            qemu_log_mask(LOG_GUEST_ERROR,
++                          "applehv-pinephone-contract: unsupported PLL lock-control value 0x%" PRIx64 "\n",
++                          value);
++        }
++        break;
+     case 0x48: {
+         uint32_t n, m;
+         bool valid;
+@@ -4915,6 +4993,11 @@ static void pinephone_contract_reset(void *opaque)
+     s->axp803_gpio0_ctrl = 7;
+     s->axp803_gpio0_voltage = 0x1a;
+     s->ccu_de_pll = 0x03006207;
++    s->ccu_cpux_pll = 0;
++    s->ccu_cpux_axi_cfg = 0;
++    s->ccu_pll_lock_ctrl = 0;
++    s->ccu_periph0_pll = 0x00041811;
++    s->ccu_periph0_pll_enable_ns = -1;
+     s->ccu_mipi_dsi_clk = 0;
+     s->ccu_apb2_gate = 0;
+     s->ccu_apb2_reset = 0;

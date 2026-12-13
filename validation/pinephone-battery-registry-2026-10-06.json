@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "kind": "battery-registry",
+  "software_checks_passed": true,
+  "scope": {
+    "original_uart_rejection": "not registry member at registerService()",
+    "stock_consumer": "UIKit IOPMPowerSource service-plane match and interest notification",
+    "fix": "7E18 attach before start/registerService; detach/release on failure",
+    "qemu_registry_publication": true,
+    "qemu_percent": 37,
+    "qemu_charging": true,
+    "physical_new_ui_accepted": true,
+    "legacy_sequence_unchanged": true
+  },
+  "records": {
+    "input1/report.json": {
+      "path": "work/owner-feedback-20261005-001/input1/report.json",
+      "sha256": "2b53ff473304d1b1c05d7bae5513713ad0f9a994d6e502e1193b2db936863d13"
+    },
+    "ram-qemu4/report.json": {
+      "path": "work/owner-feedback-20261005-001/ram-qemu4/report.json",
+      "sha256": "d3db02f18b58048ac5648fe2ae608168108194efac98e03e0016416ecccca148"
+    },
+    "battery-window1/owner-acceptance.json": {
+      "path": "work/queued-candidates-20261006-001/battery-window1/owner-acceptance.json",
+      "sha256": "fed0b8e0f430f03a5bbd2e207af64f0139328233e783c9b4d21ce207b7bda30f"
+    },
+    "battery-window1/report.json": {
+      "path": "work/queued-candidates-20261006-001/battery-window1/report.json",
+      "sha256": "ca2ecc1d04362d2b669d0b77c04ba7f52df31327b9b3fed09df9d79ee162d0b1"
+    },
+    "recovery-battery-1/report.json": {
+      "path": "work/queued-candidates-20261006-001/recovery-battery-1/report.json",
+      "sha256": "9e923d697bb97fff831e40edddc16597ee57bf1383c8a95a85a9d7bb6c75b083"
+    },
+    "battery-delta1/manifest.json": {
+      "path": "work/queued-candidates-20261006-001/battery-delta1/manifest.json",
+      "sha256": "6545845f050ac52ac039b527292bb36d54a8dc3e17cd75f86d6056fe0ed39df1"
+    },
+    "battery-qemu1/content-verification.json": {
+      "path": "work/queued-candidates-20261006-001/battery-qemu1/content-verification.json",
+      "sha256": "8a9ad6d2cac282a03a4a6adc1e3aae93f1399c7464db028e6bc53f44619c6bf6"
+    }
+  },
+  "required_checks": {
+    "make_test": {
+      "path": "work/owner-feedback-20261005-001/make-test-005.log",
+      "sha256": "1177c4db9059ad0a9a12d6ebd216b13e97404388d73a741a9a43b88b0c19c322"
+    },
+    "ctest_passed": 64,
+    "python_tests": 654,
+    "optional_python_class_skipped": 1,
+    "unicorn_halt_tests_passed": 8,
+    "audit": {
+      "path": "work/owner-feedback-20261005-001/audit-003.json",
+      "sha256": "fe007b64513c0a6ae5a791c91eccf4d9873783c655d78a36ca0ac6f563c3390f"
+    }
+  },
+  "hardware_acceptance_pending": false,
+  "production_promotion_pending": true,
+  "physical": {
+    "owner_statement": "Icon and shutdown passed; back in Jumpdrive",
+    "profile": "isolated COW battery-only trial; old 0x50840000 allocator frontier",
+    "checks": [
+      "stock lock/home battery level icon",
+      "charging indicator",
+      "Power-slider complete physical poweroff"
+    ],
+    "actual_pmic_percent": 68,
+    "actual_pmic_charging": true,
+    "uart_capture_continuous": true,
+    "uart_sha256": "1b773ba710d01c5cb1d1539c47affdcd034a3e7d192aa085049797f5e0e69415",
+    "native_storage_drain": 0,
+    "poweroff_request_observed": true,
+    "protected_regions_read_only": 14,
+    "protected_nonboot_regions_unchanged": true,
+    "clean_data_and_fsck": true,
+    "automount_resumed": true,
+    "unplug_replug_transition_tested": false
+  }
+}

@@ -1,0 +1,27 @@
+From bfea11e89d3a21c5d1a5f6c0ce45a0cd3021e17b Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Wed, 23 Sep 2026 16:53:45 -0300
+Subject: [PATCH 02/11] fix: render iPod LCD pixels opaque in SDL
+
+
+diff --git a/hw/arm/ipod_touch_lcd.c b/hw/arm/ipod_touch_lcd.c
+index f6a3bc6..f854af5 100644
+--- a/hw/arm/ipod_touch_lcd.c
++++ b/hw/arm/ipod_touch_lcd.c
+@@ -161,7 +161,8 @@ static void draw_line32_32(void *opaque, uint8_t *d, const uint8_t *s, int width
+         g = s[1];
+         r = s[2];
+         //printf("R: %d, G: %d, B: %d\n", r, g, b);
+-        ((uint32_t *) d)[0] = rgb_to_pixel32(r, g, b);
++        /* SDL maps this XRGB surface to ARGB8888, so keep the pixel opaque. */
++        ((uint32_t *) d)[0] = 0xff000000u | rgb_to_pixel32(r, g, b);
+         s += 4;
+         d += 4;
+     } while (-- width != 0);
+@@ -298,4 +299,4 @@ static void ipod_touch_machine_types(void)
+     type_register_static(&ipod_touch_lcd_info);
+ }
+ 
+-type_init(ipod_touch_machine_types)
+\ No newline at end of file
++type_init(ipod_touch_machine_types)

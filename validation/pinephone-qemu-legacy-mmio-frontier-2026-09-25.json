@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "kind": "private-direct-pinephone-qemu-legacy-controller-fault-isolation",
+  "baseline": {
+    "controller": "AppleS5L8900XEdgeIC",
+    "first_faulting_pc": "0xc0495a38",
+    "instruction": "str r2, [r3, r1]",
+    "virtual_address": "0xef6a9000",
+    "physical_address": "0x02a02000",
+    "data_abort_dfsr": "0x808"
+  },
+  "isolated_control": {
+    "description": "A private raw-byte tree copy omits absent S5L8900 EdgeIC, h264bpd and prng nodes only; bootargs device-tree length is updated. The original kernel, timer and other QEMU inputs are unchanged.",
+    "new_missing_phandles": 0,
+    "preexisting_missing_phandles": 1,
+    "preexisting_missing_target": "arm-io/function-power_gate",
+    "seconds": 2.01,
+    "next_controller": "AppleS5L8900XGPIOIC",
+    "next_faulting_pc": "0xc0492b98",
+    "next_virtual_address": "0xef6aa0c0",
+    "next_physical_address": "0x036000c0",
+    "next_data_abort_dfsr": "0x808",
+    "root_mount_or_launchd_observed": false,
+    "physical_phone_used": false
+  },
+  "interpretation": "The Apple controller tree contains multiple S5L8900-only MMIO dependencies. This diagnostic omission does not implement A64 interrupts or GPIO; native providers and explicit consumer mapping remain required.",
+  "evidence": [
+    {
+      "path": "work/native-xnu-edgeic-trace-035/report.json",
+      "sha256": "34724af7a3a106c5b17ba34af3311361471aabf4d90cf2def7c206f784e42dc6"
+    },
+    {
+      "path": "work/native-xnu-edgeic-trace-035/fault-context.txt",
+      "sha256": "66050c7003f41a210ee68a12acc3c6982ae3808bff13f7c88a63b7bfc959015b"
+    },
+    {
+      "path": "work/native-xnu-edgeic-isolation-037/report.md",
+      "sha256": "5d19f614aa461943ed6105c26dea9c11b2df804a7ed9b928f5bac115d10bf3cc"
+    },
+    {
+      "path": "work/native-xnu-edgeic-isolation-037/build-report.json",
+      "sha256": "192924f9e6ad58894d40bee89d55179a7a3a3aa08c94b5ca62131fca6677e752"
+    },
+    {
+      "path": "work/native-xnu-edgeic-isolation-037/qemu-1/report.json",
+      "sha256": "297a6ad86695ecc780e74815c021508d7e140dfd1ebab59203d4d6943626e507"
+    },
+    {
+      "path": "work/native-xnu-edgeic-isolation-037/qemu-1/fault-context.txt",
+      "sha256": "747df4ba9ff6068a71815dc92507085c0baae8f187df19469bd45fe0a5dc4631"
+    },
+    {
+      "path": "work/native-xnu-edgeic-isolation-037/qemu-1/command.json",
+      "sha256": "88790658b2e9030b332bc1e942cc812cb98a249395a549043cedcacd25725f19"
+    }
+  ]
+}

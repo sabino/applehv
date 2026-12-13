@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-020",
+  "private_run": "work/native-display-blank-boundary-001",
+  "elapsed_seconds": 56.815935546997935,
+  "gdb_exit_code": 0,
+  "qemu_exit_code": 0,
+  "inputs_unchanged": true,
+  "physical_pinephone_executed": false,
+  "first_null_sequence": 18,
+  "previous_sequence": 17,
+  "selected_surface": "0x0",
+  "swap_masks": [
+    "0x80000007",
+    "0x80000007"
+  ],
+  "background_color": "0xff000000",
+  "scanout_sha256": "011c5ce8f02344ae5dc34541e57864470fdd61c76193d6025a0fa13116d3ff16",
+  "default_backing_sha256": "27f9ae2d3c9d9fa551830b2dbbfd29b5ca84753397f38608facddc12c5806bd9",
+  "opaque_black_scanout": true,
+  "default_backing_preserved": true,
+  "sampled_power_fields_enabled": true,
+  "checker": "python3 scripts/check_native_display_blank.py work/native-display-blank-boundary-001/report.json",
+  "source_checks": {
+    "ctest_passed": 18,
+    "python_unittest_passed": 309,
+    "repository_audit": "pass",
+    "whitespace_check": "pass"
+  },
+  "springboard_idle_timers": {
+    "original_binary": "SpringBoard, iPod1,1 iPhone OS 1.1.4 build 4A102",
+    "auto_dim_default_seconds": 45,
+    "auto_lock_default_seconds": 60,
+    "causes_this_black_submission": "auto-dim and auto-lock defaults are not the measured dimTimerFired duration"
+  },
+  "remaining": [
+    "deliver a guest button/wake event and verify the resulting frame",
+    "native touch and stable UI session",
+    "physical XNU display"
+  ],
+  "caller_trace": {
+    "private_run": "work/native-screenblank-caller-001",
+    "checker": "python3 scripts/check_native_screen_blank_caller.py work/native-screenblank-caller-001/report.json",
+    "inputs_unchanged": true,
+    "gdb_exit_code": 0,
+    "qemu_exit_code": 0,
+    "visible_sequence": 16,
+    "null_sequence": 17,
+    "request_to_null_seconds": 0.521213,
+    "caller": "SpringBoard SBAwayController dimTimerFired -> relockForButtonPress:afterCall: -> dimScreen: -> LayerKit LKPurpleServerSetScreenBlanked(1)",
+    "in_flight_visible_swaps_after_request": 2,
+    "separate_process_capture": "work/native-display-blank-caller-001",
+    "separate_saved_stack_capture": "work/native-display-blank-stack-001"
+  }
+}

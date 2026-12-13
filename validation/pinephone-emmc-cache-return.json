@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "private_qemu_report": "work/native-xnu-vm-cache-return-run-001/report.json",
+  "private_physical_frames": "work/native-xnu-vm-cache-return-physical-001/observation.json",
+  "diagnostic": {
+    "kernel_sha256": "6d4b047f0a349e31bb3036f01b453809285afcad007bbfbc945f54838f58d312",
+    "console_module_sha256": "93d487a0ca01e83d5923c880e9bf996263e64b2b31aa519a4412901c9292289e",
+    "qemu_stages": [120, 121],
+    "replacement_helper": "ahv_a53_clean_invalidate_all_enabled",
+    "entry_color": "0xffff00ff",
+    "return_color": "0xff00ffff",
+    "bytes_per_band": 262144,
+    "terminal_before_pmap": true
+  },
+  "physical_observation": {
+    "camera_frame_20_sha256": "87a70e04683a26d74f9f576e383279f03dc488f398e02d8f74612e4c1bfb14b8",
+    "two_band_first_sample_utc": "2026-09-25T04:01:36Z",
+    "two_band_last_sample_utc": "2026-09-25T04:01:46Z",
+    "magenta_and_cyan_edges_observed": true,
+    "overexposed_center": true,
+    "entry_control_bright_width_pixels": 59,
+    "return_run_bright_width_pixels": 115,
+    "camera_scanline_y": 250,
+    "selector_marker_after": "D",
+    "replacement_helper_return_supported": true,
+    "pmap_observed": false,
+    "original_xnu_console_observed": false
+  },
+  "restoration": {
+    "kernel_sha256": "5b8e93c1df8573fa2029ac7aba7dca17a9a94b983c0e598b9693e9b223a3ab29",
+    "console_module_sha256": "30bd43589eda33ffb7702ad9c85d82a8045e6dd02a6189f3b4ed4b4e727a4411",
+    "all_host_partitions_unmounted": true,
+    "jumpdrive_returned": true
+  },
+  "interpretation": "Physical marker confirms successful return of the linked A53 replacement cache helper and live post-return scanout writes. XNU pmap, console and userspace were not reached in this terminal diagnostic."
+}

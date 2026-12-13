@@ -1,0 +1,58 @@
+$ python3 -m unittest discover -s tests -p test_*.py -v
+test_bounded_plist (test_tooling.ArchiveTests.test_bounded_plist) ... ok
+test_case_collision (test_tooling.ArchiveTests.test_case_collision) ... ok
+test_file_symlink (test_tooling.ArchiveTests.test_file_symlink) ... ok
+test_fixture_deterministic (test_tooling.ArchiveTests.test_fixture_deterministic) ... ok
+test_fixture_refuses_overwrite (test_tooling.ArchiveTests.test_fixture_refuses_overwrite) ... ok
+test_invalid_plist (test_tooling.ArchiveTests.test_invalid_plist) ... ok
+test_invalid_zip (test_tooling.ArchiveTests.test_invalid_zip) ... ok
+test_no_extraction (test_tooling.ArchiveTests.test_no_extraction) ... ok
+test_non_dictionary_plist (test_tooling.ArchiveTests.test_non_dictionary_plist) ... ok
+test_original_fixture (test_tooling.ArchiveTests.test_original_fixture) ... ok
+test_paths_rejected (test_tooling.ArchiveTests.test_paths_rejected) ... ok
+test_plist_types (test_tooling.ArchiveTests.test_plist_types) ... ok
+test_traversal_archive (test_tooling.ArchiveTests.test_traversal_archive) ... ok
+test_zip_symlink (test_tooling.ArchiveTests.test_zip_symlink) ... ok
+test_comma_path (test_tooling.LaunchPlanTests.test_comma_path) ... ok
+test_control_path (test_tooling.LaunchPlanTests.test_control_path) ... ok
+test_existing_destination_rejected (test_tooling.LaunchPlanTests.test_existing_destination_rejected) ... ok
+test_nested_nand_destination_rejected (test_tooling.LaunchPlanTests.test_nested_nand_destination_rejected) ... ok
+test_non_executable_qemu (test_tooling.LaunchPlanTests.test_non_executable_qemu) ... ok
+test_pin_is_exact (test_tooling.LaunchPlanTests.test_pin_is_exact) ... ok
+test_source_must_match_manifest (test_tooling.LaunchPlanTests.test_source_must_match_manifest) ... ok
+test_work_copies_and_no_execution (test_tooling.LaunchPlanTests.test_work_copies_and_no_execution) ... ok
+test_command_padding (test_tooling.MachOTests.test_command_padding) ... ok
+test_command_range (test_tooling.MachOTests.test_command_range) ... ok
+test_encrypted_range_bad (test_tooling.MachOTests.test_encrypted_range_bad) ... ok
+test_encryption_inventory_only (test_tooling.MachOTests.test_encryption_inventory_only) ... ok
+test_invalid_command_size (test_tooling.MachOTests.test_invalid_command_size) ... ok
+test_minimal (test_tooling.MachOTests.test_minimal) ... ok
+test_segment_range_bad (test_tooling.MachOTests.test_segment_range_bad) ... ok
+test_short_header (test_tooling.MachOTests.test_short_header) ... ok
+test_wrong_format (test_tooling.MachOTests.test_wrong_format) ... ok
+test_build_label (test_tooling.ManifestTests.test_build_label) ... ok
+test_detects_file_change (test_tooling.ManifestTests.test_detects_file_change) ... ok
+test_detects_nand_change (test_tooling.ManifestTests.test_detects_nand_change) ... ok
+test_detects_new_nand_file (test_tooling.ManifestTests.test_detects_new_nand_file) ... ok
+test_empty_tree (test_tooling.ManifestTests.test_empty_tree) ... ok
+test_rejects_bootrom_claim (test_tooling.ManifestTests.test_rejects_bootrom_claim) ... ok
+test_rejects_false_success (test_tooling.ManifestTests.test_rejects_false_success) ... ok
+test_roundtrip (test_tooling.ManifestTests.test_roundtrip) ... ok
+test_schema_bool_not_integer (test_tooling.ManifestTests.test_schema_bool_not_integer) ... ok
+test_tree_symlink (test_tooling.ManifestTests.test_tree_symlink) ... ok
+test_blank_rejected (test_tooling.TraceAndCLITests.test_blank_rejected) ... ok
+test_cli_difference_exit (test_tooling.TraceAndCLITests.test_cli_difference_exit) ... ok
+test_cli_doctor (test_tooling.TraceAndCLITests.test_cli_doctor) ... ok
+test_cli_no_overwrite (test_tooling.TraceAndCLITests.test_cli_no_overwrite) ... ok
+test_difference (test_tooling.TraceAndCLITests.test_difference) ... ok
+test_length_difference (test_tooling.TraceAndCLITests.test_length_difference) ... ok
+test_non_object_rejected (test_tooling.TraceAndCLITests.test_non_object_rejected) ... ok
+test_oversize_line (test_tooling.TraceAndCLITests.test_oversize_line) ... ok
+test_semantic_equality (test_tooling.TraceAndCLITests.test_semantic_equality) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 0.068s
+
+OK
+
+Exit code: 0

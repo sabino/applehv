@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-020",
+  "implementation": "platform/native/pinephone-xnu-audio/ring.c",
+  "status": "original buffer-transfer primitive, not yet integrated into XNU",
+  "contract": {
+    "frame_layout": "caller-specified interleaved frame size, without conversion",
+    "budget": "at most one ring traversal per call",
+    "retirement": "only synchronous backend-accepted frames are advanced and cleared",
+    "backpressure": "partial acceptance commits the accepted prefix and preserves pending frames",
+    "counter": "64-bit cumulative backend acceptance, not physical playback time",
+    "dma_requirement": "backend owns a separate copy before accepting; cannot retain source pointer",
+    "caller_responsibilities": [
+      "locking",
+      "format/rate",
+      "clock",
+      "budget",
+      "cache maintenance"
+    ]
+  },
+  "not_implemented": [
+    "ring integration with the now-published IOAudio2 provider",
+    "timed shared status-page updates and end-to-end notifications",
+    "sample clock and physical DMA",
+    "PinePhone codec and analog routes",
+    "host speaker output",
+    "microphone input"
+  ],
+  "documentation": "docs/61-native-audio-provider.md",
+  "measured_integration_target": {
+    "firmware_build": "4A102",
+    "family": "IOAudio2Device",
+    "initial_rate_hz": 44100,
+    "channels": 2,
+    "bits_per_channel": 16,
+    "bytes_per_frame": 4,
+    "pcm_buffer_bytes": 65536,
+    "buffer_frames": 16384,
+    "output_safety_offset_frames": 512,
+    "minimum_status_mapping_bytes": 24,
+    "connection_type": 0,
+    "notification_type": 0,
+    "status_memory_type": 0,
+    "pcm_memory_type": "0x10000000 + stream ID",
+    "start_selector": 0,
+    "stop_selector": 1,
+    "required_device_properties": [
+      "device UID",
+      "device name",
+      "output streams",
+      "io buffer frame size"
+    ],
+    "required_stream_properties": [
+      "starting channel",
+      "stream ID",
+      "current format"
+    ],
+    "required_format_properties": [
+      "sample rate",
+      "format ID",
+      "format flags",
+      "bytes per packet",
+      "frames per packet",
+      "bytes per frame",
+      "channels per frame",
+      "bits per channel"
+    ],
+    "sample_rate_encoding": "unsigned 64-bit 32.32 fixed point",
+    "binding_gaps": [
+      "failure unwind and repeated provider teardown",
+      "clock and sink integration",
+      "reconfiguration and controls"
+    ]
+  },
+  "publication_implementation": "platform/native/pinephone-xnu-audio/service.c",
+  "publication_status": "original IOAudio2 device and PCM descriptor; stream start explicitly unsupported until sink integration"
+}

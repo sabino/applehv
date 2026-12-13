@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "machine": "applehv-pinephone-contract",
+  "qemu_local_commit": "30d90bd4fe97d17a8eaed94c10003dd00864c075",
+  "qemu_sha256": "0f4bf5c2094c3d5e88b790082c0b7982691834c1dbb68c446c68fc8fa7dce9ca",
+  "dtb_sha256": "48067a76594bf8689d29af8e9ed2dbdab1308b19d8f8d0a190e4216d9171526a",
+  "probe_sha256": "7db061e5a4000c39e26502fd5b372850db0e18cb2ba8ebbc9f7c2ef589b1271f",
+  "secure_off_passed": true,
+  "secure_on_passed": true,
+  "observed_words_hex": ["0x00000006", "0x00000006", "0x00000060", "0x00000006", "0x00000060", "0x55535230"],
+  "observed_uart": "U",
+  "full_nuttx_advanced": true,
+  "full_nuttx_latest_task": "AppBringUp",
+  "full_nuttx_reached_up_fbinitialize": true,
+  "full_nuttx_next_register": "R_PRCM APB0 gate, before backlight stage 54",
+  "full_nuttx_next_abort_far": "0x01f01428",
+  "full_nuttx_next_abort_elr": "0x400b95dc",
+  "fb_register_completed": false,
+  "physical_device_used": false,
+  "private_evidence": "work/qemu-a64-display-review-001/uart-evidence-001/report.json"
+}

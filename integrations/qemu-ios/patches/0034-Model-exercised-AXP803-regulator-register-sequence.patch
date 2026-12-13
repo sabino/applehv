@@ -1,0 +1,163 @@
+From d9a1728d21d1119b6adee269481f499d03ccf20f Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Fri, 25 Sep 2026 01:54:07 -0300
+Subject: [PATCH] Model exercised AXP803 regulator register sequence
+
+---
+ hw/arm/virt.c | 107 +++++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 101 insertions(+), 6 deletions(-)
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index f48fc44..0539806 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -2969,6 +2969,11 @@ typedef struct PinephoneContractMachineState {
+     uint32_t rsb_dar;
+     bool rsb_device_mode;
+     bool rsb_runtime_assigned;
++    uint8_t axp803_output_ctrl2;
++    uint8_t axp803_dldo1_voltage;
++    uint8_t axp803_dldo2_voltage;
++    uint8_t axp803_gpio0_ctrl;
++    uint8_t axp803_gpio0_voltage;
+     uint32_t ccu_de_pll;
+     int64_t ccu_de_pll_enable_ns;
+     uint32_t button_mask;
+@@ -3614,8 +3619,9 @@ static const MemoryRegionOps pinephone_contract_tcon0_ops = {
+ 
+ /* RSB controller register layout and command values follow the Allwinner
+  * A80 RSB manual as used by the pinned NuttX and U-Boot sun8i_rsb drivers.
+- * This partial target represents only the AXP803 identity observed on the
+- * physical PinePhone.  No PMIC rail operation is acknowledged as successful. */
++ * The AXP803 register defaults and the narrow DLDO/GPIO0 sequence below
++ * follow the AXP803 v1.0 datasheet.  This is register state, not a coupled
++ * analog regulator or panel-power model. */
+ static bool pinephone_contract_rsb_ready(PinephoneContractMachineState *s)
+ {
+     return (s->prcm_apb0_gate & s->prcm_apb0_reset & 8u) != 0 &&
+@@ -3635,6 +3641,78 @@ static void pinephone_contract_rsb_reset(PinephoneContractMachineState *s)
+     s->rsb_runtime_assigned = false;
+ }
+ 
++static bool pinephone_contract_axp803_read(PinephoneContractMachineState *s,
++                                          uint32_t reg, uint32_t *value)
++{
++    switch (reg) {
++    case 0x03:
++        *value = 0x51; /* Measured AXP803 ID. */
++        return true;
++    case 0x12:
++        *value = s->axp803_output_ctrl2;
++        return true;
++    case 0x15:
++        *value = s->axp803_dldo1_voltage;
++        return true;
++    case 0x16:
++        *value = s->axp803_dldo2_voltage;
++        return true;
++    case 0x90:
++        *value = s->axp803_gpio0_ctrl;
++        return true;
++    case 0x91:
++        *value = s->axp803_gpio0_voltage;
++        return true;
++    default:
++        return false;
++    }
++}
++
++static bool pinephone_contract_axp803_write(PinephoneContractMachineState *s,
++                                           uint32_t reg, uint32_t value)
++{
++    switch (reg) {
++    case 0x15: /* DLDO1: 0.7 V + 26 * 0.1 V = 3.3 V. */
++        if (value == 0x1a) {
++            s->axp803_dldo1_voltage = value;
++            return true;
++        }
++        break;
++    case 0x12: /* Only the exercised DLDO1/DLDO2 enable transitions. */
++        if (value == (s->axp803_output_ctrl2 | 8u) &&
++            s->axp803_dldo1_voltage == 0x1a) {
++            s->axp803_output_ctrl2 = value;
++            return true;
++        }
++        if (value == (s->axp803_output_ctrl2 | 0x10u) &&
++            s->axp803_dldo2_voltage == 0x0b &&
++            (s->axp803_output_ctrl2 & 8u)) {
++            s->axp803_output_ctrl2 = value;
++            return true;
++        }
++        break;
++    case 0x91: /* GPIO0 LDO: 3.3 V setting. */
++        if (value == 0x1a) {
++            s->axp803_gpio0_voltage = value;
++            return true;
++        }
++        break;
++    case 0x90: /* GPIO0 low-noise LDO mode. */
++        if (value == 3 && s->axp803_gpio0_voltage == 0x1a) {
++            s->axp803_gpio0_ctrl = value;
++            return true;
++        }
++        break;
++    case 0x16: /* DLDO2: 0.7 V + 11 * 0.1 V = 1.8 V. */
++        if (value == 0x0b) {
++            s->axp803_dldo2_voltage = value;
++            return true;
++        }
++        break;
++    }
++    return false;
++}
++
+ static MemTxResult pinephone_contract_rsb_read(void *opaque, hwaddr offset,
+                                               uint64_t *data, unsigned size,
+                                               MemTxAttrs attrs)
+@@ -3705,15 +3783,27 @@ static MemTxResult pinephone_contract_rsb_write(void *opaque, hwaddr offset,
+                     s->rsb_status = 1;
+                 } else if (s->rsb_runtime_assigned &&
+                            s->rsb_dar == 0x2d0000 &&
+-                           s->rsb_cmd == 0x8b && s->rsb_addr == 3) {
+-                    s->rsb_data = 0x51; /* Measured AXP803 ID, register 3. */
++                           s->rsb_cmd == 0x8b &&
++                           pinephone_contract_axp803_read(s, s->rsb_addr,
++                                                          &s->rsb_data)) {
+                     s->rsb_status = 1;
+                 } else if (s->rsb_runtime_assigned &&
+                            s->rsb_dar == 0x2d0000 &&
+                            s->rsb_cmd == 0x4e) {
++                    if (pinephone_contract_axp803_write(s, s->rsb_addr,
++                                                        s->rsb_data)) {
++                        s->rsb_status = 1;
++                    } else {
++                        qemu_log_mask(LOG_GUEST_ERROR,
++                                      "applehv-pinephone-contract: unsupported AXP803 write reg 0x%x data 0x%x\n",
++                                      s->rsb_addr, s->rsb_data);
++                    }
++                } else if (s->rsb_runtime_assigned &&
++                           s->rsb_dar == 0x2d0000 &&
++                           s->rsb_cmd == 0x8b) {
+                     qemu_log_mask(LOG_GUEST_ERROR,
+-                                  "applehv-pinephone-contract: unsupported AXP803 write reg 0x%x data 0x%x\n",
+-                                  s->rsb_addr, s->rsb_data);
++                                  "applehv-pinephone-contract: unsupported AXP803 read reg 0x%x\n",
++                                  s->rsb_addr);
+                 }
+             }
+             return MEMTX_OK;
+@@ -3945,6 +4035,11 @@ static void pinephone_contract_reset(void *opaque)
+     s->tcon0_tri2 = 0;
+     s->tcon0_safe_period = 0;
+     pinephone_contract_rsb_reset(s);
++    s->axp803_output_ctrl2 = 0;
++    s->axp803_dldo1_voltage = 0x16;
++    s->axp803_dldo2_voltage = 0x16;
++    s->axp803_gpio0_ctrl = 7;
++    s->axp803_gpio0_voltage = 0x1a;
+     s->ccu_de_pll = 0x03006207;
+     s->ccu_de_pll_enable_ns = -1;
+     s->button_mask = 0;
+-- 
+2.55.0
+

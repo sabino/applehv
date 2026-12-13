@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-24",
+  "issue": "AHV-020",
+  "machine": "applehv-pinephone-contract",
+  "qemu_base": "virt-6.2",
+  "complete_pinephone_emulation": false,
+  "apple_code_executed": false,
+  "qemu_local_commit": "71d9a9986d31e0b52489dd7e095f27669e05a63c",
+  "qemu_sha256": "57ec5583a748319100084f5dc6ef3c17cdecca01b7d0514b92b943447402e275",
+  "qtest": {
+    "passed": true,
+    "synthetic_inputs": true,
+    "cpu_executed": false,
+    "observations": [
+      "reset",
+      "blue-data-without-output-mode",
+      "blue-output",
+      "both-outputs",
+      "blue-input",
+      "system-reset"
+    ],
+    "private_evidence": "work/pinephone-qemu-contract-003/qtest-report.json"
+  },
+  "cpu_run": {
+    "passed": true,
+    "image_sha256": "6f2866d64b442cf21331d27c54c8316a8d82156c2dbd6bf25717f81980969f92",
+    "dtb_sha256": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+    "board_marker": "BOARD=PINEPHONE",
+    "current_el": "0x8",
+    "midr": "0x410fd034",
+    "boot_probe_pass": true,
+    "blue_led": true,
+    "green_led": false,
+    "unsupported_pio_warnings": 0,
+    "private_evidence": "work/pinephone-qemu-contract-004/report.json"
+  },
+  "regression": {
+    "qemu_arm_build_passed": true,
+    "ipod_multitouch_qtest_passed": true,
+    "ipod_multitouch_observations": 13,
+    "ipod_mbx_2d_qtest_observations": 55,
+    "ipod_mbx_3d_qtest_observations": 32,
+    "ipod_interactive_run_retested": false
+  },
+  "physical_comparison": {
+    "user_confirmed_blue_led": true,
+    "uart_captured": false,
+    "cpu_registers_captured": false
+  },
+  "emmc_written": false
+}

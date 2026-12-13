@@ -1,0 +1,49 @@
+{
+  "result": "read-only phone GPIO probe and clean timed reboot",
+  "phone_timer_sha256": "3ef1ad2c820d8826749c90a6e780bb7de1d67392c499789064f53ee844261863",
+  "phone_storage_sha256": "cfff9a0209583d9aca1386c74219608c64b40c49290712ec926012fcc889d516",
+  "gpio_register_count": 15,
+  "jumpdrive_gpio": {
+    "pd_cfg0": "0x71777133",
+    "pd_cfg1": "0x77771111",
+    "pd_data": "0x00800a00",
+    "ph_cfg0": "0x71672222",
+    "ph_data": "0x00000400",
+    "pl_cfg0": "0x16717122",
+    "pl_cfg1": "0x00076266",
+    "pl_data": "0x00000994"
+  },
+  "xnu_gpio": {
+    "pd_cfg0": "0x77777777",
+    "pd_cfg1": "0x77777777",
+    "pd_data": "0x00800000",
+    "ph_cfg0": "0x77777777",
+    "ph_data": "0x00000000",
+    "pl_cfg0": "0x77777722",
+    "pl_cfg1": "0x00077277",
+    "pl_data": "0x00000400"
+  },
+  "xnu_pmic": {
+    "reg00": "0xa3",
+    "reg01": "0x30",
+    "reg2f": "0x10",
+    "reg30": "0x01",
+    "reg35": "0x18"
+  },
+  "phone_boot_time_seconds": 40.6,
+  "phone_jumpdrive_return_seconds": 103.6,
+  "data_clean_bit": true,
+  "data_fsck_exit": 0,
+  "root_sha256": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+  "data_sha256_after": "ca8f3e767c1282b6023e559898a92efe80d957be8bb835644cb39d077ff1fcdc",
+  "timer_rollback_sha256": "3f834099bdbdae812366d210235b75c14f9c07197687f688645286b6f7503000",
+  "qemu": {
+    "boot_time_seconds": 39.48,
+    "gpio_register_count": 15,
+    "watchdog_reset": true,
+    "data_clean_bit": true,
+    "data_fsck_exit": 0,
+    "root_unchanged": true
+  },
+  "scope": "GPIO and PMIC snapshot only; no USB-C power path write or physical display claim"
+}

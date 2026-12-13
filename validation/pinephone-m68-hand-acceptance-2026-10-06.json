@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-06",
+  "target": "physical PinePhone M68AP 4A102 isolated manual-Camera/final-halt trial",
+  "physical_executed": true,
+  "owner_accepted": true,
+  "owner_statement": "All checks passed; back in Jumpdrive",
+  "checks": [
+    "no automatic unlock/Camera",
+    "battery and charging icon",
+    "manual Camera",
+    "Power-slider full physical poweroff"
+  ],
+  "production_changed": false,
+  "production_promotion_pending": true,
+  "data_writes": "32 MiB volatile COW; physical writes disabled",
+  "boot_watchdog_seconds": 16,
+  "runtime_deadline_seconds": null,
+  "uart": {
+    "continuous_during_hand_test": true,
+    "sha256": "c895e1ebc02690e8365bb173754ba67d3cc52ed7ce83580ee740761d41f06c5e",
+    "halt_marker": "CPU halted",
+    "native_drain_result": 0,
+    "remote_closed_acknowledged": true,
+    "capture_termination": "owner finished; explicit signal stopped capture, preserved paused receipt"
+  },
+  "recovery": {
+    "passed": true,
+    "region_count": 14,
+    "device_open_mode": "O_RDONLY",
+    "protected_nonboot_regions_byte_identical": true,
+    "m68_data_clean_bit": true,
+    "n45_data_clean_bit": true,
+    "7e18_fsck_root_exit": 0,
+    "7e18_fsck_data_exit": 0,
+    "7e18_full_window_sha256": "102fa845204385c8fd11029ad2e05d416947fba7f8990de229c52423acf305e9",
+    "automount_resumed": true
+  },
+  "evidence": {
+    "work/queued-candidates-20261006-001/m68-window3/owner-acceptance.json": "0a352c8dd4e2f26564f650240e0842632804915736d412a3ed69b86dc737913f",
+    "work/queued-candidates-20261006-001/m68-window3/report.json": "b3dbc60afd6ca25a7d6949502d20eca6c7e2491221c1658812885c03bf36311b",
+    "work/queued-candidates-20261006-001/m68-window3/uart-live.raw": "c895e1ebc02690e8365bb173754ba67d3cc52ed7ce83580ee740761d41f06c5e",
+    "work/queued-candidates-20261006-001/recovery-m68-1/report.json": "9324324c853e1ab547ed2f4099381315978bc69f5cd8c0ad4dd3f7c694a8ed6b",
+    "work/queued-candidates-20261006-001/m68-delta3/manifest.json": "a40900ebcabc4054ab653aa995470fb53e96d4c5c9142d918ff8af1165fd36c7",
+    "work/queued-candidates-20261006-001/n45-trial-cow2/report.json": "c34f236edb32f826f113be7ba766050da8cd3036065f02583f1a84267161fdae"
+  },
+  "pending": [
+    "M68 production promotion with boot/runtime watchdog off",
+    "N45 isolated halt hand acceptance",
+    "7E18 battery-only trial",
+    "7E18 corrected enlarged-RAM trial"
+  ]
+}

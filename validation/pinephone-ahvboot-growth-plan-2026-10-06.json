@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-06",
+  "scope": "read-only physical inspection and host-only AHVBOOT growth preparation",
+  "preparation_passed": true,
+  "hardware_growth_executed": false,
+  "gpt_written": false,
+  "os_payloads_written": false,
+  "microSD_written": false,
+  "host_rule_installed": false,
+  "owner_approval_pending": true,
+  "plan_sha256": "5b1a8cc384761159451438736f114ca08faa6d4f298c283efe64df9b0dd07a30",
+  "original_partition_count": 3,
+  "planned_partition_count": 5,
+  "ahvboot_start": 1624064,
+  "old_ahvboot_sectors": 262144,
+  "new_ahvboot_sectors": 2097152,
+  "old_free_bytes": 5935104,
+  "candidate_free_bytes": 943460352,
+  "volume_uuid": "redacted",
+  "candidate_sha256": "7d9f4642513020d20c502261d558e2631dbeef472c9dff15786ff5dffcd98850",
+  "boot_file_count": 215,
+  "boot_file_contents_and_paths_unchanged": true,
+  "dos_attributes_preserved": true,
+  "gap": {
+    "first_sector": 1886208,
+    "sectors": 2308096,
+    "bytes": 1181745152,
+    "nonzero_bytes": 809262646,
+    "sha256": "41dbccd728974023fdb5727e04465b3558ac4c13adf413e4371e879f6de6d7c5",
+    "overwritten_bytes": 939524096,
+    "overwritten_nonzero_bytes": 649663716,
+    "untouched_bytes": 242221056,
+    "origin_inference": "old Linux filesystem remnants; ext4 backup groups agree, original primary header overwritten in N45 root"
+  },
+  "gpt": {
+    "write_sectors": 6,
+    "write_bytes": 3072,
+    "changed_bytes": 228,
+    "ordered_lbas": [
+      61071327,
+      61071328,
+      61071359,
+      2,
+      3,
+      1
+    ],
+    "array_crc32": "c3a2f627",
+    "primary_header_crc32": "51c4c353",
+    "backup_header_crc32": "edeb935b",
+    "mbr_unchanged": true,
+    "entries1_2_unchanged": true,
+    "new_reserved_partitions": [
+      {
+        "number": 4,
+        "name": "AHV M68 reserved",
+        "first_sector": 4194304,
+        "last_sector": 6291455,
+        "type_guid": "8da63339-0007-60c0-c436-083ac8230908",
+        "partition_guid": "redacted",
+        "attributes": "0x8000000000000000"
+      },
+      {
+        "number": 5,
+        "name": "AHV 7E18 reserved",
+        "first_sector": 6291456,
+        "last_sector": 8388607,
+        "type_guid": "8da63339-0007-60c0-c436-083ac8230908",
+        "partition_guid": "redacted",
+        "attributes": "0x8000000000000000"
+      }
+    ],
+    "mount_prevention_enforced_by_scoped_udev": true
+  },
+  "host_simulation_and_exact_rollback_passed": true,
+  "independent_sfdisk_verify_passed": true,
+  "udev_syntax_passed": true,
+  "read_only_live_preflight_passed": true,
+  "invalid_plan_hash_refused": true,
+  "production_profiles_changed": false,
+  "automount_running": true,
+  "records": {
+    "PLAN.md": {
+      "path": "work/ahvboot-growth-20261006-001/PLAN.md",
+      "sha256": "5b1a8cc384761159451438736f114ca08faa6d4f298c283efe64df9b0dd07a30"
+    },
+    "review-seal.json": {
+      "path": "work/ahvboot-growth-20261006-001/review-seal.json",
+      "sha256": "933083355f7b3c9beeccbc741dab31d0a6aa5eb42fbe55ebbbd5852048c6db26"
+    },
+    "SHA256SUMS": {
+      "path": "work/ahvboot-growth-20261006-001/SHA256SUMS",
+      "sha256": "394a47727d484e308dcf47074c97ed2dd15725332010611866a8ae39d5c9a941"
+    },
+    "inspection.json": {
+      "path": "work/ahvboot-growth-20261006-001/inspection.json",
+      "sha256": "f6bfb85e2442d1075fb09a36d9b20fa246b9258feb1ceda461df5cfef8e4a122"
+    },
+    "gap-classification.json": {
+      "path": "work/ahvboot-growth-20261006-001/gap-classification.json",
+      "sha256": "3ecf126d8e7594e984f3c47a473b857716752bef33e758b94788cdfcdd965d1c"
+    },
+    "fat-candidate-report.json": {
+      "path": "work/ahvboot-growth-20261006-001/fat-candidate-report.json",
+      "sha256": "b2bb738184cce9f01fdd99c39659526fd3f88ece232328f2b452b28abbc454d3"
+    },
+    "gpt-candidate-report.json": {
+      "path": "work/ahvboot-growth-20261006-001/gpt-candidate-report.json",
+      "sha256": "37ead21a05cd84b4f06c0716c30174fdee7b4237d9973679b670b3ebdf045f8c"
+    },
+    "transaction-simulation.json": {
+      "path": "work/ahvboot-growth-20261006-001/transaction-simulation.json",
+      "sha256": "04243953fc9024109d558d50706dfaf6cc34d8e509f72d6baf2de74b50c0c278"
+    },
+    "preflight-readonly.log": {
+      "path": "work/ahvboot-growth-20261006-001/preflight-readonly.log",
+      "sha256": "8808ee36d93e7405548a6b8d446875ebe8e49c1adef6681bc4362b7f875e9267"
+    },
+    "approval-refusal-test.json": {
+      "path": "work/ahvboot-growth-20261006-001/approval-refusal-test.json",
+      "sha256": "8ed4235a78fb6c6b1fe99c993a6103a33ddfd337bd5cdb927e87dc27dfd1696f"
+    }
+  },
+  "pending": [
+    "exact owner plan approval before raw or host-rule writes",
+    "physical migration and protected recovery",
+    "FAT32 selector/7E18 hardware boot and legacy routing regression",
+    "accepted profile promotion",
+    "ordinary restart in relocated-RAM profile",
+    "graphics profiling and cache-policy port, then USB enumeration"
+  ]
+}

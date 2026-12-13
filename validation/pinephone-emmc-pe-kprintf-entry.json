@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "private_stage_report": "work/native-xnu-pe-kprintf-001/stage-report.json",
+  "private_qemu_report": "work/native-xnu-pe-kprintf-run-001/report.json",
+  "private_physical_observation": "work/native-xnu-pe-kprintf-physical-002/observation.json",
+  "diagnostic": {
+    "kernel_sha256": "7be4f1c1e984da93a7a7d4e1abe888a5e74219dc37d0938dd6f9cfe29d939738",
+    "console_module_sha256": "66f23048da520f9a65b98fca58bead83df14c0c60f3873b5d61b50d07d047883",
+    "purple_after_printf_init_rows": [96, 111],
+    "cyan_before_pe_init_kprintf_rows": [224, 239],
+    "red_after_pe_init_kprintf_rows": [272, 287],
+    "original_pe_init_kprintf_called": true,
+    "terminal_after_return": true,
+    "qemu_three_markers": true,
+    "qemu_report_sha256": "dee9aa4d631f1e4931e282e44ddf2f19052cc9a75b83a26b16c5d8b0a31e2f91",
+    "stage_report_sha256": "861b0d44e958adb590f4da00c45aa7ed0762b4808133a3f4b98136f5aaff8545"
+  },
+  "physical_observation": {
+    "first_attempt_rebooted": false,
+    "first_attempt_selector_remained": "N",
+    "second_attempt_shell_echoed_reboot": true,
+    "camera_entry_frame_18_sha256": "7015146d3277dbf5db186cd95ecdc65b691bdf166e715b73d3c028b0d53d44cc",
+    "camera_entry_frame_23_sha256": "94d9138b6746fa4010b527678f98cefd5648d82aec7ba9a6035a6ec46e5561d4",
+    "purple_marker_observed": true,
+    "cyan_marker_observed": true,
+    "red_marker_observed": false,
+    "original_pe_init_kprintf_entry_supported": true,
+    "original_pe_init_kprintf_return_supported": false,
+    "original_console_text_observed": false,
+    "usb_export_absent_at_sample": 16,
+    "usb_export_returned_at_sample": 40,
+    "selector_marker_after": "D",
+    "observation_sha256": "6e5e9592b5c11b9f45c950bf5b8f9607115f28e833f90aa8ec20c972046e8b03"
+  },
+  "restoration": {
+    "kernel_sha256": "5b8e93c1df8573fa2029ac7aba7dca17a9a94b983c0e598b9693e9b223a3ab29",
+    "console_module_sha256": "30bd43589eda33ffb7702ad9c85d82a8045e6dd02a6189f3b4ed4b4e727a4411",
+    "all_host_partitions_unmounted": true,
+    "jumpdrive_returned": true
+  },
+  "interpretation": "The original PE console setup call is entered on the phone, but its return and first serial callback were not observed during this guarded boot. The exact internal stop remains to be localized."
+}

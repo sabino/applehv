@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "private_stage_report": "work/native-xnu-console-bracket-002/stage-report.json",
+  "private_qemu_report": "work/native-xnu-console-bracket-run-001/report.json",
+  "private_physical_observation": "work/native-xnu-console-bracket-physical-001/observation.json",
+  "diagnostic": {
+    "kernel_sha256": "93012ebf8116e60a0b8fcf14bbadc7205f15d1178a0b7864affa9806851ad8a1",
+    "console_module_sha256": "3257720c8466906c281d031488dd8caae9ac9da7297ca9e6b3b007f5f40299e6",
+    "original_printf_init_call_retained": true,
+    "purple_after_printf_init_rows": [96, 111],
+    "orange_serial_callback_entry_rows": [128, 143],
+    "original_uart_writer_skipped": true,
+    "qemu_both_markers_and_darwin_line": true,
+    "qemu_report_sha256": "7841d3e1dd6cea230708b8f99367fd4fbeb5fb267da31f973365b5a7c93b8421",
+    "stage_report_sha256": "fc43467a2e9c1414902eba87bb71e9bdef7a0e9de4c81b40f13f38645c819b2d"
+  },
+  "physical_observation": {
+    "camera_before_marker_frame_18_sha256": "29e2df1ad831306b106cf32eff901766464179c066e5dcd019524c721e9e724a",
+    "camera_marker_frame_19_sha256": "d469ad363d2b2ad5f4b90eda970be10aedd142c7f67f35375f5cb0c15c3fc758",
+    "camera_marker_frame_20_sha256": "0d461dbcb5aeef128d0e8afe0e9f89b602769fb63b3de3c9a1ab6d936e8777d6",
+    "marker_first_sample_utc": "2026-09-25T04:37:07Z",
+    "marker_last_sample_utc": "2026-09-25T04:37:13Z",
+    "one_new_stripe_at_expected_purple_position": true,
+    "stripe_center_overexposed": true,
+    "separate_orange_stripe_observed": false,
+    "darwin_text_observed": false,
+    "original_printf_init_return_supported": true,
+    "serial_callback_entry_proven": false,
+    "usb_export_absent_from_sample": 10,
+    "usb_export_returned_at_sample": 41,
+    "selector_marker_after": "D",
+    "observation_sha256": "19fe18c742d6d51076b87a56f95290c1208b234dd15ddc75949398f03434e921"
+  },
+  "restoration": {
+    "kernel_sha256": "5b8e93c1df8573fa2029ac7aba7dca17a9a94b983c0e598b9693e9b223a3ab29",
+    "console_module_sha256": "30bd43589eda33ffb7702ad9c85d82a8045e6dd02a6189f3b4ed4b4e727a4411",
+    "all_host_partitions_unmounted": true,
+    "jumpdrive_returned": true
+  },
+  "interpretation": "A new stripe at the expected post-printf marker position supports physical return from original _printf_init; no distinct serial-entry marker was visible."
+}

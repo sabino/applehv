@@ -1,0 +1,17 @@
+{"schema":1,"synthetic":true,"sequence":0,"operation":"write","region":"lab-uart","address":268435456,"width":4,"value":65,"status":"ok"}
+{"schema":1,"synthetic":true,"sequence":1,"operation":"write","region":"lab-uart","address":268435456,"width":4,"value":112,"status":"ok"}
+{"schema":1,"synthetic":true,"sequence":2,"operation":"write","region":"lab-uart","address":268435456,"width":4,"value":112,"status":"ok"}
+{"schema":1,"synthetic":true,"sequence":3,"operation":"write","region":"lab-uart","address":268435456,"width":4,"value":108,"status":"ok"}
+{"schema":1,"synthetic":true,"sequence":4,"operation":"write","region":"lab-uart","address":268435456,"width":4,"value":101,"status":"ok"}
+{"schema":1,"synthetic":true,"sequence":5,"operation":"write","region":"lab-uart","address":268435456,"width":4,"value":72,"status":"ok"}
+{"schema":1,"synthetic":true,"sequence":6,"operation":"write","region":"lab-uart","address":268435456,"width":4,"value":86,"status":"ok"}
+{"schema":1,"synthetic":true,"sequence":7,"operation":"write","region":"lab-uart","address":268435456,"width":4,"value":32,"status":"ok"}
+{"schema":1,"synthetic":true,"sequence":8,"operation":"write","region":"lab-uart","address":268435456,"width":4,"value":108,"status":"ok"}
+{"schema":1,"synthetic":true,"sequence":9,"operation":"write","region":"lab-uart","address":268435456,"width":4,"value":97,"status":"ok"}
+{"schema":1,"synthetic":true,"sequence":10,"operation":"write","region":"lab-uart","address":268435456,"width":4,"value":98,"status":"ok"}
+{"schema":1,"synthetic":true,"sequence":11,"operation":"write","region":"lab-uart","address":268435456,"width":4,"value":10,"status":"ok"}
+{"schema":1,"synthetic":true,"sequence":12,"operation":"write","region":"lab-timer","address":268439560,"width":8,"value":1000,"status":"ok"}
+{"schema":1,"synthetic":true,"sequence":13,"operation":"write","region":"lab-timer","address":268439568,"width":4,"value":1,"status":"ok"}
+{"schema":1,"synthetic":true,"sequence":14,"operation":"read","region":"lab-timer","address":268439576,"width":4,"value":1,"status":"ok"}
+{"schema":1,"synthetic":true,"sequence":15,"operation":"write","region":"lab-timer","address":268439576,"width":4,"value":1,"status":"ok"}
+{"result":"SYNTHETIC_LAB_PASS","apple_firmware_executed":false}

@@ -1,0 +1,89 @@
+{
+  "issue": "AHV-036",
+  "date": "2026-10-07",
+  "software_checks_passed": true,
+  "hardware_executed": true,
+  "enumeration_accepted": false,
+  "profile": "iphone313-emmc-usb-observe1",
+  "source_sha256": {
+    "platform/native/pinephone-xnu-usb/musb_pio.c": "16b288d556614637e6f0f17de05a22e4f0d25e2b8b2543df3fdc696556ecf767",
+    "platform/native/pinephone-xnu-usb/musb_pio.h": "79ebc4d0177b9edf8f2b7657923dc1fa8c9233791f2fac900a24f8166191cbba",
+    "platform/native/pinephone-xnu-usb/native_transport_trial.c": "c68bf5ce6f27361e3d4c52483b501ef326ccb377d3d2af4e7383afb6cec4b51a",
+    "tests/usb_ep0_trace_test.c": "b44c64104c120d53d58d7f5bdd8e23c754fec445eedff8615cf4c3cd1ed5da02",
+    "tests/test_usb_ep0_trace.py": "8e39777499b6bb05c49db6e6905d09c967451b7e7c7d51274c37b9ed3a6ea393"
+  },
+  "build": {
+    "path": "work/usb-ep0-observations-20261007-001/build-receipt.json",
+    "sha256": "5a201a94d2b5f1f384f97b0d43e807cb4c531ae99bde60ac59775b89cc42d874"
+  },
+  "diagnostic": {
+    "abi": 1,
+    "event_bytes": 80,
+    "capacity": 512,
+    "retained": 216,
+    "attempted": 216,
+    "overflow": 0,
+    "added_operations": "Finite selected INDEX8/CSR16 reads; reset save/select/restore. No extra interrupt-latch/FIFO access.",
+    "default_objects_and_flat_byte_identical": true
+  },
+  "checks": {
+    "ctests": 65,
+    "python_tests": 757,
+    "skips": 0,
+    "log": {
+      "path": "work/usb-ep0-host-evidence-20261007-001/make-test-host2.log",
+      "sha256": "3433793386babbaf9cff8d81aa0d5afc25ff1afe6f1a676d37e2e6ccf7bce816"
+    },
+    "audit": {
+      "path": "work/usb-ep0-host-evidence-20261007-001/audit-owner2.json",
+      "sha256": "304cf8d2a1f448f651bafb00738a3c70b902585ebe093fe316139955909e6541"
+    },
+    "legacy_qemu": "Archived regression PASS; fresh strict BOOT_TIME regression remains failed as separately recorded. No legacy source or default USB artifact changes."
+  },
+  "physical": {
+    "report": {
+      "path": "work/emmc-boot-20261006-001/usb-observe-run1/report.json",
+      "sha256": "116917d886a6084e07eb952fcc10598c935e1933ff237a61b8e12e088ae9a33e"
+    },
+    "uart": {
+      "path": "work/emmc-boot-20261006-001/usb-observe-run1/uart-live.raw",
+      "sha256": "76407a300492b2b22e9473a5d6a7c4be198c40835a984ec2b61467193a8cfdd6"
+    },
+    "host": {
+      "path": "work/emmc-boot-20261006-001/usb-observe-run1/usbmon.jsonl",
+      "sha256": "ab337e58d29f4a857a93ff58ba61154589cc7b0e0a4e127a53a6cd4c6bf66eeb"
+    },
+    "findings": {
+      "path": "docs/drafts/7e18-usb-observe1-findings.md",
+      "sha256": "a2a28372931b5f41f5fec746250591d65767ec8bc4ae0a39723296b40f0e3e30"
+    },
+    "initial_descriptor_status": 0,
+    "initial_descriptor_actual": 18,
+    "set_address_wire_value": 41,
+    "nonzero_faddr_observed": false,
+    "exact_interrupt_wire_cause_proven": false,
+    "host_capture_complete": false,
+    "withheld_host_records": 6,
+    "host_clock_domain_mismatch": true
+  },
+  "recovery": {
+    "report": {
+      "path": "work/emmc-boot-20261006-001/recovery-usb-observe1/report.json",
+      "sha256": "c51a1f8c34e4f21e38d4fb62038f23ba1215519b98f41e8c5998e9e1da7ca394"
+    },
+    "protected_regions_byte_identical": true,
+    "region_count": 12,
+    "file_count": 611,
+    "fat_fsck_exit": 0,
+    "reserved_ignored": true,
+    "automount_resumed": true
+  },
+  "limits": {
+    "physical_os_writes": false,
+    "apple_userland_text_changes": 0,
+    "boot_watchdog_seconds": 16,
+    "finite_pet_lease_seconds": 120,
+    "cpu_clock_changed": false
+  },
+  "next": "Calibrate host kernel-log clock against usbmon, retain addressed URBs, then discriminate status-IN completion/FADDR; preserve protocol guards."
+}

@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "kind": "isolated-pinephone-qemu-a53-short-descriptor-control",
+  "memory_map": {
+    "a64_physical_dram_start": "0x40000000",
+    "a64_max_dram_end_inclusive": "0xffffffff",
+    "board_spl_reported_mib": 3072,
+    "physical_page_pattern_test": "0x43000000, 4096 bytes only",
+    "qemu_backed_ram": "0x40000000..0x60000000 (half-open, 512 MiB)",
+    "staged_xnu_arena": "0x50000000..0x57400000 (half-open)",
+    "fault_virtual_address": "0x40000054",
+    "commpage_physical_page": "0x5096a000"
+  },
+  "stage029_fault": {
+    "pc": "0xc0064284",
+    "function": "_commpage_set_timestamp",
+    "dfar": "0x40000054",
+    "dfsr": "0x6",
+    "active_ttbr": "0x506e0000",
+    "l1_descriptor": "0x50989001",
+    "l2_descriptor": "0x5096a02e",
+    "sctlr": "0x30d0382d",
+    "interpretation": "SCTLR.AFE=1 treats clear PTE AP[0] as a level-2 access-flag fault"
+  },
+  "stage030_control": {
+    "change": "Clear only SCTLR.AFE bit 29 while retaining CP15BEN bit 5, followed by DSB SY, TLBIALL, DSB SY, ISB",
+    "sctlr_before": "0x30d0380d",
+    "sctlr_after": "0x10d0382d",
+    "kernel_sha256": "ac3a0c8151d77ff152a80930e1ca6e6adadf8536695e24d1d72884d61ba851a2",
+    "private_module_sha256": "34919784ce3bcbe8710a0bfa87b882b2783b673587ed19e1f1bc7f339d2c58dd",
+    "pte_values_unchanged": true,
+    "commpage_virtual_read_passed": true,
+    "first_line_bytes": 111,
+    "first_line_fnv1a32": "0x4c29150f",
+    "extended_observation_seconds": 40.12,
+    "synchronous_faults_in_extended_trace": 0,
+    "timer_irqs_returned": true,
+    "screen_advanced": false,
+    "physical_phone_tested_with_afe_clear": false
+  },
+  "tracked_helper_linked_control": {
+    "source": "platform/native/pinephone-xnu-a53-mmu/legacy_ap_a32.S",
+    "source_sha256": "03bc78c45095a28cb66d91202eff35b0d3971f826dff130c818c8515c0f9c8fe",
+    "private_module_sha256": "7a4d023f4d01b270ffc573b0a102137388bede550b8a0da3968ce4129aae7873",
+    "kernel_sha256_unchanged": "ac3a0c8151d77ff152a80930e1ca6e6adadf8536695e24d1d72884d61ba851a2",
+    "observed_sctlr_after": "0x10d0382d",
+    "first_line_bytes": 111,
+    "first_line_fnv1a32": "0x4c29150f",
+    "commpage_virtual_read_passed": true,
+    "synchronous_faults_in_12_seconds": 0,
+    "physical_phone_tested": false
+  },
+  "evidence": [
+    {
+      "path": "work/native-xnu-continuing-afe-030/report.md",
+      "sha256": "dbd835474944c0a5f18eeadfa0352344cebfb01cac1c14c90d2107ca7b3f1171"
+    },
+    {
+      "path": "work/native-xnu-continuing-afe-030/input-hashes.json",
+      "sha256": "0af7a4b33a5f90ea65ca1df2432442be2771e1c26bf74e2457983919d41fc5f3"
+    },
+    {
+      "path": "work/native-xnu-continuing-afe-030/afe-qemu-1/report.json",
+      "sha256": "1694b016e98c84f081b77de87fce157002a6c5928e49c9fa1c1d8e67a0e9aacf"
+    },
+    {
+      "path": "work/native-xnu-continuing-afe-030/afe-qemu-extended-1/report.json",
+      "sha256": "b5cc6ae02b5058f3b33511c120205fe0cdaf46d11a1ffc017baaf46c2c6e7378"
+    },
+    {
+      "path": "work/native-xnu-continuing-afe-030/afe-qemu-extended-1/command.json",
+      "sha256": "17486cc88a201dcab2d2ad8110b69a6aedfb4bddbea2f929a28c3f8b77549a03"
+    },
+    {
+      "path": "work/native-xnu-continuing-helper-031/report.md",
+      "sha256": "d07f34d79ca6f86a3ef70d530e7b240988bc33038ae99187bceea58c6b731bf9"
+    },
+    {
+      "path": "work/native-xnu-continuing-helper-031/input-hashes.json",
+      "sha256": "3dd1fed121d112280f10df9ba6296c8e62cf732e6c6b30905b08bd84aa3d4815"
+    },
+    {
+      "path": "work/native-xnu-continuing-helper-031/helper-qemu-1/report.json",
+      "sha256": "984bb265a31e44c143a4c1ab3cdb9f38291f899af46559762be9d6eb183c7c94"
+    },
+    {
+      "path": "work/native-xnu-continuing-helper-031/helper-qemu-1/command.json",
+      "sha256": "1ecc002713532ea8b9e8d3b353b0e6ddc92fa822d5440345d9fc3d6bbb479f2e"
+    },
+    {
+      "path": "work/native-xnu-commpage-clock-compare-001/report.md",
+      "sha256": "2f4cb5f690a098f923fb6370621816899683d12a49926db3f690bf125f7f4faa"
+    }
+  ],
+  "sources": [
+    "https://linux-sunxi.org/images/b/b4/Allwinner_A64_User_Manual_V1.1.pdf",
+    "https://documentation-service.arm.com/static/5e9075f9c8052b1608761519"
+  ],
+  "limits": [
+    "The direct QEMU handoff skips the physical SPL, U-Boot and display initializer.",
+    "The 4 KiB physical page test does not validate the full 3 GiB of RAM.",
+    "A cleared QEMU access-flag fault does not establish full XNU boot or physical behavior."
+  ]
+}

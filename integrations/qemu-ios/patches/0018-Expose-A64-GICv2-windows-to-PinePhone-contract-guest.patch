@@ -1,0 +1,63 @@
+From c5a239f8b46d2682f18abe8895ff39f864b60c48 Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Thu, 24 Sep 2026 03:53:34 -0300
+Subject: [PATCH] Expose A64 GICv2 windows to PinePhone contract guest
+
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 40b42f7..364727e 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -2873,6 +2873,8 @@ typedef struct PinephoneContractMachineState {
+     VirtMachineState parent;
+     MemoryRegion pio;
+     MemoryRegion uart_space;
++    MemoryRegion gic_dist_alias;
++    MemoryRegion gic_cpu_alias;
+     uint32_t pd_cfg2;
+     uint32_t pd_data;
+ } PinephoneContractMachineState;
+@@ -2958,12 +2960,34 @@ static void pinephone_contract_init(MachineState *machine)
+     PinephoneContractMachineState *s =
+         OBJECT_CHECK(PinephoneContractMachineState, machine,
+                      TYPE_APPLEHV_PINEPHONE_CONTRACT);
++    VirtMachineState *vms = VIRT_MACHINE(machine);
++    SysBusDevice *gic;
+ 
+     if (!machine->dtb) {
+         error_report("applehv-pinephone-contract requires -dtb with a reviewed PinePhone FDT");
+         exit(1);
+     }
++    if (vms->gic_version != VIRT_GIC_VERSION_2) {
++        error_report("applehv-pinephone-contract requires gic-version=2");
++        exit(1);
++    }
+     machvirt_init(machine);
++    /* The PinePhone DTB's GIC-400 distributor and CPU interface ranges.
++     * QEMU's GICv2 supplies their register behavior and timer PPI wiring;
++     * the generic virt placements remain present for its own devices.
++     * The A64 hypervisor/virtual-CPU windows are not modeled here.
++     */
++    gic = SYS_BUS_DEVICE(vms->gic);
++    memory_region_init_alias(&s->gic_dist_alias, OBJECT(machine),
++                             "a64-gic-distributor",
++                             sysbus_mmio_get_region(gic, 0), 0, 0x1000);
++    memory_region_add_subregion_overlap(get_system_memory(), 0x01c81000,
++                                        &s->gic_dist_alias, 1);
++    memory_region_init_alias(&s->gic_cpu_alias, OBJECT(machine),
++                             "a64-gic-cpu-interface",
++                             sysbus_mmio_get_region(gic, 1), 0, 0x2000);
++    memory_region_add_subregion_overlap(get_system_memory(), 0x01c82000,
++                                        &s->gic_cpu_alias, 1);
+     memory_region_init_io(&s->pio, OBJECT(machine), &pinephone_contract_pio_ops,
+                           s, "a64-pinephone-led-pio", 0x400);
+     /* QEMU virt reserves 0..128 MiB for pflash. A64 MMIO is inside that
+@@ -2984,6 +3008,8 @@ static void pinephone_contract_init(MachineState *machine)
+ 
+ static void pinephone_contract_instance_init(Object *obj)
+ {
++    /* The A64 DTB uses GIC-400 (GICv2). Reject an explicit v3 override. */
++    VIRT_MACHINE(obj)->gic_version = VIRT_GIC_VERSION_2;
+     object_property_add_bool(obj, "blue-led", pinephone_contract_get_blue,
+                              NULL);
+     object_property_add_bool(obj, "green-led", pinephone_contract_get_green,

@@ -1,0 +1,131 @@
+{
+  "date": "2026-10-05",
+  "issue": "AHV-036",
+  "build": "7E18",
+  "status": "physical_unpublished_lifecycle_and_read_only_recovery_passed",
+  "original_kernel_sha256": "f36a88d611d3b906ae858f377e21853b40b214b2bea99cb2f988e380698e6ce9",
+  "native": {
+    "construction": "exact base size/metaclass/constructor/deleting destructor; original per-instance vtable",
+    "publication_enabled": false,
+    "hardware_executed": true,
+    "musb_accessed": false,
+    "enumerated": false,
+    "paired": false
+  },
+  "candidate": {
+    "usb_object": {
+      "path": "work/usb-device-7e18-20261005-001/lifecycle-candidate-001/receipt.json",
+      "sha256": "49e9ae8c450caa89507861fd81bc7053c57e88d19df2b591982f10cc01100118"
+    },
+    "trial_plan": {
+      "path": "work/usb-device-7e18-20261005-001/native-trial-001/plan.json",
+      "sha256": "00c3f4f744447d3c4f03e682d971b2806d7325d7e264f691850405a6d4af7987"
+    },
+    "input": {
+      "path": "work/usb-device-7e18-20261005-001/input-trial-001/report.json",
+      "sha256": "d14d75aa4b88d5198840af5c96245b7809726c64dec35fabf0723af10f9a3d3a"
+    },
+    "input_bytes": 27456,
+    "usb_flat_bytes": 8228,
+    "sensor_flat_bytes": 10324,
+    "memory": "Two original payloads below the accepted 0x50840000 boot reservation; accepted normal profile unchanged",
+    "timed_watchdog_enabled": false,
+    "explicit_trial_completion_reboot": true,
+    "small_profile_preparation": {
+      "path": "work/usb-device-7e18-20261005-001/profile2-preparation.json",
+      "sha256": "fa379f1136f5daa96bfd99685547448574965d67777859d75c6f0574b434f93f"
+    }
+  },
+  "tests": {
+    "ctests": 60,
+    "python_tests": 595,
+    "skipped": 0,
+    "full_suite": {
+      "path": "work/usb-device-7e18-20261005-001/make-test-001.log",
+      "sha256": "56696fd4a31b9bf3df39886c92e814153e91b59ab9ac30c76783c5aec4398eac"
+    },
+    "audit_passed": true,
+    "host_fixtures": "Finite packet/descriptor progress, short/ZLP, exactly-once completion, abort resubmission, retained teardown ownership, native cross-builds, metaclass guards, completion reboot gated by cleanup"
+  },
+  "parallel_sensors": {
+    "diagnostic_only": true,
+    "publication_enabled": false,
+    "identity_observed": false,
+    "axis_mapping_validated": false,
+    "provider_rotation_observed": false,
+    "hardware_diagnostic_executed": true,
+    "open_result": -4,
+    "cleanup_result": 0,
+    "samples": 0
+  },
+  "boundaries": {
+    "apple_userland_words_modified": 0,
+    "signature_checks_modified": false,
+    "cpu_clock_changed": false,
+    "m68_n45_media_writes": false
+  },
+  "next_acceptance": "Localize MPU pre-probe failure; replace premature completion reboot; disconnected stock-family publication with bounded lifetime; MUSB enumeration, ordinary pairing, syslog and AFC",
+  "regression": {
+    "scope": "Frozen read-only 1.1.4 root/AES/BOOT_TIME/display-client/stock reboot and disk preservation; no new physical or Camera proof",
+    "report": {
+      "path": "work/iphone313-qemu-20261002-001/usb-legacy-regression2/report.json",
+      "sha256": "0e2f49ff33aac26a7f35426d084578c5a1277abadea46cc81814712543f6547e"
+    },
+    "scope_passed": true,
+    "broad_checker_passed": false,
+    "first_attempt_no_clean_reboot": true,
+    "explicit_token_after_settle_seconds": 75,
+    "second_mach_reboot_seconds": 82.9,
+    "backend_content_unchanged": true
+  },
+  "physical": {
+    "trial": {
+      "path": "work/usb-device-7e18-20261005-001/physical3/run1/report.json",
+      "sha256": "a0aa2ee2f97147abfadc74cf5e846eb83448801bdbc7117b916fc30056e70fce"
+    },
+    "raw_uart": {
+      "path": "work/usb-device-7e18-20261005-001/physical3/run1/uart-live.raw",
+      "sha256": "0d6eb7050a3c02583579b817aebdc1f81d0c6c434088520a5c67f0b05b6846f5"
+    },
+    "stage": {
+      "path": "work/usb-device-7e18-20261005-001/physical2/stage1/report.json",
+      "sha256": "ad66d0b7ee8a4d333a621fdb0b69418e2dc1f1ef9f17f1a578dc2fec5588aa0f"
+    },
+    "lifecycle_cycles": 2,
+    "constructed": 2,
+    "deleted": 2,
+    "class_count_before": 0,
+    "class_count_after": 0,
+    "resources_owned_after": 0,
+    "raw_sensor_rc": -4,
+    "raw_sensor_cleanup_rc": 0,
+    "publication_enabled": false,
+    "musb_accessed": false,
+    "early_completion_reboot_stalled": true,
+    "mach_reboot_observed": false,
+    "owner_reset_returned_to_jumpdrive": true,
+    "uart_reader_release_acknowledged": true,
+    "recovery": {
+      "path": "work/usb-device-7e18-20261005-001/physical3/recovery/recovery-report.json",
+      "sha256": "9f2f858a145a2fa1051d00a2ba60be14fa272f497fc9ef9e8c7aaae7ebd88546"
+    },
+    "full_1g_unchanged": true,
+    "root_and_data_clean_bits": true,
+    "fsck_exits": [
+      0,
+      0
+    ],
+    "protected_regions_match": true,
+    "automount_restored": {
+      "path": "work/usb-device-7e18-20261005-001/physical3/automount-current-restored.json",
+      "sha256": "83660ff566fb0c1ef061562adf6e59679e0eba4aff438557bab6cfc617e7b33f"
+    },
+    "photos": {
+      "path": "work/usb-device-7e18-20261005-001/physical3/recovery/photos/report.json",
+      "sha256": "7666a357d22ca7bcacbb1f806ba2a99f5abe0a935f007c7a9c77193e9e18dcc1",
+      "all_seven_images_unchanged": true,
+      "jpeg_count": 4,
+      "png_count": 3
+    }
+  }
+}

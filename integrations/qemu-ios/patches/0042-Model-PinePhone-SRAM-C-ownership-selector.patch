@@ -1,0 +1,129 @@
+From 846cd9e1a16ce3e58251a86d1e9abb0b7cdd053d Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Fri, 25 Sep 2026 09:46:04 -0300
+Subject: [PATCH] Model PinePhone SRAM C ownership selector
+
+---
+ hw/arm/virt.c | 64 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 9dba0ba..8610e3d 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -2888,6 +2888,8 @@ DEFINE_VIRT_MACHINE_AS_LATEST(6, 2)
+ #define PINEPHONE_PANEL_FB_HEIGHT 1440
+ #define PINEPHONE_PANEL_FB_PITCH (PINEPHONE_PANEL_FB_WIDTH * 4)
+ #define PINEPHONE_PANEL_FB_BYTES (PINEPHONE_PANEL_FB_HEIGHT * PINEPHONE_PANEL_FB_PITCH)
++#define PINEPHONE_SYSCTL_BASE 0x01c00000u
++#define PINEPHONE_SRAM_C_CPU_OWNER (1u << 24)
+ #define PINEPHONE_UNMAPPED_BASE 0x02000000u
+ #define PINEPHONE_UNMAPPED_SIZE 0x02000000u
+ /* Deliberately outside the A64 map: a QEMU-only host-input bridge. */
+@@ -2903,6 +2905,7 @@ typedef struct PinephoneContractMachineState {
+     MemoryRegion secure_unmapped_hole_alias;
+     MemoryRegion pio;
+     MemoryRegion twi0;
++    MemoryRegion sysctl;
+     MemoryRegion ccu;
+     MemoryRegion prcm;
+     MemoryRegion r_pio;
+@@ -2913,6 +2916,7 @@ typedef struct PinephoneContractMachineState {
+     MemoryRegion rsb;
+     MemoryRegion secure_pio_alias;
+     MemoryRegion secure_twi0_alias;
++    MemoryRegion secure_sysctl_alias;
+     MemoryRegion secure_ccu_alias;
+     MemoryRegion secure_prcm_alias;
+     MemoryRegion secure_r_pio_alias;
+@@ -2971,6 +2975,7 @@ typedef struct PinephoneContractMachineState {
+     uint32_t twi0_stat;
+     uint32_t twi0_ccr;
+     uint32_t twi0_efr;
++    uint32_t sram_ctrl_reg1;
+     bool twi0_address_written;
+     uint32_t prcm_apb0_gate;
+     uint32_t prcm_apb0_reset;
+@@ -3562,6 +3567,52 @@ static const MemoryRegionOps pinephone_contract_twi0_ops = {
+     .impl = { .min_access_size = 4, .max_access_size = 4 },
+ };
+ 
++/* Linux's A64 SRAM controller describes offset 4 bit 24 as SRAM C's
++ * CPU (1) / DE2 (0) owner.  The A64 manual does not specify the full reset
++ * word, so this only models that selector, not SRAM remapping or DE DMA. */
++static MemTxResult pinephone_contract_sysctl_read(void *opaque, hwaddr offset,
++                                                  uint64_t *data,
++                                                  unsigned size,
++                                                  MemTxAttrs attrs)
++{
++    PinephoneContractMachineState *s = opaque;
++
++    if (offset == 4 && size == 4) {
++        *data = s->sram_ctrl_reg1;
++        return MEMTX_OK;
++    }
++    qemu_log_mask(LOG_GUEST_ERROR,
++                  "applehv-pinephone-contract: unsupported SYSCTL read +0x%" HWADDR_PRIx " size %u secure=%u\n",
++                  offset, size, attrs.secure);
++    return MEMTX_ERROR;
++}
++
++static MemTxResult pinephone_contract_sysctl_write(void *opaque, hwaddr offset,
++                                                   uint64_t value,
++                                                   unsigned size,
++                                                   MemTxAttrs attrs)
++{
++    PinephoneContractMachineState *s = opaque;
++
++    if (offset == 4 && size == 4 &&
++        (value == 0 || value == PINEPHONE_SRAM_C_CPU_OWNER)) {
++        s->sram_ctrl_reg1 = value;
++        return MEMTX_OK;
++    }
++    qemu_log_mask(LOG_GUEST_ERROR,
++                  "applehv-pinephone-contract: unsupported SYSCTL write +0x%" HWADDR_PRIx " size %u value 0x%" PRIx64 " secure=%u\n",
++                  offset, size, value, attrs.secure);
++    return MEMTX_ERROR;
++}
++
++static const MemoryRegionOps pinephone_contract_sysctl_ops = {
++    .read_with_attrs = pinephone_contract_sysctl_read,
++    .write_with_attrs = pinephone_contract_sysctl_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = { .min_access_size = 1, .max_access_size = 8 },
++    .impl = { .min_access_size = 1, .max_access_size = 8 },
++};
++
+ static void pinephone_contract_mmc2_bus_update(PinephoneContractMachineState *s)
+ {
+     /* Only bus visibility is modeled. The MMC2 module-clock value and PC
+@@ -4829,6 +4880,7 @@ static void pinephone_contract_reset(void *opaque)
+     memset(s->pc_drv, 0, sizeof(s->pc_drv));
+     memset(s->pc_pull, 0, sizeof(s->pc_pull));
+     s->ccu_ahb_gate0 = 0;
++    s->sram_ctrl_reg1 = PINEPHONE_SRAM_C_CPU_OWNER;
+     s->ccu_ahb_reset0 = 0;
+     s->ccu_mmc2_clk = 0;
+     s->prcm_apb0_gate = 0;
+@@ -5007,6 +5059,18 @@ static void pinephone_contract_init(MachineState *machine)
+         memory_region_add_subregion_overlap(secure_sysmem, 0x01c2ac00,
+                                             &s->secure_twi0_alias, 1);
+     }
++    memory_region_init_io(&s->sysctl, OBJECT(machine),
++                          &pinephone_contract_sysctl_ops, s,
++                          "a64-pinephone-sram-c-owner", 0x1000);
++    memory_region_add_subregion_overlap(get_system_memory(),
++                                        PINEPHONE_SYSCTL_BASE, &s->sysctl, 1);
++    if (secure_sysmem) {
++        memory_region_init_alias(&s->secure_sysctl_alias, OBJECT(machine),
++                                 "a64-secure-sysctl", &s->sysctl, 0, 0x1000);
++        memory_region_add_subregion_overlap(secure_sysmem,
++                                            PINEPHONE_SYSCTL_BASE,
++                                            &s->secure_sysctl_alias, 1);
++    }
+     memory_region_init_io(&s->ccu, OBJECT(machine), &pinephone_contract_ccu_ops,
+                           s, "a64-pinephone-mmc2-ccu", 0x400);
+     memory_region_add_subregion_overlap(get_system_memory(), 0x01c20000,
+-- 
+2.55.0
+

@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "issue": "AHV-028",
+  "board": "PinePhone A64 rear OV5640",
+  "mode": {
+    "width": 640,
+    "height": 480,
+    "stride": 1280,
+    "format": "UYVY",
+    "mclk_hz": 24000000,
+    "byte_pclk_hz": 123000000,
+    "init_table_entries": 219,
+    "mode_table_entries": 28,
+    "sensor_plan": "caller-supplied, attributed private JSON; mainline Linux v6.12 tables"
+  },
+  "identity": {
+    "reset_address": "0x3c",
+    "front_reset": "held low",
+    "address_register_writes": "forbidden"
+  },
+  "csi": {
+    "physical": "0x01cb0000",
+    "clock_hz": 300000000,
+    "input_output": "RAW8 byte path for packed YUV422",
+    "hsize_samples": 1280,
+    "vsize_lines": 480,
+    "irq_enabled": false,
+    "poll_timeout_ms": 2000,
+    "poll_iteration_bound": 10000000,
+    "idle_timeout_ms": 10,
+    "startup": "process FD before VS; ignore first FD even when VS preceded it in a separate read; require VS before accepting later FD"
+  },
+  "dma": {
+    "scratch_first": "0x59000000",
+    "scratch_end": "0x59100000",
+    "physical": "0x59001000",
+    "frame_bytes": 614400,
+    "guards_bytes": 4096,
+    "poison": 165,
+    "mapping": "existing privileged Device mapping request; exclusive aligned scratch, explicit PoC ownership transitions",
+    "ownership": "A53/64-byte CTR check; clean+invalidate before DMA, invalidate-only after CSI stops, DSB SY barriers",
+    "bus": "0x19001000",
+    "fifo_word": "0x06400400",
+    "translation": "CPU DRAM base 0x40000000 to MBUS zero, mainline global sunxi_mbus notifier applies to A64 CSI"
+  },
+  "statistics": {
+    "checksum": "CRC32 IEEE over visible bytes",
+    "luma_byte_offset": 1,
+    "mean": "integer thousandths",
+    "histogram_bins": 8,
+    "reject": [
+      "no frame-done",
+      "overflow/errors",
+      "guard change",
+      "flat luma",
+      "untouched poison row",
+      "restore failure",
+      "test pattern enabled",
+      "sensor size/format readback mismatch",
+      "DMA ownership synchronization failure"
+    ]
+  },
+  "restoration": "exclusive initially unpowered sensor only; standby, CSI idle/config and CCU/pad restoration; Gate 0 reset, power and MCLK restoration",
+  "volumes": "all read-only during guest run; unchanged full N45/M68 root/data and both GPT hashes required",
+  "excluded": [
+    "display",
+    "BGRA conversion",
+    "Camera app",
+    "LKImageQueue bridge"
+  ],
+  "implementation": [
+    "platform/native/pinephone-xnu-input/camera_capture.c",
+    "platform/native/pinephone-xnu-input/camera_native.c"
+  ],
+  "documentation": "docs/96-pinephone-camera-capture.md",
+  "sources": [
+    "S28",
+    "S29",
+    "S32",
+    "S33",
+    "S34",
+    "S35",
+    "S36",
+    "S37",
+    "S38",
+    "S39",
+    "S40"
+  ],
+  "physical_acceptance": "passed",
+  "validation": "validation/pinephone-camera-capture-2026-10-01.json"
+}

@@ -1,0 +1,47 @@
+{
+  "date_utc": "2026-09-29",
+  "goal": "single write-back graphics-pool phone trial after alias audit",
+  "private_artifacts": "work/native-display-perf-20260929-001/phone-cachetrial-wb/ and post-cachetrial-wb/",
+  "qemu_gate": {
+    "original_framebuffer_client": true,
+    "blank_state_reached": true,
+    "graphics_pool_kernel_pages": 3072,
+    "graphics_pool_user_pages": 150,
+    "mixed_pool_aliases": 0,
+    "diagnostic_alias_removed": true
+  },
+  "phone": {
+    "observation_seconds": 782.2,
+    "original_framebuffer_client_seconds": 35.0,
+    "graphics_kernel_l2": "0x5800001e",
+    "graphics_kernel_par": "0x5800027c",
+    "diagnostic_alias_par_fault": "0x0000000b",
+    "heap_8x64k_ticks": 24184,
+    "graphics_8x64k_ticks": 23533,
+    "baseline_graphics_8x64k_ticks": 675909,
+    "first_20_four_frame_median_ms": {
+      "surface_read_before": 8.43,
+      "surface_read_after": 2.76,
+      "copy_before": 16.50,
+      "copy_after": 11.01,
+      "present_gap_before": 93.12,
+      "present_gap_after": 90.36
+    },
+    "post_client_wfi_percent_before": [0.2, 0.1],
+    "post_client_wfi_percent_after": [0.3, 0.2],
+    "queue_full": 0,
+    "request_failed": 0,
+    "panic_count": 0,
+    "clean_reboot_seconds": 782.2,
+    "watchdog_seconds": 784.3,
+    "jumpdrive_seconds": 786.3,
+    "battery_percent_before": 34,
+    "battery_percent_after": 36,
+    "post_data_attributes": "0x80000100",
+    "post_data_fsck_exit": 0,
+    "pre_data_sha256": "c972634ff4a48123e6f9a1382f7c391511f54772ecc7d19a7f08b5a797ee50cb",
+    "post_data_sha256": "d35847695b709941446019ae9bee61c2c65eb48be0954d0c068c494b94af3477",
+    "root_sha256_before_and_after": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c"
+  },
+  "decision": "keep WB graphics pool; close display performance track and begin touch Gate 0"
+}

@@ -1,0 +1,53 @@
+--- a/boards/arm64/a64/pinephone/src/pinephone_display.c
++++ b/boards/arm64/a64/pinephone/src/pinephone_display.c
+@@ -654,6 +654,13 @@
+  * Public Functions
+  ****************************************************************************/
+ 
++static void display_trace_word(uint32_t stage, uint32_t value)
++{
++  a64_boottrace_stage(stage);
++  a64_boottrace_status((int)(value & 0xffff));
++  a64_boottrace_status((int)(value >> 16));
++}
++
+ /****************************************************************************
+  * Name: up_fbinitialize
+  *
+@@ -691,8 +698,14 @@
+ 
+   /* Turn on Display Backlight */
+ 
++  display_trace_word(54, getreg32(0x01f01428)); /* R_PRCM APB0 gate */
++  display_trace_word(55, getreg32(0x01f014b0)); /* R_PRCM APB0 reset */
++  display_trace_word(56, getreg32(0x01f02c04)); /* PL8..15 mux before */
+   a64_boottrace_stage(16);
+   ret = pinephone_lcd_backlight_enable(BACKLIGHT_BRIGHTNESS_PERCENT);
++  display_trace_word(57, getreg32(0x01f02c04)); /* PL8..15 mux after */
++  display_trace_word(58, getreg32(0x01f03800)); /* R_PWM control */
++  display_trace_word(59, getreg32(0x01f03804)); /* R_PWM period */
+   a64_boottrace_status(ret);
+   a64_boottrace_stage(17);
+   if (ret < 0)
+@@ -1015,4 +1028,20 @@
+           UP_MB();
+         }
+     }
+-}
++
++  /* Read-only physical pipeline and backing-buffer diagnostics after the
++   * pixels are written.  Every 32-bit word is logged as low/high halves.
++   */
++
++  display_trace_word(60, getreg32(0x01f02c04)); /* PL10 mux */
++  display_trace_word(61, getreg32(0x01f03800)); /* R_PWM control */
++  display_trace_word(62, getreg32(0x01c2090c)); /* PH10 data */
++  display_trace_word(63, getreg32(0x01c0c000)); /* TCON global control */
++  display_trace_word(64, getreg32(0x01c0c040)); /* TCON0 control */
++  display_trace_word(65, getreg32(0x01100000)); /* DE mixer control */
++  display_trace_word(66, getreg32(0x01103010)); /* UI channel 1 base */
++  display_trace_word(67, (uint32_t)(uintptr_t)g_pinephone_fb0);
++  display_trace_word(68, g_pinephone_fb0[0]);
++  display_trace_word(69, g_pinephone_fb0[fb0_len / 2]);
++  display_trace_word(70, g_pinephone_fb0[fb0_len - 1]);
++}

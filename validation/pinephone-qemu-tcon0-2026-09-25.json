@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "status": "pinned QEMU source patch 32",
+  "machine": "applehv-pinephone-contract",
+  "qemu_local_commit": "5da90c3f0092e4722446ebbda34a603e2221df13",
+  "qemu_patch_sha256": "1221634d516eb4871368bc9506cdf676770ae864db51d0137d4cd6602f5e5425",
+  "qemu_sha256": "7de85ee36e3c10e322c0f1c44fea12db232001407d8136c284114949c68d0b90",
+  "dtb_sha256": "48067a76594bf8689d29af8e9ed2dbdab1308b19d8f8d0a190e4216d9171526a",
+  "nuttx_image_sha256": "ed981cbe557913c146b970978bed13e179170078eb930ae120825b52b3b925fb",
+  "secure_off_passed": true,
+  "secure_on_passed": true,
+  "complete_tcon0_emulation": false,
+  "provisional_words": ["0x01c0c0f4", "0x01c0c0f8"],
+  "full_nuttx_next_abort_far": "0x01f03400",
+  "full_nuttx_next_abort_elr": "0x400bb6ac",
+  "full_nuttx_next_register": "RSB control soft reset during PMIC initialization",
+  "fb_register_completed": false,
+  "physical_device_used": false,
+  "private_probe_evidence": "work/qemu-tcon0-evidence-003/report.json",
+  "private_initializer_evidence": "work/qemu-tcon0-fel-003/fel"
+}

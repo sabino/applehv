@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "goal": "Continue original XNU past the first verbose line on a recoverable physical PinePhone boot, then locate the next fault.",
+  "correction": {
+    "earlier_interpretation": "Thumb/SVC fault in HFS inline data; superseded by calibrated camera projection",
+    "physical_frames": {
+      "path": "work/native-xnu-firstprint-state-physical-004/camera-redecode.json",
+      "sha256": "b620aead544766d172cf6389086374d6f4ec14364e50091cfcaa6529d388ecd6"
+    },
+    "steady_frames": 11,
+    "lr_und": "0xc00611dc",
+    "spsr": "0x800001d3",
+    "fault_pc": "0xc00611d8",
+    "fault_word": "0xee073f9a",
+    "instruction": "mcr p15,0,r3,c7,c10,4",
+    "dynamic_word_capture": null
+  },
+  "cp15ben": {
+    "qemu_normal": {
+      "path": "work/native-xnu-firstprint-cp15ben-026/normal-qemu/report.json",
+      "sha256": "4c74ebe99357c0a0dd7d236004223e525467c17c47483073a0c021c8eb05240d"
+    },
+    "qemu_receipt": {
+      "path": "work/native-xnu-firstprint-receipt-028/normal-qemu/report.json",
+      "sha256": "c78b780675c92c06ec77de0d19d45d81c51bac5277949545b8ae656d2e116e66"
+    },
+    "physical_observation": {
+      "path": "work/native-xnu-firstprint-cp15ben-physical-026/observation.json",
+      "sha256": "e0299892bbe23dc50cef2ce5360e33979fe8616977a1a37abe7b0f47c63b357e"
+    },
+    "physical_frame_20": {
+      "path": "work/native-xnu-firstprint-cp15ben-physical-026/frame-20.jpg",
+      "sha256": "30c413f639ef6f10b24feb498bd611788a1090eae6bfad4e1eacdc2fc50bafb9"
+    },
+    "sctlr_before": "0x30d0380d",
+    "sctlr_after": "0x30d0382d",
+    "qemu_first_line_count": 111,
+    "qemu_first_line_fnv1a32": "0x4c29150f",
+    "physical_text_visible": true,
+    "physical_exact_bytes_verified": false
+  },
+  "continuing_candidate": {
+    "build": {
+      "path": "work/native-xnu-continuing-cp15ben-029/build-report.json",
+      "sha256": "494c0734dce703c1610598e83c0b045c5d54a9acbb866a54968d956b27477abd"
+    },
+    "qemu_smoke": {
+      "path": "work/native-xnu-continuing-cp15ben-029/normal-qemu-2/report.json",
+      "sha256": "456da63c169ed6e27c91af98819928ab85afda55fb99ba8561b1c5aa0b6786a6"
+    },
+    "qemu_instruction_trace": {
+      "path": "work/native-xnu-continuing-cp15ben-029/trace-qemu-3/qemu.log",
+      "sha256": "e5c634625a1a9c88c1074723ca4e5b31d46bb6ce66cf428d0be0fac3c7cb4afb"
+    },
+    "qemu_trace_report": {
+      "path": "work/native-xnu-continuing-cp15ben-029/trace-qemu-3/report.json",
+      "sha256": "57eb836f9bd022655a6642aabe4d11720d61005feb8fec06fd3e9e2efdfcfe89"
+    },
+    "qemu_first_line_receipt": {
+      "count": 111,
+      "fnv1a32": "0x4c29150f",
+      "callback_returned": true
+    },
+    "qemu_next_abort": {
+      "kind": "data abort",
+      "dfar": "0x40000054",
+      "instruction_pc": "0xc0064284",
+      "function": "_commpage_set_timestamp",
+      "setup_function_seen": "_pmap_create_sharedpage"
+    },
+    "physical_staging": {
+      "path": "work/native-xnu-continuing-cp15ben-physical-029/staging.json",
+      "sha256": "fc2dce2286f2783c6cfe5ef242edaaec3283b8c1bf78c49b714f86e3accd84f4"
+    },
+    "physical_observation": {
+      "path": "work/native-xnu-continuing-cp15ben-physical-029/observation.json",
+      "sha256": "28189accdfdceaacb5f2087e14ccb4e17f48f5f753898c0a0e28b891e3a70116"
+    },
+    "physical_frame_20": {
+      "path": "work/native-xnu-continuing-cp15ben-physical-029/frame-020.jpg",
+      "sha256": "bc52dab71a52919391308db530586da3e7ae84dfc04ee355f80525bc0e1c56ab"
+    },
+    "physical_frame_80": {
+      "path": "work/native-xnu-continuing-cp15ben-physical-029/frame-080.jpg",
+      "sha256": "e2cd43944af74814fc85bb436376cfc22fbea0bca086f34312c41be356a11abc"
+    },
+    "physical_frame_90": {
+      "path": "work/native-xnu-continuing-cp15ben-physical-029/frame-090.jpg",
+      "sha256": "6bf40de36e3b8ed709262ff579f35a2b127493697253b1c842da18fc304bd56f"
+    },
+    "boot_script_bytes": 2470,
+    "boot_script_watchdog_register_writes": false,
+    "one_shot_selector": "Native marker staged, selector command must write/read recovery D before handoff; no host post-run readback yet.",
+    "usb_export_absent_through_sample": 90,
+    "visible_outcome": "Original verbose text and diagnostic bands remained static until the user manually rebooted. The later charging icon followed that reboot.",
+    "physical_root_mount_verified": false,
+    "original_userspace_verified": false,
+    "eMMC_baseline_restored": false
+  },
+  "limits": [
+    "QEMU starts from direct AArch32 handoff; physical boot traverses SPL, U-Boot and NuttX display initializer.",
+    "Camera saturation does not prove exact physical Darwin bytes.",
+    "The physical stop is not yet proven identical to the QEMU commpage abort.",
+    "No physical automatic watchdog recovery was requested in the continuing run."
+  ]
+}

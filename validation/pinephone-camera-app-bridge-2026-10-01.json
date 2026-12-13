@@ -1,0 +1,890 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-030",
+  "status": "owner_accepted_upright_well_exposed_preview_saving_requested_next",
+  "physical_pinephone_executed": true,
+  "physical_app_preview_proven": true,
+  "offload": "single core; CPU1 deferred by owner",
+  "host_checks": {
+    "ctests": 44,
+    "python_tests": 466,
+    "passed": true
+  },
+  "qemu": {
+    "passed": true,
+    "qemu_exit_code": 0,
+    "panic_count": 0,
+    "markers": {
+      "cow": 0.6,
+      "armed": 0.8,
+      "root_mount": 0.8,
+      "boot_time": 15.23,
+      "published": 20.86,
+      "client": 23.86,
+      "token_sent": 90.11,
+      "camera_shutdown": 92.12,
+      "reboot": 93.13
+    },
+    "logical_window_before_sha256": "c6b2ecfc31b277373fbcb2bcdafe1e298e4fa501102cfd8829e25f84f8f73c32",
+    "logical_window_after_sha256": "c6b2ecfc31b277373fbcb2bcdafe1e298e4fa501102cfd8829e25f84f8f73c32",
+    "logical_window_unchanged": true,
+    "backend_readonly": true,
+    "source_stat_unchanged": true
+  },
+  "qemu_limitations": [
+    "sensor/CSI unmodeled",
+    "diagnostic tree disables touch/SPI2",
+    "no Camera-app capture request observed",
+    "native backend not started without a valid app request"
+  ],
+  "volatile_data": {
+    "physical_first": "0x5a000000",
+    "physical_end": "0x5c000000",
+    "bytes": 33554432,
+    "dirty_sector_capacity": 57343,
+    "dirty_sectors_at_shutdown": 81,
+    "guards_intact": true,
+    "physical_writes_armed": false,
+    "discarded_at_reboot": true
+  },
+  "artifacts": {
+    "kernel.bin": {
+      "bytes": 6726500,
+      "sha256": "7f9b13b664fa4c8da1156676e2163a61b0a7f5ee87ac03d045378f9dceb7ab16"
+    },
+    "device-tree.bin": {
+      "bytes": 29500,
+      "sha256": "6afcaacc8704582d088d171d985ee401181d2ad588a57ffc6537149360d6a846"
+    },
+    "bootargs.bin": {
+      "bytes": 4096,
+      "sha256": "8a5476a8f1c1865b42f9810d3b1e67399474a55028345d658735791c58394a82"
+    },
+    "storage.bin": {
+      "bytes": 32768,
+      "sha256": "a22056a0f458af7a2f8055b85adfce6c10be0c317f14013d5b3aec6c7180360f"
+    },
+    "display.bin": {
+      "bytes": 38464,
+      "sha256": "bf2a6099c7c4dcf137a6ebfd2cb9b7ecd89d821ced9e00e8d2206dd919d9291d"
+    },
+    "audio.bin": {
+      "bytes": 43056,
+      "sha256": "ccac27f3b16d7249c7ca49bd9885ef9917fbd215c0a2fb7ceaed8ed512ff46b7"
+    },
+    "timer.bin": {
+      "bytes": 65536,
+      "sha256": "57a3a7e4a6eb37376b419f6634bf1e6dcafb051b33d8932307dd9845ea462710"
+    }
+  },
+  "remaining": [
+    "Still capture and durable photo saving: owner-requested next task",
+    "Distinct renderer-selected camera images reach 7.904 fps; 15 fps target remains open"
+  ],
+  "qemu_interface_checkpoint": {
+    "passed": true,
+    "qemu_exit_code": 0,
+    "panic_count": 0,
+    "markers": {
+      "cow": 0.4,
+      "armed": 0.6,
+      "root_mount": 0.8,
+      "boot_time": 16.83,
+      "published": 20.65,
+      "client": 22.46,
+      "token_sent": 240.01,
+      "reboot": 242.84
+    },
+    "logical_window_before_sha256": "c6b2ecfc31b277373fbcb2bcdafe1e298e4fa501102cfd8829e25f84f8f73c32",
+    "logical_window_after_sha256": "c6b2ecfc31b277373fbcb2bcdafe1e298e4fa501102cfd8829e25f84f8f73c32",
+    "logical_window_unchanged": true,
+    "backend_readonly": true,
+    "source_stat_unchanged": true
+  },
+  "physical_boot_trial_1": {
+    "profile_manifest_sha256": "0a14df587987064087840102859b3b859ce18d35db6226c396e1336019665c34",
+    "markers": {
+      "uboot": 2.82,
+      "prompt": 3.43,
+      "booted": 8.37,
+      "armed": 9.17,
+      "published": 25.84,
+      "mach_reboot": 142.07,
+      "jumpdrive": 157.45
+    },
+    "panic_count": 0,
+    "uart_sha256": "8f8226af082cf7b260c2fda567f2db38ca092045f5cd74170d4218f1e653164f",
+    "capture_requests": 0,
+    "frames_delivered": 0,
+    "touch_contacts_observed": 0,
+    "sensor_capture_started": false,
+    "clean_reboot": true,
+    "all_eight_hashes_unchanged": true,
+    "hfs_clean_bits_ok": true,
+    "protected_after": [
+      [
+        "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+        "/dev/mmcblk2p1"
+      ],
+      [
+        "2e8660cc0e9d6117db7ae29454cbf7b05ddf04bd85283e0776a8a0efc8891f45",
+        "/dev/mmcblk2p2"
+      ],
+      [
+        "5645540a4a99ba391d85717f7b2f4202943dda4f0b6438daba301e90c38367a8",
+        "-"
+      ],
+      [
+        "23d1d3601e730a7203d2658106473e3840d4063b2b14dcfa99fb829b2d65d36c",
+        "-"
+      ],
+      [
+        "14fbd2206049e6d48a17791a92c1ddda0ff82a71638f0b9bfdb4107dcc576b90",
+        "-"
+      ],
+      [
+        "324a907c74745fabdbb5cbce1b8b010263ca2d211912df52b4411e60d0a0f7e3",
+        "-"
+      ],
+      [
+        "be1845a48f48c5846b128972ccbcd21598dc62ed58b48d010bf577ed58815e03",
+        "/dev/mmcblk0p1"
+      ],
+      [
+        "fbbd347d46d6573186cd784c33d00308d703b40e450d456718d36337a3af4067",
+        "/dev/mmcblk2p3"
+      ]
+    ],
+    "ram_data_overlay_shutdown": {
+      "used": 89,
+      "capacity": 57343,
+      "guards": 1
+    }
+  },
+  "native_backend": {
+    "ring_buffers": 4,
+    "warmup_ms": 700,
+    "per_buffer_cache_maintenance": true,
+    "single_core": true,
+    "first_trial_capture_limit_seconds": 45,
+    "reboot_adapter": "joins camera command gate and stops capture before entering BSD shutdown",
+    "ui_test": "one bounded Home pulse, unlock drag and Camera tap through existing input test globals; not an app success claim",
+    "abi_review": "kernel surface lock increments ownership even on a failed pin; cleanup always balances it; unlock returns status zero"
+  },
+  "physical_boot_trial_2": {
+    "profile_manifest_sha256": "6fdb5f8cd33a8ed7afbba665e605ce2863b44b650b8cd371c0bc42fd83c8f000",
+    "markers": {
+      "uboot": 2.87,
+      "prompt": 3.47,
+      "booted": 8.12,
+      "armed": 8.92,
+      "published": 25.49,
+      "ui_done": 91.25,
+      "camera_shutdown": 139.77,
+      "mach_reboot": 141.28,
+      "jumpdrive": 157.27
+    },
+    "panic_count": 0,
+    "uart_sha256": "093ab8c6af06c59ae1b8b2b1675e27979da0cfb8f3f550cf018af864fbce18fb",
+    "capture_requests_observed": false,
+    "successful_frame_notifications_observed": 0,
+    "notification_counter_logging_limited_to_first_eight": true,
+    "sensor_capture_started": false,
+    "camera_shutdown_gate_passed": true,
+    "clean_reboot": true,
+    "all_eight_hashes_unchanged": true,
+    "hfs_clean_bits_ok": true,
+    "protected_after": [
+      [
+        "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+        "/dev/mmcblk2p1"
+      ],
+      [
+        "2e8660cc0e9d6117db7ae29454cbf7b05ddf04bd85283e0776a8a0efc8891f45",
+        "/dev/mmcblk2p2"
+      ],
+      [
+        "5645540a4a99ba391d85717f7b2f4202943dda4f0b6438daba301e90c38367a8",
+        "-"
+      ],
+      [
+        "23d1d3601e730a7203d2658106473e3840d4063b2b14dcfa99fb829b2d65d36c",
+        "-"
+      ],
+      [
+        "14fbd2206049e6d48a17791a92c1ddda0ff82a71638f0b9bfdb4107dcc576b90",
+        "-"
+      ],
+      [
+        "324a907c74745fabdbb5cbce1b8b010263ca2d211912df52b4411e60d0a0f7e3",
+        "-"
+      ],
+      [
+        "be1845a48f48c5846b128972ccbcd21598dc62ed58b48d010bf577ed58815e03",
+        "/dev/mmcblk0p1"
+      ],
+      [
+        "8292594e08f1a920b5420b10e67051a479347d2a8aab8a626330cf44530a2404",
+        "/dev/mmcblk2p3"
+      ]
+    ],
+    "data_restored": false,
+    "physical_writes_enabled": false,
+    "visible_preview_confirmed": false,
+    "ui_result": "11 input packets acknowledged; no capture request followed"
+  },
+  "physical_boot_trial_3": {
+    "profile_manifest_sha256": "6fdb5f8cd33a8ed7afbba665e605ce2863b44b650b8cd371c0bc42fd83c8f000",
+    "markers": {
+      "uboot": 2.82,
+      "prompt": 3.43,
+      "booted": 8.77,
+      "armed": 9.47,
+      "published": 26.44,
+      "request": 95.31,
+      "capture": 95.81,
+      "frame": 96.72,
+      "restore": 97.22,
+      "camera_shutdown": 99.95,
+      "mach_reboot": 103.97,
+      "jumpdrive": 118.13
+    },
+    "panic_count": 0,
+    "uart_sha256": "31d66182fab9f4b913fd44f241a0a922b223005e236f436db65b0c62754cc92d",
+    "capture_requests_observed": true,
+    "successful_frame_notifications_observed": 8,
+    "notification_counter_logging_limited_to_first_eight": true,
+    "sensor_capture_started": true,
+    "camera_shutdown_gate_passed": true,
+    "clean_reboot": true,
+    "all_eight_hashes_unchanged": true,
+    "hfs_clean_bits_ok": true,
+    "protected_after": [
+      [
+        "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+        "/dev/mmcblk2p1"
+      ],
+      [
+        "2e8660cc0e9d6117db7ae29454cbf7b05ddf04bd85283e0776a8a0efc8891f45",
+        "/dev/mmcblk2p2"
+      ],
+      [
+        "5645540a4a99ba391d85717f7b2f4202943dda4f0b6438daba301e90c38367a8",
+        "-"
+      ],
+      [
+        "23d1d3601e730a7203d2658106473e3840d4063b2b14dcfa99fb829b2d65d36c",
+        "-"
+      ],
+      [
+        "14fbd2206049e6d48a17791a92c1ddda0ff82a71638f0b9bfdb4107dcc576b90",
+        "-"
+      ],
+      [
+        "324a907c74745fabdbb5cbce1b8b010263ca2d211912df52b4411e60d0a0f7e3",
+        "-"
+      ],
+      [
+        "be1845a48f48c5846b128972ccbcd21598dc62ed58b48d010bf577ed58815e03",
+        "/dev/mmcblk0p1"
+      ],
+      [
+        "8292594e08f1a920b5420b10e67051a479347d2a8aab8a626330cf44530a2404",
+        "/dev/mmcblk2p3"
+      ]
+    ],
+    "data_restored": false,
+    "physical_writes_enabled": false,
+    "visible_preview_confirmed": false,
+    "ui_result": "owner manually opened Camera; automatic input skipped after physical touches",
+    "owner_feedback": "Camera opens with a black or frozen view",
+    "source_sample": {
+      "sequence": 21,
+      "crc32": "cd2d669d",
+      "luma_min": 3,
+      "luma_max": 255,
+      "luma_mean_milli": 98583,
+      "exposure_lines": 972,
+      "gain16": 248,
+      "ae_average": 37
+    },
+    "early_stop_reason": "idle measured from last request included warmup and conversion; host rebooted after the first restore marker",
+    "sensor_orientation_registers": {
+      "flip": "0x41",
+      "mirror": "0x07"
+    }
+  },
+  "physical_boot_trial_4": {
+    "markers": {
+      "uboot": 2.77,
+      "prompt": 3.47,
+      "booted": 8.12,
+      "armed": 8.82,
+      "published": 25.7,
+      "ui_done": 92.31,
+      "request": 178.32,
+      "capture": 178.82,
+      "frame": 179.73,
+      "restore": 195.63,
+      "camera_shutdown": 254.37,
+      "mach_reboot": 256.61,
+      "jumpdrive": 272.02
+    },
+    "panic_count": 0,
+    "uart_sha256": "25c2fd229e58d0b25aeec278e96e5d8f73f5d02c0486e8bc7e6fc63526b25308",
+    "physical_executed": true,
+    "physical_writes_enabled": false,
+    "token_sent_seconds": [
+      252.14
+    ],
+    "all_eight_hashes_unchanged": true,
+    "hfs_clean_bits_ok": true,
+    "protected_after": [
+      [
+        "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+        "/dev/mmcblk2p1"
+      ],
+      [
+        "2e8660cc0e9d6117db7ae29454cbf7b05ddf04bd85283e0776a8a0efc8891f45",
+        "/dev/mmcblk2p2"
+      ],
+      [
+        "5645540a4a99ba391d85717f7b2f4202943dda4f0b6438daba301e90c38367a8",
+        "-"
+      ],
+      [
+        "23d1d3601e730a7203d2658106473e3840d4063b2b14dcfa99fb829b2d65d36c",
+        "-"
+      ],
+      [
+        "14fbd2206049e6d48a17791a92c1ddda0ff82a71638f0b9bfdb4107dcc576b90",
+        "-"
+      ],
+      [
+        "324a907c74745fabdbb5cbce1b8b010263ca2d211912df52b4411e60d0a0f7e3",
+        "-"
+      ],
+      [
+        "be1845a48f48c5846b128972ccbcd21598dc62ed58b48d010bf577ed58815e03",
+        "/dev/mmcblk0p1"
+      ],
+      [
+        "653b1cef9b2848b0f7422cd461a42cf04201894baf6016e0876b45bd5c3d516e",
+        "/dev/mmcblk2p3"
+      ]
+    ],
+    "data_restored": false,
+    "profile_manifest_sha256": "e1736a04910850f7001e0943c4f008787284dddce685ff1acaa2cf09632cc916",
+    "frames_delivered": 279,
+    "bridge_failures": 0,
+    "clean_reboot": true,
+    "camera_shutdown_gate_passed": true,
+    "visible_preview_confirmed": false,
+    "owner_feedback": "Still black; shutter press closed the iris animation",
+    "timed_capture_stop": false,
+    "scheduled_host_reboot": false,
+    "source_sample": {
+      "sequence": 21,
+      "crc32": "dacdd442",
+      "luma_min": 2,
+      "luma_max": 255,
+      "luma_mean_milli": 101129,
+      "exposure_lines": 972,
+      "gain16": 248,
+      "ae_average": 38
+    },
+    "sensor_orientation_registers": {
+      "flip": "0x47",
+      "mirror": "0x01"
+    },
+    "throughput": {
+      "kind": "native completion; not display fps",
+      "frame_first": 1,
+      "frame_last": 270,
+      "counter_hz": 24000000,
+      "elapsed_ticks": 300028291,
+      "fps": 21.517970783628535
+    },
+    "shutdown_reason": "clean reboot requested after owner feedback; capture had already idled after unsupported still-mode request"
+  },
+  "profile12_checkpoint": {
+    "profile": "private profile12",
+    "owner_requested_duration_control": true,
+    "timed_capture_stop": false,
+    "scheduled_host_reboot": false,
+    "idle_seconds_since_last_request_or_frame_completion": 3,
+    "sensor_orientation": "reuse accepted diagnostic table: flip 0x47, mirror 0x01",
+    "conversion": "aligned little-endian word IO, byte fallback for unaligned pointers or strides",
+    "host_pixel_sanitizers_passed": true,
+    "physical_executed": true,
+    "profile_manifest_sha256": "e1736a04910850f7001e0943c4f008787284dddce685ff1acaa2cf09632cc916",
+    "qemu": {
+      "passed": true,
+      "qemu_exit_code": 0,
+      "panic_count": 0,
+      "markers": {
+        "cow": 0.6,
+        "armed": 0.8,
+        "root_mount": 0.8,
+        "published": 19.85,
+        "client": 26.48,
+        "token_sent": 90.11,
+        "camera_shutdown": 91.72,
+        "reboot": 92.53
+      },
+      "logical_window_before_sha256": "c6b2ecfc31b277373fbcb2bcdafe1e298e4fa501102cfd8829e25f84f8f73c32",
+      "logical_window_after_sha256": "c6b2ecfc31b277373fbcb2bcdafe1e298e4fa501102cfd8829e25f84f8f73c32",
+      "logical_window_unchanged": true,
+      "backend_readonly": true,
+      "source_stat_unchanged": true
+    },
+    "artifacts": {
+      "audio.bin": {
+        "bytes": 43208,
+        "sha256": "d1c861608d413e71e4abb8337cc53834d9e5bbae1ab3c5dbc80bc43709b40299"
+      },
+      "timer.bin": {
+        "bytes": 65536,
+        "sha256": "f781c6d69884b31de5bf201c44661c90a863f1d7989c120a8ddcc13ed909cce2"
+      }
+    }
+  },
+  "physical_boot_trial_5": {
+    "markers": {
+      "uboot": 2.93,
+      "prompt": 3.53,
+      "booted": 8.47,
+      "armed": 9.17,
+      "published": 25.96,
+      "bitmap_install": 93.81,
+      "request": 96.12,
+      "capture": 96.63,
+      "frame": 97.43,
+      "restore": 164.09,
+      "camera_shutdown": 164.09,
+      "mach_reboot": 165.8,
+      "jumpdrive": 177.68
+    },
+    "panic_count": 0,
+    "uart_sha256": "1ecfa54fd2fb0d413a506800221319291d7c8724e2f62c7759baab5715b40621",
+    "physical_executed": true,
+    "physical_writes_enabled": false,
+    "token_sent_seconds": [
+      152.42
+    ],
+    "all_eight_hashes_unchanged": true,
+    "hfs_clean_bits_ok": true,
+    "protected_after": [
+      [
+        "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+        "/dev/mmcblk2p1"
+      ],
+      [
+        "2e8660cc0e9d6117db7ae29454cbf7b05ddf04bd85283e0776a8a0efc8891f45",
+        "/dev/mmcblk2p2"
+      ],
+      [
+        "5645540a4a99ba391d85717f7b2f4202943dda4f0b6438daba301e90c38367a8",
+        "-"
+      ],
+      [
+        "23d1d3601e730a7203d2658106473e3840d4063b2b14dcfa99fb829b2d65d36c",
+        "-"
+      ],
+      [
+        "14fbd2206049e6d48a17791a92c1ddda0ff82a71638f0b9bfdb4107dcc576b90",
+        "-"
+      ],
+      [
+        "324a907c74745fabdbb5cbce1b8b010263ca2d211912df52b4411e60d0a0f7e3",
+        "-"
+      ],
+      [
+        "be1845a48f48c5846b128972ccbcd21598dc62ed58b48d010bf577ed58815e03",
+        "/dev/mmcblk0p1"
+      ],
+      [
+        "eaa8bfb722d75da7e2fc3f4d6b32c14b3c14dc6a02fda3b982068e5c8b2fc583",
+        "/dev/mmcblk2p3"
+      ]
+    ],
+    "data_restored": false,
+    "profile_manifest_sha256": "f2e46ac94008aa6acd9596c3122d5475483b98a201a5d973a375479cb57ead3f",
+    "visible_preview_confirmed": false,
+    "owner_feedback": "Black view; asked whether to take a picture",
+    "bitmap_adapter_installed": false,
+    "bitmap_allocation_error": 3,
+    "clean_reboot": true,
+    "camera_shutdown_gate_passed": true,
+    "throughput": {
+      "last_delivered_marker": 1380,
+      "elapsed_ticks": 1483146166,
+      "counter_hz": 24000000,
+      "intervals": 1379,
+      "seconds": 61.797756916666664,
+      "native_completion_fps": 22.314725789474213,
+      "visible_preview_confirmed": false,
+      "bitmap_adapter_installed": false,
+      "allocation_error": 3,
+      "markers": {
+        "uboot": 2.93,
+        "prompt": 3.53,
+        "booted": 8.47,
+        "armed": 9.17,
+        "published": 25.96,
+        "bitmap_install": 93.81,
+        "request": 96.12,
+        "capture": 96.63,
+        "frame": 97.43,
+        "restore": 164.09,
+        "camera_shutdown": 164.09,
+        "mach_reboot": 165.8,
+        "jumpdrive": 177.68
+      }
+    },
+    "timed_capture_stop": false,
+    "scheduled_host_reboot": false
+  },
+  "profile13_checkpoint": {
+    "profile": "private profile13",
+    "physical_executed": true,
+    "qemu_executed": true,
+    "adapter": "same locked BGRA pixels registered as shared bitmap images in stock LKImageQueue",
+    "el0_bytes": 1924,
+    "kernel_unchanged": true,
+    "display_sha256": "805a17ef5835ae19b146dfd8dc318724aa34724131170047f20f19cd4ab33604",
+    "host_ownership_sanitizers_passed": true,
+    "owner_requested_duration_control": true,
+    "timed_capture_stop": false,
+    "scheduled_host_reboot": false,
+    "qemu": {
+      "passed": true,
+      "qemu_exit_code": 0,
+      "panic_count": 0,
+      "markers": {
+        "cow": 0.4,
+        "armed": 0.6,
+        "root_mount": 0.8,
+        "boot_time": 25.87,
+        "published": 30.49,
+        "client": 36.1,
+        "token_sent": 90.11,
+        "camera_shutdown": 90.91,
+        "reboot": 91.73
+      },
+      "logical_window_before_sha256": "c6b2ecfc31b277373fbcb2bcdafe1e298e4fa501102cfd8829e25f84f8f73c32",
+      "logical_window_after_sha256": "c6b2ecfc31b277373fbcb2bcdafe1e298e4fa501102cfd8829e25f84f8f73c32",
+      "logical_window_unchanged": true,
+      "backend_readonly": true,
+      "source_stat_unchanged": true
+    }
+  },
+  "physical_boot_trial_6": {
+    "markers": {
+      "uboot": 3.22,
+      "prompt": 4.03,
+      "booted": 8.82,
+      "armed": 9.52,
+      "published": 26.3,
+      "bitmap_install": 93.64,
+      "request": 95.86,
+      "capture": 96.56,
+      "frame": 98.68,
+      "restore": 109.75,
+      "camera_shutdown": 203.18,
+      "mach_reboot": 205.31,
+      "jumpdrive": 221.67
+    },
+    "panic_count": 0,
+    "uart_sha256": "614d0df628e78c13532700c26feeab40b0cb67fed3317fb9088f42dd9af49a30",
+    "physical_executed": true,
+    "physical_writes_enabled": false,
+    "token_sent_seconds": [
+      201.41
+    ],
+    "profile_manifest_sha256": "31c294b46d77c3bfc1a98a41c91593fd3e18b8985c1ab0be92f019cf78d12d56",
+    "visible_preview_confirmed": true,
+    "owner_feedback": "It worked; very slow. Shutter closed iris without saving a photo.",
+    "bitmap_adapter_installed": true,
+    "bitmap_install_result": 1,
+    "frames_delivered": 213,
+    "bridge_failures": 0,
+    "clean_reboot": true,
+    "camera_shutdown_gate_passed": true,
+    "post_run_integrity": "passed",
+    "timed_capture_stop": false,
+    "scheduled_host_reboot": false,
+    "still_capture_supported": false,
+    "orientation_confirmed": false,
+    "exposure_confirmed": false,
+    "displayed_fps_measured": false,
+    "throughput": {
+      "kind": "native completion; not displayed fps",
+      "frame_first": 1,
+      "frame_last": 210,
+      "counter_hz": 24000000,
+      "elapsed_ticks": 218198701,
+      "fps": 22.988221181023437
+    },
+    "all_eight_hashes_unchanged": true,
+    "hfs_clean_bits_ok": true,
+    "protected_after": [
+      [
+        "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+        "/dev/mmcblk2p1"
+      ],
+      [
+        "2e8660cc0e9d6117db7ae29454cbf7b05ddf04bd85283e0776a8a0efc8891f45",
+        "/dev/mmcblk2p2"
+      ],
+      [
+        "5645540a4a99ba391d85717f7b2f4202943dda4f0b6438daba301e90c38367a8",
+        "-"
+      ],
+      [
+        "23d1d3601e730a7203d2658106473e3840d4063b2b14dcfa99fb829b2d65d36c",
+        "-"
+      ],
+      [
+        "14fbd2206049e6d48a17791a92c1ddda0ff82a71638f0b9bfdb4107dcc576b90",
+        "-"
+      ],
+      [
+        "324a907c74745fabdbb5cbce1b8b010263ca2d211912df52b4411e60d0a0f7e3",
+        "-"
+      ],
+      [
+        "be1845a48f48c5846b128972ccbcd21598dc62ed58b48d010bf577ed58815e03",
+        "/dev/mmcblk0p1"
+      ],
+      [
+        "b9001cf799d286fed3f6bf54b1397a7b3b74edef6600fb8e2cfd27269d8b9c6e",
+        "/dev/mmcblk2p3"
+      ]
+    ],
+    "data_restored": false,
+    "panel_update_sample": {
+      "measurement": "panel update timing, not distinct Camera image count",
+      "complete_groups": 9,
+      "updates": 36,
+      "intervals": 36,
+      "interval_ticks": 142318553,
+      "counter_hz": 24000000,
+      "panel_update_fps_in_complete_groups": 6.070888031021507,
+      "copy_ticks": 83618141,
+      "read_ticks": 27785130,
+      "limitations": [
+        "interleaved UART records excluded",
+        "groups are sampled between native delivery markers 30 and 210",
+        "display copy elapsed time includes preemption by camera work"
+      ]
+    }
+  },
+  "profile14_checkpoint": {
+    "profile": "private profile14",
+    "physical_executed": true,
+    "qemu_executed": true,
+    "adapter": "same locked BGRA pixels registered as shared bitmap images in stock LKImageQueue",
+    "placement": "fixed allocation outside occupied dyld region, guarded two-instruction absolute redirect",
+    "el0_bytes": 1924,
+    "kernel_unchanged": true,
+    "display_sha256": "8ae8971c5380d3be6e79eeb17a323b3920ad471d240d3a581b1d74dcbaf8c163",
+    "host_ownership_sanitizers_passed": true,
+    "owner_requested_duration_control": true,
+    "timed_capture_stop": false,
+    "scheduled_host_reboot": false,
+    "qemu": {
+      "passed": true,
+      "qemu_exit_code": 0,
+      "panic_count": 0,
+      "markers": {
+        "cow": 0.4,
+        "armed": 0.6,
+        "root_mount": 0.8,
+        "boot_time": 11.22,
+        "published": 19.85,
+        "client": 25.07,
+        "token_sent": 90.1,
+        "camera_shutdown": 91.92,
+        "reboot": 93.73
+      },
+      "logical_window_before_sha256": "c6b2ecfc31b277373fbcb2bcdafe1e298e4fa501102cfd8829e25f84f8f73c32",
+      "logical_window_after_sha256": "c6b2ecfc31b277373fbcb2bcdafe1e298e4fa501102cfd8829e25f84f8f73c32",
+      "logical_window_unchanged": true,
+      "backend_readonly": true,
+      "source_stat_unchanged": true
+    }
+  },
+  "profile15_checkpoint": {
+    "profile": "cacheable reserved CSI ring plus phase and queue-release diagnostics",
+    "physical_executed": true,
+    "qemu_executed": true,
+    "ring_physical_first": "0x59000000",
+    "ring_physical_end": "0x59300000",
+    "mapping_guard_pages": 768,
+    "mapping_guard_sanitizers_passed": true,
+    "mapping_changed_during_dma": false,
+    "per_buffer_dma_cache_maintenance": true,
+    "mmio_mapping_unchanged": true,
+    "kernel_unchanged": true,
+    "owner_requested_duration_control": true,
+    "timed_capture_stop": false,
+    "scheduled_host_reboot": false,
+    "profile_manifest_sha256": "bb4d965a6d84e9f6a8e5a29a23da063fbd0e262641d562f4fac6c5180ea2f7fa",
+    "performance_improvement_proven": true,
+    "qemu": {
+      "passed": true,
+      "elapsed_seconds": 96.09,
+      "markers": {
+        "cow": 0.4,
+        "armed": 0.6,
+        "root_mount": 0.8,
+        "boot_time": 14.63,
+        "published": 20.65,
+        "client": 24.46,
+        "token_sent": 90.1,
+        "camera_shutdown": 91.71,
+        "reboot": 92.72
+      },
+      "panic_count": 0,
+      "logical_window_before_sha256": "c6b2ecfc31b277373fbcb2bcdafe1e298e4fa501102cfd8829e25f84f8f73c32",
+      "logical_window_after_sha256": "c6b2ecfc31b277373fbcb2bcdafe1e298e4fa501102cfd8829e25f84f8f73c32",
+      "logical_window_unchanged": true,
+      "backend_readonly": true
+    }
+  },
+  "physical_boot_trial_7": {
+    "markers": {
+      "uboot": 3.02,
+      "prompt": 3.63,
+      "booted": 8.32,
+      "armed": 9.02,
+      "published": 25.71,
+      "bitmap_install": 100.62,
+      "request": 104.45,
+      "capture": 104.45,
+      "frame": 105.86,
+      "restore": 159.92,
+      "camera_shutdown": 179.27,
+      "mach_reboot": 181.9,
+      "jumpdrive": 198.44
+    },
+    "panic_count": 0,
+    "uart_sha256": "10f1b16277864e296f38f3f782dbe1f7e3eef41f95b8d1c5de1d82a3de6b7d56",
+    "physical_executed": true,
+    "physical_writes_enabled": false,
+    "token_sent_seconds": [
+      177.5
+    ],
+    "profile_manifest_sha256": "bb4d965a6d84e9f6a8e5a29a23da063fbd0e262641d562f4fac6c5180ea2f7fa",
+    "visible_preview_confirmed": true,
+    "owner_feedback": {
+      "motion": "Significantly better!",
+      "orientation_and_exposure": "Yes, both look right"
+    },
+    "orientation_confirmed": true,
+    "exposure_confirmed": true,
+    "frames_delivered": 1561,
+    "bridge_failures": 0,
+    "memory_guard_passed": true,
+    "clean_reboot": true,
+    "camera_shutdown_gate_passed": true,
+    "post_run_integrity": "passed",
+    "performance": {
+      "run": "phone7",
+      "native_markers": 55,
+      "counter_hz": 24000000,
+      "snapshot_bytes": 269857,
+      "native": {
+        "first": 1,
+        "last": 1560,
+        "intervals": 1559,
+        "ticks": 1268038675,
+        "fps": 29.506986448974043
+      },
+      "panel": {
+        "complete_groups": 362,
+        "records_observed": 390,
+        "updates": 1448,
+        "intervals": 1448,
+        "ticks": 1148315255,
+        "fps": 30.26346628130443,
+        "copy_ticks": 627973494,
+        "read_ticks": 191706426,
+        "distinct_camera_images": false,
+        "timings_include_preemption": true
+      },
+      "queue_markers": 43,
+      "renderer": {
+        "accepted": 417,
+        "dropped": 1138,
+        "released": 415,
+        "distinct_selected": 414,
+        "render_calls": 1591,
+        "not_rendered": 1,
+        "unknown": 0,
+        "error": "00000000",
+        "first_time": 102.01022616666667,
+        "last_time": 154.25924379166668,
+        "fps": 7.904454835192702,
+        "physical_panel_presentation_proven_by_counter": false
+      },
+      "native_phases": {
+        "complete_groups": 54,
+        "acquired_frames": 1620,
+        "poll_ms_per_acquired": 0.4150572530864197,
+        "deliver_ms_per_acquired": 10.658027597736625,
+        "release_ms_per_acquired": 0.00047613168724279834,
+        "first_group_excluded": true,
+        "timings_include_preemption": true,
+        "deliver_includes_conversion_cache_completion_notification": true
+      },
+      "memory_lines": [
+        "AppleHV camera memory: cached=1 error=0 va=f4e44000 pa=59000000 bytes=3145728 ttbr1=506e0000 ttbcr=00000002 sctlr=00d0382d"
+      ],
+      "restore_lines": [
+        "AppleHV camera app restore: csi=1 idle=1 standby=1 guards=1 power=1 error=0 csi_error=0 power_error=0 frames=1692 dropped=2 ticks=1358846035"
+      ]
+    },
+    "still_capture_supported": false,
+    "timed_capture_stop": false,
+    "scheduled_host_reboot": false,
+    "all_eight_hashes_unchanged": true,
+    "hfs_clean_bits_ok": true,
+    "protected_after": [
+      [
+        "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+        "/dev/mmcblk2p1"
+      ],
+      [
+        "2e8660cc0e9d6117db7ae29454cbf7b05ddf04bd85283e0776a8a0efc8891f45",
+        "/dev/mmcblk2p2"
+      ],
+      [
+        "5645540a4a99ba391d85717f7b2f4202943dda4f0b6438daba301e90c38367a8",
+        "-"
+      ],
+      [
+        "23d1d3601e730a7203d2658106473e3840d4063b2b14dcfa99fb829b2d65d36c",
+        "-"
+      ],
+      [
+        "14fbd2206049e6d48a17791a92c1ddda0ff82a71638f0b9bfdb4107dcc576b90",
+        "-"
+      ],
+      [
+        "324a907c74745fabdbb5cbce1b8b010263ca2d211912df52b4411e60d0a0f7e3",
+        "-"
+      ],
+      [
+        "be1845a48f48c5846b128972ccbcd21598dc62ed58b48d010bf577ed58815e03",
+        "/dev/mmcblk0p1"
+      ],
+      [
+        "ce42392377fd4090ebf16c602ee7d9d292db0f0a9918c2ae0abc389e80a5b8c7",
+        "/dev/mmcblk2p3"
+      ]
+    ],
+    "data_restored": false
+  }
+}

@@ -1,0 +1,190 @@
+From a6d3fbd576e74feecb98ef79cfb1978ac1d991fc Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Wed, 23 Sep 2026 22:47:24 -0300
+Subject: [PATCH 10/11] Add bounded diagnostic USB host reset and setup
+ injection
+
+
+diff --git a/hw/arm/ipod_touch.c b/hw/arm/ipod_touch.c
+index e6280c3..39104a7 100644
+--- a/hw/arm/ipod_touch.c
++++ b/hw/arm/ipod_touch.c
+@@ -265,6 +265,51 @@ static void ipod_touch_set_usb_cable(Object *obj, Visitor *v,
+     visit_type_bool(v, name, &nms->usb_cable, errp);
+ }
+ 
++static char *ipod_touch_get_usb_host_setup(Object *obj, Error **errp)
++{
++    return g_strdup("");
++}
++
++static void ipod_touch_set_usb_host_setup(Object *obj, const char *value,
++                                          Error **errp)
++{
++    IPodTouchMachineState *nms = IPOD_TOUCH_MACHINE(obj);
++    uint8_t packet[8];
++    if (strlen(value) != 16) {
++        error_setg(errp, "usb-host-setup requires exactly eight hex bytes");
++        return;
++    }
++    for (unsigned i = 0; i < 8; i++) {
++        int hi = g_ascii_xdigit_value(value[i * 2]);
++        int lo = g_ascii_xdigit_value(value[i * 2 + 1]);
++        if (hi < 0 || lo < 0) {
++            error_setg(errp, "usb-host-setup contains a non-hex digit");
++            return;
++        }
++        packet[i] = (hi << 4) | lo;
++    }
++    if (!nms->usb_otg) {
++        error_setg(errp, "USB controller has not initialized");
++        return;
++    }
++    synopsys_usb_host_setup(nms->usb_otg, packet, errp);
++}
++
++static bool ipod_touch_get_usb_host_reset(Object *obj, Error **errp)
++{
++    return false;
++}
++
++static void ipod_touch_set_usb_host_reset(Object *obj, bool value, Error **errp)
++{
++    IPodTouchMachineState *nms = IPOD_TOUCH_MACHINE(obj);
++    if (!value || !nms->usb_otg) {
++        error_setg(errp, "usb-host-reset requires true and an initialized controller");
++        return;
++    }
++    synopsys_usb_host_reset(nms->usb_otg, errp);
++}
++
+ static void ipod_touch_instance_init(Object *obj)
+ {
+ 	IPodTouchMachineState *nms = IPOD_TOUCH_MACHINE(obj);
+@@ -279,6 +324,14 @@ static void ipod_touch_instance_init(Object *obj)
+                         NULL, NULL);
+     object_property_set_description(obj, "usb-cable",
+                                     "Report USB VBUS at PMU MBCS1 (diagnostic; no host transport)");
++    object_property_add_str(obj, "usb-host-setup", ipod_touch_get_usb_host_setup,
++                            ipod_touch_set_usb_host_setup);
++    object_property_set_description(obj, "usb-host-setup",
++                                    "Inject one diagnostic eight-byte USB EP0 setup packet as hex");
++    object_property_add_bool(obj, "usb-host-reset", ipod_touch_get_usb_host_reset,
++                             ipod_touch_set_usb_host_reset);
++    object_property_set_description(obj, "usb-host-reset",
++                                    "Inject one diagnostic host bus reset event");
+ 	object_property_add_str(obj, "bootrom", ipod_touch_get_bootrom_path, ipod_touch_set_bootrom_path);
+     object_property_set_description(obj, "bootrom", "Path to the S5L8900 bootrom binary");
+ 
+diff --git a/hw/arm/ipod_touch_usb_otg.c b/hw/arm/ipod_touch_usb_otg.c
+index 8648de1..7de41f0 100644
+--- a/hw/arm/ipod_touch_usb_otg.c
++++ b/hw/arm/ipod_touch_usb_otg.c
+@@ -22,6 +22,7 @@
+ #include "qapi/error.h"
+ #include "hw/hw.h"
+ #include "hw/arm/ipod_touch_usb_otg.h"
++#include "exec/address-spaces.h"
+ #include "trace.h"
+ 
+ static inline size_t synopsys_usb_tx_fifo_start(synopsys_usb_state *_state, uint32_t _fifo)
+@@ -66,7 +67,10 @@ static void synopsys_usb_update_irq(synopsys_usb_state *_state)
+ 		}
+ 	}
+ 	
+-	if((_state->pcgcctl & 3) == 0 && _state->gintmsk & _state->gintsts)
++	/* A host bus reset is observable even while the device core is gated. */
++	if (((_state->pcgcctl & 3) == 0 &&
++	     (_state->gintmsk & _state->gintsts)) ||
++	    (_state->gintmsk & _state->gintsts & GINTMSK_RESET))
+ 	{
+ 		//printf("USB: IRQ triggered 0x%08x & 0x%08x.\n", _state->gintsts, _state->gintmsk);
+ 		qemu_irq_raise(_state->irq);
+@@ -75,6 +79,53 @@ static void synopsys_usb_update_irq(synopsys_usb_state *_state)
+ 		qemu_irq_lower(_state->irq);
+ }
+ 
++bool synopsys_usb_host_reset(synopsys_usb_state *state, Error **errp)
++{
++    if (!state->cable_connected || state->dctl & DCTL_SFTDISCONNECT) {
++        error_setg(errp, "USB device has no active cable or is soft disconnected");
++        return false;
++    }
++    state->gintsts |= GINTMSK_RESET;
++    trace_ipod_touch_usb_host_reset(state->pcgcctl, state->dctl);
++    synopsys_usb_update_irq(state);
++    return true;
++}
++
++/* One diagnostic host setup transaction. The real host path still needs bus
++ * reset, IN/OUT data and status stages; no guest response is fabricated here. */
++bool synopsys_usb_host_setup(synopsys_usb_state *state,
++                             const uint8_t packet[8], Error **errp)
++{
++    synopsys_usb_ep_state *ep = &state->out_eps[0];
++    if (!state->cable_connected || state->pcgcctl & 3 ||
++        state->dctl & DCTL_SFTDISCONNECT) {
++        error_setg(errp, "USB device is disconnected or clock gated");
++        return false;
++    }
++    if (!(ep->control & USB_EPCON_ENABLE) ||
++        !(ep->control & USB_EPCON_ACTIVE) ||
++        (ep->tx_size & DEPTSIZ_XFERSIZ_MASK) < 8) {
++        error_setg(errp, "USB OUT endpoint 0 is not armed for setup");
++        return false;
++    }
++    if (ep->dma_address < 0x08000000 ||
++        ep->dma_address > 0x10000000 - 8) {
++        error_setg(errp, "USB setup DMA address is outside guest RAM");
++        return false;
++    }
++    if (address_space_write(&address_space_memory, ep->dma_address,
++                            MEMTXATTRS_UNSPECIFIED, packet, 8) != MEMTX_OK) {
++        error_setg(errp, "USB setup DMA address is not writable");
++        return false;
++    }
++    ep->control &= ~USB_EPCON_ENABLE;
++    ep->interrupt_status |= USB_EPINT_SetUp;
++    trace_ipod_touch_usb_host_setup(ep->dma_address, packet[0], packet[1],
++                                     packet[2] | (packet[3] << 8));
++    synopsys_usb_update_irq(state);
++    return true;
++}
++
+ static void synopsys_usb_update_ep(synopsys_usb_state *_state, synopsys_usb_ep_state *_ep)
+ {
+ 	if(_ep->control & USB_EPCON_SETNAK)
+@@ -406,7 +457,6 @@ static void synopsys_usb_write(void *opaque, hwaddr _addr, uint64_t _val, unsign
+ 
+ 			state->grstctl &= ~GRSTCTL_CORESOFTRESET;
+ 			state->grstctl |= GRSTCTL_AHBIDLE;
+-			state->gintsts |= GINTMSK_RESET;
+ 			synopsys_usb_update_irq(state);
+ 		}
+ 		else if(_val == 0)
+diff --git a/hw/arm/trace-events b/hw/arm/trace-events
+index a2b56c6..9886f36 100644
+--- a/hw/arm/trace-events
++++ b/hw/arm/trace-events
+@@ -9,6 +9,8 @@ ipod_touch_mbx_render(bool accepted, uint64_t pixels) "accepted=%d pixels=%" PRI
+ ipod_touch_usb_read(uint64_t offset, unsigned size) "offset=0x%" PRIx64 " size=%u"
+ ipod_touch_usb_write(uint64_t offset, uint64_t value, unsigned size) "offset=0x%" PRIx64 " value=0x%" PRIx64 " size=%u"
+ ipod_touch_usb_endpoint(bool in, unsigned endpoint, uint32_t control, uint32_t transfer_size, uint64_t dma_address) "in=%d ep=%u control=0x%x transfer=0x%x dma=0x%" PRIx64
++ipod_touch_usb_host_setup(uint64_t dma_address, unsigned type, unsigned request, unsigned value) "dma=0x%" PRIx64 " type=0x%x request=0x%x value=0x%x"
++ipod_touch_usb_host_reset(uint32_t clock, uint32_t control) "clock=0x%x control=0x%x"
+ 
+ # virt-acpi-build.c
+ virt_acpi_setup(void) "No fw cfg or ACPI disabled. Bailing out."
+diff --git a/include/hw/arm/ipod_touch_usb_otg.h b/include/hw/arm/ipod_touch_usb_otg.h
+index 9b37f31..5342a0d 100644
+--- a/include/hw/arm/ipod_touch_usb_otg.h
++++ b/include/hw/arm/ipod_touch_usb_otg.h
+@@ -264,5 +264,8 @@ typedef struct synopsys_usb_state
+ } synopsys_usb_state;
+ 
+ DeviceState *ipod_touch_init_usb_otg(qemu_irq _irq, uint32_t _hwcfg[4]);
++bool synopsys_usb_host_setup(synopsys_usb_state *state,
++                             const uint8_t packet[8], Error **errp);
++bool synopsys_usb_host_reset(synopsys_usb_state *state, Error **errp);
+ 
+ #endif

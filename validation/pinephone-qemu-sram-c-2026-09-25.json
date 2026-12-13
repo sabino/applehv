@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "kind": "pinephone-a64-sram-c-ownership-selector",
+  "vendor_commit": "846cd9e1a16ce3e58251a86d1e9abb0b7cdd053d",
+  "vendor_tree": "159ae7eedc11f6a455775b20b219c98a7e48cc2a",
+  "patch_sha256": "de4e70e3d9bce8fb5d41ca39926d6519342210446ebdd8b16eb97de5fc0240f7",
+  "guest_probe_modes_passed": 12,
+  "guest_probe_modes_total": 12,
+  "secure_and_nonsecure_views_checked": true,
+  "source_lock_verify_passed": true,
+  "sram_memory_remapping_modeled": false,
+  "de_dma_or_panel_output_modeled": false,
+  "model_reset_policy": "CPU-owned bit24=1; A64 silicon reset word undocumented in reviewed manual",
+  "supported_write_values": [0, 16777216],
+  "unsupported_offsets_sizes_and_bits_fail_closed": true,
+  "unchanged_nuttx_image_sha256": "ed981cbe557913c146b970978bed13e179170078eb930ae120825b52b3b925fb",
+  "unchanged_journal_seed_sha256": "9bbd7847a19ac0ffe7af409bf7e09855dfeb9fc2b9ed5e95a0b239bf01671676",
+  "next_first_fatal": "synchronous external abort on DE SCLK_GATE read PA 0x01000000, ELR 0x400bc758",
+  "ccu_limit": "unsupported DE clock gate/reset reads and writes log before the next fatal; no DE clock success claim",
+  "physical_phone_accessed": false,
+  "private_evidence": [
+    {
+      "path": "work/qemu-sram-de-probe-002/report.json",
+      "sha256": "14f8e4fb33987a64b181e81e52ff4ae4177d2f7941d58f7d2edf1c81c3e26f96"
+    },
+    {
+      "path": "work/qemu-sram-de-fel-001/fel/journal-head.json",
+      "sha256": "75c21d216c34bd5a679386c6954751a22163abe502eb39ff2db7d479405d3f3b"
+    },
+    {
+      "path": "work/qemu-sram-de-fel-001/fel/uart0.txt",
+      "sha256": "b6dfad3f433232be4f76d6cbe4036b465eb652280152f3788d9b0a8a3e383f1b"
+    },
+    {
+      "path": "work/qemu-sram-de-fel-001/fel/qemu.log",
+      "sha256": "734baf58d850ac0cfaebee31cc3d930e0f96704fe38de3266192cc2c3628c4"
+    },
+    {
+      "path": "work/qemu-sram-de-review-001/report.md",
+      "sha256": "6b32b0450796aa0e414870d3b418bd69757e41ba15ce9318860d4aaff8aae8b3"
+    }
+  ]
+}

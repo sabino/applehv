@@ -1,0 +1,542 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "goal": "Capture one complete original XNU Darwin verbose line on the physical PinePhone with a matching QEMU control.",
+  "question": "Where does the current physical XNU path diverge after arm_vm_init?",
+  "camera_decoder": {
+    "path": "scripts/decode_pinephone_camera_barcodes.py",
+    "sha256": "5c1c19afa12e5a780cab0a445270f6a93d7490045cd000aeda99f0184cb0c651"
+  },
+  "camera_geometry": {
+    "x_bases": [
+      584,
+      622,
+      660
+    ],
+    "stage_016_x_bases": [
+      632,
+      670
+    ],
+    "y_intercept": 458.0,
+    "y_linear": -13.4,
+    "y_quadratic": 0.035,
+    "x_slope": -0.03,
+    "threshold": 210,
+    "sample": "median of 3x3 dark channel"
+  },
+  "stages": [
+    {
+      "stage": "016",
+      "build": {
+        "path": "work/native-xnu-firstprint-uncached-alias-016/build-report.json",
+        "sha256": "bc6407287fbdb1e036b298e4c524e2a2ceaa71242b3734717fcb17d1968e69e7"
+      },
+      "qemu": {
+        "normal": {
+          "report": {
+            "path": "work/native-xnu-firstprint-uncached-alias-016/normal-qemu/report.json",
+            "sha256": "17d9e8668aec94b6223fe9e6ce82f5cd44a3042a5317494b99ff133f33d8d135"
+          },
+          "passed": true,
+          "captured_byte_count": 0
+        },
+        "fault": {
+          "report": {
+            "path": "work/native-xnu-firstprint-uncached-alias-016/fault-qemu/report.json",
+            "sha256": "d771781d86f58317ec0cc1e0ead501d4b96fb984d713c7da3cba26bd5c83f9e6"
+          },
+          "passed": true,
+          "captured_byte_count": 0
+        },
+        "undef": {
+          "report": {
+            "path": "work/native-xnu-firstprint-uncached-alias-016/undef-qemu/report.json",
+            "sha256": "10c5843b87b6658e06ba81e0616f96ad8048a317dda2f1584186462986d3e98c"
+          },
+          "passed": true,
+          "captured_byte_count": 0
+        }
+      },
+      "physical": {
+        "staging": {
+          "path": "work/native-xnu-firstprint-uncached-alias-physical-016/staging.json",
+          "sha256": "df3a5b0cb85fc31a42470053763984478b9deb68b0f977eb3e8c3564288c92d3"
+        },
+        "observation": {
+          "path": "work/native-xnu-firstprint-uncached-alias-physical-016/observation.json",
+          "sha256": "4ca93f8670fa5c6d987c0614cb6da51f0e7f3efb6531176b9a2ada8905cafa49"
+        },
+        "frame_18": {
+          "path": "work/native-xnu-firstprint-uncached-alias-physical-016/frame-18.jpg",
+          "sha256": "55c8c0a42ab32e4db989905a9b9aa3d84adae198eca0361983ad5824fe3529c9"
+        },
+        "camera_decode": {
+          "path": "work/native-xnu-firstprint-uncached-alias-physical-016/camera-decode.json",
+          "sha256": "2a69990f3e1dc801240244b63ea0c35cc851e0ffe48c6987d32483f8ba32c7b7"
+        },
+        "restoration": {
+          "path": "work/native-xnu-firstprint-uncached-alias-physical-016/restoration.json",
+          "sha256": "86b7786262851e6a296ac4d8af2778b11fbbf43e4a5d4626a4823c5e22a36bf9"
+        },
+        "jumpdrive_return_sample": 32,
+        "dominant_camera_words": [
+          "0xee073f9a",
+          "0xffff8021"
+        ],
+        "dominant_frame_count": 11
+      }
+    },
+    {
+      "stage": "017",
+      "build": {
+        "path": "work/native-xnu-firstprint-tlbi-civac-017/build-report.json",
+        "sha256": "2b70f90599cd3dd21b64fe0af342fe2ceed1e1cfc837d74b803ac8e0113d85c2"
+      },
+      "qemu": {
+        "normal": {
+          "report": {
+            "path": "work/native-xnu-firstprint-tlbi-civac-017/normal-qemu/report.json",
+            "sha256": "e13b4e6d01557817b8c9b26a8088ce2ef870ad05e7bef4863cb0365d3bf70e4d"
+          },
+          "passed": true,
+          "captured_byte_count": 0
+        },
+        "fault": {
+          "report": {
+            "path": "work/native-xnu-firstprint-tlbi-civac-017/fault-qemu/report.json",
+            "sha256": "6fae9ca8cf355fe4f7a53cdae94595de89bd6228cf00f0e944ec46231dd0ace9"
+          },
+          "passed": true,
+          "captured_byte_count": 0
+        },
+        "undef": {
+          "report": {
+            "path": "work/native-xnu-firstprint-tlbi-civac-017/undef-qemu/report.json",
+            "sha256": "5b907ed3b998e2386a27b4a93d3e4d3816996804a7f191d39165c1af50945169"
+          },
+          "passed": true,
+          "captured_byte_count": 0
+        }
+      },
+      "physical": {
+        "staging": {
+          "path": "work/native-xnu-firstprint-tlbi-civac-physical-017/staging.json",
+          "sha256": "f3e827e5c39bb7c37f24768e5d9e0f208c6167aa2a0e562562ce3863d0b4fd04"
+        },
+        "observation": {
+          "path": "work/native-xnu-firstprint-tlbi-civac-physical-017/observation.json",
+          "sha256": "11861e76a39df05a89c398edd2e4ea094ce36ca01601dfda767c3f2969d32bcd"
+        },
+        "frame_18": {
+          "path": "work/native-xnu-firstprint-tlbi-civac-physical-017/frame-18.jpg",
+          "sha256": "deb8cbca5c8875399d2a489377b334e8292873bdb47ba6713bc88248d695a84b"
+        },
+        "camera_decode": {
+          "path": "work/native-xnu-firstprint-tlbi-civac-physical-017/camera-decode.json",
+          "sha256": "e1bca3a3219d014cd193897dbded536bafcc2c665f0e782328eb7f095b672852"
+        },
+        "restoration": {
+          "path": "work/native-xnu-firstprint-tlbi-civac-physical-017/restoration.json",
+          "sha256": "fcf8ac2e1e46fe75f52c0ffd015784a71561336d696b8dc3d767f2c077bc35f4"
+        },
+        "jumpdrive_return_sample": 32,
+        "dominant_camera_words": [
+          "0xff07bf9a",
+          "0xffff8021",
+          "0xffff8021"
+        ],
+        "dominant_frame_count": 5
+      }
+    },
+    {
+      "stage": "019",
+      "build": {
+        "path": "work/native-xnu-firstprint-tlbi-render-019/build-report.json",
+        "sha256": "f009b6cf57b5985011034ed0646b9b9152745724309cf1f1e4edca68c30a9778"
+      },
+      "qemu": {
+        "normal": {
+          "report": {
+            "path": "work/native-xnu-firstprint-tlbi-render-019/normal-qemu/report.json",
+            "sha256": "6eeb61d1fe4e858876b6830fb90ac4ec8aec99624eae679323003a224c76dfdb"
+          },
+          "passed": true,
+          "captured_byte_count": 111
+        },
+        "fault": {
+          "report": {
+            "path": "work/native-xnu-firstprint-tlbi-render-019/fault-qemu/report.json",
+            "sha256": "266b9cb57c674c867032e7ba1902a52d664648955b77df36b7120949a0c3e123"
+          },
+          "passed": true,
+          "captured_byte_count": 0
+        },
+        "undef": {
+          "report": {
+            "path": "work/native-xnu-firstprint-tlbi-render-019/undef-qemu/report.json",
+            "sha256": "5f695d1b421d9dc37796a6f109b5f575b70a512084db3ceb6895c29c097a70c4"
+          },
+          "passed": true,
+          "captured_byte_count": 0
+        }
+      },
+      "physical": {
+        "staging": {
+          "path": "work/native-xnu-firstprint-tlbi-render-physical-019/staging.json",
+          "sha256": "4ed54449b027dbd2b449b2c35ed9d51e5f3fd01370a8e9850c076e9f921805ce"
+        },
+        "observation": {
+          "path": "work/native-xnu-firstprint-tlbi-render-physical-019/observation.json",
+          "sha256": "f25f44dc42575e29a4f7f18e4b170ea013eef686390b12fbf9f46839ffcb9f9d"
+        },
+        "frame_18": {
+          "path": "work/native-xnu-firstprint-tlbi-render-physical-019/frame-18.jpg",
+          "sha256": "eea588c2387e31381e5ddae2b096b094ce99e162eafe340ed5974bf5bf5d2590"
+        },
+        "camera_decode": {
+          "path": "work/native-xnu-firstprint-tlbi-render-physical-019/camera-decode.json",
+          "sha256": "21ed9d122dda1a3bd6a16684a7a9a87281980ec5b2d1dbc9dc0bfa4a64d8e943"
+        },
+        "restoration": {
+          "path": "work/native-xnu-firstprint-tlbi-render-physical-019/restoration.json",
+          "sha256": "2399c8e8bf60f91b8bbbfec429bbce61852a89f2d306a12c87e74d3c734cca41"
+        },
+        "jumpdrive_return_sample": 32,
+        "dominant_camera_words": [
+          "0xff07bf9a",
+          "0xffffc021",
+          "0xffff8021"
+        ],
+        "dominant_frame_count": 7
+      }
+    },
+    {
+      "stage": "020",
+      "build": {
+        "path": "work/native-xnu-firstprint-callback-tlbi-020/build-report.json",
+        "sha256": "e5af31afe6f5c9302b0925fb41920fd31294e7be9583dabcbb7c951bcbc25399"
+      },
+      "qemu": {
+        "normal": {
+          "report": {
+            "path": "work/native-xnu-firstprint-callback-tlbi-020/normal-qemu/report.json",
+            "sha256": "a751094f9bc0bdd563977b52c40775a9a12edcb2811766e11bf3408917e51af9"
+          },
+          "passed": true,
+          "captured_byte_count": 111
+        },
+        "fault": {
+          "report": {
+            "path": "work/native-xnu-firstprint-callback-tlbi-020/fault-qemu/report.json",
+            "sha256": "8e26d14b457f0ab094c6e2a2b2d286c48163a0fec6c26004be22710faaa69bbb"
+          },
+          "passed": true,
+          "captured_byte_count": 0
+        },
+        "undef": {
+          "report": {
+            "path": "work/native-xnu-firstprint-callback-tlbi-020/undef-qemu/report.json",
+            "sha256": "57552802b473e7f4a5171fd9832a096bd3f0e65ef28eff977bbe3f8b1285190b"
+          },
+          "passed": true,
+          "captured_byte_count": 0
+        }
+      },
+      "physical": {
+        "staging": {
+          "path": "work/native-xnu-firstprint-callback-tlbi-physical-020/staging.json",
+          "sha256": "56fb760e60ba2f5272cc5bba112a44789273e0169dcec4211c90f429c9d14a4f"
+        },
+        "observation": {
+          "path": "work/native-xnu-firstprint-callback-tlbi-physical-020/observation.json",
+          "sha256": "caccfc72f702ecf8a170e171239c83b477a309a04044ee9ea3250932c3afb40b"
+        },
+        "frame_18": {
+          "path": "work/native-xnu-firstprint-callback-tlbi-physical-020/frame-18.jpg",
+          "sha256": "0bc9fecf04bcec518a21d4db2afc2e7e9d1e464157eecc412483f0dcc58b0855"
+        },
+        "camera_decode": {
+          "path": "work/native-xnu-firstprint-callback-tlbi-physical-020/camera-decode.json",
+          "sha256": "b8ba9dfd6b4ccb3b0159451d08fbc594c36ed44b1e9a1b8b0d45ca6a73cd1a7d"
+        },
+        "restoration": {
+          "path": "work/native-xnu-firstprint-callback-tlbi-physical-020/restoration.json",
+          "sha256": "570d9777b84ab71192d40e14c1e4092785719c22ff0bba07b506a733613e4ad3"
+        },
+        "jumpdrive_return_sample": 32,
+        "dominant_camera_words": [
+          "0xff07bf9a",
+          "0xffffc021",
+          "0x00000000"
+        ],
+        "dominant_frame_count": 6
+      }
+    },
+    {
+      "stage": "021",
+      "build": {
+        "path": "work/native-xnu-firstprint-preprintf-tlbi-021/build-report.json",
+        "sha256": "923c38c824479cb855f7b490c1bb26360044d16f808c6f69477d2103ec9f97b6"
+      },
+      "qemu": {
+        "normal": {
+          "report": {
+            "path": "work/native-xnu-firstprint-preprintf-tlbi-021/normal-qemu/report.json",
+            "sha256": "c35c1c728c9d19b0b02870fff147abceac22a098580ac24712c95ea9f03a5a11"
+          },
+          "passed": true,
+          "captured_byte_count": 111
+        },
+        "fault": {
+          "report": {
+            "path": "work/native-xnu-firstprint-preprintf-tlbi-021/fault-qemu/report.json",
+            "sha256": "9f295bb1c90e0cf8ff3b5d3340cc4ef9dad2b0e814cb3ac1df2dd16cc59bcd60"
+          },
+          "passed": true,
+          "captured_byte_count": 0
+        },
+        "undef": {
+          "report": {
+            "path": "work/native-xnu-firstprint-preprintf-tlbi-021/undef-qemu/report.json",
+            "sha256": "fa6c99782dcaf58cf1ae4dbf74929e8c2748fa86702e05f922a7ce65b8b759e9"
+          },
+          "passed": true,
+          "captured_byte_count": 0
+        }
+      },
+      "physical": {
+        "staging": {
+          "path": "work/native-xnu-firstprint-preprintf-tlbi-physical-021/staging.json",
+          "sha256": "54d375b43756cb386c11015bf05a034e0d29befba079a5e5cc21041516b4ba7e"
+        },
+        "observation": {
+          "path": "work/native-xnu-firstprint-preprintf-tlbi-physical-021/observation.json",
+          "sha256": "1bf1f9f650c78f4b4fef2fca085ce266fdd59b01c81c428f08eff8fd42f0d21f"
+        },
+        "frame_18": {
+          "path": "work/native-xnu-firstprint-preprintf-tlbi-physical-021/frame-18.jpg",
+          "sha256": "cb7622778b966b64a4d067a4fd6abfe4cfba95afba6c939ab31968f6236ef4d8"
+        },
+        "camera_decode": {
+          "path": "work/native-xnu-firstprint-preprintf-tlbi-physical-021/camera-decode.json",
+          "sha256": "93a123cbebd100aaba28098037fd6c400a2ad496da3f5d861126e44f636b15fc"
+        },
+        "restoration": {
+          "path": "work/native-xnu-firstprint-preprintf-tlbi-physical-021/restoration.json",
+          "sha256": "cbd42f0acddee47e9cff5c72418c1808536c6040aae22f2479cc674c5a341d36"
+        },
+        "jumpdrive_return_sample": 32,
+        "dominant_camera_words": [
+          "0xff07bf9a",
+          "0xffff8021",
+          "0x00000000"
+        ],
+        "dominant_frame_count": 8
+      }
+    },
+    {
+      "stage": "022",
+      "build": {
+        "path": "work/native-xnu-firstprint-pmap-tlbi-022/build-report.json",
+        "sha256": "e7fe8f9e6de00aef8536a6905cc76440def8fa5af3d5b0bf4d657fb09e5fb32f"
+      },
+      "qemu": {
+        "normal": {
+          "report": {
+            "path": "work/native-xnu-firstprint-pmap-tlbi-022/normal-qemu/report.json",
+            "sha256": "48683d24f2ae3b3e4860e9363c933f7e23ff062477d8d3a964ce40436553c93e"
+          },
+          "passed": true,
+          "captured_byte_count": 111
+        },
+        "fault": {
+          "report": {
+            "path": "work/native-xnu-firstprint-pmap-tlbi-022/fault-qemu/report.json",
+            "sha256": "491b820ad1e061df5d4b08c3908557dcb993446b7fd6d36b6ee68a6af35b9608"
+          },
+          "passed": true,
+          "captured_byte_count": 0
+        },
+        "undef": {
+          "report": {
+            "path": "work/native-xnu-firstprint-pmap-tlbi-022/undef-qemu/report.json",
+            "sha256": "c0e353eb5b47de06362e7dbb5a2e9677cfb506b02e56a04f5e58d4a1d62c3562"
+          },
+          "passed": true,
+          "captured_byte_count": 0
+        }
+      },
+      "physical": {
+        "staging": {
+          "path": "work/native-xnu-firstprint-pmap-tlbi-physical-022/staging.json",
+          "sha256": "04630671b041d02a01ab1b6dff0eb764233485bf94acf11002c614f457110a7b"
+        },
+        "observation": {
+          "path": "work/native-xnu-firstprint-pmap-tlbi-physical-022/observation.json",
+          "sha256": "e2df304b29f3b18fd8deab435b022e3f5f001992c6332cc07ae5f442062f5334"
+        },
+        "frame_18": {
+          "path": "work/native-xnu-firstprint-pmap-tlbi-physical-022/frame-18.jpg",
+          "sha256": "1dda58f1ee629ee2621a1631ef3f73ba055bf9c3cd440012b01f48c726ee8ac7"
+        },
+        "camera_decode": {
+          "path": "work/native-xnu-firstprint-pmap-tlbi-physical-022/camera-decode.json",
+          "sha256": "aa2e1339cd8d6967a2114852def0e1d5909d3a994e2c680518d82cc69b1a2605"
+        },
+        "restoration": {
+          "path": "work/native-xnu-firstprint-pmap-tlbi-physical-022/restoration.json",
+          "sha256": "aa9c93bd2164bc2e46f08d21f2a555f15ca284a17a99c08f113e391be54d837c"
+        },
+        "jumpdrive_return_sample": 32,
+        "dominant_camera_words": [
+          "0xff07bf9a",
+          "0xffffc021",
+          "0xffff8021"
+        ],
+        "dominant_frame_count": 8
+      }
+    },
+    {
+      "stage": "023",
+      "build": {
+        "path": "work/native-xnu-firstprint-armvm-phase-023/build-report.json",
+        "sha256": "4ff72642d85f3ec7e22509373354256b079670ed0282182923dd25d0edaebeaf"
+      },
+      "qemu": {
+        "normal": {
+          "report": {
+            "path": "work/native-xnu-firstprint-armvm-phase-023/normal-qemu/report.json",
+            "sha256": "77ef8c3de5bbfc6ec342f41e11c75ad206198db5b82883e40eb6a7fa8b2322af"
+          },
+          "passed": true,
+          "captured_byte_count": 111
+        },
+        "fault": {
+          "report": {
+            "path": "work/native-xnu-firstprint-armvm-phase-023/fault-qemu/report.json",
+            "sha256": "62f7639dd407223d1c2c6213b20b6c6c8e63924335cf1f677158b87faba0ae47"
+          },
+          "passed": true,
+          "captured_byte_count": 0
+        },
+        "undef": {
+          "report": {
+            "path": "work/native-xnu-firstprint-armvm-phase-023/undef-qemu/report.json",
+            "sha256": "30e74037c03c9164c84892c64d4c432c88b5fe4db35bfa7c3dc33cb216a2ecbc"
+          },
+          "passed": true,
+          "captured_byte_count": 0
+        }
+      },
+      "physical": {
+        "staging": {
+          "path": "work/native-xnu-firstprint-armvm-phase-physical-023/staging.json",
+          "sha256": "71f9650be83268e4ef737eaa3c3d1e42d40e8f80fc0c34e336acce81d3eff55d"
+        },
+        "observation": {
+          "path": "work/native-xnu-firstprint-armvm-phase-physical-023/observation.json",
+          "sha256": "5960e34c54c4ec4eddbdda214e766c521d22807813e1be7f3545744cb51f2d25"
+        },
+        "frame_18": {
+          "path": "work/native-xnu-firstprint-armvm-phase-physical-023/frame-18.jpg",
+          "sha256": "119c2fccb05b9fa58c21f26d991cf5e4275a6bc09d786a9bf20a761afa8f5ada"
+        },
+        "camera_decode": {
+          "path": "work/native-xnu-firstprint-armvm-phase-physical-023/camera-decode.json",
+          "sha256": "b5c3374b980e9ac16e6ae6068ad073b54e6ae11c9219eda49a8682f85c0e5375"
+        },
+        "restoration": {
+          "path": "work/native-xnu-firstprint-armvm-phase-physical-023/restoration.json",
+          "sha256": "77dc8c6c8fcc27e0a938c1716c1a6647da3f7d9ea4d8825118f8e0940224661b"
+        },
+        "jumpdrive_return_sample": 32,
+        "dominant_camera_words": [
+          "0xff07bf9a",
+          "0xffff8021",
+          "0x00000061"
+        ],
+        "dominant_frame_count": 6
+      }
+    },
+    {
+      "stage": "024",
+      "build": {
+        "path": "work/native-xnu-firstprint-armvm-return-024/build-report.json",
+        "sha256": "26b84388adb3e909cecbc8e6da6915db0b46708e80a50346a9723564bce8a811"
+      },
+      "qemu": {
+        "normal": {
+          "report": {
+            "path": "work/native-xnu-firstprint-armvm-return-024/normal-qemu/report.json",
+            "sha256": "f5befb22d4e154eda58136a1df16eb656348bd93bfe519926dba9acf282005c4"
+          },
+          "passed": true,
+          "captured_byte_count": 111
+        },
+        "fault": {
+          "report": {
+            "path": "work/native-xnu-firstprint-armvm-return-024/fault-qemu/report.json",
+            "sha256": "64fc0bd93531ff1a4e5dceaff37bdca7d1d7c7cf3538bae7063d9c47058f2e86"
+          },
+          "passed": true,
+          "captured_byte_count": 0
+        },
+        "undef": {
+          "report": {
+            "path": "work/native-xnu-firstprint-armvm-return-024/undef-qemu/report.json",
+            "sha256": "dd0af4f9183f8d56e9f747690c082daed02628fa9fe3a53dfa065f3b0a5fba83"
+          },
+          "passed": true,
+          "captured_byte_count": 0
+        }
+      },
+      "physical": {
+        "staging": {
+          "path": "work/native-xnu-firstprint-armvm-return-physical-024/staging.json",
+          "sha256": "506d30facada735a80af2c936be1ccd8a40d86d25162bd785dfd0d453bafa8b9"
+        },
+        "observation": {
+          "path": "work/native-xnu-firstprint-armvm-return-physical-024/observation.json",
+          "sha256": "f606c6f917bb56a5d397c59f923b404fe5642c3dfe71f2cc3db934c42009f1b0"
+        },
+        "frame_18": {
+          "path": "work/native-xnu-firstprint-armvm-return-physical-024/frame-18.jpg",
+          "sha256": "83012cf2717c9f15ebcc8aba3a371ff6b807f68660f929fd67f56fd2bbecb59a"
+        },
+        "camera_decode": {
+          "path": "work/native-xnu-firstprint-armvm-return-physical-024/camera-decode.json",
+          "sha256": "2c7f713b266b41d2e7837e77e6f27183881932320d68b04a1e61d78ceb5d27d6"
+        },
+        "restoration": {
+          "path": "work/native-xnu-firstprint-armvm-return-physical-024/restoration.json",
+          "sha256": "9771a56935c70b580b97d6083f07acb18f48967c7e880e7256c458f477ee7cdb"
+        },
+        "jumpdrive_return_sample": 32,
+        "dominant_camera_words": [
+          "0x00000070",
+          "0xffffff8f",
+          "0x00000070"
+        ],
+        "dominant_frame_count": 11
+      }
+    }
+  ],
+  "interpretation": {
+    "stage_024": "Eleven steady frames decode 0x70, 0xffffff8f, 0x70. The marker 0x70 is written only after arm_vm_init returns; its complement checks the camera readout. This is not a complete XNU console line.",
+    "stage_023": "Eleven steady frames decode 0x61 in lane three; code writes it after _PE_init_printf returns.",
+    "translation_probe": "The exception-time pre-TLBI word differs from the staged image. After a local TLBI the camera candidate is close to or matches the staged word. Exact pre-TLBI bits and the mechanism are unproved; camera decoding is not a direct RAM dump.",
+    "negative_tests": "Post-printf, callback-entry and pmap-update TLB invalidations did not produce the complete line on the phone. In separate current candidates the callback counter and first Darwin printf shim were not reached.",
+    "qemu_limit": "The controls use a direct AArch32 handoff and a partial PinePhone machine, not the full physical reset/SPL/DSI sequence."
+  },
+  "after_tests": {
+    "jumpdrive_present": true,
+    "selector": "D",
+    "restored": {
+      "kernel.bin": "5b8e93c1df8573fa2029ac7aba7dca17a9a94b983c0e598b9693e9b223a3ab29",
+      "console.bin": "30bd43589eda33ffb7702ad9c85d82a8045e6dd02a6189f3b4ed4b4e727a4411"
+    },
+    "host_partitions_unmounted": true
+  },
+  "next_boundary": "Trace original ARM startup calls after arm_vm_init returns and before the first _kernel_bootstrap Darwin printf."
+}

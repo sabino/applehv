@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "subject": "Physical panel visibility and live-scanout clear behavior",
+  "board": "PinePhone postmarketOS Community Edition; live DT PinePhone (1.2)",
+  "first_visible_run": {
+    "private_run": "work/native-display-phone-trial-20260928-001/phone-run4",
+    "user_observation": "Colored quadrants, then iTunes graphic; backlight stayed on while graphic blinked to black and reappeared, then black",
+    "uart_sha256": "2cbbeb3557c40cb8d34a04637a8564b95cf33e693b86f505186083cd462dcb75",
+    "pattern_seconds": 8.0,
+    "original_client_seconds": 36.0,
+    "client_frame_seconds": 51.5,
+    "clean_reboot_seconds": 189.6,
+    "jumpdrive_seconds": 192.6,
+    "queue_full": 0,
+    "request_failed": 0,
+    "panic": 0,
+    "root_unchanged": true,
+    "data_clean_bit_after": true,
+    "data_fsck_exit_after": 0,
+    "data_sha256_before": "b08332ecffb7b25e7f6910ec16baa29b7c62823a6821127fa322fbdb90392599",
+    "data_sha256_after": "784195a4a1761eb8d7c9b94052aea7fc17338dd9f91738bfdc1887e57c9c35ab"
+  },
+  "no_clear_change": {
+    "behavior": "On the 720x1440 live scanout, clear once before the first surface copy and again only after an explicit background fill; preserve the preceding frame during ordinary swaps",
+    "qemu_gate_exit": 0,
+    "qemu_card_unchanged": true,
+    "qemu_boot_time_seen": true,
+    "qemu_original_client_attached": true,
+    "qemu_screen_identical_to_prior": true,
+    "qemu_screen_sha256": "5a30e5bd84214e15ff5080c7dd83851fa1b5f9f6f1b6dc1a410d7cea513f1075",
+    "late_qemu_run": "inconclusive: this run reached BOOT_TIME but did not start the display service or attach the original framebuffer client before its 110-second capture",
+    "late_qemu_exit": 0,
+    "live_ahvboot_hashes": {
+      "kernel.bin": "33f0920434172757aee01337f6dc0b95700dcacbd637752ff36c1296f96587ed",
+      "display.bin": "743dd2d312da9e12501de7c69e5bcf56dae95504d745d83162d474d8342dede0",
+      "native.guarded.scr": "c18419078bbf82e06959f311f4d10bdde60c13031d4160b7e0047b25b0a51821"
+    },
+    "rollback_directory": "AHVBOOT/native/rollback-no-clear-20260928",
+    "rollback_hashes": {
+      "kernel.bin": "40ff426a4a1b98eceecf4526a93f0ff649d419c6f6c2915156e81ce40926edae",
+      "display.bin": "9b89dd36863471f7f009576ec9d510c0713c616b5f15713f7021a4a5aad01077",
+      "native.guarded.scr": "95fb346521a5e6ddb58d478c4c2decfe3e88649ee0d748de4fe700232dc9e738"
+    },
+    "script_bytes": 2470
+  },
+  "no_clear_phone_run": {
+    "private_run": "work/native-display-no-clear-20260928-001/phone-run",
+    "visual_result": "Unobserved; user missed the boot",
+    "uart_sha256": "9ca1fe67b31cfca686c4848005d5259f4ab28c74ab18cc74a2c8f1b6ece76689",
+    "pattern_seconds": 8.0,
+    "original_client_seconds": 36.5,
+    "client_frame_seconds": 51.5,
+    "clean_reboot_seconds": 186.2,
+    "jumpdrive_seconds": 191.2,
+    "queue_full": 0,
+    "request_failed": 0,
+    "panic": 0,
+    "battery_percent_before_after": [
+      34,
+      33
+    ],
+    "data_clean_bit_after": true,
+    "data_fsck_exit_before_after": [
+      0,
+      0
+    ],
+    "data_sha256_before_after": [
+      "784195a4a1761eb8d7c9b94052aea7fc17338dd9f91738bfdc1887e57c9c35ab",
+      "ffdb49adf090e060ee8d50a3f9d2933d364e1de7f8c2e78676ef6aeca2cb4c67"
+    ],
+    "root_sha256_before_after": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+    "selector_after": "D",
+    "live_and_rollback_hashes_reverified_after_run": true
+  },
+  "remaining_limit": "A separate earlier QEMU trace identified SpringBoard dimTimerFired requesting an opaque-black null-surface swap; this no-clear change does not prevent intentional screen blanking."
+}

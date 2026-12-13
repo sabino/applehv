@@ -1,0 +1,238 @@
+{
+  "date": "2026-10-01",
+  "issue": "AHV-027",
+  "scope": "native PinePhone rear OV5640 identity, no capture or bridge",
+  "profile": "temporary stock M68AP 4A102 hardware profile",
+  "identity": {
+    "bus": "gpio-PE12-PE13",
+    "seven_bit_address": "0x3c",
+    "registers": [
+      "0x300a",
+      "0x300b"
+    ],
+    "bytes": [
+      "0x56",
+      "0x40"
+    ],
+    "id": "0x5640",
+    "error": 0,
+    "restored": true,
+    "restore_error": 0,
+    "clock_configuration_hz": 24000000,
+    "sensor_register_value_writes": 0,
+    "uart_lines": [
+      "AppleHV camera gate0: bus=gpio-PE12-PE13 address=3c id=5640 error=0 stage=5 restored=1 restore_error=0 mclk_hz=24000000 capture=0 sensor_value_writes=0",
+      "AppleHV camera gate0: pmic_before=0b/15/16/d9/e8 pmic_after=0b/15/16/d9/e8"
+    ]
+  },
+  "physical": {
+    "markers_seconds": {
+      "watchdog_arm": 5.0,
+      "battery": 6.0,
+      "battery_service": 6.0,
+      "z2_ack": 8.0,
+      "memread": 8.0,
+      "raw_bootload": 8.0,
+      "z2_source": 8.0,
+      "short_ack": 8.0,
+      "z2_device_info": 8.5,
+      "z2_table3": 8.5,
+      "spinlock_enabled": 9.0,
+      "spinlock_installed": 9.0,
+      "gt_config": 10.5,
+      "touch_gate": 16.5,
+      "camera": 21.5,
+      "client": 34.6,
+      "brightness": 51.1,
+      "client_gate": 54.6,
+      "blank": 64.1,
+      "queue_enqueue": 69.6,
+      "dispatch": 69.6,
+      "touch_frame": 69.6,
+      "touch_down": 69.6,
+      "atn_signal": 69.6,
+      "frame_length": 69.6,
+      "frame_read": 69.6,
+      "encoded": 69.6,
+      "reboot_started": 179.6,
+      "mach_reboot": 180.6,
+      "jumpdrive": 197.2
+    },
+    "panic_count": 0,
+    "queue_full_count": 0,
+    "storage_request_failure_count": 0,
+    "clean_bsd_mach_reboot": true,
+    "jumpdrive_recovered": true,
+    "user_test_hold": true,
+    "user_observation": "User saw stock activation screen; clarified that preview/capture was not implemented, then requested continuation."
+  },
+  "storage_after_guest_run": {
+    "volumes": {
+      "root": {
+        "path": "./work/camera-research-20261001-001/post-phone1/root-post.hfs",
+        "bytes": 279535616,
+        "sha256": "14fbd2206049e6d48a17791a92c1ddda0ff82a71638f0b9bfdb4107dcc576b90"
+      },
+      "data": {
+        "path": "./work/camera-research-20261001-001/post-phone1/data-post.hfs",
+        "bytes": 536870912,
+        "sha256": "06d0cec36b73aea18919ed3b5dd11b01f16a381a8eb2e9efaf0d0d2be8e4d975",
+        "fsck_exit": 0,
+        "attributes": "0x80000100"
+      }
+    },
+    "complete_read_only_copies": true,
+    "root_unchanged": true,
+    "n45_root_data_and_gpt_unchanged": true,
+    "selector_restored_to_D": true,
+    "gadget_read_only": true,
+    "data_clean_bit": true,
+    "fsck_exit": 0
+  },
+  "baseline_restoration": {
+    "passed": true,
+    "home_profile_restored": true,
+    "camera_rollback_retained": true,
+    "n45_boot_files_unchanged": true,
+    "verified_boot_files": 52,
+    "data_restored": true,
+    "pre_trial_data_sha256": "93c4dea01614b188171e15528463639023d9fba30c70856dc8926a4808fb6993",
+    "post_trial_data_sha256": "06d0cec36b73aea18919ed3b5dd11b01f16a381a8eb2e9efaf0d0d2be8e4d975",
+    "final_data_sha256": "93c4dea01614b188171e15528463639023d9fba30c70856dc8926a4808fb6993",
+    "n45_root_data_gpt_and_m68_root_unchanged": true,
+    "full_final_protected_hashes": [
+      "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+      "2e8660cc0e9d6117db7ae29454cbf7b05ddf04bd85283e0776a8a0efc8891f45",
+      "5645540a4a99ba391d85717f7b2f4202943dda4f0b6438daba301e90c38367a8",
+      "23d1d3601e730a7203d2658106473e3840d4063b2b14dcfa99fb829b2d65d36c",
+      "14fbd2206049e6d48a17791a92c1ddda0ff82a71638f0b9bfdb4107dcc576b90",
+      "93c4dea01614b188171e15528463639023d9fba30c70856dc8926a4808fb6993"
+    ],
+    "selector_default": "D",
+    "gadget_read_only": true
+  },
+  "source_checks": {
+    "ctest_passed": 37,
+    "python_passed": 462,
+    "full_make_test_passed": true,
+    "repository_audit": {
+      "audit": "pass",
+      "source_files": 897,
+      "json_files": 177,
+      "markdown_files": 136,
+      "errors": [],
+      "limitations": "Not a comprehensive secret scan, copyright audit or hardware validation."
+    }
+  },
+  "interface_map": {
+    "document": "docs/95-m68ap-camera-interface-map.md",
+    "method": "exact-build read-only Ghidra analysis; no bridge implemented",
+    "preview": {
+      "width": 400,
+      "height": 304,
+      "format": "BGRA",
+      "fourcc": "0x42475241",
+      "pool_buffers": 6,
+      "row_bytes": "align_up(width,16)*4",
+      "allocation_height": "align_up(height,16)"
+    },
+    "still_capture": {
+      "width": 1600,
+      "height": 1200,
+      "jpeg_compression": "Camera.framework",
+      "thumbnail": [
+        400,
+        300
+      ]
+    },
+    "sensor_user_client": {
+      "service": "IOCameraSensor",
+      "open_type": 0,
+      "read_register_scalar_selector": 1
+    },
+    "frame_user_client": {
+      "service": "AppleH1CamIn",
+      "open_type": 0,
+      "capture_struct_selector": 1,
+      "request_bytes": 60,
+      "completion": "IONotificationPort, notification type 0, CFRunLoop source"
+    },
+    "display_queue": "LKImageQueue; global CoreSurface ID; release callback recycles pool",
+    "limits": [
+      "Static default paths, not all supported modes",
+      "Kernel capture-request validation and completion payload not fully mapped",
+      "No native CSI/frame producer or Apple bridge"
+    ]
+  },
+  "evidence_files": [
+    {
+      "path": "work/camera-research-20261001-001/phone1/uart-live.raw",
+      "sha256": "526c66661bec825b4805111322ede9e27ef4a3a051ca221665ff64ce9db07a89"
+    },
+    {
+      "path": "work/camera-research-20261001-001/phone1/report.json",
+      "sha256": "3b26cd96265ac1e42565aa752ea71b8f377d3c51e11bb2b6151d27f309612859"
+    },
+    {
+      "path": "work/camera-research-20261001-001/post-phone1/integrity.json",
+      "sha256": "426e3520fdce275313dd755ff9db959861d3d32353201fbc6cd0b8f4d3d623a3"
+    },
+    {
+      "path": "work/camera-research-20261001-001/post-phone1/data-fsck.txt",
+      "sha256": "2acbc1a180dbdd7d2014b1167cca3ba3f1d766cae5a8da78424bd074bf576368"
+    },
+    {
+      "path": "work/camera-research-20261001-001/apple-interface/ghidra-results.json",
+      "sha256": "73b44e2669de83f45b3f93748fe9e5e4c91f0433f935393515934f74009e4884"
+    },
+    {
+      "path": "work/camera-research-20261001-001/apple-interface/ghidra-extra.json",
+      "sha256": "56d3bcb35e272902bfcc4e3beb8a8d9b8b3f716fa4af2815d8a42af5dd8cdf0b"
+    },
+    {
+      "path": "work/camera-research-20261001-001/input1/review.json",
+      "sha256": "b87f79f2ed1a50b286e51afe8c6dec989ecc0e43f1645d1368a139b11c6cc3b7"
+    },
+    {
+      "path": "work/camera-research-20261001-001/make-test.log",
+      "sha256": "1ec708d40b1ea631d5a498ffaff52795962e56a959f6958c6b08f03c58a09cb3"
+    },
+    {
+      "path": "work/camera-research-20261001-001/restore1/report.json",
+      "sha256": "a34be3814e7582de8fafec117a7df3ffc626f7d4a292f5acdf3ae75ba73ebb97"
+    },
+    {
+      "path": "work/camera-research-20261001-001/restore1/protected-final.txt",
+      "sha256": "82d46fc884453df6f596ce97bc8b9c8f5ebf0eb054ca548fe5dd706369337348"
+    },
+    {
+      "path": "work/camera-research-20261001-001/restore1/verified-writes.jsonl",
+      "sha256": "ecabb7e5e5f22a8da0d89f715b31cc4c6c07d84f162c546f348eecea9d6a2b05"
+    },
+    {
+      "path": "work/camera-research-20261001-001/audit-final.json",
+      "sha256": "f2097dcb2f6e7e13dd82b5739034ac8b125bef7560e42cc684732741513b58a1"
+    }
+  ],
+  "limitations": [
+    "No CSI capture, DMA or sensor streaming",
+    "No Camera app preview or photo capture",
+    "Clock frequency is derived from documented configuration, not an external measurement",
+    "No QEMU camera hardware claim"
+  ],
+  "acceptance_passed": true,
+  "original_module_build_report": {
+    "entry": "0xc06b2db8",
+    "base": "0xc06b2000",
+    "limit": "0xc06bc000",
+    "bytes": 4744,
+    "sha256": "5847ae64586020e26b2707fef70759f070243b82a9d9897a31987d05f8c33a78",
+    "source_sha256": {
+      "camera_gate0.c": "dd4902d0916d0b53a0cb276dbef44e590eb5e80332645a0ea68467607e979aca",
+      "camera_gate0.h": "36bd4c8b699073eb042379ee09c5410c08e07f615f8617ae08424975c63668f6",
+      "camera_native.c": "50c468ee62a778beb949346d66244793bd139e67dff5c504f982ad3a5bfb91a8"
+    },
+    "unresolved": [],
+    "hardware_executed": false
+  }
+}

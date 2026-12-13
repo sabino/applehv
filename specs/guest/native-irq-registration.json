@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-020",
+  "scope": "single CPU private 4A102 native A64 IRQ adapter contract",
+  "installer_arguments": [
+    "cpu_object",
+    "cpu_index",
+    "controller",
+    "callback",
+    "callback_arg"
+  ],
+  "substitution": {
+    "cpu_object": "retained",
+    "cpu_index": "CPU0 only",
+    "controller": "mapped native GICC",
+    "callback": "existing native SGI handler",
+    "callback_arg": "mapped native GICD"
+  },
+  "legacy_tuple": "retained as metadata; not invoked for SGI1",
+  "native_irq_coverage": [
+    {
+      "id": 1,
+      "role": "deferred XNU clock signal"
+    },
+    {
+      "id": 1023,
+      "role": "spurious; no EOI"
+    }
+  ],
+  "other_irq_ids": "diagnostic stop; no fabricated dispatch",
+  "installer_side_effects": "original installer executed; adapter validates observed per-CPU callback fields and enabled flag",
+  "failure_behavior": "caller must stop on nonzero status; no automatic retry after installation attempt",
+  "firmware_bindings": "private, explicitly state-tagged ARM or Thumb; hook addresses and linked branches must be verified before boot",
+  "tree_validation": "structural phandle checks do not establish hardware support",
+  "native_low_power": false,
+  "native_peripheral_irq_dispatch": false,
+  "physical_validated": false,
+  "evidence": "docs/47-pinephone-native-irq-registration.md"
+}

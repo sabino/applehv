@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "private_stage_report": "work/native-xnu-pmap-clean-continue-009/stage-report.json",
+  "private_qemu_report": "work/native-xnu-pmap-clean-continue-run-009/report.json",
+  "private_physical_observation": "work/native-xnu-pmap-clean-continue-physical-009/observation.json",
+  "diagnostic": {
+    "kernel_sha256": "258db7744770c337071983d262c6cf9e3d484d69e1bb4c54705d652a39ada330",
+    "console_module_sha256": "01b000e44423ba75974b72cca661b8e52eee8e4adb3632b8d69f918fc0706b63",
+    "stage_report_sha256": "f655ca56d1e11b111ca8194b2cbcf548db8538bdd02d9cd80174bf56660d4104",
+    "qemu_report_sha256": "e6684524903d3e537d57369faeb0f2acdf6a4479e21718a802c672736504da49",
+    "qemu_original_console_line_bytes": 111,
+    "qemu_entry_count_markers": [16, 31, 32, 64, 96],
+    "per_character_font_or_gray_bar": false
+  },
+  "physical_observation": {
+    "camera_frame_29_sha256": "d63e7d3baa525d0dbc5247d9bcca129a776a8c035a87310f00abe496bf68c178",
+    "observation_sha256": "056bdc292b25cc60ba6902b00532a2ff5ac28009f376a8c6056ea8562ae5eb8e",
+    "original_callback_entry_marker_visible": true,
+    "entry_count_16_band_visible": true,
+    "entry_count_31_band_visible": false,
+    "entry_count_32_band_visible": false,
+    "entry_count_64_band_visible": false,
+    "entry_count_96_band_visible": false,
+    "complete_111_byte_line_visible": false,
+    "usb_export_first_absent_sample": 12,
+    "usb_export_returned_sample": 44
+  },
+  "restoration": {
+    "selector_after": "D",
+    "original_kernel_sha256": "5b8e93c1df8573fa2029ac7aba7dca17a9a94b983c0e598b9693e9b223a3ab29",
+    "original_console_module_sha256": "30bd43589eda33ffb7702ad9c85d82a8045e6dd02a6189f3b4ed4b4e727a4411",
+    "restoration_record_sha256": "d79f46ed42c222dfcdbd6272e4bd5f330fa4359aeee47a43600fc4597c4e1a23",
+    "all_host_partitions_unmounted": true
+  },
+  "interpretation": "Removing per-character font and gray-bar rendering did not produce a complete original line. Physical camera proves at least 16 callback entries but does not show the 31-entry band. Painting the 16-entry band is itself a possible source of delay or nonreturn, so this test does not establish the exact guest failure count."
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "kind": "bounded-qemu-a64-dram-rank-alias-and-unchanged-spl-size",
+  "model": {
+    "qemu_commit": "21c24665359b535b7e1d3d4281faf06eee9f1de4",
+    "qemu_tree": "953ec27ea7a566f07d6ecbbbf244e0d990edd9e4",
+    "patch45_sha256": "c29fcacb77c433d1bcc4a9a5eba27b26c22ace7248a921c8abb31904a3284439",
+    "qemu_binary_sha256": "1a8703672997fba7fb6cb1e02ee7c6ca0ca22fe3e116fb6083c9ec5cc26e9e59",
+    "rank_profile": "3 GiB only: rank 0 2 GiB, rank 1 1 GiB; modeled 16/3/4096 and 15/3/4096 CR geometry",
+    "physical_cr_tuple_measured": false,
+    "global_address_wrap": false
+  },
+  "checks": {
+    "qtest": "14 focused handshake/geometry observations passed; no CPU execution",
+    "source_lock": "matches_recorded_tree=true",
+    "spl_source_sha256": "8515217a431cd62988d9475d615162826bb474d97dce35d634ddcba297c6a8b0",
+    "spl_size_return_pc": "0x10e94",
+    "spl_size_return_bytes": "0xc0000000",
+    "spl_size_return_mib": 3072,
+    "first_post_dram_abort": "ELR 0x13dec sunxi_gpio_set_cfgpin, FAR 0x01c208b4 PF_CFG0, ESR 0x96000210",
+    "uboot_proper_or_xnu_observed": false,
+    "emmc": "snapshot=on; host size/mtime/first 1 MiB hash unchanged; no physical device accessed"
+  },
+  "evidence": [
+    {
+      "path": "work/qemu-dram-alias-045/report.md",
+      "sha256": "18ead75575a9022fea6c12fa48a768d6242a106caa5daa665758837f41c4dfa6"
+    },
+    {
+      "path": "work/qemu-dram-alias-045/gdb-size-001/gdb.txt",
+      "sha256": "b783c1273231d12e097d91c9a3a612479baea632d9a748cea4b155e94625b848"
+    },
+    {
+      "path": "work/qemu-dram-alias-045/run-004/report.json",
+      "sha256": "3274fc01678dc9cc7cfc4d42415e4e4a08800162198393f7a6ce7fbfe1e752b8"
+    },
+    {
+      "path": "work/qemu-dram-alias-045/fault-001/qemu.log",
+      "sha256": "99bd7fb72978b1da40f6c34888ca75982185b22b0d524416a7a72f1fe716e779"
+    },
+    {
+      "path": "work/qemu-dram-geometry-review-001/report.md",
+      "sha256": "24a8b467b929f2c85be7a1a489296fe0a899da76bb0741eb94ae69171e85ab54"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+From 21c24665359b535b7e1d3d4281faf06eee9f1de4 Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Fri, 25 Sep 2026 10:41:26 -0300
+Subject: [PATCH] Model bounded A64 DRAM rank probe aliases
+
+---
+ hw/arm/virt.c | 76 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 76 insertions(+)
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index b98ed37..069b0f4 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -2909,6 +2909,7 @@ typedef struct PinephoneContractMachineState {
+     MemoryRegion ccu;
+     MemoryRegion dram_com;
+     MemoryRegion dram_ctl;
++    MemoryRegion dram_rank_probe_alias[2];
+     MemoryRegion prcm;
+     MemoryRegion r_pio;
+     MemoryRegion r_pwm;
+@@ -2996,6 +2997,7 @@ typedef struct PinephoneContractMachineState {
+     bool dram_timing_written;
+     bool dram_lane_delay_written[4];
+     unsigned dram_clock_stage;
++    bool dram_geometry_profile_3g;
+     uint32_t twi0_data;
+     uint32_t twi0_cntr;
+     uint32_t twi0_stat;
+@@ -3685,6 +3687,58 @@ static bool pinephone_contract_dram_clocks_ready(PinephoneContractMachineState *
+            s->dram_ctl_regs[0x0c / 4] == 0xc00eu;
+ }
+ 
++/* The 3 GiB PinePhone LPDDR3 part has a 2 GiB rank followed by a 1 GiB
++ * rank (https://lists.denx.de/pipermail/u-boot/2020-June/416856.html).
++ * The exact row/bank/page tuple has not been measured on this phone. This diagnostic
++ * profile uses the pinned SPL's 16/3/4096 initial rank geometry and one
++ * fewer row bit for rank 1. It exposes only the first missing address bit
++ * within backed RAM while the controller is configured more widely. It is
++ * not a mirror of the A64 address space above its documented 3 GiB window.
++ */
++static void pinephone_contract_dram_probe_alias_update(
++    PinephoneContractMachineState *s)
++{
++    static const uint64_t rank_size[2] = { 2 * GiB, GiB };
++    static const unsigned row_bits[2] = { 16, 15 };
++    const uint64_t ram_base = s->parent.memmap[VIRT_MEM].base;
++    bool ready = (s->dram_ctl_regs[0x10 / 4] & 1u) &&
++                 pinephone_contract_dram_clocks_ready(s);
++
++    if (!s->dram_geometry_profile_3g) {
++        return;
++    }
++    for (unsigned rank = 0; rank < 2; rank++) {
++        uint32_t cr = s->dram_com_regs[rank];
++        unsigned page_code = (cr >> 8) & 0xf;
++        unsigned programmed_page = 1u << (page_code + 3);
++        unsigned programmed_bank = ((cr >> 2) & 1) + 2;
++        unsigned programmed_row = ((cr >> 4) & 0xf) + 1;
++        uint64_t rank_base = ram_base + (rank ? rank_size[0] : 0);
++        uint64_t offset = 0;
++
++        memory_region_set_enabled(&s->dram_rank_probe_alias[rank], false);
++        if (!ready || programmed_row < 11 || programmed_row > 16 ||
++            programmed_page < 512 || programmed_page > 8192 ||
++            !(cr & 1u) || !(cr & (1u << 12)) ||
++            (rank == 0 && ((cr >> 16) & 7) != 7)) {
++            continue;
++        }
++        if (programmed_page > 4096) {
++            offset = 4096;
++        } else if (programmed_row > row_bits[rank]) {
++            offset = (uint64_t)programmed_page <<
++                     (programmed_bank + row_bits[rank]);
++        }
++        if (offset < 4096 || offset + 4096 > rank_size[rank] ||
++            rank_base + offset + 4096 > ram_base + 3 * GiB) {
++            continue;
++        }
++        memory_region_set_address(&s->dram_rank_probe_alias[rank],
++                                  rank_base + offset);
++        memory_region_set_enabled(&s->dram_rank_probe_alias[rank], true);
++    }
++}
++
+ static void pinephone_contract_dram_training_cancel(PinephoneContractMachineState *s)
+ {
+     if (s->dram_training_timer) {
+@@ -3694,6 +3748,7 @@ static void pinephone_contract_dram_training_cancel(PinephoneContractMachineStat
+     s->dram_training_start_ns = -1;
+     s->dram_ctl_regs[0x10 / 4] &= ~1u;
+     s->dram_ctl_regs[0x18 / 4] &= ~1u;
++    pinephone_contract_dram_probe_alias_update(s);
+ }
+ 
+ static void pinephone_contract_dram_training_finish(void *opaque)
+@@ -3708,6 +3763,7 @@ static void pinephone_contract_dram_training_finish(void *opaque)
+     s->dram_ctl_regs[0x10 / 4] |= 1u; /* PGSR0.INIT_DONE */
+     s->dram_ctl_regs[0x18 / 4] |= 1u; /* STATR normal operation */
+     s->dram_training_accepted = false;
++    pinephone_contract_dram_probe_alias_update(s);
+ }
+ 
+ static bool pinephone_contract_dram_com_supported(hwaddr offset)
+@@ -3749,6 +3805,9 @@ static void pinephone_contract_dram_com_write(void *opaque, hwaddr offset,
+ 
+     if (pinephone_contract_dram_com_supported(offset)) {
+         s->dram_com_regs[offset / 4] = value;
++        if (offset == 0 || offset == 4) {
++            pinephone_contract_dram_probe_alias_update(s);
++        }
+         return;
+     }
+     qemu_log_mask(LOG_GUEST_ERROR,
+@@ -5375,6 +5434,23 @@ static void pinephone_contract_init(MachineState *machine)
+         exit(1);
+     }
+     machvirt_init(machine);
++    if (machine->ram_size == 3 * GiB) {
++        uint64_t ram_base = vms->memmap[VIRT_MEM].base;
++
++        s->dram_geometry_profile_3g = true;
++        for (unsigned rank = 0; rank < 2; rank++) {
++            uint64_t rank_offset = rank ? 2 * GiB : 0;
++
++            memory_region_init_alias(&s->dram_rank_probe_alias[rank],
++                                     OBJECT(machine), "a64-dram-rank-probe",
++                                     machine->ram, rank_offset, 4096);
++            memory_region_set_enabled(&s->dram_rank_probe_alias[rank], false);
++            memory_region_add_subregion_overlap(get_system_memory(),
++                                                ram_base + rank_offset,
++                                                &s->dram_rank_probe_alias[rank],
++                                                2);
++        }
++    }
+     s->dsi_tx_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL,
+                                    pinephone_contract_dsi_tx_complete, s);
+     if (vms->secure) {
+-- 
+2.55.0
+

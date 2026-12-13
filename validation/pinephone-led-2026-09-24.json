@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-24",
+  "experiment": "AHV-019 PinePhone visible entry marker",
+  "initial_physical_report": {
+    "image_sha256": "21bbbad329ecab2227ae7d785682271cbb901906f7d5fc1e2232e0718c7d6cd8",
+    "user_observed": "green light on; blank screen",
+    "interpretation": "Existing boot.scr sets green LED before booti; probe entry unconfirmed",
+    "serial_capture": false
+  },
+  "new_probe": {
+    "image_sha256": "6f2866d64b442cf21331d27c54c8316a8d82156c2dbd6bf25717f81980969f92",
+    "image_size_bytes": 8400,
+    "qemu_virt_cortex_a53_boot": true,
+    "qemu_board_marker": "BOARD=QEMU_VIRT",
+    "a64_gpio_model_tested_in_qemu": false,
+    "action_on_pinephone_entry": "PD18 green off; PD20 blue on",
+    "private_qemu_evidence": "work/pinephone-arm64-probe-003/report.json"
+  },
+  "card_update": {
+    "existing_fat_partition_only": true,
+    "expected_previous_gzip_sha256": "902b4007bdffd582205da93319db12c63e61535d27d1b3c4162984212ade9646",
+    "new_gzip_sha256": "8d0ba8f6632ebc8c02c4d18d618f367b63cfc57db2f7e73ea662d5dd05b88e25",
+    "readback_verified": true,
+    "original_jumpdrive_kernel_retained_on_card": true,
+    "previous_staged_probe_backed_up": true,
+    "raw_bootloader_written": false,
+    "partition_table_written": false,
+    "emmc_written": false,
+    "flushed_and_unmounted": true,
+    "private_backup": "work/pinephone-arm64-probe-003/card-backup"
+  },
+  "physical_result_new_probe": {
+    "user_observed": "blue LED works",
+    "interpretation": "The staged original probe reached PinePhone FDT recognition and the PD18/PD20 GPIO write path on physical hardware",
+    "serial_capture": false,
+    "display_output": false,
+    "uart_or_cpu_register_output_confirmed": false
+  },
+  "native_xnu_booted": false
+}

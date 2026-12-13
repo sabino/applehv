@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "build": "4A102",
+  "policy": "production-no-button-start-watchdog-arm",
+  "scope": "Three ARM stores in original AHV_WDOG_RECOVERY button-start code only; keep Device mapping publication and final reset/panic adapters. Loader must disable inherited WDOG_MODE enable bit before production boot.",
+  "profiles": {
+    "m68ap": {
+      "kernel_sha256": "8ab6ec27f713d9d1ab1e22c2c50bd4ba341658927784dd79729533a90a511799",
+      "timer_sha256": "ec32d446207adbc191b1ddd781113f717dd22d4ae49a7928d93022eb381d5072",
+      "owned_block": [
+        43028,
+        43092
+      ],
+      "owned_block_sha256": "168cad1b4c3519698e2e98df47dffe1318465e602f9b9a8c415b3db9942e968c"
+    },
+    "n45ap": {
+      "kernel_sha256": "7c0213d738b61990fc6645dc45ab78b3b7ff3f1f6c82d9db254965e973b61025",
+      "timer_sha256": "e0172ad1ae470d50603caf473081438cde06106bf7af12aa9dccef99f7547044",
+      "owned_block": [
+        43028,
+        43092
+      ],
+      "owned_block_sha256": "e174ce59a692f5219a7e52f5d74f4ad491bdccfe042e10cef066bb475b72990c"
+    }
+  }
+}

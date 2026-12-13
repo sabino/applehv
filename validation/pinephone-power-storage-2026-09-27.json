@@ -1,0 +1,677 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-024",
+  "date": "2026-09-27",
+  "power_bundle": {
+    "source": "platform/native/pinephone-xnu-power/diagnostic.S",
+    "builder": "scripts/build_pinephone_xnu_power_diagnostic.py",
+    "synthetic_tests": 5,
+    "input_images_committed": false,
+    "root_writes_enabled_on_phone": false,
+    "qemu_with_gate": {
+      "path": "work/native-xnu-qemu-power-20260927-005/boot/run.json",
+      "sha256": "1052462f1ea3b1a632b7940fa04a7ab4049c7a908494b005ccf66a895784806e",
+      "seconds": 140,
+      "boot_time": true,
+      "heartbeat": true,
+      "sleep_entry": false,
+      "kernel_panic": false
+    },
+    "qemu_without_gate": {
+      "path": "work/native-xnu-qemu-power-20260927-008/boot/run.json",
+      "sha256": "fd31e3982a74827445b37d9436b6a96b10422fdabe6695340052d3ae204e1386",
+      "boot_time": true,
+      "sleep_entry_marker": true,
+      "heartbeat_stopped_after_sleep": true
+    },
+    "qemu_idle_marker_revision": {
+      "build": {
+        "path": "work/native-xnu-qemu-power-20260927-013/build-report.json",
+        "sha256": "ac4e2d3b8a36bbb9681458d03fb2687dec11141bcd5bb36ffc623ae9f3126cca"
+      },
+      "run": {
+        "path": "work/native-xnu-qemu-power-20260927-013/boot/run.json",
+        "sha256": "7eb8044a1070e5633f02fecba4c3ab4e961c713e48882608bbbcf686d8e093c6"
+      },
+      "independent_thumb_branch_assembly_matched": true,
+      "boot_time": true,
+      "idle_sleep_request_markers": 1,
+      "deep_sleep_entry_markers": 0,
+      "heartbeat_count": 8,
+      "root_volume_sha256_unchanged": "1755e3258802bcd6d12b296c3aa3102863db6c8b0d0a0aaa440cfaa445e446ee",
+      "data_fsck": {
+        "path": "work/native-xnu-qemu-power-20260927-013/data-after-fsck.txt",
+        "sha256": "103dd34c08054868ecd3cb63e5212da8132501ff95c8342f504588d62ae7d60b",
+        "exit_code": 8,
+        "new_bitmap_or_header_issue": false
+      },
+      "physical_staged": false
+    },
+    "qemu_direct_low_level_return": {
+      "path": "work/native-xnu-qemu-power-20260927-003/boot/run.json",
+      "sha256": "5a45aa30fb4f644334e86974f72bcf24fdae5727e0e4f8a73487bd76dcad8a7e",
+      "result": "zombie processor kernel panic; rejected design"
+    },
+    "physical_stage": {
+      "path": "work/native-xnu-physical-power-20260927-001/stage-receipt.json",
+      "sha256": "33613f366219f211063e253749f79ec97eb78991318b792bf14f27a62585ca48",
+      "recovery_rollback_copy": true,
+      "boot_partition_readback": true,
+      "storage_policy": "data volume only"
+    },
+    "physical_staged_revision": "silent early callback return; the later idle-marker revision is QEMU-only",
+    "physical_observation": {
+      "path": "work/native-xnu-physical-power-20260927-001/observation.json",
+      "sha256": "6fd11f0211e719d513dcff1f245447c7d41d411b0575cc75311cff6a204fde67",
+      "seconds": 900,
+      "boot_time_at_seconds": 260.418,
+      "heartbeats": 45,
+      "last_heartbeat_at_seconds": 886.2,
+      "sleep_entry_markers": 0,
+      "kernel_panics": 0,
+      "screen_responsiveness_tested": false
+    },
+    "physical_postreset": {
+      "path": "work/native-xnu-physical-power-20260927-001/postreset-report.json",
+      "sha256": "d6b4b6fe975440575fef66542dd6da221e38a22502fe9ae9d6c81e3aa8603d36",
+      "last_heartbeat_host_received_utc": "2026-09-27T08:15:38+00:00",
+      "heartbeats_before_reset": 196,
+      "reset_to_jumpdrive": true,
+      "reset_cause_known": false,
+      "readable_xnu_panic": false,
+      "root_volume_unchanged": true,
+      "data_volume_changed": true,
+      "usb_gadget_attached": false,
+      "current_data_volume_fsck_at_reset_report_time": false,
+      "additional_phone_boot_or_media_write": false
+    },
+    "wfi_physical_trial_1": {
+      "report": {
+        "path": "work/native-xnu-idle-phone-20260927-001/trial1-report.json",
+        "sha256": "193f1f5aac0cd3a479eb0a760de49116dd83bd85a67e7119b2fea6d7a147b4dd"
+      },
+      "observation_seconds": 1800,
+      "boot_time_host_seconds": 261.569,
+      "post_boot_wfi_residency_first_window": 0.02023245279605263,
+      "panic": false,
+      "timer_irqs_continued": true,
+      "stall_snapshot_first_window": false,
+      "post_battery_obtained": false,
+      "post_root_hash_obtained": false,
+      "other_wfi_trials_completed": false,
+      "spinning_baseline_completed": false
+    },
+    "wfi_physical_postreset": {
+      "report": {
+        "path": "work/native-xnu-wfi-postreset-20260927-001/postreset-report.json",
+        "sha256": "cf47f46aa785bb7f2d299c7ed5d7f14a7d215c2e9c296fefadae42d09ddca375"
+      },
+      "reset_to_jumpdrive": true,
+      "reset_cause_confirmed": false,
+      "recovery_battery_percent": 5,
+      "recovery_voltage_uv": 3630000,
+      "last_hour_wfi_residency": 0.9841849671296297,
+      "last_hour_timer_irqs": 503941,
+      "root_sha256_matches_pretrial_backup": true,
+      "phone_root_writes_enabled": false,
+      "data_uart_copy_matches_phone_sha256": "6dd001ce4c71bd34f76ef0c424252481bef0a18b77c9fccb5456091cadd70bbd",
+      "data_fsck_exit": 8,
+      "new_data_run_stored_valence": 10,
+      "new_data_run_actual_children": 11,
+      "prior_run_stored_valence": 11,
+      "prior_run_actual_children": 11,
+      "data_bitmap_or_volume_header_error_reported": false,
+      "catalog_comparison": {
+        "path": "work/native-xnu-wfi-postreset-20260927-001/catalog-repair-report.json",
+        "sha256": "f69590b818e97c313840207e14813dcd6cb8aaf5e6a29e77b0edf41f404117e9"
+      },
+      "disposable_copy_fsck_repair": {
+        "path": "work/native-xnu-wfi-postreset-20260927-001/repair-control-report.json",
+        "sha256": "6e0c5b3daa12cf01d4618b713caf1f244178a1a1c66a7d70b856b70adb68d3db",
+        "repair_exit": 0,
+        "post_repair_read_only_fsck_exit": 0,
+        "changed_sectors": [
+          2,
+          98384,
+          98386,
+          1048574
+        ]
+      },
+      "phone_media_repair_or_additional_boot": false,
+      "other_wfi_trials_completed": false,
+      "spinning_baseline_completed": false
+    },
+    "qemu_guest_watchdog_restart": {
+      "report": {
+        "path": "work/native-xnu-watchdog-20260927-001/boot-reboot2/report.json",
+        "sha256": "da79a4bcad6582be20dd95ea1071242e561fcd0947edeb8be2e061a6b9e27606"
+      },
+      "qemu_machine_reset_without_qmp": true,
+      "mach_reboot_printed": true,
+      "kernel_abort": false,
+      "boot_time_in_this_reused_card_run": false,
+      "clean_filesystem_unmount_proven": false,
+      "phone_staged": false,
+      "synthetic_guest_test": {
+        "path": "work/qemu-pinephone-watchdog-20260927-001/report.json",
+        "sha256": "705e7ee4422c588a8a9b8d03bfaa85079f470ee0b7e90a2e39c79601214bbaab",
+        "configuration_only_control_timed_out": true,
+        "enabled_reset_exit_code": 0,
+        "enabled_reset_elapsed_seconds": 0.6161657709744759
+      },
+      "qemu_model_commit": "9555b6a42d10bc99e2f935176c6a8d6ec2c14c8b"
+    }
+  },
+  "storage": {
+    "physical_rejected_root_writes": 138,
+    "physical_root_unsupported_function_lines": 138,
+    "physical_root_attribute_tree_write_origin": {
+      "path": "work/native-xnu-root-fsck-origin-20260927-001/root-write-origin-report.json",
+      "sha256": "3e5decd3b206f13f8cec371feef1ebad07200b637ce8dc6c39f7fba6b8b1b39c",
+      "rejected_write_requests_in_new_attributes_extent": 129,
+      "distinct_8kib_node_starts": 128,
+      "attributes_fork_new_bytes_on_writable_qemu_root": 1048576,
+      "initiating_guest_caller_identified": false,
+      "physical_root_writes_enabled": false
+    },
+    "physical_late_sync_failed_reason_1": 4,
+    "reason_1_meaning": "session-wide write_failed flag; rejected root requests poison later sync status",
+    "root_writes_on_phone_enabled": false,
+    "qemu_root_write_fsck": {
+      "path": "work/native-xnu-qemu-power-20260927-007/root-after-fsck.txt",
+      "sha256": "1b429feaa42a532e312fffdc5227364002f214d66f2cf7384e0d898299170584",
+      "new_bitmap_underallocation": true,
+      "new_volume_header_mismatch": true,
+      "clean_guest_unmount": false
+    },
+    "qemu_root_catalog_diff": {
+      "path": "work/native-xnu-qemu-power-20260927-007/root-catalog-diff.json",
+      "sha256": "2143f52ccf4d31d3bf181454b0a35eb2bd03968d50add5faed94d75276a846bc",
+      "added_cnids": [
+        5753,
+        5754,
+        5755
+      ],
+      "added_launchd_socket_under_root_private_var": true
+    },
+    "post_boot_physical_data_fsck": {
+      "path": "work/native-xnu-data-writes-20260927-043/physical043-fsck-now.txt",
+      "sha256": "c84de4b63b188683a16017ce00a70af8c7f8bfdd7c4e0e64f27f7abe18b286d3",
+      "read_only": true,
+      "exit_code": 8,
+      "catalog_folder_count_ids": [
+        33
+      ],
+      "bitmap_or_volume_header_error_reported": false
+    },
+    "current_postreset_physical_data_metadata": {
+      "path": "work/native-xnu-physical-power-20260927-001/data-metadata-postreset-report.json",
+      "sha256": "24ea0231e53abac7eeb7a1fffa3bf28d5d7ecad82c07d094239877049f68020f",
+      "read_only_uart_metadata_reads": true,
+      "primary_and_bitmap_free_blocks": 127969,
+      "prior_postboot_primary_and_bitmap_free_blocks": 127988,
+      "alternate_header_matches_preboot": true,
+      "full_current_volume_fsck_at_partial_metadata_report_time": false,
+      "write_sync_clean_reboot_compare": false
+    },
+    "current_postreset_physical_data_full_fsck": {
+      "path": "work/native-xnu-physical-data-fsck-20260927-001/postreset-full-fsck-report.json",
+      "sha256": "9835fa202be59b6899973d644d3f708024d63ac7d188cc411ede3590830f5894",
+      "read_only_uart_verified_full_copy": true,
+      "phone_direct_sha256_matched": true,
+      "fsck_exit_code": 8,
+      "catalog_folder_count_ids": [
+        33
+      ],
+      "bitmap_or_volume_header_error_reported": false,
+      "same_preferences_file_hash_across_physical_recovery_copies": true,
+      "new_guest_created_mobilecal_file_present": true,
+      "clean_guest_sync_reboot_readback": false,
+      "phone_media_write": false
+    },
+    "second_qemu_boot_file_readback": {
+      "path": "work/native-xnu-qemu-power-20260927-009/persistence-report.json",
+      "sha256": "4a0575d3e31f164c77191b669a440f1788de3815d61baf5e12e151c303eaabcd",
+      "guest_created_file_hash_equal": true,
+      "host_side_readback": true,
+      "second_boot_mounted_both_volumes": true,
+      "second_boot_time": false,
+      "explicit_guest_sync": false,
+      "clean_guest_restart": false,
+      "guest_file_readback": false
+    },
+    "second_qemu_boot_data_fsck": {
+      "path": "work/native-xnu-qemu-power-20260927-009/qemu009-fsck-now.txt",
+      "sha256": "f6bdcac9f0442608155c535e97c69f61a8c3469765cc0d13b36ff1dbc06f5aff",
+      "read_only": true,
+      "exit_code": 8,
+      "catalog_folder_count_ids": [
+        32,
+        33
+      ],
+      "bitmap_or_volume_header_error_reported": false
+    },
+    "independent_second_qemu_boot": {
+      "path": "work/native-xnu-qemu-power-20260927-010/persistence-report.json",
+      "sha256": "f55bc408b4457651967e73682be977db51e3570c08b860a7f829706cd1620da0",
+      "boot_report": {
+        "path": "work/native-xnu-qemu-power-20260927-010/boot/run.json",
+        "sha256": "70ba8c30d7f0e0e446e602e9deb7c21f9ef8fa4d34f56d174f2a5a4b310a970a"
+      },
+      "host_file_hash_equal": true,
+      "boot_time_within_150_seconds": false,
+      "data_fsck_exit_code": 8,
+      "data_fsck": {
+        "path": "work/native-xnu-qemu-power-20260927-010/data-after-fsck.txt",
+        "sha256": "cab3b486ceca10575ab67652523b7c9440cd0a8a61cb0daff43cf4ff92f7a92c"
+      }
+    },
+    "root_writable_second_qemu_boot_control": {
+      "path": "work/native-xnu-qemu-power-20260927-011/boot/run.json",
+      "sha256": "18558c8d647b0f30c86ae06a07a687abc672ac75309100db9184a506e4c54c52",
+      "same_power_kernel_timer_as_data_only_control": true,
+      "wider_storage_only_in_disposable_qemu_card": true,
+      "boot_time_within_150_seconds": true,
+      "heartbeat_count": 8,
+      "root_write_rejections": 0,
+      "integrity": {
+        "path": "work/native-xnu-qemu-power-20260927-011/root-integrity-report.json",
+        "sha256": "d7798bd38f0e7c40164ebb1f7a251c0309818d0f4b578505862adb93e5bd91f4",
+        "second_boot_bitmap_matches_header_free_blocks": true,
+        "second_boot_root_fsck_exit_code": 8,
+        "second_boot_root_header_repair_needed": true,
+        "guest_explicit_sync_or_clean_shutdown": false
+      },
+      "root_fsck_debug": {
+        "path": "work/native-xnu-qemu-power-20260927-011/root-after-fsck-debug.txt",
+        "sha256": "855ff04c821c7f28e1e052ece23fde54c77c3f1d3d8b339d8291cded124f8289"
+      },
+      "data_fsck": {
+        "path": "work/native-xnu-qemu-power-20260927-011/data-after-fsck.txt",
+        "sha256": "59d265ba0eaeb6e3898fad9135ae1802eb098c27431ad4a7d0c82051d28632d1",
+        "exit_code": 8,
+        "bitmap_or_header_repair_reported": false
+      }
+    },
+    "extended_root_writable_qemu_control": {
+      "run": {
+        "path": "work/native-xnu-qemu-power-20260927-012/boot/run.json",
+        "sha256": "a415c48efa5456bf0a83ac4300fc9ab938d340789082f1de5078397d4f2616b6"
+      },
+      "seconds": 600,
+      "boot_time": true,
+      "heartbeat_count": 30,
+      "root_fsck": {
+        "path": "work/native-xnu-qemu-power-20260927-012/root-after-fsck-debug.txt",
+        "sha256": "40bba54b246dd82253c2e8ad5b2cb675c19de053025b5b5c41257b6deed667d8",
+        "exit_code": 8,
+        "remaining_new_header_fields": [
+          "nextCatalogID",
+          "attributesFile.clumpSize"
+        ]
+      },
+      "guest_explicit_sync_or_clean_shutdown": false
+    },
+    "qmp_powerdown_control": {
+      "run": {
+        "path": "work/native-xnu-qemu-power-20260927-015/boot/run.json",
+        "sha256": "a010ba812e2a40e1352d70c8e0fa82786a2965b89f192ef2ad876e94279ba9a9"
+      },
+      "qmp_acknowledgment": {
+        "path": "work/native-xnu-qemu-power-20260927-015/boot/powerdown-receipt.json",
+        "sha256": "148c64bd77f6e2ef6840d9b4da3337f2d09098505d39e5cab73674e446628375"
+      },
+      "boot_time_before_command": true,
+      "guest_exited_within_40_seconds": false,
+      "guest_shutdown_or_sync_observed": false,
+      "clean_guest_restart": false
+    },
+    "qemu_sync_success_probe": {
+      "path": "work/native-xnu-qemu-power-20260927-016/sync-probe-report.json",
+      "sha256": "85f2bc7d18c8ef391d9cb3c103e9d855ae397d8688d7b54b5de8162907853163",
+      "qemu_only": true,
+      "phone_staged": false,
+      "fresh_card_sync_success_calls": 14,
+      "fresh_card_boot_time_within_240_seconds": false,
+      "heartbeat_and_idle_marker_continued": true,
+      "post_unclean_stop_root_new_bitmap_and_header_findings": true,
+      "post_unclean_stop_data_new_bitmap_or_header_findings": false,
+      "sync_method": "accepted-write queue drain; no explicit MMC media-cache flush",
+      "guest_clean_shutdown": false,
+      "guest_reboot_and_readback": false
+    },
+    "write_sync_clean_reboot_compare_passed": false,
+    "qemu_direct_sync_reboot_readback": {
+      "path": "work/native-xnu-qemu-syscall-20260927-001/report.json",
+      "sha256": "61e7023ad8191b16020429427d541bb19c785758efcbef74ae990e58c4bee5a0",
+      "qemu_only": true,
+      "direct_guest_sync_returned_zero": true,
+      "guest_reboot_entered_shutdown": true,
+      "one_run_printed_mach_reboot_without_platform_reset": true,
+      "delayed_reboot_also_printed_mach_reboot_without_platform_reset": true,
+      "conditional_qmp_reset_attempt_sent_command": false,
+      "persistent_marker_run_aborted_during_shutdown": true,
+      "host_stopped_qemu": true,
+      "guest_readback_after_new_qemu_process": true,
+      "marker_sha256": "4f319ed2db04f95950946175d8b4736c254db39fcbddb3a5c985d23f977a5853",
+      "readback_sha256": "4f319ed2db04f95950946175d8b4736c254db39fcbddb3a5c985d23f977a5853",
+      "data_fsck_exit_code": 8,
+      "data_fsck_only_existing_folder_count_ids": [
+        32,
+        33
+      ],
+      "new_data_bitmap_or_header_error_reported": false,
+      "reused_input_root_already_had_header_findings": true,
+      "source_root_control_preboot_new_header_findings": false,
+      "hfs_shutdown_abort_reproduced_from_source_root": true,
+      "hfs_shutdown_abort_symbol": "_hfs_swap_BTNode",
+      "host_qmp_reset_after_guest_mach_reboot": true,
+      "both_clean_root_control_boots_reached_boot_time": true,
+      "second_guest_readback_after_host_mediated_reset": true,
+      "source_root_control_new_header_findings_after_shutdown_attempt": true,
+      "guest_unmount_confirmed_complete": false,
+      "clean_guest_reset": false,
+      "clean_root_fsck": false,
+      "phone_media_write": false
+    },
+    "qemu_data_guest_watchdog_reboot_readback": {
+      "report": {
+        "path": "work/native-xnu-watchdog-integrity-20260927-001/acceptance-report.json",
+        "sha256": "02e78f039cf36abbaadbb7abaa08c89c3af050b3cac8ada9fdd322ccbea622d5"
+      },
+      "initial_data_marker_absent": true,
+      "guest_sync_returned_zero": true,
+      "guest_mach_reboot_marker": true,
+      "watchdog_reset_without_qmp": true,
+      "persistent_marker_sha256": "4f319ed2db04f95950946175d8b4736c254db39fcbddb3a5c985d23f977a5853",
+      "second_guest_readback_sha256": "4f319ed2db04f95950946175d8b4736c254db39fcbddb3a5c985d23f977a5853",
+      "readback_file_absent_before_second_boot": true,
+      "data_fsck_before_after_first_after_second_exit_codes": [
+        8,
+        8,
+        8
+      ],
+      "data_fsck_only_folder_count_ids": [
+        32,
+        33
+      ],
+      "new_data_bitmap_or_header_error_reported": false,
+      "new_root_directory_count_and_next_catalog_id_errors": true,
+      "first_boot_time_marker": false,
+      "second_boot_time_marker": false,
+      "second_boot_host_stopped": true,
+      "root_partition_changed_offline_only_for_second_readback_job": true,
+      "full_clean_hfs_acceptance": false,
+      "phone_media_write": false,
+      "root_header_analysis": {
+        "path": "work/native-xnu-watchdog-integrity-20260927-001/root-header-analysis-report.json",
+        "sha256": "c7a0b5f3f25d07e0580a959c6a877330255d57f8745127835141ce2fd261d09a",
+        "new_folder_ids": [
+          5753,
+          5754
+        ],
+        "post_header_folder_count": 1215,
+        "actual_folder_count": 1216,
+        "post_header_next_catalog_id": 5754,
+        "required_next_catalog_id": 5755,
+        "host_only_header_control_removed_new_fsck_findings": true,
+        "root_integrity_accepted": false,
+        "long_shutdown_control": {
+          "path": "work/native-xnu-hfs-panic-probe-20260927-001/long-trial-02/root-fsck-report.json",
+          "sha256": "bbc5a6c62ebc3496a0bdf7f77a1faa8d572d7fee1e99b8eb2c0634a29ee1f0d6",
+          "mach_reboot": true,
+          "heartbeats_after_request": 8,
+          "watchdog_reset": false,
+          "new_folder_ids": [
+            5753,
+            5754
+          ],
+          "same_root_header_errors": true,
+          "bitmap_error": false,
+          "clean_unmount_proven": false
+        },
+        "ordered_sd_write_trace": {
+          "path": "work/native-xnu-hfs-panic-probe-20260927-001/write-trace-long-01/root-trace-analysis.json",
+          "sha256": "945c41baf489b3591f4576618688adc54c6dddffc81e3a94fd9e1442ca2c5c7f",
+          "trace_path": "work/native-xnu-hfs-panic-probe-20260927-001/write-trace-long-01/sd-trace.txt",
+          "trace_sha256": "79e1d424b037463479ea2ede86de5478bff25359aaea60709f859c8c93d27b4c",
+          "sd_card_write_count": 2296,
+          "archived_folder_catalog_write_line": 6327,
+          "root_header_write_lines": [
+            6400,
+            6404,
+            14664,
+            14668
+          ],
+          "launchd_folder_catalog_write_line": 14716,
+          "root_header_write_after_launchd_catalog": false,
+          "guest_mach_reboot": true,
+          "kernel_abort": false,
+          "root_fsck_new_header_errors_remain": true,
+          "cause_of_missing_header_update_confirmed": false,
+          "data_sync_marker_lba": 764176,
+          "data_sync_marker_write_lines": [
+            16106,
+            17327
+          ]
+        }
+      }
+    },
+    "shutdown_panic_attributes_file_id_8_status": "unverified",
+    "shutdown_panic_vnode_captured_in_new_replays": false,
+    "has_folder_count_assessment": {
+      "original_pre_guest_data_fsck_clean": true,
+      "original_pre_guest_data_fsck_log": "work/pinephone-emmc-filesystems-002/fsck-verify-n.log",
+      "original_pre_guest_data_fsck_log_sha256": "af508c13fd70217acf9b32c9dbac33a6ee677d86d52f9801127975f82524e9f1",
+      "new_folder_id": 33,
+      "new_folder_name": "/.Archived_Directories\r",
+      "new_folder_catalog_flags": 0,
+      "missing_flag_mask": "0x10",
+      "flag_location": "HFSX folder catalog record, not volume header",
+      "new_folder_trace": "work/native-xnu-wfi-postreset-20260927-001/trace-folder-33.txt",
+      "new_folder_trace_sha256": "1392110135f6917d6a0e3236af59717dcddaa14e96b371260465fec2e95a78fe",
+      "data_reformat_requirement_from_this_warning": "not established",
+      "run_directory_valence_regression_separate": true
+    },
+    "prepared_root_data_only_qemu_control": {
+      "private_report": "work/native-xnu-prepared-root-20260927-001/boot-data-only/report.json",
+      "private_report_sha256": "87449b388b9e316914881b981c95d501879d7c5f8bfb8ef9e3cc34bbabbb6e59",
+      "root_image_sha256": "5188dae9214bdc3236bfbdd274dc4845a1642f1fbc37a1aa1efdc67cba3d7431",
+      "root_header_fields_corrected_offline": true,
+      "data_image_preserved_from_watchdog_write_sync_reboot": true,
+      "storage_module_data_only_sha256": "091f255d9be96b5425f5a34482380f8d02ba468d705b53e647032f0e5db9f2e9",
+      "root_write_reject_lbas": [
+        2048,
+        6744,
+        10840,
+        6768,
+        6752,
+        10248
+      ],
+      "root_write_reject_count": 6,
+      "mach_reboot_seconds": 15.77,
+      "sync_failed_reason_1": true,
+      "boot_time_reached": false,
+      "kernel_abort": false,
+      "host_stop_seconds": 180,
+      "prepared_root_eliminates_runtime_root_writes": false,
+      "phone_touched": false
+    },
+    "regular_file_root_fsck_repair_failure": {
+      "private_report": "work/native-xnu-prepared-root-20260927-001/repair-report.json",
+      "private_report_sha256": "74411d5106b84645374280a666c99ba28e8c69b5db0866e9749e6fe61fba3f8c",
+      "source_sectors": 573416,
+      "post_repair_sectors": 573440,
+      "original_alternate_header_sector": 573414,
+      "post_repair_expected_alternate_header_sector": 573438,
+      "repair_exit": 8,
+      "verify_exit": 8,
+      "source_unchanged": true,
+      "failed_copy_booted_or_staged": false
+    },
+    "whole_medium_readonly_qemu_control": {
+      "build_report": "work/native-xnu-whole-readonly-control-20260927-001/build-report.json",
+      "build_report_sha256": "997fcf19b0f167ec02a2cc6d40889c630688f66445ca9b36783c40b8a0f84b9b",
+      "run_report": "work/native-xnu-prepared-root-20260927-001/boot-whole-readonly-v2/report.json",
+      "run_report_sha256": "5d57693a75dbb8df09f1527bcec1a7ce49ddc793eec87edca13cccf2dbb7c0ec",
+      "only_binding_change": ".writes_enabled = 1 -> 0",
+      "same_adapter_object": true,
+      "root_device_write_locked_count": 4,
+      "provider_root_write_rejections": 0,
+      "root_mounted_read_only": true,
+      "data_mounted": false,
+      "data_mount_error": "mount_hfs: Permission denied",
+      "boot_time_reached": false,
+      "obsolete_first_control_failed_before_storage": true,
+      "whole_media_protection_solves_data_only_boot": false,
+      "phone_touched": false
+    },
+    "qemu_partition_ro_data_only_acceptance": {
+      "scope": "disposable QEMU images only; no physical staging",
+      "private_patch": "GPT partition ID 1 IOMedia::init isWritable=false; partition ID 2 inherits writable",
+      "corrected_patch_site": "0xc045a7a8",
+      "first_patch_changed_attributes_not_writable": true,
+      "first_patch_runtime_gpt_children_seen": 3,
+      "root_provider_write_rejections": 0,
+      "root_media_write_locked_messages_expected": true,
+      "root_physical_writes_enabled": false,
+      "first_boot": {
+        "report": "work/native-xnu-partition-ro-watchdog-20260927-001/boot-marker-free/report.json",
+        "report_sha256": "9da76c64d5c7eb619f29afef327a2fb0ea39f7ef426bb3539784a320daa25658",
+        "marker_absent_before": true,
+        "guest_sync_returned_zero": true,
+        "guest_mach_reboot": true,
+        "guest_watchdog_exit_without_qmp": true,
+        "seconds": 19.78,
+        "root_sha256_before_and_after": "5188dae9214bdc3236bfbdd274dc4845a1642f1fbc37a1aa1efdc67cba3d7431",
+        "root_unchanged": true,
+        "data_sha256_before": "cbfdc1f19022be05e1c25295b137368f26ca5808989bd881f87bb02a3c66a9f1",
+        "data_sha256_after": "9d227aabba970f165ade983af37432a00e3cf612965b3ac1f355d9cdf2d54e3f",
+        "data_fsck_exit_before_and_after": [
+          8,
+          8
+        ],
+        "data_fsck_only_preexisting_folder_count_ids": [
+          32,
+          33
+        ],
+        "new_data_bitmap_header_or_catalog_error": false
+      },
+      "second_boot": {
+        "report": "work/native-xnu-partition-ro-watchdog-20260927-001/boot-marker-free-readback/report.json",
+        "report_sha256": "cdfe91b21d1be64cb4de7d035e95b4764681479c45fa9f4ddb782bf1ad6a17c7",
+        "new_qemu_process": true,
+        "boot_time_seconds": 15.27,
+        "host_stopped_seconds": 50,
+        "kernel_abort": false,
+        "readback_file_absent_before": true,
+        "readback_bytes": 47,
+        "marker_and_readback_sha256": "4f319ed2db04f95950946175d8b4736c254db39fcbddb3a5c985d23f977a5853",
+        "readback_exact": true,
+        "root_unchanged": true,
+        "data_fsck_exit": 8,
+        "data_fsck_only_preexisting_folder_count_ids": [
+          32,
+          33
+        ],
+        "new_data_bitmap_header_or_catalog_error": false
+      },
+      "qemu_write_sync_guest_reboot_fresh_readback_passed": true,
+      "full_fsck_exit_zero": false,
+      "phone_touched": false
+    },
+    "qemu_clean_data_fsck_acceptance": {
+      "scope": "disposable QEMU card only; no phone staging or physical root writes",
+      "private_report": "work/native-xnu-data-clean-20260927-001/acceptance-report.json",
+      "private_report_sha256": "2d7fda26dcb69f6f5610fbcd6c54932df488e551b65c4a1bf61581240f88d8c5",
+      "source_data_sha256": "cbfdc1f19022be05e1c25295b137368f26ca5808989bd881f87bb02a3c66a9f1",
+      "offline_repaired_data_sha256": "f46af08e27b5b20753b0fd214051f5ceaa643c6ed473d59da9340ea4ada36718",
+      "offline_repair_changed_data_sectors": [2, 98384, 1048574],
+      "preboot_data_fsck_exit": 0,
+      "first_guest_sync_returned_zero": true,
+      "first_guest_watchdog_reset_without_qmp": true,
+      "first_boot_root_sha256_before_and_after": "5188dae9214bdc3236bfbdd274dc4845a1642f1fbc37a1aa1efdc67cba3d7431",
+      "first_boot_data_fsck_exit": 0,
+      "second_process_guest_readback_exact": true,
+      "marker_and_readback_bytes": 47,
+      "marker_and_readback_sha256": "4f319ed2db04f95950946175d8b4736c254db39fcbddb3a5c985d23f977a5853",
+      "second_boot_root_sha256_before_and_after": "6e343d3323b4e1cbf4cea03b46e5b7f6d4af9b8eb296ab1048390b4b0ccf827a",
+      "second_boot_data_fsck_exit": 0,
+      "second_boot_time_reached_in_50_seconds": false,
+      "full_data_fsck_exit_zero": true,
+      "physical_persistence_tested": false
+    },
+    "qemu_clean_data_readback_repeat": {
+      "private_report": "work/native-xnu-data-clean-20260927-001/readback-repeat/report.json",
+      "private_report_sha256": "63958b72efaff15c75f25718cead9d61121e1430df5d0789e08ced1c5965ab99",
+      "thread_snapshot": "work/native-xnu-data-clean-20260927-001/readback-repeat/thread-snapshot.json",
+      "thread_snapshot_sha256": "ef6fc6aec6c824ee713ce581e329ae076dc266fd4a91b598fe612cca5f3f069d",
+      "host_stop_seconds": 75.04,
+      "boot_time_reached": false,
+      "heartbeat_count": 4,
+      "kernel_task_threads": 33,
+      "active_timer_wait_seen": true,
+      "guest_readback_exact": true,
+      "readback_sha256": "4f319ed2db04f95950946175d8b4736c254db39fcbddb3a5c985d23f977a5853",
+      "post_stop_data_fsck_exit": 0,
+      "phone_touched": false
+    }
+  },
+  "qemu_post_readback_dirty_data_mount_control": {
+    "scope": "disposable QEMU cards; no phone or physical root writes",
+    "private_report": "work/native-xnu-readback-process-20260927-001/analysis-report.json",
+    "private_report_sha256": "7e67f85c80d61d52762da9510d085bc663278891af6b77fa3e3f5770d7b94489",
+    "source_data_sha256": "a99e5f73e82b6dd56654820953fba7ee1ef4a5437185d30f0129376c3d741e51",
+    "source_data_full_read_only_fsck_exit": 0,
+    "source_primary_hfs_attributes": "0x80000000",
+    "dirty_source_repeat_mount_failures": 2,
+    "dirty_source_error": "mount_hfs: Invalid argument",
+    "dirty_source_boot_time_reached": false,
+    "offline_fsck_y_changed_data_sectors": [2],
+    "offline_fsck_y_changes": "primary clean-unmount bit and last-mounted marker",
+    "offline_fsck_y_control_boot_time_seconds": 54.29,
+    "clean_bit_only_control_boot_time_seconds": 54.59,
+    "last_mounted_marker_only_control_mount_failed": true,
+    "root_sha256_unchanged_in_all_controls": "6e343d3323b4e1cbf4cea03b46e5b7f6d4af9b8eb296ab1048390b4b0ccf827a",
+    "both_one_field_controls_post_run_data_fsck_exit": 0,
+    "host_stop_recleared_clean_bit": true,
+    "earlier_successful_data_mount_without_boot_time_explained": false
+  },
+  "qemu_clean_readback_watchdog_reboot_control": {
+    "scope": "disposable QEMU cards; no physical phone media touched",
+    "private_report": "work/native-xnu-readback-clean-reboot-20260927-001/analysis-report.json",
+    "private_report_sha256": "83316c43038abc7b55ebae9756e67700ce33cec5b2f3b2a024f4554695413b16",
+    "readback_marker_bytes": 47,
+    "readback_marker_sha256": "4f319ed2db04f95950946175d8b4736c254db39fcbddb3a5c985d23f977a5853",
+    "old_kernel_without_watchdog_printed_mach_reboot_but_qemu_did_not_exit": true,
+    "old_kernel_post_stop_data_clean_unmount_bit": true,
+    "watchdog_kernel_guest_reboot_exited_qemu_without_qmp_seconds": 51.01,
+    "watchdog_kernel_post_reboot_data_attributes": "0x80000100",
+    "watchdog_kernel_post_reboot_data_fsck_exit": 0,
+    "original_marker_and_guest_readback_exact": true,
+    "third_fresh_process_boot_time_seconds": 77.83,
+    "third_process_root_sha256_unchanged": "6e343d3323b4e1cbf4cea03b46e5b7f6d4af9b8eb296ab1048390b4b0ccf827a",
+    "third_process_post_stop_data_attributes": "0x80000000",
+    "third_process_post_stop_data_fsck_exit": 0,
+    "physical_root_writes": false
+  },
+  "checks": {
+    "make_test_ctest": 24,
+    "make_test_python": 391,
+    "repository_audit": "pass"
+  },
+  "host_usb_power_route": {
+    "status": "retired_at_user_request",
+    "usb2_hub_switch_mode": "ganged",
+    "controlled_cycle_result": "Jumpdrive USB link disconnected and re-enumerated; phone reset not established",
+    "new_port_result": "Jumpdrive 1209:4201 exposed eMMC and microSD LUNs",
+    "installed_helper_removed": true,
+    "passwordless_sudo_rule_removed": true,
+    "automount_guard_removed": true,
+    "cached_partition_ignore_pending_fresh_enumeration": false,
+    "fresh_enumeration_verified": true,
+    "udisks_hint_ignore_false_on_all_four_exposed_partitions": true,
+    "all_four_exposed_partitions_automounted": true,
+    "repository_sources_removed": true
+  }
+}

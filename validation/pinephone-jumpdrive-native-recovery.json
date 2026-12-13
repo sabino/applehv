@@ -1,0 +1,27 @@
+{
+  "issue": "AHV-024",
+  "date": "2026-09-25",
+  "board": "PinePhone v1.2a",
+  "sd_selector_sha256": "23610a837539ba5add6a7c070ee4f45ee4e67b0259137c86ed8e8dc08e62fe0f",
+  "original_jumpdrive_script_sha256": "43fdd0bf6a85ceecbf18ad1c2904e0168d87a47d3e0114adc06714a0e1ff30b6",
+  "emmc_guarded_script_sha256": "a08626aa744a7b058215dd43150ec26c42dd3a234140ba4d9f584e98149e8a71",
+  "dry_run": {
+    "marker_before": "T",
+    "marker_after": "D",
+    "jumpdrive_return_observed": true,
+    "battery_inserted_before_usb_return": true
+  },
+  "native_attempt": {
+    "marker_before": "N",
+    "marker_after": "D",
+    "user_saw_loader_xnu_handoff": true,
+    "host_usb_disconnect_local": "00:30:41",
+    "host_jumpdrive_usb_return_local": "00:31:11",
+    "jumpdrive_shell_return_observed": true,
+    "watchdog_reset_inferred_from_timing": true,
+    "watchdog_registers_read_after_boot": false,
+    "original_xnu_console_observed": false,
+    "springboard_observed": false
+  },
+  "remaining_frontier": "physical arm_vm_init and original kernel console"
+}

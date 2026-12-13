@@ -1,0 +1,403 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-03",
+  "issue": "AHV-033",
+  "status": "passed_physical_port_userspace_and_storage_isolation",
+  "stage_3_passed": true,
+  "stage_4_passed": false,
+  "physical_executed": true,
+  "acceptance_scope": "Original 7E18 launchd startup, complete guest startup root/data filesystem checks, read-only root and RAM-only writable data on the PinePhone; subsequent Jumpdrive recovery and complete protected-region hash preservation. Physical SpringBoard, display, unlock and interaction are not established.",
+  "candidate": {
+    "device": "iPhone1,1 / M68AP",
+    "version": "3.1.3",
+    "build": "7E18",
+    "profile_directory": "profiles/iphone313",
+    "manifest_sha256": "e4ab9989f370645c72a13ddf72b0c17ff6bc93f94e0fb97298cbd2cb2fa1d868",
+    "policy_sha256": "958be2883c97f71363b55121edb63f8b3ac71c373d74c2e6bcf63f8a4126f80c",
+    "live_file_hashes_verified": 13,
+    "last_staging_changed_files": [
+      "policy.bin",
+      "manifest.json"
+    ],
+    "rollback_directory": "profiles/iphone313/rollback-normal-swp-relink-20261003-001",
+    "existing_stager_used": true,
+    "normal_stager_root_data_hash_preflight": true,
+    "selector_changed": false,
+    "ad_hoc_ram_substitutions": false,
+    "guarded_script_bytes": 3292,
+    "guarded_script_sha256": "29f5d7159bcccee1ae66ec486c926022988a18a2f36dd9acc7c10e4240f5b691",
+    "original_firmware_and_derived_binaries_private": true
+  },
+  "physical_capture": {
+    "evidence": {
+      "path": "work/iphone313-qemu-20261002-001/normal-session3/boot1.raw",
+      "bytes": 8026,
+      "sha256": "bf014a040b5a2e86c3df6436e297813d09db13ce32922cd47359fe672a536818"
+    },
+    "requested_seconds": 180,
+    "extended": false,
+    "capture_exit_code": 0,
+    "ssh_exit_code": 0,
+    "uart_reader_released": true,
+    "guest_execution_duration_seconds": null,
+    "duration_limit": "The fixed capture includes U-Boot preparation; there are no per-line elapsed timestamps.",
+    "normal_source_handoff_utc": "2026-10-03T02:55:19.360810+00:00",
+    "milestone_lines": {
+      "rtc_calendar": 52,
+      "aes_nist_six_cases": 88,
+      "bsd_root_disk0s1": 98,
+      "aes_service_seven_cases": 127,
+      "launchd_startup_banner": 128,
+      "full_root_fsck_volume_ok": 145,
+      "full_data_fsck_volume_ok": 156,
+      "root_readonly_mount": 158,
+      "data_mount": 159
+    },
+    "retained_diagnostics": [
+      "Root preen reports NO WRITE ACCESS, inconsistency and signal 8 before the full read-only check reports the volume OK.",
+      "launchctl reports sysctl/value diagnostics and missing /etc/mach_init.d; these are not declared resolved."
+    ],
+    "panic_observed": false,
+    "boot_time_marker_observed": false,
+    "springboard_observed": false,
+    "springboard_absence_proven": false,
+    "home_screen_observed": false,
+    "reset_sequence_observed": false
+  },
+  "storage_isolation": {
+    "physical_blocks": 61071360,
+    "logical_first_block": 6291456,
+    "logical_block_count": 2097152,
+    "root_first_block_logical": 2048,
+    "root_block_count": 846240,
+    "root_source_sha256": "c3251e7f092c939d5818e92086cb47680981cfb03731de7b55d238c942eb5e82",
+    "data_first_block_logical": 849920,
+    "data_block_count": 1048576,
+    "data_source_sha256": "bbb0028da0cc3eec0eb30700571d5425c4a30881cdc80fd70fd7a755237e9f2d",
+    "logical_image_sha256": "6cdcddd2b5cf25d23568824fec94eefd907c47a5eeef92749e5f5f2bb9596624",
+    "physical_writes_enabled": false,
+    "writes_volatile_only": true,
+    "cow_bytes": 33554432,
+    "root_readonly": true,
+    "data_seed": "3.1.3 root /var; no 1.1.4 setup state imported",
+    "root_startup_full_readonly_fsck_ok": true,
+    "data_startup_fsck_ok": true,
+    "postrun_ram_overlay_fsck_performed": false,
+    "ram_overlay_discarded_on_recovery": true,
+    "physical_protected_region_count": 14,
+    "all_expected_hashes_match": true,
+    "ahvboot_baseline": "Intentional new post-staging baseline; the other 13 expected region hashes are preserved.",
+    "protected_regions": {
+      "n45_root": {
+        "first_sector": 2048,
+        "sectors": 573416,
+        "bytes": 293588992,
+        "sha256": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+        "expected_sha256": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+        "matches": true
+      },
+      "n45_data": {
+        "first_sector": 575488,
+        "sectors": 1048576,
+        "bytes": 536870912,
+        "sha256": "2e8660cc0e9d6117db7ae29454cbf7b05ddf04bd85283e0776a8a0efc8891f45",
+        "expected_sha256": "2e8660cc0e9d6117db7ae29454cbf7b05ddf04bd85283e0776a8a0efc8891f45",
+        "matches": true
+      },
+      "physical_gpt_primary": {
+        "first_sector": 0,
+        "sectors": 34,
+        "bytes": 17408,
+        "sha256": "5645540a4a99ba391d85717f7b2f4202943dda4f0b6438daba301e90c38367a8",
+        "expected_sha256": "5645540a4a99ba391d85717f7b2f4202943dda4f0b6438daba301e90c38367a8",
+        "matches": true
+      },
+      "physical_gpt_backup": {
+        "first_sector": 61071327,
+        "sectors": 33,
+        "bytes": 16896,
+        "sha256": "23d1d3601e730a7203d2658106473e3840d4063b2b14dcfa99fb829b2d65d36c",
+        "expected_sha256": "23d1d3601e730a7203d2658106473e3840d4063b2b14dcfa99fb829b2d65d36c",
+        "matches": true
+      },
+      "m68_root": {
+        "first_sector": 4196352,
+        "sectors": 545968,
+        "bytes": 279535616,
+        "sha256": "14fbd2206049e6d48a17791a92c1ddda0ff82a71638f0b9bfdb4107dcc576b90",
+        "expected_sha256": "14fbd2206049e6d48a17791a92c1ddda0ff82a71638f0b9bfdb4107dcc576b90",
+        "matches": true
+      },
+      "m68_data": {
+        "first_sector": 4743168,
+        "sectors": 1048576,
+        "bytes": 536870912,
+        "sha256": "79e39d8a0589b29d803cbc1a590c4f2198cc9f739e620b88a030f4d28df6d791",
+        "expected_sha256": "79e39d8a0589b29d803cbc1a590c4f2198cc9f739e620b88a030f4d28df6d791",
+        "matches": true
+      },
+      "sd_boot_partition": {
+        "first_sector": 2048,
+        "sectors": 100352,
+        "bytes": 51380224,
+        "sha256": "be1845a48f48c5846b128972ccbcd21598dc62ed58b48d010bf577ed58815e03",
+        "expected_sha256": "be1845a48f48c5846b128972ccbcd21598dc62ed58b48d010bf577ed58815e03",
+        "matches": true
+      },
+      "ahvboot": {
+        "first_sector": 1624064,
+        "sectors": 262144,
+        "bytes": 134217728,
+        "sha256": "ddf4df86acd1fb56cc40d9f1f77f493d36b4b7271c4032f6ded56dcffd51272b",
+        "expected_sha256": "ddf4df86acd1fb56cc40d9f1f77f493d36b4b7271c4032f6ded56dcffd51272b",
+        "matches": true
+      },
+      "m68_gpt_primary": {
+        "first_sector": 4194304,
+        "sectors": 34,
+        "bytes": 17408,
+        "sha256": "a80e517d7bab6a4dc7a31e7dfdc4cbbaeaabc80f621a258ae489b51d525ef67a",
+        "expected_sha256": "a80e517d7bab6a4dc7a31e7dfdc4cbbaeaabc80f621a258ae489b51d525ef67a",
+        "matches": true
+      },
+      "m68_gpt_backup": {
+        "first_sector": 6291423,
+        "sectors": 33,
+        "bytes": 16896,
+        "sha256": "128750904c5a72b8f335110f511fb71631dd38df91532443211177463ea3679b",
+        "expected_sha256": "128750904c5a72b8f335110f511fb71631dd38df91532443211177463ea3679b",
+        "matches": true
+      },
+      "emmc_boot_prefix": {
+        "first_sector": 0,
+        "sectors": 2048,
+        "bytes": 1048576,
+        "sha256": "2e6424801655708d6031596a37efebbaacf412a219e569f1bde005b372bcd0dc",
+        "expected_sha256": "2e6424801655708d6031596a37efebbaacf412a219e569f1bde005b372bcd0dc",
+        "matches": true
+      },
+      "sd_boot_prefix": {
+        "first_sector": 0,
+        "sectors": 2048,
+        "bytes": 1048576,
+        "sha256": "19dd2057b4c0e60626f6851a76a7b5be833d0587d74a19f35a074d1c29c0cec1",
+        "expected_sha256": "19dd2057b4c0e60626f6851a76a7b5be833d0587d74a19f35a074d1c29c0cec1",
+        "matches": true
+      },
+      "m68_full_window": {
+        "first_sector": 4194304,
+        "sectors": 2097152,
+        "bytes": 1073741824,
+        "sha256": "5f4823f87f9caac370ca2cff692988db9c6f0ab9e8bb41b42b12a2b9c4f7efe5",
+        "expected_sha256": "5f4823f87f9caac370ca2cff692988db9c6f0ab9e8bb41b42b12a2b9c4f7efe5",
+        "matches": true
+      },
+      "proposed_313_window": {
+        "first_sector": 6291456,
+        "sectors": 2097152,
+        "bytes": 1073741824,
+        "sha256": "6cdcddd2b5cf25d23568824fec94eefd907c47a5eeef92749e5f5f2bb9596624",
+        "expected_sha256": "6cdcddd2b5cf25d23568824fec94eefd907c47a5eeef92749e5f5f2bb9596624",
+        "matches": true
+      }
+    }
+  },
+  "recovery": {
+    "subsequent_jumpdrive_linux_shell_observed": true,
+    "expected_emmc_identity_verified": true,
+    "manual_power_cycle_requested": false,
+    "guest_clean_shutdown_observed": false,
+    "reset_cause_register_captured": false,
+    "reset_mechanism": "watchdog expiry inferred; no reset sequence in the successful capture",
+    "watchdog_irq_pet_cutoff_seconds": 164,
+    "watchdog_expiry_seconds": 16,
+    "counter_hz": 24000000,
+    "deadline_origin": "timer initialization; immutable across repeated initialization",
+    "nominal_latest_expiry_seconds_from_timer_initialization": 180,
+    "jumpdrive_startup_latency_additional": true,
+    "pet_count_or_exact_expiry_time_observed": false,
+    "irq_progress_proves_userspace_progress": false,
+    "host_automount_paused_for_session": true,
+    "phone_final_luns_empty_readonly": true,
+    "phone_final_mmc_mounts_absent": true,
+    "host_final_exports_absent": true,
+    "host_final_stale_mounts_absent": true,
+    "uart_reader_released": true,
+    "postboot_integrity_evidence": {
+      "path": "work/iphone313-qemu-20261002-001/normal-session3/postboot1/report.json",
+      "bytes": 6945,
+      "sha256": "3a91eb4aba34833ad12cf0cdc541dede5af0f627282b10e71615c55578b8313c"
+    }
+  },
+  "integration_lessons": [
+    "Set serial=1 explicitly and retain early console routing.",
+    "Use reviewed Device mappings and preserve the shared 64 KiB storage transfer, backpressure, ordering and completion contracts.",
+    "Retain the initial read-only root preen diagnostic and distinguish the subsequent full fsck from post-run media hash verification.",
+    "Carry forward the defined ANX7688 reset/enable state; the physical handoff reports receipt=1 ANX-OFF=1. No PMIC register writes are added.",
+    "Remove dangling device-tree references with omitted providers while preserving logical platform containers and normal stock service initialization.",
+    "Use the shared Cortex-A53 lifecycle contract for the absent ARM1176 PPMR peripheral port; accept HCR.SWIO RES1 while rejecting all other HCR bits.",
+    "Relink cross-module calls from the original objects against the actual loaded CPU ELF after any helper-layout change."
+  ],
+  "stale_swp_call_repair": {
+    "prior_physical_candidate_panicked": true,
+    "cause": "CPU relink for HCR.SWIO handling shifted imported helpers; the SWP module retained two old direct BL destinations.",
+    "compiler_relinked_from_same_original_objects": true,
+    "targets_match_actual_loaded_cpu_elf": true,
+    "changed_call_instructions": 2,
+    "all_other_policy_bytes_identical": true,
+    "other_payloads_unchanged_by_this_repair": true,
+    "shared_code_with_per_build_bindings": true,
+    "physical_swp_trap_recovery_separately_instrumented": false,
+    "build_evidence": {
+      "path": "work/iphone313-qemu-20261002-001/normal-swp-relink1/build-report.json",
+      "bytes": 16296,
+      "sha256": "9223e65068a9e7f3e91d96ace8b643c5b91fc76d7f670ace7f462e81571329e3"
+    }
+  },
+  "verification": {
+    "shared_source_checks_precede_this_document": true,
+    "common_source_report": {
+      "path": "work/iphone313-qemu-20261002-001/normal-watchdog-verification1/report.json",
+      "bytes": 135125,
+      "sha256": "182a773605523afca301edced4b24139775a0317b7832cfecf2814908c4c1ded"
+    },
+    "common_source_file_count": 1047,
+    "make_test": {
+      "exit_code": 0,
+      "c_tests": 48,
+      "python_tests": 525,
+      "python_seconds": 64.738,
+      "stager_tests_in_suite": 13,
+      "deadline_test_in_suite": true,
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=0",
+        "GIT_CONFIG_COUNT": "1",
+        "GIT_CONFIG_KEY_0": "commit.gpgsign",
+        "GIT_CONFIG_VALUE_0": "false"
+      }
+    },
+    "repository_audit": {
+      "audit": "pass",
+      "source_files": 1047,
+      "json_files": 194,
+      "markdown_files": 152,
+      "errors": [],
+      "limitations": "Not a comprehensive secret scan, copyright audit or hardware validation."
+    },
+    "default_legacy_irq_bytes_identical_to_accepted_timer_slot": true,
+    "legacy_1_1_4": {
+      "evidence": {
+        "path": "work/iphone313-qemu-20261002-001/swp-binding-legacy-verification1/report.json",
+        "bytes": 4999,
+        "sha256": "54dbb55db4f8a037fe7565bdcef9b02eb36cdd6aad6b1f4c0b0fb037b77774c2"
+      },
+      "passed": true,
+      "existing_accepted_profile": "cpu-legacy3",
+      "elapsed_seconds": 72.58,
+      "required_markers": {
+        "aes_kat": true,
+        "aes_service": true,
+        "root_mount": true,
+        "boot_time": true,
+        "client": true,
+        "reboot": true
+      },
+      "marker_times_seconds": {
+        "aes_kat": 1.2,
+        "aes_service": 3.8,
+        "root_mount": 1.4,
+        "boot_time": 29.07,
+        "client": 42.72,
+        "reboot": 65.19
+      },
+      "panic_count": 0,
+      "logical_window_before_sha256": "c6b2ecfc31b277373fbcb2bcdafe1e298e4fa501102cfd8829e25f84f8f73c32",
+      "logical_window_after_sha256": "c6b2ecfc31b277373fbcb2bcdafe1e298e4fa501102cfd8829e25f84f8f73c32",
+      "inputs_and_public_sources_unchanged": true,
+      "completed_platform_reset_proven": false
+    },
+    "relinked_3_1_3_quick_qemu": {
+      "evidence": {
+        "path": "work/iphone313-qemu-20261002-001/normal-swp-relink1/qemu-run2/report.json",
+        "bytes": 1208,
+        "sha256": "2446d4de306ba8e95037395e19230180807f2dab21f1608d23e149534b9b017c"
+      },
+      "elapsed_seconds": 20.388,
+      "root_seconds": 1.711,
+      "aes_service_seconds": 1.963,
+      "first_dyld_seconds": 2.216,
+      "aes_primitive_kat": true,
+      "aes_service_kat": true,
+      "fatal_panic": false,
+      "card_unchanged": true,
+      "complete_stage_2_rerun": false,
+      "real_hardware_swp_trap_validation": false
+    }
+  },
+  "stage_2_comparison": {
+    "record": "validation/pinephone-iphone313-userspace-2026-10-02.json",
+    "qemu_springboard_main_uikit_quartzcore_observed": true,
+    "qemu_springboard_evidence": "Ten persisted crash reports and immutable-code assertion analysis; not a SpringBoard UART marker.",
+    "qemu_abort": "EXC_CRASH (SIGABRT): No window server display found",
+    "physical_springboard_state": "unknown; no equivalent physical process/crash evidence captured",
+    "same_candidate_image_ab_comparison": false
+  },
+  "evidence": [
+    {
+      "path": "work/iphone313-qemu-20261002-001/normal-session3/boot1-observation.json",
+      "bytes": 1679,
+      "sha256": "88fc71f757d6af2fca9d44553fc9d54eec02ac605d46946e26a1cc9d8b9824e1"
+    },
+    {
+      "path": "work/iphone313-qemu-20261002-001/normal-session3/boot1-source-command.json",
+      "bytes": 246,
+      "sha256": "4b529d023523edce9e1d7a7935516b873f197481ac74fea0556bfed61e266e36"
+    },
+    {
+      "path": "work/iphone313-qemu-20261002-001/normal-session3/stage-report.json",
+      "bytes": 727,
+      "sha256": "6c38a9816fc1b6a6ffe4b8f1e9c32356b8ef8f5129129e2bc3de35898c9eb00b"
+    },
+    {
+      "path": "work/iphone313-qemu-20261002-001/normal-session3/live-file-verification.json",
+      "bytes": 1435,
+      "sha256": "0d1fbf4da1219564d0bd0882cc11903ddd7ca8a9ab91ef470731648428f31a73"
+    },
+    {
+      "path": "work/iphone313-qemu-20261002-001/normal-session3/preboot-baseline/report.json",
+      "bytes": 1937,
+      "sha256": "2fa71f1f32b2a72fe1bbf7000d210d8bc4e3d96d671dc8bfe17dda185e8ed3d3"
+    },
+    {
+      "path": "work/iphone313-qemu-20261002-001/normal-ahvboot3/packaging-report.json",
+      "bytes": 9100,
+      "sha256": "4cec48862ebba780f784f3ff407602fba1795535bf8461c2051ac82347c41ce1"
+    },
+    {
+      "path": "work/iphone313-qemu-20261002-001/normal-swp-relink1/root-review.json",
+      "bytes": 351,
+      "sha256": "1bd11bec14a94d91fd16a6013e10f9c8cdf8a11a94a4230f1707bad70d1b3113"
+    },
+    {
+      "path": "work/iphone313-qemu-20261002-001/normal-watchdog1/build-report.json",
+      "bytes": 25780,
+      "sha256": "ebbcf7af9c4e8d0cd52eb415d747f877f62a89e431010720f111f6f462f8df75"
+    },
+    {
+      "path": "work/iphone313-qemu-20261002-001/host-automount-pause4/report.json",
+      "bytes": 4783,
+      "sha256": "8ecd50fd800ca0f7d538096338da6897a12817f0d34b1a2a3db7937bffe87ee1"
+    }
+  ],
+  "remaining_stage_4_acceptance": [
+    "Establish the original display consumer and actual physical output.",
+    "Demonstrate physical SpringBoard, unlock and interaction.",
+    "Retain bounded recovery, read-only root, RAM-only experimental data and complete protected-region verification."
+  ],
+  "limitations": [
+    "Physical port and isolation pass does not establish a sustained SpringBoard session or a usable phone.",
+    "The successful capture has no reset sequence, reset-cause register, exact watchdog timing or clean guest shutdown.",
+    "No persistent 3.1.3 guest data writes are enabled; the discarded RAM overlay has no post-run fsck acceptance.",
+    "No new QEMU hardware model is added and the partial model does not prove real Cortex-A53 SWP trapping."
+  ]
+}

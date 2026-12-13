@@ -1,0 +1,1162 @@
+{
+  "schema_version": 1,
+  "priority_definition": {
+    "P0": "current owner gates and primary 7E18 connectivity",
+    "P1": "7E18 hardware correctness and coverage",
+    "P2": "later integration and deferred performance",
+    "P3": "research-only or optional historical routes"
+  },
+  "issues": [
+    {
+      "id": "AHV-001",
+      "title": "Build pinned Linux QEMU baseline",
+      "priority": "P0",
+      "state": "done",
+      "assignee": null,
+      "depends_on": [],
+      "paths": [
+        "docs/12-qemu-integration.md",
+        "applehv/data/qemu-lock.json"
+      ],
+      "acceptance": "Capture clean source identity, configure/build log, executable hash and machine help; no firmware required."
+    },
+    {
+      "id": "AHV-002",
+      "title": "Inventory authorized upstream-baseline inputs",
+      "priority": "P0",
+      "state": "done",
+      "assignee": null,
+      "depends_on": [],
+      "paths": [
+        "applehv/firmware.py",
+        "applehv/manifest.py"
+      ],
+      "acceptance": "Record exact 3A101a input hashes and preparation provenance in private work storage."
+    },
+    {
+      "id": "AHV-003",
+      "title": "Reproduce baseline guest-rendered UI and input",
+      "priority": "P0",
+      "state": "done",
+      "assignee": null,
+      "depends_on": [
+        "AHV-001",
+        "AHV-002"
+      ],
+      "paths": [
+        "docs/19-validation-report.md"
+      ],
+      "acceptance": "Two documented runs reach genuine guest output and controlled input; capture modifications and limitations."
+    },
+    {
+      "id": "AHV-004",
+      "title": "Bring up iPhone 1G M68AP build 4A102",
+      "priority": "P1",
+      "state": "open",
+      "assignee": null,
+      "depends_on": [
+        "AHV-003"
+      ],
+      "paths": [
+        "docs/20-iphone-1g-4a102.md",
+        "specs/guest/compatibility-matrix.json"
+      ],
+      "acceptance": "Verify the original iPhone 1.1.4 archive, compare its board-specific components with same-build N45AP, specify an M68AP boot entry and required devices, and capture the earliest independent M68AP trace. Promote only after a repeatable iPhone userspace run.",
+      "track_status": "historical_or_optional_reference",
+      "active_scope": "Retained reference/backlog; does not precede primary 7E18 hardware gates."
+    },
+    {
+      "id": "AHV-005",
+      "title": "Measure original PinePhone KVM capabilities",
+      "priority": "P0",
+      "state": "open",
+      "assignee": null,
+      "depends_on": [],
+      "paths": [
+        "apps/host_probe.c"
+      ],
+      "acceptance": "Collect actual board/firmware/kernel identity and capability report; no flashing or guest required.",
+      "track_status": "historical_or_optional_reference",
+      "active_scope": "Retained reference/backlog; does not precede primary 7E18 hardware gates."
+    },
+    {
+      "id": "AHV-006",
+      "title": "Specify original ARM supervisor conformance tests",
+      "priority": "P1",
+      "state": "open",
+      "assignee": null,
+      "depends_on": [],
+      "paths": [
+        "docs/04-virtualization-feasibility.md"
+      ],
+      "acceptance": "Cite reviewed manuals, define expected register/memory/exception outputs and implement first original test guest."
+    },
+    {
+      "id": "AHV-007",
+      "title": "Run accelerated AArch32 test guest",
+      "priority": "P1",
+      "state": "open",
+      "assignee": null,
+      "depends_on": [
+        "AHV-005",
+        "AHV-006"
+      ],
+      "paths": [
+        "platform/linux/README.md"
+      ],
+      "acceptance": "Controlled entry/exit and differential evidence on target, with unsupported semantics enumerated.",
+      "track_status": "historical_or_optional_reference",
+      "active_scope": "Retained reference/backlog; does not precede primary 7E18 hardware gates."
+    },
+    {
+      "id": "AHV-008",
+      "title": "Run QEMU-virt capability probe",
+      "priority": "P1",
+      "state": "open",
+      "assignee": null,
+      "depends_on": [],
+      "paths": [
+        "platform/baremetal/qemu-virt"
+      ],
+      "acceptance": "Capture raw probe output under explicit TCG; keep classification synthetic, not physical.",
+      "track_status": "historical_or_optional_reference",
+      "active_scope": "Retained reference/backlog; does not precede primary 7E18 hardware gates."
+    },
+    {
+      "id": "AHV-009",
+      "title": "Design safe PinePhone firmware handoff",
+      "priority": "P2",
+      "state": "open",
+      "assignee": null,
+      "depends_on": [
+        "AHV-005",
+        "AHV-008"
+      ],
+      "paths": [
+        "platform/baremetal/pinephone-a64/README.md"
+      ],
+      "acceptance": "Pin platform sources, define memory/EL contract and demonstrate supervised serial/recovery test.",
+      "track_status": "historical_or_optional_reference",
+      "active_scope": "Retained reference/backlog; does not precede primary 7E18 hardware gates."
+    },
+    {
+      "id": "AHV-010",
+      "title": "Audit guest interrupt and timer behavior",
+      "priority": "P1",
+      "state": "open",
+      "assignee": null,
+      "depends_on": [
+        "AHV-003"
+      ],
+      "paths": [
+        "specs/guest/n45ap-reference-map.json"
+      ],
+      "acceptance": "Cited register semantics and isolated tests for reset, mask, edge/level, acknowledge and ordering."
+    },
+    {
+      "id": "AHV-011",
+      "title": "Specify real NAND persistence boundary",
+      "priority": "P1",
+      "state": "open",
+      "assignee": null,
+      "depends_on": [
+        "AHV-003"
+      ],
+      "paths": [
+        "docs/09-storage-and-firmware.md"
+      ],
+      "acceptance": "Document geometry/abstraction and original-image protection; identify snapshot bypass paths."
+    },
+    {
+      "id": "AHV-012",
+      "title": "Add framebuffer and input evidence capture",
+      "priority": "P1",
+      "state": "open",
+      "assignee": null,
+      "depends_on": [
+        "AHV-003"
+      ],
+      "paths": [
+        "docs/10-display-input-audio.md"
+      ],
+      "acceptance": "Guest-origin pixel proof, one controlled input comparison and measured presentation limitations."
+    },
+    {
+      "id": "AHV-013",
+      "title": "Design durable snapshot generation protocol",
+      "priority": "P2",
+      "state": "open",
+      "assignee": null,
+      "depends_on": [
+        "AHV-011"
+      ],
+      "paths": [
+        "docs/09-storage-and-firmware.md"
+      ],
+      "acceptance": "CPU/device/storage boundary and interruption tests using original synthetic storage."
+    },
+    {
+      "id": "AHV-014",
+      "title": "Choose Android software engine packaging",
+      "priority": "P2",
+      "state": "open",
+      "assignee": null,
+      "depends_on": [
+        "AHV-004",
+        "AHV-012"
+      ],
+      "paths": [
+        "platform/android/README.md"
+      ],
+      "acceptance": "Record engine/license/lifecycle decision and benchmark on a named device before implementing an APK.",
+      "track_status": "historical_or_optional_reference",
+      "active_scope": "Retained reference/backlog; does not precede primary 7E18 hardware gates."
+    },
+    {
+      "id": "AHV-015",
+      "title": "Decide acceleration go/no-go",
+      "priority": "P1",
+      "state": "open",
+      "assignee": null,
+      "depends_on": [
+        "AHV-007",
+        "AHV-010"
+      ],
+      "paths": [
+        "docs/04-virtualization-feasibility.md"
+      ],
+      "acceptance": "Written decision backed by conformance and end-to-end results, not CPU-name inference.",
+      "track_status": "historical_or_optional_reference",
+      "active_scope": "Retained reference/backlog; does not precede primary 7E18 hardware gates."
+    },
+    {
+      "id": "AHV-016",
+      "title": "Promote next legacy machine/build candidate",
+      "priority": "P3",
+      "state": "open",
+      "assignee": null,
+      "depends_on": [
+        "AHV-004",
+        "AHV-010",
+        "AHV-011"
+      ],
+      "paths": [
+        "applehv/data/machines.json"
+      ],
+      "acceptance": "Verify exact board/build identity, document differences and regress accepted builds."
+    },
+    {
+      "id": "AHV-017",
+      "title": "Harden parser and manifest boundaries",
+      "priority": "P1",
+      "state": "open",
+      "assignee": null,
+      "depends_on": [],
+      "paths": [
+        "applehv/firmware.py",
+        "applehv/manifest.py",
+        "tests/test_tooling.py"
+      ],
+      "acceptance": "Add bounded malformed-input generation, race assumptions, format coverage and no new dependencies without review."
+    },
+    {
+      "id": "AHV-018",
+      "title": "Review distribution and upstream licenses",
+      "priority": "P1",
+      "state": "open",
+      "assignee": null,
+      "depends_on": [],
+      "paths": [
+        "LICENSE",
+        "docs/17-security-and-distribution.md"
+      ],
+      "acceptance": "Document intended distribution, included components and review required before copying upstream code."
+    },
+    {
+      "id": "AHV-019",
+      "title": "Establish native XNU port feasibility",
+      "priority": "P0",
+      "state": "done",
+      "assignee": null,
+      "depends_on": [
+        "AHV-003"
+      ],
+      "paths": [
+        "docs/21-pinephone-native-port.md",
+        "docs/adr/009.md",
+        "specs/host/pinephone-a64.json",
+        "docs/22-kernel-entry-contract.md",
+        "applehv/firmware.py",
+        "specs/guest/4a102-kernel-entry.json",
+        "docs/23-aarch32-cpu-tests.md",
+        "platform/baremetal/qemu-aarch32",
+        "scripts/run_cpu_tests.py"
+      ],
+      "acceptance": "Record exact 4A102 source/build availability; trace kernel entry, boot arguments, MMU and platform dependencies; specify original AArch32 tests and choose an evidence-backed native kernel adaptation approach before implementation. Static symbol lookup alone does not complete this gate.",
+      "evidence": "docs/51-project-status.md",
+      "completion_note": "Feasibility and binary adaptation approach demonstrated by physical original userspace; exact public ARM source reconstruction and exhaustive CPU compatibility remain open work."
+    },
+    {
+      "id": "AHV-020",
+      "title": "Establish and refine the partial PinePhone QEMU platform contract",
+      "priority": "P0",
+      "state": "in_progress",
+      "assignee": null,
+      "depends_on": [
+        "AHV-008"
+      ],
+      "paths": [
+        "integrations/qemu-ios",
+        "docs/27-pinephone-qemu-platform.md",
+        "docs/81-pinephone-qemu-physical-feedback.md"
+      ],
+      "acceptance": "Original synthetic probes and adapted XNU execute against declared A64 contracts, with hardware feedback, unchanged reference route and explicit model limits; reproduce startup and SPI2 failures instead of treating TCG as physical board validation.",
+      "evidence": "docs/51-project-status.md"
+    },
+    {
+      "id": "AHV-021",
+      "title": "Render and update physical PinePhone diagnostic text",
+      "priority": "P0",
+      "state": "done",
+      "assignee": null,
+      "depends_on": [],
+      "paths": [
+        "platform/common/framebuffer-console",
+        "integrations/nuttx",
+        "docs/68-pinephone-physical-console.md"
+      ],
+      "acceptance": "A source-tracked portable renderer passes guarded-buffer host tests; a hash-verified FEL payload displays legible diagnostic text and changing status on the actual PinePhone LCD, publishes CPU writes for DMA, recovers to FEL with retrievable logs and no storage writes. Record the native XNU framebuffer handoff boundary without claiming XNU executed.",
+      "evidence": "validation/pinephone-physical-console.json"
+    },
+    {
+      "id": "AHV-022",
+      "title": "Preserve physical display through AArch32 handoff",
+      "priority": "P0",
+      "state": "done",
+      "assignee": null,
+      "depends_on": [
+        "AHV-021"
+      ],
+      "paths": [
+        "platform/baremetal/pinephone-a32-display-handoff",
+        "platform/baremetal/pinephone-a64-a32-display-handoff",
+        "integrations/nuttx",
+        "docs/69-pinephone-aarch32-display-handoff.md"
+      ],
+      "acceptance": "Review and exercise the same original EL2 monitor and AArch32 framebuffer sentinel in QEMU and on the physical PinePhone; recover readable SRAM evidence and verify visible A32 text with watchdog recovery and no storage writes. Distinguish CPU/RAM QEMU coverage from physical display behavior.",
+      "evidence": "validation/pinephone-aarch32-display-handoff.json"
+    },
+    {
+      "id": "AHV-023",
+      "title": "Reserve physical scanout and connect the native early console",
+      "priority": "P0",
+      "state": "done",
+      "assignee": null,
+      "depends_on": [
+        "AHV-022"
+      ],
+      "paths": [
+        "platform/baremetal/pinephone-a64-a32-display-handoff",
+        "integrations/nuttx",
+        "applehv/memory_layout.py",
+        "docs/70-pinephone-native-scanout.md",
+        "applehv/pinephone_boot_layout.py",
+        "platform/native/pinephone-xnu-console/boot_guard.c"
+      ],
+      "acceptance": "Validate a persistent 720x1440 framebuffer reservation separate from initializer, handoff and XNU memory; execute the reserved-buffer handoff on the phone and test the real kernel console against the same layout in QEMU. Record remaining physical XNU entry requirements without implying a full OS boot.",
+      "evidence": "validation/pinephone-native-scanout.json"
+    },
+    {
+      "id": "AHV-024",
+      "title": "Verify physical nonsecure timer and early kernel handoff",
+      "priority": "P0",
+      "state": "done",
+      "assignee": null,
+      "depends_on": [
+        "AHV-023"
+      ],
+      "paths": [
+        "platform/native/pinephone-xnu-a53-timer",
+        "platform/baremetal/pinephone-a64-a32-display-handoff",
+        "platform/baremetal/pinephone-a32-ns-timer",
+        "docs/71-pinephone-nonsecure-timer.md",
+        "platform/baremetal/pinephone-a32-kernel-handoff",
+        "platform/baremetal/pinephone-secure-kernel-entry",
+        "platform/native/pinephone-xnu-console/journal.c",
+        "scripts/run_pinephone_fel_kernel_upload.py",
+        "docs/72-pinephone-bounded-kernel-entry.md",
+        "platform/native/pinephone-xnu-a53-cache",
+        "scripts/decode_pinephone_mmu_trace.py",
+        "docs/73-pinephone-mmu-transition.md"
+      ],
+      "acceptance": "Quiesce inherited timers, establish a measured nonsecure Group1 IRQ route on the physical A64, adapt the legacy XNU clock ABI and remove unreviewed early UART writes. Validate the early MMIO path and bounded preloaded-kernel handoff before physical XNU execution; retain watchdog recovery, USB-readable logs and no storage writes.",
+      "evidence": "validation/pinephone-mmu-transition.json",
+      "completion_note": "Original bounded timer/early-handoff acceptance passed; subsequent native integration reached interactive UI. Performance and app/reliability coverage are tracked separately."
+    },
+    {
+      "id": "AHV-025",
+      "title": "Replace the hot user SWP spinlock exchange with native ARM atomics",
+      "priority": "P0",
+      "state": "open",
+      "assignee": null,
+      "depends_on": [
+        "AHV-024"
+      ],
+      "paths": [
+        "platform/native/pinephone-xnu-compat",
+        "scripts/build_pinephone_spinlock.py",
+        "docs/90-pinephone-spinlock-speed.md"
+      ],
+      "acceptance": "Verify native helper exchange/retry and original contention behavior; integrate with exact guards, task suspension, private VM COW and verified rollback; measure physical trap-rate and timing against the accepted bundle, then clean reboot and full integrity checks.",
+      "evidence": "docs/90-pinephone-spinlock-speed.md",
+      "progress_note": "Launch callbacks replace the delayed PID scan and preserve stock syscall results. Final QEMU controls pass live exchange, clean reboot and full integrity. Production physical session records 35 installations; ON replay records 36. Paired physical OFF/ON timing shows mean SWP reductions of 98.50\u201399.91% across unlock/Settings/scrolling/Photos, with little consistent change in mean frame gaps. User reports working interactions and a faster feel after waiting, but slower initial boot behavior. Startup diagnosis, matched app-open latency and forced live contention/SMP remain pending.",
+      "track_status": "deferred_by_owner",
+      "active_scope": "Protected 1.1.4 regression; performance work paused while 7E18 persistence, shutdown and connectivity take priority."
+    },
+    {
+      "id": "AHV-026",
+      "title": "Integrate a separate stock M68AP 4A102 preservation profile",
+      "priority": "P0",
+      "state": "in_progress",
+      "assignee": null,
+      "depends_on": [
+        "AHV-024"
+      ],
+      "paths": [
+        "platform/native/pinephone-xnu-storage",
+        "scripts/build_jumpdrive_native_selector.py",
+        "docs/91-pinephone-m68ap-profile.md",
+        "docs/92-iphone-offline-preservation-research.md",
+        "validation/pinephone-m68ap-stock-2026-09-30.json",
+        "platform/native/pinephone-xnu-compat/activation_patch.c",
+        "scripts/build_pinephone_activation_patch.py",
+        "scripts/build_transaction_linux_probe.py",
+        "docs/93-synthetic-transaction-validation.md",
+        "validation/pinephone-transaction-contract-2026-10-01.json",
+        "validation/pinephone-m68ap-activation-2026-10-01.json",
+        "validation/pinephone-m68ap-physical-2026-10-01.json"
+      ],
+      "acceptance": "Keep N45 bootable; reach the stock M68AP activation/emergency screen with physical touch; observe missing phone hardware honestly; require clean reboot, full data fsck exit 0, and unchanged original root. Home screen and Camera Roll remain a separate unaccepted part of the owner request.",
+      "evidence": "docs/91-pinephone-m68ap-profile.md",
+      "progress_note": "The separate stock M68AP profile retains its accepted physical screen, touch, clean reboot and full integrity evidence. The owner records a separate isolated QEMU candidate in Chapter 92; it has not received physical UI acceptance. Original generic transaction tests cover mapping readback, ALREADY guards, one-shot forward failures and selected rollback failures. All 36 CTests and 460 Python tests pass. The original AArch64 Linux fixture passes on the physical PinePhone; its deliberate negative control fails as expected, all seven protected hashes match and RAM files are removed (Chapter 93); native XNU VM/cache/COW integration and home/Camera Roll remain open. Physical candidate now passes no-alert/home-screen unlock, Settings and Photos touch, clean reboot, full data fsck and unchanged M68/N45 roots. All 39 live/rollback boot files match. Screenshots and saved-photo viewing remain open.",
+      "active_scope": "Protected accepted 1.1.4 iPhone profile; systematic peripheral coverage remains open. 7E18 is the primary delivery profile."
+    },
+    {
+      "id": "AHV-027",
+      "title": "Reach PinePhone OV5640 rear-camera identity and map M68 camera interface",
+      "priority": "P0",
+      "state": "done",
+      "assignee": null,
+      "depends_on": [
+        "AHV-024"
+      ],
+      "paths": [
+        "platform/native/pinephone-xnu-input",
+        "docs/94-pinephone-camera-gate0.md",
+        "docs/95-m68ap-camera-interface-map.md",
+        "specs/guest/camera-gate0.json",
+        "validation/pinephone-camera-gate0-2026-10-01.json"
+      ],
+      "acceptance": "Native thread-call poller uses documented power/clock/reset and GPIO I2C sequencing to read rear OV5640 ID 0x5640; UART reports bus/address/error; no CSI capture or sensor streaming. Clean reboot with unchanged N45 and M68 roots. Separately document exact M68 camera user-client/queue and frame-format evidence in Ghidra without implementing the bridge.",
+      "evidence": "Physical UART ID 0x5640/error 0/restored 1; no panic; clean reboot; full root/N45/GPT hashes unchanged; clean M68 data post-run, then restored byte-identically to pre-trial snapshot; 52 boot files verified and home profile restored. 37 CTests/462 Python tests pass. docs/94-pinephone-camera-gate0.md, docs/95-m68ap-camera-interface-map.md and validation/pinephone-camera-gate0-2026-10-01.json."
+    },
+    {
+      "id": "AHV-028",
+      "title": "Capture one PinePhone OV5640 YUV frame into reserved DRAM",
+      "priority": "P0",
+      "state": "done",
+      "assignee": null,
+      "depends_on": [
+        "AHV-027"
+      ],
+      "paths": [
+        "platform/native/pinephone-xnu-input",
+        "docs/96-pinephone-camera-capture.md",
+        "specs/guest/camera-capture.json",
+        "validation/pinephone-camera-capture-2026-10-01.json"
+      ],
+      "acceptance": "Source-backed OV5640 VGA YUV422 streaming and A64 CSI DMA capture; UART reports one real nonconstant frame with dimensions, stride, format, checksum and luma histogram; stop and restore sensor/CSI/clock/power state; bounded read-only guest run and clean reboot with all N45/M68 root/data and GPT hashes unchanged; host tests and QEMU boot gate. No display, BGRA conversion or app bridge.",
+      "evidence": "validation/pinephone-camera-capture-2026-10-01.json",
+      "completion_note": "One physical VGA UYVY frame accepted with CRC32 12e2553c and luma 2..6, full restoration and clean reboot; all eight interval storage hashes unchanged, no data restoration, original HOME profile verified/restored. First frame very dark; no image-quality or app-bridge claim."
+    },
+    {
+      "id": "AHV-029",
+      "title": "Enable stock screenshots on the isolated M68AP data volume",
+      "priority": "P0",
+      "state": "done",
+      "assignee": null,
+      "depends_on": [
+        "AHV-026"
+      ],
+      "paths": [
+        "scripts/seed_pinephone_screenshot_preference.py",
+        "tests/test_screenshot_preference.py",
+        "specs/guest/compatibility-matrix.json",
+        "docs/97-m68ap-screenshot-preference.md",
+        "validation/pinephone-m68ap-screenshot-2026-10-01.json"
+      ],
+      "acceptance": "Ghidra identifies the exact stock SpringBoard screenshot preference key/domain. A rollback-backed M68 data work copy enables the boolean in stock format and prepares root/mobile Camera Roll directories with 501:501 ownership. The existing physical screenshot key saves a valid TIFF in one phone run; clean reboot, automatic pixel-identical PNG extraction and data fsck pass. N45 default boot files, N45 volumes, M68 root, logical/physical GPT and SD selector remain unchanged. No button-handling changes.",
+      "evidence": "validation/pinephone-m68ap-screenshot-2026-10-01.json",
+      "completion_note": "Exact stock pref/domain enabled in original binary format with full rollback; root/mobile Camera Roll ownership 501:501. One physical boot saves one valid lock-screen TIFF and pixel-identical PNG. Clean reboot, fsck and all nine protected hashes pass; 14 M68 HOME/13 N45 boot files and selector D unchanged. No button changes. User-reported pause remains unmeasured."
+    },
+    {
+      "id": "AHV-030",
+      "title": "Deliver settled, upright rear-camera preview in the stock M68 Camera app",
+      "priority": "P0",
+      "state": "done",
+      "assignee": null,
+      "depends_on": [
+        "AHV-028",
+        "AHV-029"
+      ],
+      "paths": [
+        "platform/native/pinephone-xnu-input/camera_capture.c",
+        "platform/native/pinephone-xnu-input/camera_native.c",
+        "scripts/build_pinephone_camera_probe.py"
+      ],
+      "acceptance": "Single-core source-backed OV5640 exposure and sensor orientation; real 304x400 BGRA CoreSurface destinations for the stock 400x304 crop request, async completion and LKImageQueue release semantics. Upright indoor preview inside the stock Camera app, targeting a measured delivered rate of at least 15 fps. Preserve reserved DRAM and DMA ownership, sensor/CSI/panel restoration, clean reboot, exact QEMU boot gate and all eight interval storage hashes; keep N45 default and M68 HOME rollback.",
+      "evidence": "validation/pinephone-camera-app-bridge-2026-10-01.json",
+      "completion_note": "Owner accepts upright room-light stock Camera preview after cached-ring guard: 29.507 native deliveries/s, 30.263 panel updates/s, 7.904 distinct renderer-selected images/s. All eight interval storage hashes and clean reboot pass. Delivered-rate target is met; distinct-image performance improvement is deferred while the owner prioritizes saving. Single-core remains required."
+    },
+    {
+      "id": "AHV-031",
+      "title": "Capture and persist genuine sensor photos through stock Camera and PhotoLibrary",
+      "priority": "P0",
+      "state": "done",
+      "assignee": null,
+      "depends_on": [
+        "AHV-030"
+      ],
+      "paths": [
+        "platform/native/pinephone-xnu-input/camera_still.c",
+        "platform/native/pinephone-xnu-input/camera_bridge.c",
+        "tests/camera_still_test.c",
+        "docs/101-pinephone-camera-still-saving.md"
+      ],
+      "acceptance": "Genuine 640x480 JPEG and thumbnail from the native sensor, correct orientation and color, preview resumes, photo appears in stock gallery and survives a fresh boot. Bounded M68 data writes with complete rollback and full post-run copy, clean reboot and read-only fsck; unchanged N45, M68 root, GPT, SD boot and boot-file interval hashes. Keep single-core operation and owner-controlled trial duration.",
+      "evidence": "validation/pinephone-camera-still-saving-2026-10-01.json",
+      "completion_note": "Two genuine 640x480 stock JPEGs and valid thumbnails saved from the native sensor. Preview resumes after both captures; owner accepts gallery and fresh-boot reopening. Both JPEG hashes remain byte-identical after reboot. Both complete 512 MiB data copies match the phone, are clean and pass fsck 0; all nine protected regions remain unchanged. The first view was transiently black, although its host JPEG decoded normally and it reopened after reboot; display cause remains unclassified. Direct stock-JPEG entry prepares the real surface metadata; the checked ten-word installation fits three pages. 45 CTests, 466 Python tests, sanitizers, exact QEMU gate and audit pass. Single-core and owner-controlled trial duration retained."
+    },
+    {
+      "id": "AHV-032",
+      "title": "Remove stock Camera preview queue bottleneck",
+      "priority": "P0",
+      "state": "open",
+      "assignee": null,
+      "depends_on": [
+        "AHV-031"
+      ],
+      "paths": [
+        "platform/native/pinephone-xnu-input/camera_bitmap_queue.c",
+        "platform/native/pinephone-xnu-display/service.c",
+        "docs/100-pinephone-camera-app-bridge.md",
+        "docs/102-pinephone-camera-render-rate.md",
+        "platform/native/pinephone-xnu-input/usb_input.c",
+        "docs/86-pinephone-native-battery-and-power.md"
+      ],
+      "acceptance": "Prove the queue loss mechanism using retained physical counters and exact stock contracts, then validate its fix on the phone. Compare capacities two and six with matched instrumentation; sustain at least 15 distinct images/s and aim to follow the roughly 30 fps native delivery rate. Preserve completed-update checks, producer progress, single-core execution, orientation/exposure and new/existing saved JPEGs across reboot. Pass clean reboot, full data fsck/readback and every protected-region hash; quantify any remaining drops or rendering limit.",
+      "progress_note": "Matched physical comparison passes: two entries select 7.893 distinct images/s; six entries select 16.520/s in the early steady interval and 16.496/s over the longer pre-still interval. Full-queue drops fall from approximately 73% to zero; one producer surface remains reserved. Owner accepts smoother preview, photo gallery opening and resumed preview. A new photo saves; full 512 MiB readbacks, fsck 0, all nine protected hashes and all preexisting JPEG hashes pass. About 37% of admitted images are never selected and interactive windows still fall below 15/s; downstream timing/CPU investigation and better saved-photo detail remain in progress. A later owner-accepted charging and logging trial selects 17.785 distinct images/s before the first still, with zero full-queue drops and median +101 mA battery charging at the reviewed 900 mA input limit. Shutdown restores 500 mA; full 512 MiB readback, fsck 0, all nine protected hashes and all seven photos pass. The owner requests wrap-up and USB-port release; higher resolution photos, remaining downstream throughput loss, moving-line classification and startup responsiveness are deferred to the next session.",
+      "evidence": "validation/pinephone-camera-render-rate-2026-10-01.json",
+      "track_status": "deferred_by_owner",
+      "active_scope": "Protected 1.1.4 regression; performance work paused while 7E18 persistence, shutdown and connectivity take priority."
+    },
+    {
+      "id": "AHV-033",
+      "title": "Boot original iPhone OS 3.1.3 on PinePhone with shared adapters and a physical boot selector",
+      "priority": "P1",
+      "state": "in_progress",
+      "assignee": null,
+      "depends_on": [
+        "AHV-026"
+      ],
+      "paths": [
+        "applehv/firmware.py",
+        "applehv/kernel_entry.py",
+        "platform/baremetal/boot-selector",
+        "platform/native/pinephone-xnu-console",
+        "scripts/run_pinephone_kernel_entry.py",
+        "scripts/verify_private_block_device_vtable.py",
+        "docs/103-iphone-3.1.3-and-boot-selector.md",
+        "docs/104-iphone-3.1.3-qemu-entry.md",
+        "applehv/native_bindings.py",
+        "specs/guest/native-bindings.json",
+        "platform/native/pinephone-xnu-storage",
+        "platform/native/pinephone-xnu-crypto",
+        "docs/105-iphone313-native-storage.md",
+        "docs/106-iphone313-headless-userspace.md"
+      ],
+      "acceptance": "Pass the owner-requested stages in order: isolated read-only 7E18 root and launchd exec in QEMU; first scan the shared cache/rootfs for SWP and verify CPU/trap coverage, then headless SpringBoard; move promptly to an isolated physical profile through Jumpdrive preflight/staging/rollback; visible SpringBoard and slide-to-unlock using inspected compositing, framebuffer, touch and power contracts; then enable the profile and implement the physical panel/button backend for the 12-second selector. Keep native adapters shared with 1.1.4 through kernel-hash-selected bindings and rerun its regression after changes. Preserve all accepted M68/N45 profiles, data, photos and protected-region hashes. Verify console routing, non-cacheable MMC mappings, 64 KB/backpressure, fsck/RAM-overlay handling, ANX7688 reset/VBUS protection and trimmed-tree interrupt references. Replace diagnostic PPMR omission with justified A53 handling before hardware. Commit each passing stage with docs and validation. Camera improvements are out of scope.",
+      "evidence": "validation/pinephone-iphone313-storage-2026-10-02.json",
+      "progress_note": "Physical 7E18 English lock/home UI, touch/Home/battery, Camera/Photos and reboot persistence have owner acceptance. AHV-035 now accepts clean poweroff and full protected recovery. USB AHV-036 is main; selector blinking tracked by AHV-046.",
+      "latest_validation": "validation/pinephone-iphone313-userspace-2026-10-02.json"
+    },
+    {
+      "id": "AHV-034",
+      "title": "Verify clean 7E18 Camera photo persistence and data-region integrity",
+      "priority": "P0",
+      "state": "done",
+      "assignee": null,
+      "depends_on": [
+        "AHV-033"
+      ],
+      "paths": [
+        "docs/110-iphone313-camera-port.md",
+        "validation/pinephone-iphone313-camera-2026-10-04.json"
+      ],
+      "first_acceptance_test": "After the owner reboot, recover and independently decode a genuine Camera JPEG from private 7E18 data; owner confirms that same photo reopens in Photos.",
+      "acceptance": "Keep clean stock H1ISP/AppleJPEGDriver services and zero Apple userland text edits. Record owner preview/shutter/thumbnail/Photos and reboot acceptance, actual JPEG hash/dimensions, full 1 GiB readback, root/data fsck and every protected M68/N45/GPT hash. Do not claim byte-identical pre/post JPEG without a pre-reboot extracted hash. UART is active for hand tests; full rollback remains retained.",
+      "profile": "7E18",
+      "evidence": "validation/pinephone-iphone313-camera-2026-10-04.json",
+      "completion_note": "Owner accepts preview/shutter/thumbnail/Photos and photo reopening after reboot. Full private-data recovery decodes three 1600x1200 JPEGs and three 320x480 PNGs; all 14 protected intervals match and root is unchanged. Forced recovery left data dirty despite fsck 0. fsck on a retained work copy restores clean state; only absolute sector 7141378 is returned, with complete data/window readback and all six image hashes preserved. No byte-identical pre/post-reboot photo hash claim; clean guest shutdown remains AHV-035."
+    },
+    {
+      "id": "AHV-035",
+      "title": "Complete native 7E18 Power-slider halt after safe storage drain",
+      "priority": "P0",
+      "state": "done",
+      "assignee": null,
+      "depends_on": [
+        "AHV-034"
+      ],
+      "paths": [
+        "platform/native/pinephone-xnu-input/camera_gate0.c",
+        "platform/native/pinephone-xnu-input/native_buttons.c",
+        "platform/native/pinephone-xnu-a53-lifecycle/lifecycle.c"
+      ],
+      "first_acceptance_test": "A UART-captured Power-slider RB_HALT completes Camera stop/restore and filesystem unmount/storage drain, then powers the board off with backlight off.",
+      "acceptance": "Diagnose the real camera restore -7 panic and the exact-build native halt route; preserve failure visibility and do not suppress signing or restoration errors. Use a source-backed power-off procedure only after authoritative storage drain. Restart remains separate. Repeat shutdown/reboot, recover clean HFS and prove root/M68/N45 unchanged. Timed watchdogs stay disabled; CPU clock unchanged.",
+      "profile": "7E18",
+      "status": "accepted",
+      "evidence": "validation/pinephone-iphone313-halt-2026-10-04.json",
+      "completion_note": "Owner accepts clean Power-slider poweroff after selector reboot. Continuous UART captures two successful Camera cleanup/final drain/AXP803 OFF_CTRL requests, zero panic/signing errors, and zero restore masks. Complete read-only 1GiB recovery and all 14 intervals pass; root/data clean bits and fsck 0 need no repair. All six prior image hashes match; a new fourth JPEG decodes. M68/N45/GPT/outside private data unchanged; full original rollback retained/rehashed; automount resumed."
+    },
+    {
+      "id": "AHV-036",
+      "title": "Deliver A64 MUSB peripheral through 7E18 IOUSBDeviceFamily and stock usbmux",
+      "priority": "P0",
+      "state": "in_progress",
+      "assignee": null,
+      "depends_on": [
+        "AHV-034",
+        "AHV-035",
+        "AHV-049"
+      ],
+      "paths": [
+        "docs/drafts/7e18-usb-wifi-feasibility.md",
+        "platform/native/pinephone-xnu-usb",
+        "applehv/usb_bindings.py",
+        "docs/drafts/7e18-usb-configuration-mux-gates.md",
+        "docs/drafts/7e18-usb-trace-tail.md",
+        "validation/pinephone-usb-trace-tail-2026-10-07.json",
+        "validation/pinephone-usb-rxcsr-2026-10-07.json",
+        "validation/pinephone-usb-bulk-observations-2026-10-07.json",
+        "validation/pinephone-usb-underrun-2026-10-07.json"
+      ],
+      "first_acceptance_test": "Real USB host enumeration traverses the exact-build IOUSBDeviceController and stock family; ordinary lockdownd pairing lets ideviceinfo report ProductVersion 3.1.3.",
+      "acceptance": "Implement original shared MUSB peripheral PIO/EP0/bulk code behind kernel-hash-selected IOUSBDeviceController ABI. Keep stock AppleUSBDeviceMux and lockdownd; normal isolated private pairing with synthetic research identity only. Validate reset/address/configuration, finite FIFOs, short/ZLP, exactly-once completion, cancellation/timeout/disconnect and ten replug cycles. Sustain idevicesyslog and AFC retrieval of a saved photo with matching hash. idevicescreenshot is a separate gate: stock 7E18 lacks screenshotr and needs an authentic matching verified developer service image or declared original service. No pairing/signature bypass, signed userland edits or mass-storage export in XNU.",
+      "profile": "7E18",
+      "evidence": "validation/pinephone-usb-local-services-2026-10-07.json",
+      "progress_note": "Two physical listener-gated 7E18 boots pass Linux enumeration, stock usbmuxd listing, local Pair/Validate, paired ideviceinfo, syslog relay and AFC Camera Roll photo retrieval with the accepted hash. Actual stock synthetic UDID equals USB serial and is stable across both boots; paired MAC/serial/ProductType values match. PINE64/PinePhone v1.2a strings pass lsusb and kernel journal. Both use one authorized post-listener host restart; second initial ValidatePair times out with -7 despite listener-before-attach. Automatic Jumpdrive return and both full recoveries pass 12 protected intervals/812 boot files, clean 7E18 HFS/FAT, identical FAT bytes and automount resume. Automatic initial preflight, BUSY cleanup/clean shutdown, ten replug cycles and production USB promotion remain open. Whole usbmon payload capture is incomplete, with zero drops. No Apple text or protected OS writes."
+    },
+    {
+      "id": "AHV-037",
+      "title": "Provide 7E18 USB networking with stock AppleUSBEthernetDevice or CDC-ECM",
+      "priority": "P0",
+      "state": "open",
+      "assignee": null,
+      "depends_on": [
+        "AHV-036"
+      ],
+      "paths": [
+        "docs/drafts/7e18-usb-wifi-feasibility.md",
+        "platform/native/pinephone-xnu-usb",
+        "platform/native/pinephone-xnu-network"
+      ],
+      "first_acceptance_test": "A real phone network interface and laptop exchange bidirectional local IPv4 traffic while AFC remains usable.",
+      "acceptance": "First test the stock AppleUSBEthernetDevice/ipheth function and permitted local enablement/reverse routing. If stock policy cannot support the route, implement an original CDC-ECM function with the exact 7E18 IONetworkingFamily contract. Preserve packet/mbuf ownership, link/error truthfulness and reset/replug recovery. Then isolate laptop forwarding/gateway/DNS and fetch a controlled HTTP resource. No cellular/activation state fabrication or global laptop network changes; legacy browser TLS is separate.",
+      "profile": "7E18"
+    },
+    {
+      "id": "AHV-038",
+      "title": "Connect PinePhone accelerometer samples to stock 7E18 rotation",
+      "priority": "P1",
+      "state": "in_progress",
+      "assignee": null,
+      "depends_on": [
+        "AHV-033"
+      ],
+      "paths": [
+        "platform/native/pinephone-xnu-sensors",
+        "applehv/sensor_bindings.py",
+        "specs/guest/sensor-bindings.json",
+        "docs/drafts/7e18-sensors-coverage.md",
+        "platform/native/pinephone-xnu-input/sensor_span_guard.c",
+        "validation/pinephone-sensor-physical-stream-2026-10-07.json",
+        "validation/pinephone-sensor-shutdown-2026-10-07.json"
+      ],
+      "first_acceptance_test": "Read the actual motion sensor identity/gravity samples and rotate a stock rotation-capable app in both directions through the 7E18 consumer.",
+      "acceptance": "Confirm actual PinePhone part/bus/orientation from primary board evidence and runtime identity. Separate original transport/calibration from exact-kernel-hash Apple motion/service bindings. Validate signed axes, scale, sample lifetime, rate and prompt absent/error handling; preserve touch/battery buses. Hardware UART, source-backed controls and full storage regression required before acceptance.",
+      "profile": "7E18",
+      "track": "owner_authorized_parallel_subagent",
+      "progress_note": "Two guarded physical trials pass all five live slot pages before bus access and 100/100 MPU6050 samples, monotonic 24 MHz timestamps, zero read errors and finite MPU/TWI restoration. The separate shutdown sibling now passes parent explicit CLEANUP/CLEAN_STATUS by pinned-source success-continuation inference, stock sync/unmount return, zero busy buffers and native drain, post-drain net and qualified EL2 reset. Automatic eMMC Jumpdrive recovery takes 78.210 s; 11 immutable hashes and 593 boot files match; FAT/7E18 HFS checks pass, UART is released and automount resumed. No direct clean-status log, callback join/unload, stock PM/client lifetime, signed-axis calibration or HID rotation acceptance; finite shutdown did not record touch-client open or MACH Reboot. Full 65 CTests/757 Python tests and 17 focused profile methods pass; 54 frozen daily files are unchanged.",
+      "evidence": "validation/pinephone-sensor-shutdown-2026-10-07.json"
+    },
+    {
+      "id": "AHV-039",
+      "title": "Deliver real ambient-light and proximity samples to 7E18 consumers",
+      "priority": "P1",
+      "state": "open",
+      "assignee": null,
+      "depends_on": [
+        "AHV-038"
+      ],
+      "paths": [
+        "platform/native/pinephone-xnu-sensors",
+        "applehv/sensor_bindings.py",
+        "docs/drafts/7e18-sensors-coverage.md"
+      ],
+      "first_acceptance_test": "Cover/uncover the real sensors: changing light measurements and genuine near/far events reach the exact 7E18 stock consumer without blocking HID startup.",
+      "acceptance": "Identify actual chip and calibrated units/thresholds, preserve unrelated registers and sensor ownership, and bind the exact stock services by kernel hash. Verify normal notification/sample lifetime and close/shutdown. Only claim automatic brightness or proximity-driven display behavior after observing it in the relevant stock app; no fake successful AppleISL29003 responses.",
+      "profile": "7E18"
+    },
+    {
+      "id": "AHV-040",
+      "title": "Drive PinePhone vibration through the 7E18 stock vibration service",
+      "priority": "P1",
+      "state": "open",
+      "assignee": null,
+      "depends_on": [
+        "AHV-038"
+      ],
+      "paths": [
+        "platform/native/pinephone-xnu-sensors",
+        "applehv/sensor_bindings.py",
+        "docs/drafts/7e18-sensors-coverage.md"
+      ],
+      "first_acceptance_test": "A bounded stock vibration request produces real motor actuation for the requested interval and turns off on cancel/close/shutdown.",
+      "acceptance": "Verify the real GPIO/motor path and exact Apple request/event ABI; separate shared finite-duration motor logic from build bindings. Reject unsupported waveforms, bound duration/retries and default off. Test cancellation, failure and shutdown, observe physical actuation with UART capture, preserve other GPIO/rails and protected storage.",
+      "profile": "7E18",
+      "progress_note": "Two-loader handoff identifies PD2 output-low under Tow-Boot versus disabled under SD U-Boot. Original bounded vibration protocol exists, but no native GPIO/stock endpoint is installed. Future backend must verify supply and idle-low ownership, latch low before enabling output, preserve Camera PD3/LED pins and retain failed cleanup ownership. Physical vibration remains unaccepted."
+    },
+    {
+      "id": "AHV-041",
+      "title": "Port A64 audio codec and DMA behind the 7E18 audio stack",
+      "priority": "P1",
+      "state": "open",
+      "assignee": null,
+      "depends_on": [
+        "AHV-033"
+      ],
+      "paths": [
+        "platform/native/pinephone-xnu-audio",
+        "docs/15-roadmap-and-acceptance.md"
+      ],
+      "first_acceptance_test": "Stock playback of a known tone produces audible output through one declared physical output with truthful format/rate and safe stop.",
+      "acceptance": "Inspect exact 7E18 IOAudio2Family, AppleARMIISAudio, AppleEmbeddedAudio and WM8758/WM8991 provider expectations; identify the actually matched stack before replacement. Original A64 codec/DMA code must own clock/pin/rail configuration, ring lifetime, interrupts, volume/mute and bounded start/stop. Verify no buffer overrun, audible format correctness and recovery before adding microphone/routes. Do not change CPU clock or claim telephony audio from playback.",
+      "profile": "7E18"
+    },
+    {
+      "id": "AHV-042",
+      "title": "Integrate RTL8723CS on MMC1 SDIO with exact 7E18 IO80211",
+      "priority": "P2",
+      "state": "open",
+      "assignee": null,
+      "depends_on": [
+        "AHV-037"
+      ],
+      "paths": [
+        "docs/drafts/7e18-usb-wifi-feasibility.md",
+        "platform/native/pinephone-xnu-wifi",
+        "applehv/wifi_bindings.py"
+      ],
+      "first_acceptance_test": "Enumerate the actual Realtek SDIO card and read CCCR/FBR/CIS without disturbing MMC2 storage; verify board revision and rails before writes.",
+      "acceptance": "Resolve RTL8723CS/8703B identity and source-backed power requirements, lawful firmware/EFUSE calibration and original SDIO/TX/RX ownership. Bind real scan/association/key/packet events to exact IO80211/IONetworkingFamily consumers. Full acceptance is stock Settings scan/join to an owned WPA2 AP, wrong-key rejection, DHCP and real traffic plus replug/reboot recovery. No spoofed Marvell identity, fake scan/link state or extracted Apple radio firmware.",
+      "profile": "7E18",
+      "progress_note": "Complete loader handoff shows DLDO4 programmed 1.8 V under Tow-Boot versus 3.3 V under SD U-Boot, with different PG0..5 SDIO mux/drive/pull state. Preserve these fields until actual board/module requirements are verified; schematic/DTS voltage discrepancy remains a first admission gate. No native radio driver or physical Wi-Fi acceptance."
+    },
+    {
+      "id": "AHV-043",
+      "title": "Research Bluetooth standard HCI versus 7E18 CSR-specific bring-up",
+      "priority": "P3",
+      "state": "open",
+      "assignee": null,
+      "depends_on": [
+        "AHV-033"
+      ],
+      "paths": [
+        "docs/drafts/7e18-bluetooth-feasibility.md"
+      ],
+      "first_acceptance_test": "Produce a source-backed transport/command matrix separating standard HCI from stock CSR/vendor firmware, address and power sequencing.",
+      "acceptance": "Read-only research: identify the PinePhone radio/UART/power-sharing path and exact 7E18 Bluetooth stack/service dependencies. Determine which standard commands/events can be reused and which CSR-specific setup needs original replacement. Record unresolved firmware/licensing/pairing boundaries and a first later physical HCI-reset acceptance test. No driver staging or fabricated pairing/connected state.",
+      "profile": "7E18",
+      "scope": "research_only"
+    },
+    {
+      "id": "AHV-044",
+      "title": "Research EG25-G compatibility with CommCenter AT and baseband protocols",
+      "priority": "P3",
+      "state": "open",
+      "assignee": null,
+      "depends_on": [
+        "AHV-033"
+      ],
+      "paths": [
+        "docs/drafts/7e18-eg25g-commcenter-feasibility.md"
+      ],
+      "first_acceptance_test": "Produce an evidence-backed stock command/transport inventory marking AT, binary and unknown exchanges; map equivalent documented EG25-G operations where they exist.",
+      "acceptance": "Read-only research into exact 7E18 CommCenter/baseband/audio/data expectations, standard AT coverage, binary/private framing and modem lifecycle. Do not invent a percentage of plain AT traffic. Use only EG25-G modem identity; never copy iPhone/baseband identifiers or contact Apple/carrier activation services. Future tower/SIM tests require an authorized account or private test network and a separate acceptance gate. No live telephony implementation is authorized by this issue.",
+      "profile": "7E18",
+      "scope": "research_only"
+    },
+    {
+      "id": "AHV-045",
+      "title": "Profile 7E18 Camera compositor, scanout upscale and still/JPEG costs",
+      "priority": "P2",
+      "state": "open",
+      "assignee": null,
+      "depends_on": [
+        "AHV-034",
+        "AHV-035"
+      ],
+      "paths": [
+        "platform/native/pinephone-xnu-display",
+        "platform/native/pinephone-xnu-input/camera_native.c",
+        "docs/110-iphone313-camera-port.md"
+      ],
+      "first_acceptance_test": "On owner resumption, collect separate measured composition, upscale/present, still conversion and kernel-JPEG durations with the same accepted profile.",
+      "acceptance": "Paused by the owner in favor of connectivity/hardware coverage. No speed implementation now. Retain candidates DE2 scanout scaling without writeback and real 1600x1200 OV5640 still capture; optimize only after attribution and repeat matched physical measurements. Preserve Camera/persistence, buffers and shared legacy behavior. CPU clock changes require explicit owner permission.",
+      "profile": "7E18",
+      "track_status": "paused_by_owner",
+      "progress_note": "Camera still-speed work remains paused. Separate 7E18 animation/display timing trial passes 128 presentations, stock UART clients and 154.060 s automatic recovery; all 12 protected intervals and 503 files pass. Later 64 idle frames average source 4.792 ms, expansion 7.814 ms and total 12.694 ms; no moving-workload/visual claim. Exact 7E18 pmap selector ABI differs from 4A102. Cache policy is unchanged; full live alias proof is required."
+    },
+    {
+      "id": "AHV-046",
+      "title": "Stop visible boot-selector blinking while preserving input and recovery",
+      "priority": "P1",
+      "state": "done",
+      "assignee": null,
+      "depends_on": [
+        "AHV-033"
+      ],
+      "paths": [
+        "platform/baremetal/boot-selector/run.c",
+        "platform/baremetal/boot-selector/render.c",
+        "docs/109-iphone313-stage4-and-selector.md",
+        "platform/baremetal/boot-selector/pinephone_backend.c",
+        "platform/baremetal/boot-selector/run.h",
+        "tests/boot_selector_test.c"
+      ],
+      "first_acceptance_test": "Owner video reproduces the paused-menu blinking; an unchanged paused menu stays visually stable while input polling and recovery watchdog servicing continue.",
+      "acceptance": "Avoid rewriting the live scanout framebuffer on unchanged ticks; publish only visual changes and keep watchdog servicing independent of redraw. Verify countdown starts after first frame, Volume/Power remain responsive, bounded fallback works, and M68/N45 routes and volumes remain unchanged. A source fix is not physical visual acceptance.",
+      "profile": "selector",
+      "owner_report_date": "2026-10-05",
+      "progress_note": "Owner accepted stable selector and Volume/Power on 2026-10-05. UART released with acknowledgement; full read-only recovery finds clean 7E18 and M68 data, N45/GPT and both legacy roots unchanged. M68 data/window differ after the owner legacy run and are retained as the next baseline. Requested title/background refinement follows separately.",
+      "evidence": "validation/pinephone-selector-damage-build-2026-10-05.json"
+    },
+    {
+      "id": "AHV-047",
+      "title": "Make native restart reliable with final reset fallback and ordinary selector return",
+      "priority": "P1",
+      "state": "in_progress",
+      "assignee": null,
+      "depends_on": [
+        "AHV-035"
+      ],
+      "paths": [
+        "platform/native/pinephone-xnu-input",
+        "platform/native/pinephone-xnu-timed-reboot",
+        "docs/113-pinephone-restart-and-boot-space.md",
+        "platform/native/pinephone-xnu-restart",
+        "applehv/restart_trace.py",
+        "specs/guest/restart-trace-bindings.json"
+      ],
+      "first_acceptance_test": "Capture two single-caller 7E18 restarts through stock unmount and native drain, keep a final 1-2 s reset fallback, and require ordinary restarts to show the selector. Explicit recovery trials alone route to Jumpdrive; verify clean data and protected hashes.",
+      "acceptance": "Separate early launchd shutdown, BSD sync/unmount, IOSystemShutdownNotification and final machine restart. Fix the evidenced stall without re-enabling timed watchdogs, bypassing cleanup or modifying Apple userland text. Repeat the frozen 1.1.4 scoped reboot regression.",
+      "profile": "7E18",
+      "progress_note": "One owner-requested physical confirmation passed: stock sync/unmount, zero busy buffers, native drain, qualified EL2 entry and direct WDOG0 restart to SPL after 1.084 s. Ordinary selector observed, then explicit UART recovery; root/data clean, all protected hashes and seven saved images unchanged. Permanent final-only normal profile built for the selector stage; runtime watchdog off, TF-A reset excluded. Scoped frozen 1.1.4 regression passed after approved cleanup.",
+      "evidence": "validation/pinephone-direct-el2-reset-2026-10-05.json"
+    },
+    {
+      "id": "AHV-048",
+      "title": "Grow AHVBOOT to 1 GiB with reserved protected OS windows",
+      "priority": "P1",
+      "state": "in_progress",
+      "assignee": null,
+      "depends_on": [
+        "AHV-035"
+      ],
+      "paths": [
+        "scripts/stage_pinephone_native_bundle.py",
+        "docs/113-pinephone-restart-and-boot-space.md",
+        "docs/118-ahvboot-growth-review.md"
+      ],
+      "first_acceptance_test": "After clean protected recovery, archive and hash-readback old boot rollbacks before pruning, retain current and known-good rollbacks plus all live profiles, and measure reclaimed AHVBOOT space.",
+      "acceptance": "Owner-approved sealed migration preserves starts, existing UUIDs, all boot-file contents and OS payloads; add reserved non-automounted M68/7E18 GPT entries and scoped udev rule. Require exact write/readbacks, fresh protected recovery and selector/7E18 hardware acceptance, followed by post-hand recovery and N45/M68 routing before retiring any fallback. Keep old FAT/GPT/gap and original 7E18 rollback. Production promotion remains separate.",
+      "profile": "boot-storage",
+      "progress_note": "Exact plan approved and installed: 1 GiB FAT plus six GPT sectors; fresh 14-region recovery, both GPT CRCs, sfdisk, FAT fsck, 215 files/attributes, UUID and runtime reserved ignore properties pass. 899.75 MiB initially free. Unchanged selector boots from FAT32 and owner accepts retained 7E18 COW lock/home/touch/Power-slider shutdown; hand UART records unmount, native drain zero and OFF_CTRL c3. First post-hand probe lacked Jumpdrive; passive return capture and fresh read-only recovery now pass all 14 intervals, all 215 files/attributes and FAT/HFS checks with automount resumed. Legacy routing remains pending; fallbacks and all production profiles preserved.",
+      "evidence": "validation/pinephone-ahvboot-growth-2026-10-06.json"
+    },
+    {
+      "id": "AHV-049",
+      "title": "Reserve exact 7E18 native driver RAM before USB grows",
+      "priority": "P1",
+      "state": "in_progress",
+      "assignee": null,
+      "depends_on": [
+        "AHV-035",
+        "AHV-047",
+        "AHV-046"
+      ],
+      "paths": [
+        "applehv/native_driver_regions.py",
+        "applehv/pinephone_boot_layout.py",
+        "specs/guest/native-driver-regions.json",
+        "scripts/build_pinephone_xnu_native_buttons.py",
+        "docs/115-7e18-native-driver-regions.md"
+      ],
+      "first_acceptance_test": "Exact-hash 7E18 profile boots with allocator frontier 0x50900000, relocated input and camera work, clean restart returns to the ordinary selector, and protected regions plus saved photos remain unchanged.",
+      "acceptance": "Reserve disjoint backed RAM below the XNU allocator for input/camera/USB/sensors/spare; preserve legacy default payload hashes and accepted hardware code, signed Apple userland text, CPU clock and storage boundaries. Capture native readiness and owner camera/input regression before promoting the profile.",
+      "profile": "7E18",
+      "progress_note": "Corrected policy frontier boots on the real phone. Owner accepts unlock/touch, battery/charging, Camera shutter and new photo in Photos. Owner reports Power-slider shutdown; capture has no halt marker, later probe confirms Jumpdrive. Separate 14-region read-only recovery preserves all protected bytes. Input 27304/65536, camera 31884/65536, USB 128 KiB. Volatile trial only; ordinary restart to selector and production promotion remain.",
+      "evidence": "validation/pinephone-ram-hand-acceptance-2026-10-06.json"
+    },
+    {
+      "id": "AHV-050",
+      "title": "Refine selector title and remove NuttX demonstration layers",
+      "priority": "P1",
+      "state": "in_progress",
+      "assignee": null,
+      "depends_on": [
+        "AHV-046"
+      ],
+      "paths": [
+        "platform/baremetal/boot-selector/render.c",
+        "platform/baremetal/boot-selector/pinephone_backend.c",
+        "tests/boot_selector_test.c",
+        "docs/116-owner-feedback-and-profile-recovery.md"
+      ],
+      "first_acceptance_test": "Owner sees fitted PinePhone iOS heading with plain background and working Volume/Power on the panel.",
+      "acceptance": "Preserve accepted back-buffer/damage behavior and every profile route; disable extra DE2 layers through the pinned backend and retain verified three-file rollback.",
+      "profile": "selector",
+      "progress_note": "Title fit C fixture and pinned NuttX cross-build pass. Three boot files installed; UART records base-only backend and 3 selection. Owner visual acceptance and post-staging protected recovery pending.",
+      "evidence": "validation/pinephone-selector-style-2026-10-06.json"
+    },
+    {
+      "id": "AHV-051",
+      "title": "Publish the stock-discoverable 7E18 battery source",
+      "priority": "P1",
+      "state": "in_progress",
+      "assignee": null,
+      "depends_on": [],
+      "paths": [
+        "platform/native/pinephone-xnu-input/battery_native.c",
+        "applehv/input_bindings.py",
+        "specs/guest/native-bindings.json",
+        "tests/battery_native_test.c",
+        "docs/116-owner-feedback-and-profile-recovery.md"
+      ],
+      "first_acceptance_test": "Stock 3.1.3 UI shows actual battery level and charging changes with UART capture active.",
+      "acceptance": "Exact-build/prefix-guarded IOService attach before start/registerService; release/detach on failure, preserve 4A102 ABI and original PMIC policy. No synthetic battery state.",
+      "profile": "7E18",
+      "progress_note": "Independent battery-only physical trial on accepted old RAM layout passes owner lock/home battery icon, charging indicator and complete Power-slider poweroff. UART shows actual 68 percent/charging and stock registry member; full read-only recovery passes all 14 regions with unchanged backing storage. Production promotion pending; deliberate unplug/replug transition remains separate.",
+      "evidence": "validation/pinephone-battery-registry-2026-10-06.json"
+    },
+    {
+      "id": "AHV-052",
+      "title": "Remove automatic Camera test input from the persisted M68 profile",
+      "priority": "P1",
+      "state": "in_progress",
+      "assignee": null,
+      "depends_on": [
+        "AHV-031"
+      ],
+      "paths": [
+        "platform/native/pinephone-xnu-input/camera_manual_input.c",
+        "applehv/camera_manual_profile.py",
+        "scripts/build_pinephone_m68_manual_camera.py",
+        "tests/test_camera_manual_profile.py",
+        "docs/116-owner-feedback-and-profile-recovery.md"
+      ],
+      "first_acceptance_test": "Physical M68 boot remains at its ordinary lock/home UI after the old sixty-second replay point; Camera still works by hand.",
+      "acceptance": "Freshly reproduce accepted module from pinned source before replacing only original trial input policy. Preserve stock Camera/provider contracts and all legacy regions; keep explicit diagnostic replay historical and opt-in.",
+      "profile": "M68AP 4A102",
+      "progress_note": "M68 isolated COW trial accepted by owner: no automatic Camera, normal battery/charging and manual Camera. Continuous UART and 14-region read-only recovery pass. Production promotion pending.",
+      "evidence": "validation/pinephone-m68-manual-camera-2026-10-06.json"
+    },
+    {
+      "id": "AHV-053",
+      "title": "Route stock 4A102 final halt to bounded native PMIC poweroff",
+      "priority": "P1",
+      "state": "in_progress",
+      "assignee": null,
+      "depends_on": [
+        "AHV-035"
+      ],
+      "paths": [
+        "platform/native/pinephone-xnu-input/legacy_halt.c",
+        "platform/native/pinephone-xnu-input/legacy_halt.S",
+        "applehv/legacy_halt_bindings.py",
+        "specs/guest/4a102-final-halt-bindings.json",
+        "scripts/build_pinephone_4a102_final_halt.py",
+        "docs/116-owner-feedback-and-profile-recovery.md"
+      ],
+      "first_acceptance_test": "After stock Power-slider shutdown each legacy profile powers off physically; UART shows clean camera/storage drain and PMIC request, followed by clean protected recovery.",
+      "acceptance": "Use exact adapted image/prefix/ISA guards and empty timer slot. Keep stock sync/unmount first, drain with IRQ enabled, preserve PMIC bits and all non-halt restart operations. Isolated COW physical trial, no M68/N45 region writes.",
+      "profile": "M68AP/N45AP 4A102",
+      "progress_note": "Both M68/N45 isolated COW trials accepted by owner: complete Power-slider poweroff, normal UI and battery/charging. Continuous UART reaches stock halt and native drain=0 in each. Separate 14-region read-only recoveries pass, protected data/GPT unchanged and automount restored. Production promotions pending.",
+      "evidence": "validation/pinephone-4a102-final-halt-2026-10-06.json"
+    },
+    {
+      "id": "AHV-054",
+      "title": "Recover explicit trials from early initializer freezes with WDOG0",
+      "priority": "P0",
+      "state": "in_progress",
+      "assignee": null,
+      "depends_on": [],
+      "paths": [
+        "docs/117-trial-boot-watchdog.md",
+        "specs/guest/trial-watchdog-bindings.json",
+        "scripts/build_pinephone_trial_watchdog.py",
+        "tests/test_trial_watchdog.py"
+      ],
+      "first_acceptance_test": "An initializer-only intentional stall resets to Jumpdrive within the hardware watchdog window without a physical reset.",
+      "acceptance": "Every selected trial arms early, preserves the initializer ABI, pets from the exact-build kernel timer indefinitely and never reloads a short drained-restart timer. Production boot/runtime watchdogs remain off. Protected COW hardware tests and continuous UART capture.",
+      "profile": "M68AP/N45AP 4A102 and 7E18",
+      "progress_note": "Initializer-only physical stall automatically recovers in 22.165 seconds. M68, N45, battery-only and corrected enlarged-RAM hand gates pass with continuous UART and separate unchanged protected recoveries. No runtime cutoff. Production watchdog-off source checks pass; promotion remains pending.",
+      "evidence": "validation/pinephone-trial-watchdog-2026-10-06.json"
+    },
+    {
+      "id": "AHV-055",
+      "title": "Boot selector, iOS profiles and Jumpdrive entirely from eMMC",
+      "priority": "P1",
+      "state": "in_progress",
+      "assignee": null,
+      "depends_on": [
+        "AHV-048"
+      ],
+      "paths": [
+        "scripts/build_pinephone_emmc_boot.py",
+        "scripts/build_pinephone_visible_selector.py",
+        "scripts/stage_pinephone_visible_selector.py",
+        "scripts/pinephone_jumpdrive_uart.py",
+        "docs/119-pinephone-emmc-boot.md"
+      ],
+      "first_acceptance_test": "Remove the SD, cold-power the phone, and observe the retained eMMC U-Boot automatically sourcing AHVBOOT boot.scr and launching Jumpdrive with an accessible eMMC USB LUN. Fresh eMMC protected recovery must pass.",
+      "acceptance": "With SD removed, power-on menu boots 7E18, M68 4A102, N45 4A102 and Jumpdrive. RTC-only explicit trial recovers automatically without buttons. Reinserted known-good SD overrides the eMMC route. Preserve the current eMMC bootloader if capable; any replacement requires a separate concrete owner-reviewed plan and known-good recovery SD. Never write protected OS windows or weaken SD recovery.",
+      "profile": "boot-storage",
+      "progress_note": "Retained Tow-Boot boots eMMC Jumpdrive,7E18/M68/N45 daily COW siblings; all three reach stock launchd/display/battery/enabledtouch and finiteRTC automatic recovery without buttons. All three watchdog-off daily-production1 menu directories are installed with routerlast, complete file readbacks and12 protected intervals/467 files verified; oldprofiles/rollback preserved. Production entries were not booted unattended. Owner manual battery/icon/touch/Camera/Photos/persistence/halt/restart checks remain in OWNER-TODO; newM68eMMC Camera rail combination has no hand acceptance. Prior unchanged SD override passed; no bootloader/GPT/OSwindow writes.",
+      "evidence": "validation/pinephone-emmc-boot-2026-10-06.json"
+    },
+    {
+      "id": "AHV-056",
+      "title": "Normalize native driver handoff across eMMC Tow-Boot and SD U-Boot",
+      "priority": "P1",
+      "state": "done",
+      "assignee": null,
+      "depends_on": [
+        "AHV-049"
+      ],
+      "paths": [
+        "platform/native/pinephone-xnu-input/camera_gate0.c",
+        "platform/native/pinephone-xnu-input/camera_native.c",
+        "tests/camera_gate0_test.c",
+        "docs/119-pinephone-emmc-boot.md",
+        "applehv/firmware_handoff.py",
+        "platform/common/pinephone-handoff",
+        "platform/baremetal/pinephone-handoff-snapshot",
+        "scripts/build_pinephone_handoff_snapshot.py",
+        "scripts/read_pinephone_handoff_snapshot.py",
+        "docs/120-pinephone-firmware-handoff.md",
+        "tests/emmc_board_test.c",
+        "tests/usb_clock_lease_test.c",
+        "validation/pinephone-firmware-handoff-diff-2026-10-07.json"
+      ],
+      "first_acceptance_test": "One complete eMMC native-RSB snapshot (passed), then owner Camera preview/shutter/Photos/full poweroff; afterward one identical SD/U-Boot snapshot and exact diff.",
+      "acceptance": "Native drivers verify and adopt or normalize their owned inherited state with masked readback and quiesced DMA; eMMC Camera preview, shutter/thumbnail, Photos and complete Power-slider shutdown pass with continuous UART and protected recovery. No firmware, CPU clock, signed Apple text, protected root or legacy-window changes.",
+      "profile": "7E18 / eMMC firmware handoff",
+      "progress_note": "Both retained loaders execute the identical native-RSB probe: 46 PMIC and 102+5 clock/GPIO fields each; complete 26-record diff committed. One SD source recovers automatically to Jumpdrive in 25.589 s. Owner accepts eMMC Camera preview/shutter/thumbnail/Photos/full Power-slider poweroff with continuous UART. Exact observed-state Camera/MMC2/USB lease fixtures preserve unowned supply/pin/DMA fields; existing display/touch/TWI1/battery policies account for the remaining installed-driver fields without another runtime change. 65 CTests and 700 Python tests pass without skips. Post-SD protected recovery passes 14 intervals/265 boot files, clean 7E18/FAT and unchanged OS/SD bytes; UART released and automount resumed. Both probe allowances consumed. USB enumeration, stock rotation, future Wi-Fi/vibration/Type-C power and legacy Camera admission are separate unaccepted gates; no firmware/CPU/signed-text/OS writes.",
+      "evidence": "validation/pinephone-firmware-handoff-2026-10-06.json"
+    },
+    {
+      "id": "AHV-057",
+      "title": "Rank offline iOS6, iOS10 and arm64 iOS12 native-port feasibility",
+      "priority": "P3",
+      "state": "done",
+      "assignee": null,
+      "depends_on": [],
+      "paths": [
+        "docs/121-next-ios-target-feasibility.md",
+        "docs/drafts/next-ios-A-feasibility.md",
+        "docs/drafts/next-ios-B-feasibility.md",
+        "docs/drafts/next-ios-C-feasibility.md",
+        "validation/next-ios-target-feasibility-2026-10-07.json"
+      ],
+      "first_acceptance_test": "Verify official archive and decoded-kernel identities, then trace the actual compositor selector and software-renderer fallback without executing Apple firmware.",
+      "acceptance": "Evidence-ranked target recommendation covering GPU/render-server selection, SEP/keybags, actual page granules and CPU/interrupt/timer/UART contracts, reusable original hardware work and effort/first runtime gates. No porting, staging, phone access, signing/FairPlay modification or activation-service traffic. Firmware/keys/code remain ignored private inputs.",
+      "profile": "Read-only prospective 6.1.x / 10.3.4 / 12.5.7; primary 7E18 unchanged",
+      "track_status": "research_only",
+      "progress_note": "Five official archives preserved and hash-verified. Actual B/A/5s render-server control flow reaches SWContext; all five inspected kernels use 4 KB pages. Ranked B (3GS 6.1.6) -> A (10.3.4) -> C (12.5.7). Fresh keybag, scanout and CPU semantics remain gates; C null SEP endpoint precedes the fake-effaceable-key path. iPhone 6 GPU userland is not independently inspected. Current 7E18 hardware/USB readiness and storage capacity are distinguished. 65 CTests and 700 Python tests pass, no skips; audit passes. No new port, QEMU boot, phone access, security bypass, profile or partition write.",
+      "evidence": "validation/next-ios-target-feasibility-2026-10-07.json"
+    },
+    {
+      "id": "AHV-058",
+      "title": "Bring up iPhone 3GS 10B500 in isolated QEMU",
+      "priority": "P2",
+      "state": "in_progress",
+      "assignee": null,
+      "depends_on": [
+        "AHV-057"
+      ],
+      "paths": [
+        "docs/drafts/10b500-qemu-progress.md",
+        "applehv/ios6_10b500_qemu.py",
+        "platform/native/ios6-10b500-qemu",
+        "scripts/run_ios6_10b500_qemu.py",
+        "docs/drafts/10b500-platform-wait.md",
+        "docs/drafts/10b500-gpio-frontier.md",
+        "docs/drafts/10b500-gpio-publication-progress.md",
+        "platform/native/ios6-10b500-gpio",
+        "applehv/ios6_10b500_gpio.py",
+        "scripts/run_ios6_10b500_gpio_qemu.py",
+        "docs/drafts/10b500-performance-frontier.md",
+        "docs/drafts/10b500-kernel-banner-frontier.md",
+        "docs/drafts/10b500-button-hold-progress.md",
+        "platform/native/ios6-10b500-buttons",
+        "applehv/ios6_10b500_buttons.py",
+        "scripts/run_ios6_10b500_buttons_qemu.py",
+        "validation/ios6-10b500-buttons-2026-10-07.json"
+      ],
+      "first_acceptance_test": "Classify actually reached privileged operations and obtain the authentic 10B500 kernel banner through an original UART adapter in QEMU.",
+      "acceptance": "Exact-build guarded QEMU execution reaches timer/scheduler progress and clean reset, then stock launchd with a read-only root. No phone access, physical storage planning, signature bypass or Apple/carrier services.",
+      "profile": "iPhone2,1 6.1.6 / 10B500 QEMU only",
+      "evidence": "validation/ios6-10b500-qemu-2026-10-07.json",
+      "progress_note": "Original two-input virtual P/H frontend now reads the admitted bridge through preserved stock Buttons HID update/keyboard dispatch. Actual QOM press/release1\u21920\u21922\u21920 matches guest states; diskless boot passes function-button_hold and reaches CPUIdle allocation/setup before genuine function-clock_gate panic at0x80787c77. Five focused original-C ASAN/UBSAN tests and root65CTest/763Python tests pass. Identified dormant PMGR entries retain UDF; all bytes outside four-byte branch/new payload and existing assets remain identical. Full five-input GPIO, physical IRQ, HID client/open, normal banner, reset, root and launchd remain unaccepted. Next truthful clock-gate provider is classified and parked while main USB proceeds; no phone/storage/network or Apple userland changes.",
+      "buttons_evidence": "validation/ios6-10b500-buttons-2026-10-07.json"
+    }
+  ],
+  "primary_profile": {
+    "machine": "iPhone1,1 / M68AP",
+    "build": "7E18",
+    "version": "3.1.3",
+    "target": "Original PinePhone native XNU",
+    "kernel_sha256": "f36a88d611d3b906ae858f377e21853b40b214b2bea99cb2f988e380698e6ce9",
+    "protected_regression_profiles": [
+      "N45AP 4A102",
+      "M68AP 4A102"
+    ],
+    "owner_order": [
+      "AHV-036",
+      "AHV-055",
+      "AHV-058",
+      "AHV-051",
+      "AHV-038",
+      "AHV-037"
+    ],
+    "parallel_sensor_track": [
+      "AHV-038",
+      "AHV-039",
+      "AHV-040"
+    ],
+    "deferred_camera_speed": "AHV-045"
+  }
+}

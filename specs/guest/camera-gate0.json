@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "board": "PinePhone A64 rear OV5640",
+  "issue": "AHV-027",
+  "implementation": [
+    "platform/native/pinephone-xnu-input/camera_gate0.c",
+    "platform/native/pinephone-xnu-input/camera_native.c"
+  ],
+  "documentation": [
+    "docs/94-pinephone-camera-gate0.md",
+    "docs/95-m68ap-camera-interface-map.md"
+  ],
+  "thread_context": "existing 40 ms thread-call poller, once at poll 350",
+  "identity": {
+    "bus": "GPIO SCCB/I2C, PE12 SCL and PE13 SDA",
+    "reset_address": "0x3c",
+    "read_registers": [
+      "0x300a",
+      "0x300b"
+    ],
+    "expected_bytes": [
+      "0x56",
+      "0x40"
+    ],
+    "wire_sequence": "START, 0x78, 16-bit register index, repeated START, 0x79, one byte, NACK, STOP",
+    "sensor_register_value_writes": 0,
+    "half_period_us": 3
+  },
+  "power": {
+    "ALDO1": {
+      "millivolts": 1800,
+      "selector_register": "0x28",
+      "selector": 11,
+      "enable_register": "0x13",
+      "enable_mask": "0x20"
+    },
+    "DLDO3": {
+      "millivolts": 2800,
+      "selector_register": "0x17",
+      "selector": 21,
+      "enable_register": "0x12",
+      "enable_mask": "0x20"
+    },
+    "ELDO3": {
+      "millivolts": 1800,
+      "selector_register": "0x1b",
+      "selector": 22,
+      "enable_register": "0x12",
+      "enable_mask": "0x04"
+    },
+    "already_enabled_voltage_conflict": "reject before writes"
+  },
+  "clock": {
+    "hz": 24000000,
+    "source": "24 MHz oscillator, divisor one",
+    "ccu_physical": "0x01c20000",
+    "register_offset": "0x134",
+    "owned_mask": "0x871f",
+    "owned_value": "0x8000",
+    "pad": "PE1 function 2"
+  },
+  "controls": {
+    "front_reset": "PE16 held low",
+    "front_powerdown": "PE17 released high",
+    "rear_reset": "PD3 low then released high",
+    "rear_powerdown": "PC0 released high then held low",
+    "electrical": "open drain: low output, high input; external pull-ups"
+  },
+  "waits_ms": [
+    5,
+    1,
+    20
+  ],
+  "restoration": "snapshot and restore owned PMIC selectors/enables and masked GPIO/clock fields on every path after writes; explicit restore error; GPIO input DAT reflects pad level",
+  "limits": [
+    "no CSI controller configuration",
+    "no capture or DMA",
+    "no streaming",
+    "no Apple frame bridge"
+  ],
+  "sources": [
+    "S26",
+    "S28",
+    "S29",
+    "S30",
+    "S31",
+    "S32",
+    "S33"
+  ],
+  "physical_acceptance": "passed: identity 0x5640, error 0, restored 1; clean BSD/Mach reboot, no panic, unchanged roots and N45 data/GPT; M68 data restored byte-identically to its pre-trial snapshot",
+  "validation": "validation/pinephone-camera-gate0-2026-10-01.json"
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-023",
+  "kind": "reserved-physical-scanout-and-qemu-native-console",
+  "physical_diagnostic_executed": true,
+  "physical_xnu_executed": false,
+  "qemu_xnu_console_executed": true,
+  "sd_or_emmc_sectors_written": false,
+  "physical_run": {
+    "path": "work/pinephone-lcd-physical-017",
+    "image_sha256": "bedc1e5a530a3c77da705a595e8edd60e67bf016c846241313470f205b050e29",
+    "scanout_base": "0x47c00000",
+    "visible_bytes": "0x3f4800",
+    "reserved_bytes": "0x3f5000",
+    "latest_stage": 83,
+    "committed_records": 147,
+    "recovered_to_fel": true,
+    "sram_restored": true
+  },
+  "qemu_console_guard": {
+    "path": "work/native-console-720-guard-run-002",
+    "width": 720,
+    "height": 1440,
+    "stride": 2880,
+    "stop_line_prefix": "iBoot version:",
+    "guard_reason": 1,
+    "park_pc": "0xc06a0180",
+    "psr": "0x200001f3",
+    "nonzero_framebuffer_bytes": 20319,
+    "mmc_bootstrap_seen": false,
+    "apple_h1_clcd_start_seen": false,
+    "sd_drive_attached": false
+  },
+  "verification": {
+    "ctests": 13,
+    "python_tests": 265,
+    "nuttx_patches_apply": 17
+  },
+  "remaining_physical_gates": [
+    "Nonsecure GIC Group1 timer IRQ and legacy clock ABI",
+    "Disable inherited CNTV/CNTP and timer PPIs",
+    "Replace unreviewed UART0+0x28 write",
+    "Bounded multi-blob FEL preload and XNU entry",
+    "Physical XNU console and cache/scanout coherence",
+    "Storage, touch, applications, audio, Wi-Fi and modem"
+  ],
+  "evidence_sha256": {
+    "work/pinephone-lcd-physical-017/report.json": "5b6d6cd98b437ce1ee1150f398fdef0576320d821542bcc36f540392c0862ea8",
+    "work/pinephone-lcd-physical-017/decoded.json": "798ee6c9d13a7f99719d24b11fdc1e6aa8afc46890f99c6be1dc44ff9cddd338",
+    "work/pinephone-lcd-physical-017/sram-log.bin": "07a0a0303a754b9e241b576a2736835b7ec009bdb2ae44639b4a5e1d526ae64e",
+    "work/pinephone-lcd-physical-017/frame-059.jpg": "3248f1aceac8e44041eba22e90fca2fe7a40e079ff1a8c8957d626fb65a1e437",
+    "work/a32-reserved-scanout-qemu-001/report.json": "29393c2aad0e2034b1a9650e01a71d3bd2778c10658b38c42ba82b5efa2b8767",
+    "work/native-console-720-run-001/report.json": "48d34bbea2e6a25312705517c7c829449b5979bbcab6651a2873220051b061be",
+    "work/native-console-720-guard-run-002/report.json": "5ed5d5a4bc3649e81dbff1f80096dd2c54047ab3600b8541bf991670be6e7eaf",
+    "work/native-console-720-guard-run-002/scanout.png": "7d2b63388e553b9764deb9ae49e9149cde9d9772249a1fabc8b1cbdd16c312bd",
+    "work/native-console-720-layout-check.json": "ca2cd3a29f010a63812806d340f6a7c9388b878c4fbe59383dd29a7285265ccb",
+    "work/nuttx-native-scanout-patch-series-check.json": "aac87c58af3796a84d94decba3e4e1b1510ddfee2b398d2c7970a033b9df3e0f",
+    "work/nuttx-pinephone-lcd-trace-001/a32-reserved-scanout-manifest.json": "bc5b9f37865cd949632d668c7841773e86b5671105aaa07abdae54b7b06b65d4",
+    "work/native-console-gic-security-001/review.md": "221a35a5a487419b571182a9e1187c080b6ca8ea6f069eef865748dd05eb4967",
+    "work/native-scanout-final-tests.log": "08dfd7da4028b9da960959edd1e009daf61b25df464775260e2f96cc1bf77411",
+    "work/native-scanout-audit.json": "03a0215ba598bac182fd6bddb86893699279e13799d0f4051183b67f8bd014d2"
+  }
+}

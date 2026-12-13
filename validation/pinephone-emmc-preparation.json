@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-024",
+  "offline_image_built": true,
+  "physical_emmc_written": true,
+  "physical_native_boot_validated": false,
+  "image_bytes": 1073741824,
+  "image_sha256": "123e88e17fe9695a9f6d8753c41ab25eeca3cb99e4122a343aa9f941e1133f91",
+  "image_manifest": "work/pinephone-emmc-image-001/manifest.json",
+  "independent_gpt_check": "work/pinephone-emmc-image-001/sfdisk-verify.txt",
+  "partitions": [
+    {
+      "bsd_name": "disk0s1",
+      "byte_offset": 1048576,
+      "first_lba": 2048,
+      "gpt_name": "AppleHV HFS root",
+      "last_lba": 575463,
+      "ordinal": 1,
+      "partition_guid": "redacted",
+      "role": "root",
+      "size_bytes": 293588992
+    },
+    {
+      "bsd_name": "disk0s2",
+      "byte_offset": 294649856,
+      "first_lba": 575488,
+      "gpt_name": "AppleHV HFS data",
+      "last_lba": 1624063,
+      "ordinal": 2,
+      "partition_guid": "redacted",
+      "role": "data",
+      "size_bytes": 536870912
+    },
+    {
+      "bsd_name": "disk0s3",
+      "byte_offset": 831520768,
+      "first_lba": 1624064,
+      "gpt_name": "AppleHV boot",
+      "last_lba": 1886207,
+      "ordinal": 3,
+      "partition_guid": "redacted",
+      "role": "boot",
+      "size_bytes": 134217728
+    }
+  ],
+  "loader_offset_bytes": 131072,
+  "bootloader_sha256": "40a537ef6e76a3e0f58bc9d9cfd3dea19a08798416b2b56dba65477963963527",
+  "default_boot": "Jumpdrive recovery candidate, physical boot unverified",
+  "native_payload": "manual bounded console diagnostic; full U-Boot handoff unverified",
+  "hfs_check": {
+    "data_clean": true,
+    "root_clean_under_checker_540_1": false,
+    "root_findings": "older HFSX folder-count migration only; original unchanged",
+    "report": "work/emmc-hfs-fsck-001/report.md"
+  },
+  "fat_check_clean": true,
+  "ram_recovery_attempt": {
+    "report": "work/jumpdrive-fel-physical-001/report.json",
+    "chunks_verified": 164,
+    "watchdog_seconds": 16,
+    "jumpdrive_observed": false,
+    "outcome": "FEL recovery; boot progress unresolved within short window"
+  },
+  "long_native_observation": {
+    "report": "work/pinephone-lcd-physical-029/report.json",
+    "watchdog_disabled_readback": true,
+    "loader_text_visible": true,
+    "xnu_console_observed": false,
+    "fel_request_responded": false,
+    "manual_recovery_pending": false,
+    "manual_recovery_fel_verified": true,
+    "journal_survived_power_cycle": false
+  },
+  "native_mmc2": {
+    "read_only_transport_unit_tested": true,
+    "physical_host_preparation_implemented": true,
+    "physical_host_preparation_validated": false,
+    "qemu_mmc2_emmc_modeled": true,
+    "xnu_provider_integration": false,
+    "writes_implemented": false
+  },
+  "remaining": [
+    "Validate cold eMMC bootloader and recovery handoff with SD removed",
+    "Finish physical XNU VM initialization and console",
+    "Validate native MMC2 power/ownership handoff and physical root/data mounts",
+    "Validate native display, input and userspace"
+  ],
+  "source_verification": {
+    "ctests": 17,
+    "python_tests": 304,
+    "log": "work/emmc-install-source-tests-final2.log",
+    "audit": "work/emmc-install-audit-final2.json"
+  },
+  "ram_recovery_longer_attempt": {
+    "report": "work/jumpdrive-fel-physical-002/report.json",
+    "automatic_reset_disabled_readback": true,
+    "chunks_verified": 164,
+    "jumpdrive_observed": false,
+    "phone_still_running": false,
+    "observed_seconds_at_least": 180,
+    "outcome": "User powered off; original SD Jumpdrive chain restored afterward"
+  },
+  "sd_recovery": {
+    "mode": "Jumpdrive",
+    "restore_report": "work/jumpdrive-sd-restore-002/report.json",
+    "restored_offset": 8192,
+    "restored_bytes": 8192,
+    "outside_region_preserved": true,
+    "fat_files_preserved": true,
+    "cold_boot_usb_storage_verified": true,
+    "telnet_verified": true,
+    "emmc_user_area_sectors": 61071360,
+    "emmc_user_area_bytes": 31268536320,
+    "inventory": "work/jumpdrive-sd-restore-002/live-inventory.txt"
+  },
+  "exact_capacity_candidate": {
+    "manifest": "work/pinephone-emmc-image-002/manifest.json",
+    "independent_checks": "work/pinephone-emmc-image-002/independent-verification.json",
+    "bytes": 31268536320,
+    "sha256": "6c10463991604c455e4c6de7361670f31aa18d5d43884cf07b1568fc46bb5632",
+    "bootloader": "Recovered original U-Boot 2020.07 SPL/FIT at 128 KiB",
+    "default_boot": "Jumpdrive recovery",
+    "cold_emmc_boot_tested": false,
+    "installed_to_emmc": true,
+    "host_readback_verified": true
+  },
+  "physical_installation": {
+    "backup_skipped_by_user": true,
+    "verified_restore_archive_available": false,
+    "installed_report": "work/pinephone-emmc-direct-install-001/report.json",
+    "independent_host_readback": "work/pinephone-emmc-direct-install-001/host-verification.json",
+    "emmc_cid": "redacted",
+    "user_area_bytes": 31268536320,
+    "bytes_written": 965755392,
+    "chunks_written_and_read_back": 232,
+    "root_data_boot_hashes_match": true,
+    "primary_and_backup_gpt_match": true,
+    "sd_recovery_written": false,
+    "emmc_boot_partitions_written": false,
+    "cold_emmc_boot_tested": false,
+    "native_xnu_boot_tested": false
+  },
+  "qemu_mmc2": {
+    "source_patch": "integrations/qemu-ios/patches/0025-Model-PinePhone-MMC2-with-synthetic-eMMC-user-area.patch",
+    "qemu_binary_sha256": "f02eb6fdbb3e9df555d349dec1def6c8eccdf2307622581d7418cac15d5e2f7a",
+    "read_only_qtest": "work/pinephone-emmc-qtest-ro-release/report.json",
+    "writable_qtest": "work/pinephone-emmc-qtest-rw-release/report.json",
+    "aarch32_guest": "work/pinephone-emmc-guest-release2/report.json",
+    "corruption_control": "work/pinephone-emmc-guest-bad-release2/report.json",
+    "mmc0_sd_preserved": true,
+    "physical_mmc2_validated": false
+  }
+}

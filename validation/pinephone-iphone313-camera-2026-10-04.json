@@ -1,0 +1,1132 @@
+{
+  "date": "2026-10-04",
+  "status": "clean_camera_owner_acceptance_and_reboot_photo_persistence_verified_shutdown_open",
+  "build": "7E18",
+  "kernel_sha256": "f36a88d611d3b906ae858f377e21853b40b214b2bea99cb2f988e380698e6ce9",
+  "shared_cache_sha256": "62e822c1744745e99636f038c51bbe4dd3ac7165ded54a469f5dd248964e3046",
+  "shared_stack": [
+    "OV5640",
+    "CSI",
+    "four-buffer DMA ring",
+    "orientation/exposure",
+    "UYVY preview",
+    "YUYV still",
+    "thumbnail conversion",
+    "surface/request ownership",
+    "native BGRA preview/still conversion",
+    "H1ISP sensor-variable translation",
+    "native stock-sized still resampling",
+    "video-range YUYV conversion",
+    "original integer kernel JPEG"
+  ],
+  "preview_route": "PhotoLibrary -> Celestial -> stock mediaserverd remote FigRecorder -> H1ISP -> IOSurface/CoreMedia/CALayer. Owner confirms physical clean Camera preview.",
+  "jpeg_route": "Stock Celestial AppleJPEGDriver IPC -> original kernel provider -> baseline JPEG in caller-owned compressed IOSurface and genuine length. Zero Apple userland text modifications; owner confirms thumbnail and photo in Photos; post-reboot data readback pending.",
+  "hardware": {
+    "executed": true,
+    "clean_profile_booted": true,
+    "running_profile": "profile15-upright-thumbnail: Camera saving and owner reboot persistence accepted; power shutdown remains open",
+    "physical_camera_run": true,
+    "physical_camera_acceptance": true,
+    "raw_device_writes": true,
+    "guest_writes_only_private_7e18_data": true,
+    "m68_n45_written": false,
+    "root_written": false,
+    "userland_text_patch_words": 0,
+    "signing_checks_suppressed": false,
+    "post_run_integrity_pending": false,
+    "owner_returned_to_jumpdrive": true,
+    "automount_paused_during_active_hardware_run": true,
+    "uart_cleanup_verified": true,
+    "capture": {
+      "path": "work/iphone313-camera-20261003-001/physical-clean-camera-owner1/phone1/report.json",
+      "sha256": "52c817ed5c351a13651039eb940e73d10fe881c9155e42db4f091abd1275a37c"
+    },
+    "camera_feedback": {
+      "path": "work/iphone313-camera-20261003-001/physical-clean-camera-owner1/manual-camera-feedback.json",
+      "sha256": "4139aaf36e1e6b529418131e4e82e9a7c734a57de2e33b26071b6e1e7b46bcc6"
+    },
+    "stage": {
+      "path": "work/iphone313-camera-20261003-001/stage-clean-persistent2/report.json",
+      "sha256": "e76cc89a0dd02056e783ba1dfd5488d40d6e82982526f05ee0d7e6e470527453"
+    },
+    "protected_before": {
+      "path": "work/iphone313-camera-20261003-001/physical-clean-camera-owner1/protected-before.json",
+      "sha256": "22be7a3c9fad3dae0fb0ca4a270aaafc4712c50389e1c47c23d3a5bfa87a0a73"
+    },
+    "hfs_clean_before": {
+      "path": "work/iphone313-camera-20261003-001/physical-clean-camera-owner1/hfs-clean-before.json",
+      "sha256": "79e5279746d2f476c6d33d971dc8ddd66ce337bbe234136f97aab736c137d483"
+    },
+    "recovery": {
+      "path": "work/iphone313-camera-20261003-001/physical-clean-camera-owner1/recovery-report.json",
+      "sha256": "79ed607252c37d21ea1263e3327749a29c16004b75a5f1e6358dad8aeb490cf7"
+    },
+    "m68_n45_hash_read": true,
+    "m68_n45_unchanged_after_clean_run": true,
+    "root_unchanged_after_clean_run": true,
+    "prior_capture_and_recovery_scope": "Existing capture/recovery/hash fields here describe profile14, not the later owner-accepted profile15 or its successful test.",
+    "raw_device_write_scope": "One fsck-repaired private-data HFS volume-header sector only, absolute sector 7141378; immutable preimage retained, complete data/window hashes verified."
+  },
+  "candidates": {
+    "profile5": {
+      "manifest_sha256": "2b3e274b87d036733ca25c53b68138dfb1cf0fd9253dead01c1ad1dcaab3a572",
+      "physical_executed": false,
+      "camera_persistence_enabled": false,
+      "watchdog_policy": "Inherited timer-free owner profile; no three-minute reset enabled",
+      "files": {
+        "initializer.bin": "6b12672940bf3ba24191579bf86472a9ae4f0dd633a62f4e88e42a15eaf169cd",
+        "kernel.bin": "dc4253def9ff31019e0bf264f8ede45392651ab7b669999e9e6e6bc99efc3118",
+        "device-tree.bin": "1752a51fd26ecfcfb6c768b13007b41d20d61550ba2877ad5d6df51063e59439",
+        "bootargs.bin": "a180c4dbd2fb626274598e8688cc1d0e3b8feb26727393fa45b4780942275a64",
+        "module.bin": "d24d9f12e1dd90658b04d66608324c908d6763b72dd5fa6870eb022d13ad33ee",
+        "storage.bin": "f07ca6160a6fc622e1e994c63a44a5942e92ef530efe690074e6a15ef1d4e6f9",
+        "aes.bin": "b60859e82a5f4efae59ee2ecca4d67168b835c88566692c0bacb7b01fd44cba5",
+        "policy.bin": "958be2883c97f71363b55121edb63f8b3ac71c373d74c2e6bcf63f8a4126f80c",
+        "board.dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+        "applelogo-grey.bin": "ee260e7648b6830be7e4b4e05339313ac53d5847c69e816a3eb807a5ed331e16",
+        "applelogo-xrgb8888.bin": "3f4c7dffe1f3e713c9648aaee55c9d4b00d2fdc38dbc803a92e48eb3b887fb31",
+        "native.guarded.scr": "22313fc63a5661a6ac06832d295fe16e88770c63d04eba2ce849dccb7384c3a9"
+      },
+      "state": "Superseded construction record; do not stage",
+      "ready_to_boot": false
+    },
+    "profile7-persistent": {
+      "manifest_sha256": "ab0f367ceaa9373ce6ed1b031a361cde860ddef6a0c6d6f673d461648576370d",
+      "physical_executed": false,
+      "camera_persistence_enabled": true,
+      "watchdog_policy": "Inherited timer-free owner profile; no three-minute reset enabled",
+      "files": {
+        "initializer.bin": "6b12672940bf3ba24191579bf86472a9ae4f0dd633a62f4e88e42a15eaf169cd",
+        "kernel.bin": "dc4253def9ff31019e0bf264f8ede45392651ab7b669999e9e6e6bc99efc3118",
+        "device-tree.bin": "1752a51fd26ecfcfb6c768b13007b41d20d61550ba2877ad5d6df51063e59439",
+        "bootargs.bin": "a180c4dbd2fb626274598e8688cc1d0e3b8feb26727393fa45b4780942275a64",
+        "module.bin": "d24d9f12e1dd90658b04d66608324c908d6763b72dd5fa6870eb022d13ad33ee",
+        "storage.bin": "1afbe49b50303d97fe7f642cc0e2c308a0e6ff645f29b0a44772e32dc21dc2d0",
+        "aes.bin": "b60859e82a5f4efae59ee2ecca4d67168b835c88566692c0bacb7b01fd44cba5",
+        "policy.bin": "958be2883c97f71363b55121edb63f8b3ac71c373d74c2e6bcf63f8a4126f80c",
+        "board.dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+        "applelogo-grey.bin": "ee260e7648b6830be7e4b4e05339313ac53d5847c69e816a3eb807a5ed331e16",
+        "applelogo-xrgb8888.bin": "3f4c7dffe1f3e713c9648aaee55c9d4b00d2fdc38dbc803a92e48eb3b887fb31",
+        "native.guarded.scr": "22313fc63a5661a6ac06832d295fe16e88770c63d04eba2ce849dccb7384c3a9"
+      },
+      "state": "Superseded construction record; do not stage",
+      "ready_to_boot": false
+    },
+    "profile11-native-preview": {
+      "manifest_sha256": "704c54bfb845df4e2458546b9d466ffc6b5bbb694e3fd72d64d50a6acc0611cd",
+      "physical_executed": true,
+      "ready_to_boot": false,
+      "camera_persistence_enabled": false,
+      "native_path": true,
+      "target_process": "mediaserverd",
+      "watchdog_policy": "Owner timer-free policy retained",
+      "files": {
+        "initializer.bin": "6b12672940bf3ba24191579bf86472a9ae4f0dd633a62f4e88e42a15eaf169cd",
+        "kernel.bin": "01d9dc2e1afe62c4a6683363348e2d9a7ff367fcea04e5b7ede2ccacf1ce476f",
+        "device-tree.bin": "1752a51fd26ecfcfb6c768b13007b41d20d61550ba2877ad5d6df51063e59439",
+        "bootargs.bin": "a180c4dbd2fb626274598e8688cc1d0e3b8feb26727393fa45b4780942275a64",
+        "module.bin": "ad1f894f9d75576a4008a282e131b0d9369097ebede62c143740972606b91025",
+        "storage.bin": "3dfa1f9c5a2d866e18783e38e1924d66e611f43e2a93031101bb9f42d4a68064",
+        "aes.bin": "aa5ae9f67a2be1c2bd2794efc41c1f6aadaea0a31e4908b2c9ba3683f8ec2b7a",
+        "policy.bin": "958be2883c97f71363b55121edb63f8b3ac71c373d74c2e6bcf63f8a4126f80c",
+        "board.dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+        "applelogo-grey.bin": "ee260e7648b6830be7e4b4e05339313ac53d5847c69e816a3eb807a5ed331e16",
+        "applelogo-xrgb8888.bin": "3f4c7dffe1f3e713c9648aaee55c9d4b00d2fdc38dbc803a92e48eb3b887fb31",
+        "native.guarded.scr": "22313fc63a5661a6ac06832d295fe16e88770c63d04eba2ce849dccb7384c3a9"
+      },
+      "state": "Diagnostic staged and booted; Camera request unobserved; replaced for final design by clean profile13",
+      "diagnostic_only": true,
+      "clean_final_route": false
+    },
+    "profile12-native-persistent": {
+      "manifest_sha256": "ce462d80b7752d0ee6b8bf044d7076c8c659594bb2a09be1aa0eb0fd71f67215",
+      "physical_executed": false,
+      "ready_to_boot": false,
+      "camera_persistence_enabled": true,
+      "native_path": true,
+      "target_process": "mediaserverd",
+      "watchdog_policy": "Owner timer-free policy retained",
+      "files": {
+        "initializer.bin": "6b12672940bf3ba24191579bf86472a9ae4f0dd633a62f4e88e42a15eaf169cd",
+        "kernel.bin": "01d9dc2e1afe62c4a6683363348e2d9a7ff367fcea04e5b7ede2ccacf1ce476f",
+        "device-tree.bin": "1752a51fd26ecfcfb6c768b13007b41d20d61550ba2877ad5d6df51063e59439",
+        "bootargs.bin": "a180c4dbd2fb626274598e8688cc1d0e3b8feb26727393fa45b4780942275a64",
+        "module.bin": "ad1f894f9d75576a4008a282e131b0d9369097ebede62c143740972606b91025",
+        "storage.bin": "ec8ebb92b74d4f7921abe41f577bce470a54435a3e033c6386ac78eeb78d026a",
+        "aes.bin": "aa5ae9f67a2be1c2bd2794efc41c1f6aadaea0a31e4908b2c9ba3683f8ec2b7a",
+        "policy.bin": "958be2883c97f71363b55121edb63f8b3ac71c373d74c2e6bcf63f8a4126f80c",
+        "board.dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+        "applelogo-grey.bin": "ee260e7648b6830be7e4b4e05339313ac53d5847c69e816a3eb807a5ed331e16",
+        "applelogo-xrgb8888.bin": "3f4c7dffe1f3e713c9648aaee55c9d4b00d2fdc38dbc803a92e48eb3b887fb31",
+        "native.guarded.scr": "22313fc63a5661a6ac06832d295fe16e88770c63d04eba2ce849dccb7384c3a9"
+      },
+      "state": "Unstaged diagnostic construction; excluded from clean final route",
+      "diagnostic_only": true,
+      "clean_final_route": false
+    },
+    "profile13-clean-preview": {
+      "manifest_sha256": "8ef859e86088340482860df130a9878f74db1887297e619264198295382acabe",
+      "physical_executed": false,
+      "ready_to_boot": true,
+      "camera_persistence_enabled": false,
+      "diagnostic_only": false,
+      "apple_userland_words_modified": 0,
+      "signature_checks_modified": false,
+      "timed_watchdogs_disabled": true,
+      "state": "Clean RAM-backed candidate and normal AHVBOOT bundle prepared; fresh physical recovery/integrity required",
+      "files": {
+        "initializer.bin": "6b12672940bf3ba24191579bf86472a9ae4f0dd633a62f4e88e42a15eaf169cd",
+        "kernel.bin": "9dbfd5570eaa7e0ad030d7559bf4e4c76547bd7d285e9c314f72f443883b9af0",
+        "device-tree.bin": "1752a51fd26ecfcfb6c768b13007b41d20d61550ba2877ad5d6df51063e59439",
+        "bootargs.bin": "a180c4dbd2fb626274598e8688cc1d0e3b8feb26727393fa45b4780942275a64",
+        "module.bin": "edefdb771668ea9144a9bf5151a8af6ece7c5960f0ce84f25b9fa95ac1d50f8a",
+        "storage.bin": "88daccc8aba8ccfd8b4086bb42955ba060ea7dcc1bf90cdd0e2f1bc084dc1a60",
+        "aes.bin": "fb5424b7349b378b6c8ff7fced1a37894afa80c6dd1db3b1012238f525dca151",
+        "policy.bin": "958be2883c97f71363b55121edb63f8b3ac71c373d74c2e6bcf63f8a4126f80c",
+        "board.dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+        "applelogo-grey.bin": "ee260e7648b6830be7e4b4e05339313ac53d5847c69e816a3eb807a5ed331e16",
+        "applelogo-xrgb8888.bin": "3f4c7dffe1f3e713c9648aaee55c9d4b00d2fdc38dbc803a92e48eb3b887fb31",
+        "native.guarded.scr": "22313fc63a5661a6ac06832d295fe16e88770c63d04eba2ce849dccb7384c3a9"
+      },
+      "construction": {
+        "path": "work/iphone313-camera-20261003-001/preview-profile13-clean-report.json",
+        "sha256": "ae667df050161130c44b4e8f49960d6cb57ec9564c711953c85b17c65679d2bd"
+      }
+    }
+  },
+  "artifacts": {
+    "service5": {
+      "bytes": 31708,
+      "sha256": "47adb3b1632baa203304c0e91256b1c5ae4c723f72ad881f277e492653064f28",
+      "report_sha256": "cc5140e251a660bcd865509d728981496a903eebc3aec2b579aea41c898dac51"
+    },
+    "encode1": {
+      "bytes": 2032,
+      "sha256": "65acad399da3921f2ca17f91f763972e703f7357e6f71a4df9636a1be7d5ef90",
+      "report_sha256": "353858544d26b9f0f920efb7ce448e21ae16b216d16e3a03f4eb48b672f16277"
+    },
+    "launch2": {
+      "bytes": 8020,
+      "sha256": "23afada6e79d60f474ed65812a977d139b247673c8de2a7dd9f67dda0c186808",
+      "report_sha256": "e9295b26b7082fc71bf48633ea770830821ca4d2065ac86a81b838576824978a"
+    },
+    "service7-native": {
+      "bytes": 30580,
+      "sha256": "ffc4cfeb0e2777353cb9ea55ae548474f5c2920156306a6f2ea7e174eaa81841",
+      "stream_profile": 1,
+      "report_sha256": "29233507cd07c9ecf3d62b27f546ab8ade30ee963304ef1ec36c46084b373866",
+      "physical_executed": true,
+      "diagnostic_only": true
+    },
+    "encode3-native": {
+      "bytes": 572,
+      "sha256": "0379c18b16ae47b5ff137e822aa41f79ef09bf5cd1b109c5fcc82cc8b043d8ca",
+      "native_path": true,
+      "report_sha256": "aac2acddbd6f3098929d10f7c493624dacf56441b1447178cfd9f9ba7fc26f7f",
+      "physical_executed": true,
+      "diagnostic_only": true
+    },
+    "launch11-native": {
+      "bytes": 7628,
+      "sha256": "9574c1885f0cb0d2d67d47807563beb3ec2185446e615a75e573a3246db88cd3",
+      "native_path": true,
+      "kernel_api_guard_count": 23,
+      "runtime_guard_count": 13,
+      "patch_word_count": 14,
+      "exact_process": "mediaserverd",
+      "report_sha256": "63a3bb98c107fbcf66058f33f2e4b810b717e9f0911b1db8f2fd988443b85047",
+      "physical_executed": true,
+      "diagnostic_only": true
+    },
+    "kernel-jpeg3": {
+      "bytes": 7708,
+      "sha256": "2e48fe97b0892b32f7084ce8d61dccb055fc1c4bbf7e86dfd8e5f9c8f4df0b28",
+      "entry": "0xc0818068",
+      "shutdown_entry": "0xc0818000",
+      "apple_userland_words_modified": 0,
+      "hardware_executed": false,
+      "report": {
+        "path": "work/iphone313-camera-20261003-001/kernel-jpeg3/report.json",
+        "sha256": "9a9d4734b6c98e39b4af029451ea49a44a5109efe71e52e6fd26e672ffeb0bbb"
+      }
+    },
+    "service8-clean": {
+      "bytes": 31476,
+      "sha256": "ef96fd8418681d8d7c1c4e2875d063bc2c68fb4a923107fc6060ae8a0aafef17",
+      "entry": "0xc082b064",
+      "shutdown_entry": "0xc082af84",
+      "apple_userland_words_modified": 0,
+      "hardware_executed": false,
+      "report": {
+        "path": "work/iphone313-camera-20261003-001/service8-clean/report.json",
+        "sha256": "6b1eeaed9c932e62e89d68bccec59e5bbe30a3f5e405567f3fe4afa13072d26e"
+      }
+    }
+  },
+  "rollback": {
+    "bytes": 1073741824,
+    "sha256": "6cdcddd2b5cf25d23568824fec94eefd907c47a5eeef92749e5f5f2bb9596624",
+    "path": "work/continue-7e18-stage4-20261003-001/physical-stage4-owner1/rollback-1g/iphone313-before.img",
+    "hash_rechecked_this_run": true
+  },
+  "tests": {
+    "make_test_exit": 0,
+    "c_tests": 56,
+    "python_tests": 562,
+    "python_skipped": 0,
+    "log": "work/iphone313-camera-20261003-001/make-test10-orientation-thumb-buttons.log",
+    "log_sha256": "5a5fa133f1eacad22f1ee81cb61a373ce3d3e2ff6ed0d27606c1f87886ebfea2",
+    "synthetic_scope": "Both camera ABI/cross-links, native preview/still 180-degree corner checks, ignored H1ISP LayerID plus rejection guards; both screenshot modes, held keys, coalescing and all-edge retries; kernel JPEG decode and ownership tests",
+    "execution": "Full local suite outside sandbox for fixture Git commits, QEMU sockets and LeakSanitizer",
+    "sandbox_attempt": {
+      "log": "work/iphone313-camera-20261003-001/make-test9-orientation-thumb-buttons.log",
+      "passed": false,
+      "cause": "Sandbox prevented QMP sockets, fixture Git commits and LeakSanitizer; unchanged source passes outside it"
+    }
+  },
+  "qemu_synthetic_camera": {
+    "capture": "work/iphone313-qemu-20261002-001/camera-qemu3/run3",
+    "report_sha256": "9e87fa1fd9594dad4db327dc2751a99b9362b7fa0112dbec3b53c78202fd5aa8",
+    "home_image_sha256": "c68a8c2783b45fcac3f215626a0321da129787cb595752c8ec4a956bd72749bb",
+    "synthetic_only": true,
+    "camera_request_observed": false,
+    "launch_adapter_receipt_observed": false,
+    "scope": "Unobstructed Home UI and acknowledged synthetic touch. Camera did not open; no native preview or encoder proof."
+  },
+  "retained_failure": {
+    "capture": "work/iphone313-qemu-20261002-001/camera-qemu1/run1",
+    "cause": "Old initializer slot 0x6c selected on 7E18; corrected to per-build 0x64"
+  },
+  "legacy_regression": {
+    "passed": true,
+    "scope": "Existing guarded 1.1.4 boot/AES/display/shutdown regression; no camera app/live-frame claim",
+    "markers": {
+      "cow": 0.8,
+      "aes_kat": 1.2,
+      "armed": 1.2,
+      "root_mount": 1.4,
+      "aes_service": 4.01,
+      "boot_time": 36.9,
+      "client": 45.34,
+      "token_sent": 60.18,
+      "reboot": 69.82
+    },
+    "logical_window_unchanged": true,
+    "source_capture_report_sha256": "39f36f64a0861d218790e0fa45cf8d01308eecad6c6e1fd75f33bc5f0d84d669",
+    "source_capture_checker_passed": false,
+    "source_capture_checker_extra_required_marker": "Camera app publication; absent from this baseline",
+    "hardware_executed": false,
+    "state": "Earlier retained scoped display-client regression; fresh run recorded separately"
+  },
+  "persistence_preparation": {
+    "passed": true,
+    "preparation_only": true,
+    "physical_executed": false,
+    "source_profile": "work/iphone313-camera-20261003-001/profile11-native-preview",
+    "profile": "work/iphone313-camera-20261003-001/profile12-native-persistent",
+    "manifest_sha256": "ce462d80b7752d0ee6b8bf044d7076c8c659594bb2a09be1aa0eb0fd71f67215",
+    "parent_manifest_sha256": "704c54bfb845df4e2458546b9d466ffc6b5bbb694e3fd72d64d50a6acc0611cd",
+    "overlay_fields_offset": "0x3778",
+    "changed_field_span": 8,
+    "changed_bytes": 2,
+    "camera_and_storage_code_unchanged": true,
+    "logical_first_sector": 6291456,
+    "logical_sector_count": 2097152,
+    "writable_logical_first_sector": 849920,
+    "writable_sector_count": 1048576,
+    "writable_physical_first_sector": 7141376,
+    "writable_physical_last_sector": 8189951,
+    "m68_n45_or_device_written": false,
+    "root_readonly_unchanged": true,
+    "timed_watchdogs_disabled": true,
+    "diagnostic_only": true,
+    "clean_final_route": false,
+    "ready_to_boot": false
+  },
+  "network_research": {
+    "draft": "docs/drafts/7e18-usb-wifi-feasibility.md",
+    "implementation_started": false,
+    "priority": [
+      "USB MUSB/usbmux",
+      "USB networking",
+      "SDIO RTL8723CS/IO80211"
+    ],
+    "acceptance_before_implementation": "All physical camera gates"
+  },
+  "acceptance": {
+    "physical_live_preview": true,
+    "physical_shutter": true,
+    "photo_saved": true,
+    "photo_survives_reboot": true,
+    "guest_ImageIO_JPEG_execution": false,
+    "native_CA_preview_observed": true,
+    "physical_clean_profile_boot": true,
+    "stock_JPEG_IPC_encoding_observed": true,
+    "host_kernel_JPEG_independent_decode": true,
+    "post_run_storage_integrity": true,
+    "physical_preview_upright": true,
+    "physical_screenshot_saved": true,
+    "physical_thumbnail": true,
+    "physical_Camera_owner_acceptance": true,
+    "physical_preview_upright_separately_confirmed": true,
+    "physical_screenshot_scope": "Three stock-sized PNGs recovered and decoded; exact button-edge sequence was not separately captured"
+  },
+  "next": "AHV-035: fix Camera power restoration and native RB_HALT after safe drain, then AHV-036 stock USB device/usbmux and AHV-037 USB networking. Sensor work is parallel. Camera speed paused by owner; CPU clock unchanged; M68/N45 protected; every hand test has continuous UART.",
+  "native_userland_inspection": {
+    "scope": "Exact owned kernel/cache inspection and original clean providers; numeric ABI evidence. Physical owner Camera acceptance is recorded separately.",
+    "cache_sha256": "62e822c1744745e99636f038c51bbe4dd3ac7165ded54a469f5dd248964e3046",
+    "h1isp_analysis_copy_sha256": "085ec2368a0e73e314d5fab7ca0fa8d66b7e41aa7a2576f8d40fbc2552e0e9be",
+    "private_trace_sha256": "cd4afe82f78e41ae26d3d9efb4971bbad5580925cd27a4cfcd1118d6a7bc0b0d",
+    "controller_setup": "0x31982124",
+    "avcapture_recorder": "0x3211f354",
+    "capture_device_factory": "0x32131d50",
+    "h1_create": "0x33d080b4",
+    "h1_stream_start": "0x33d07de0",
+    "h1_preview_capture": "0x33d06114",
+    "h1_still_capture": "0x33d05fd4",
+    "preview": {
+      "width": 400,
+      "height": 304,
+      "formats": [
+        "YUYV",
+        "BGRA"
+      ],
+      "default_format": "YUYV",
+      "retained_buffers": 6,
+      "flags": 0,
+      "adapter_selected_format": null,
+      "clean_stock_default_preserved": true
+    },
+    "thumbnail": {
+      "width": 512,
+      "height": 384,
+      "format": "BGRA"
+    },
+    "stock_still": {
+      "width": 1600,
+      "height": 1200,
+      "format": "YUYV",
+      "vga_adaptation_pending": false
+    },
+    "jpeg_entry": "0x321418e4",
+    "software_jpeg_entry": "0x32141494",
+    "legacy_adapter_status": "Prototype; stock app uses Celestial/H1ISP, not Camera.framework",
+    "requirements_pending": [
+      "Native app requests and software compositor",
+      "Measured render queue retirement/rate",
+      "Physical frame-policy validation",
+      "Guest JPEG/PhotoLibrary save and reboot persistence"
+    ],
+    "server_process": "mediaserverd",
+    "mach_service": "com.apple.coremedia.recorder",
+    "implemented_still": {
+      "width": 1600,
+      "height": 1200,
+      "format": "YUYV-video-range",
+      "capture_width": 640,
+      "capture_height": 480,
+      "resampled": true,
+      "userland_allocation_modified": false
+    }
+  },
+  "pending_candidates": {
+    "profile8-native-pending": {
+      "manifest_sha256": "5cb9479fc3ae4374ef81c6f2eeed10cd0c61f44eedfa3db42382cfff63765458",
+      "payloads_unchanged_from": "profile5",
+      "ready_to_boot": false,
+      "state": "Superseded by native profiles 11/12; do not stage"
+    },
+    "profile9-native-pending-persistent": {
+      "manifest_sha256": "669427ec38facd6b2b6b68ea3589b35175ba7989b4f4fc9e13adc4fdf359cc9b",
+      "payloads_unchanged_from": "profile7-persistent",
+      "ready_to_boot": false,
+      "state": "Superseded by native profiles 11/12; do not stage"
+    }
+  },
+  "qemu_earlier_service": {
+    "profile": "work/iphone313-qemu-20261002-001/camera-qemu4/profile",
+    "capture": "work/iphone313-qemu-20261002-001/camera-qemu4/run1",
+    "report_sha256": "d384cee7ff498b5ff02f5cccdcd98731442359eb498ddab20cb27e13dc05fcd8",
+    "uart_sha256": "404cb69f6dc0b938a61a541393c4bb0aa13f79d039980d703980ac91db356f85",
+    "elapsed_seconds": 111.511,
+    "h1_sensor_published": true,
+    "fatal_panic": false,
+    "undefined_count": 0,
+    "data_abort_count": 0,
+    "card_unchanged": true,
+    "backend_readonly": true,
+    "runner_stage_2_passed": false,
+    "boot_time_marker_present": false,
+    "scope": "Publication/root/AES only; real Goodix/OV5640/CSI absent from QEMU"
+  },
+  "qemu_final_service": {
+    "uart_sha256": "5524a1c807d6648cdd3593316c13f2b410fded8aa6336f1dd0925dbf42912314",
+    "elapsed_seconds": 110.537,
+    "fatal_panic": false,
+    "undefined_count": 0,
+    "data_abort_count": 0,
+    "card_unchanged": true,
+    "backend_readonly": true,
+    "profile": "work/iphone313-qemu-20261002-001/camera-qemu10-native-vmcopy/profile",
+    "capture": "work/iphone313-qemu-20261002-001/camera-qemu10-native-vmcopy/run1",
+    "report_sha256": "92ea9b414bae3b84044e0629d466a403ea92c606ddddf992fbcb8886fb192116",
+    "h1_sensor_published": true,
+    "native_installer_result": 1,
+    "native_installer_words": 14,
+    "target_process": "mediaserverd",
+    "helper_bytes": 572,
+    "text_pages": 3,
+    "original_page_bytes_preserved_during_materialization": true,
+    "rx_current_and_maximum_restored": true,
+    "protection_verification": "INSTALLED requires successful RX current/max readback for every page; one UART region line is interleaved with mDNSResponder output",
+    "runner_stage_2_passed": false,
+    "boot_time_marker_present": false,
+    "card_sha256": "8aa56355a9865a0413f9551f98ad2e560726979059e7d243787f06fcee903ca3",
+    "configured_ImageIO_flag_is_execution_receipt": false,
+    "ImageIO_executed": false,
+    "camera_requests_observed": false,
+    "scope": "Service publication and genuine guest VM-copy transaction only; Goodix/OV5640/CSI unmodeled. Stage 2 false because BOOT_TIME is absent.",
+    "diagnostic_only": true,
+    "state": "Historical 14-word VM installation receipt, excluded from clean route"
+  },
+  "retained_native_failures": [
+    {
+      "capture": "work/iphone313-qemu-20261002-001/camera-qemu5-native/run1",
+      "report_sha256": "8790cfae867dc7f12d47218bc5422f42002af5a46cb49c22148de1cbf9c882df",
+      "uart_sha256": "6658b47fecf6ccaac80d7d66bf66a52417028e7348e599c8ac86219aecf503bf",
+      "card_unchanged": true,
+      "fatal_panic": false,
+      "cause": "Parent R/max-RWX rejected before word writes",
+      "physical_executed": false
+    },
+    {
+      "capture": "work/iphone313-qemu-20261002-001/camera-qemu6-native-vm/run1",
+      "report_sha256": "a669ec37d78ed8f31e08af0026ca4d3026396a510f5173f3ce41b5d44831e44f",
+      "uart_sha256": "dd9fc2fd080d9311889efaaf279b181ceae71ba5e0fe89ebce3475f9c0a7787a",
+      "card_unchanged": true,
+      "fatal_panic": false,
+      "cause": "Confirmed parent prot=1 max=7",
+      "physical_executed": false
+    },
+    {
+      "capture": "work/iphone313-qemu-20261002-001/camera-qemu7-native-leaf/run1",
+      "report_sha256": "a396caecf32c41e4d8f8f548a18ec85625f45f46ddc70f22946bbcd8ca4469f6",
+      "uart_sha256": "226a3d603765363eb8d53d6a99acd6a1a7744633e921e804fca9bbce007485bf",
+      "card_unchanged": true,
+      "fatal_panic": true,
+      "cause": "RX leaf verified; direct copyout/rollback failed; guarded panic",
+      "physical_executed": false
+    },
+    {
+      "capture": "work/iphone313-qemu-20261002-001/camera-qemu8-native-vm-log/run1",
+      "report_sha256": "23a1b139011d8640ec4b6007483db5f9800ecd7608c5d4a5051414130696dade",
+      "uart_sha256": "018f0c4e37a13e663dcde4b1e66cb9f9348a5c6e961687e702cf148d539ef0fe",
+      "card_unchanged": true,
+      "fatal_panic": true,
+      "cause": "Direct copyout traced; guarded panic",
+      "physical_executed": false
+    },
+    {
+      "capture": "work/iphone313-qemu-20261002-001/camera-qemu9-native-rw/run1",
+      "report_sha256": "51f4962b22a875a7b8288031b4ac82f36e3cbed5c953f769a914cea809857866",
+      "uart_sha256": "fff106d24baafafec0e72b5178299e97b0b1b73d5fc65f4f3b579b5d0f2f337c",
+      "card_unchanged": true,
+      "fatal_panic": true,
+      "cause": "RW did not fix direct copyout; guarded panic",
+      "physical_executed": false
+    }
+  ],
+  "qemu_native_app_attempt": {
+    "capture": "work/iphone313-qemu-20261002-001/camera-qemu11-native-app/run1",
+    "replay_log": "work/iphone313-qemu-20261002-001/camera-qemu11-native-app/replay1.log",
+    "replay_log_sha256": "480c8503654c954ed5b260ff4d199b198c8ecdb3842cfa9a93274a72e42c4a90",
+    "report_sha256": "b7eedcf8bfe713b052d8c894f434f2738681c322df09e5bf941b4453a7f16818",
+    "synthetic_input_only": true,
+    "sensor_backend_synthetic": false,
+    "camera_request_observed": false,
+    "physical_executed": false,
+    "fatal_panic": false,
+    "card_unchanged": true,
+    "elapsed_seconds": 180.456,
+    "result": "Z2 release acknowledgement timed out with activation waiting alert visible. No Camera request or JPEG execution proof."
+  },
+  "persistence_preparation_earlier": {
+    "passed": true,
+    "preparation_only": true,
+    "physical_executed": false,
+    "source_profile": "work/iphone313-camera-20261003-001/profile5",
+    "profile": "work/iphone313-camera-20261003-001/profile7-persistent",
+    "manifest_sha256": "ab0f367ceaa9373ce6ed1b031a361cde860ddef6a0c6d6f673d461648576370d",
+    "overlay_fields_offset": "0x3778",
+    "changed_field_span": 8,
+    "changed_bytes": 2,
+    "symbols_unchanged": true,
+    "logical_first_sector": 6291456,
+    "logical_sector_count": 2097152,
+    "writable_logical_first_sector": 849920,
+    "writable_sector_count": 1048576,
+    "writable_physical_first_sector": 7141376,
+    "writable_physical_last_sector": 8189951,
+    "m68_n45_or_device_accessed": false,
+    "root_readonly_unchanged": true,
+    "rollback": "work/continue-7e18-stage4-20261003-001/physical-stage4-owner1/rollback-1g/iphone313-before.img"
+  },
+  "staging_preparation": {
+    "passed": true,
+    "preparation_only": true,
+    "hardware_accessed": false,
+    "bundle_sha256": "5e1991a7a94dc243e01ca5d77105a397d3edf6086d476b550d7e024c2529b33a",
+    "old_manifest_sha256": "de4556a28460166e7d3d8e30fd58cc903f09d8e696927912926ee196aef5f173",
+    "new_manifest_sha256": "704c54bfb845df4e2458546b9d466ffc6b5bbb694e3fd72d64d50a6acc0611cd",
+    "changed_files": [
+      "aes.bin",
+      "kernel.bin",
+      "manifest.json",
+      "module.bin",
+      "storage.bin"
+    ],
+    "full_rollback_sha256": "6cdcddd2b5cf25d23568824fec94eefd907c47a5eeef92749e5f5f2bb9596624",
+    "next": "Fresh protected-region/data preflight; pause automount during active hardware run; normal AHVBOOT/source staging",
+    "state": "Historical diagnostic preparation; staging completed in hardware.stage receipt"
+  },
+  "clean_design": {
+    "spec": "specs/guest/7e18-camera-kernel-jpeg.json",
+    "apple_userland_words_modified": 0,
+    "signature_checks_modified": false,
+    "shared_cache_syscall_installer_present": false,
+    "kernel_method_table_data_words": 4,
+    "stock_user_client": "AppleJPEGDriverUserClient",
+    "jpeg_selectors": {
+      "2": "readiness scalar",
+      "3": "40-byte request/reply with compressed IOSurface and length"
+    },
+    "controller_decode_supported": false,
+    "actual_capture": [
+      640,
+      480,
+      "UYVY-full-range"
+    ],
+    "preview": [
+      400,
+      304,
+      "YUYV-video-range"
+    ],
+    "still": [
+      1600,
+      1200,
+      "YUYV-video-range-resampled"
+    ],
+    "diagnostic_installer_requires": "--diagnostic-userland-text",
+    "camera_failure_first_check": "cs_invalid_page; signing failure retained, never suppressed",
+    "stage_preparation": {
+      "passed": true,
+      "preparation_only": true,
+      "hardware_accessed": false,
+      "bundle_sha256": "a8421b659d42928684593fc85b9894ce56c1213b6d234e3689e19fa092b7d38c",
+      "old_manifest_sha256": "704c54bfb845df4e2458546b9d466ffc6b5bbb694e3fd72d64d50a6acc0611cd",
+      "new_manifest_sha256": "8ef859e86088340482860df130a9878f74db1887297e619264198295382acabe",
+      "changed_files": [
+        "aes.bin",
+        "kernel.bin",
+        "manifest.json",
+        "module.bin",
+        "storage.bin"
+      ],
+      "full_rollback_sha256": "6cdcddd2b5cf25d23568824fec94eefd907c47a5eeef92749e5f5f2bb9596624",
+      "next": "Fresh protected-region/data preflight; pause automount during active hardware run; normal AHVBOOT/source staging",
+      "path": "work/iphone313-camera-20261003-001/stage-clean-prepared1/preparation-report.json",
+      "sha256": "d877f16239ae6021f29400f2c2dd1d0d4aba7a10170ac099421ef8c522a55592"
+    },
+    "raw_frame_orientation_quarter_turns": 2
+  },
+  "qemu_clean_service": {
+    "profile": "./work/iphone313-qemu-20261002-001/camera-qemu12-clean/profile",
+    "storage_attached": true,
+    "network_attached": false,
+    "virtual_pmic_fixture": true,
+    "observe_sealed_recovery": false,
+    "physical_executed": false,
+    "backend_readonly": true,
+    "guest_writes_volatile_only": true,
+    "root_seconds": 0.727,
+    "aes_service_seconds": 0.828,
+    "stop_reason": "bounded timeout",
+    "mmu_register_read_exit": 0,
+    "elapsed_seconds": 110.409,
+    "qemu_exit": 0,
+    "uart_bytes": 29127,
+    "uart_sha256": "38b2e011ffc0e5d56d828aa6cd196d4446ac45dedecde2685e98db119556f3cc",
+    "trace_bytes": 159869,
+    "trace_sha256": "a288758085ca31428fab0180c919fd1309d94e7e2dd486e26ac8b8bf18a9d3d1",
+    "undefined_count": null,
+    "data_abort_count": null,
+    "root_mount": true,
+    "boot_time": false,
+    "fatal_panic": false,
+    "aes_primitive_kat": true,
+    "aes_service_kat": true,
+    "card_logical_before_sha256": "8aa56355a9865a0413f9551f98ad2e560726979059e7d243787f06fcee903ca3",
+    "card_logical_after_sha256": "8aa56355a9865a0413f9551f98ad2e560726979059e7d243787f06fcee903ca3",
+    "card_unchanged": true,
+    "exception_logging_enabled": false,
+    "stage_2_passed": false,
+    "capture": "work/iphone313-qemu-20261002-001/camera-qemu12-clean/run3",
+    "report_sha256": "5c63c88a61542509eb31150d5a11c17470c42bba4bcab4b7fca99c85ce0f346a",
+    "h1_sensor_published": true,
+    "kernel_jpeg_published": true,
+    "apple_userland_words_modified": 0,
+    "cs_invalid_page_count": 0,
+    "camera_requests_observed": false,
+    "jpeg_encode_observed": false,
+    "scope": "Root/AES/publication only; no native Camera IPC/capture/PhotoLibrary acceptance; broad Stage 2 false, BOOT_TIME absent; compact exception counts unknown"
+  },
+  "retained_clean_qemu_attempts": [
+    {
+      "capture": "work/iphone313-qemu-20261002-001/camera-qemu12-clean/run1",
+      "report": {
+        "path": "work/iphone313-qemu-20261002-001/camera-qemu12-clean/run1/report.json",
+        "sha256": "8dfcc7d474cc5174b4fe5aaa7057254ded732e2baa58b398b33f95733da8f0b3"
+      },
+      "cause": "Wrong legacy wrapper; guarded A53 handoff stopped before kernel entry; card unchanged"
+    },
+    {
+      "capture": "work/iphone313-qemu-20261002-001/camera-qemu12-clean/run2",
+      "report": {
+        "path": "work/iphone313-qemu-20261002-001/camera-qemu12-clean/run2/report.json",
+        "sha256": "70345c08df1e40f959d76f8b8528885aa0b1d269f45288526e8a6e2944e170ca"
+      },
+      "cause": "Correct CPU wrapper; exception-observation bound at 68 Undefined events, first at EL0 VFP 0x2fe21f78; no attribution to JPEG encoding established; card unchanged"
+    }
+  ],
+  "legacy_regression_latest": {
+    "scope_passed": true,
+    "scope": "Frozen 1.1.4 root/AES/original display-provider/BOOT_TIME/clean-reboot/disk-preservation; interactive display user client and Camera not observed",
+    "markers": {
+      "cow": 1.0,
+      "aes_kat": 1.6,
+      "armed": 1.8,
+      "root_mount": 2.01,
+      "aes_service": 5.83,
+      "boot_time": 57.66,
+      "token_sent": 60.07,
+      "reboot": 61.48
+    },
+    "broad_checker_passed": false,
+    "broad_missing_markers": [
+      "Camera publication",
+      "display user-client"
+    ],
+    "logical_window_unchanged": true,
+    "logical_window_sha256": "c6b2ecfc31b277373fbcb2bcdafe1e298e4fa501102cfd8829e25f84f8f73c32",
+    "capture": "work/iphone313-qemu-20261002-001/camera-legacy-clean-regression1",
+    "source_report": {
+      "path": "work/iphone313-qemu-20261002-001/camera-legacy-clean-regression1/report.json",
+      "sha256": "7af65aa573f567b0cd63cdfbbcb5e2d4d551c961916d67b1ca737547e66af4fc"
+    },
+    "hardware_executed": false,
+    "cs_invalid_page_count": 0
+  },
+  "repository_audit": {
+    "audit": "pass",
+    "source_files": 1110,
+    "json_files": 202,
+    "markdown_files": 158,
+    "errors": [],
+    "limitations": "Not a comprehensive secret scan, copyright audit or hardware validation."
+  },
+  "hardware_diagnostic_earlier": {
+    "executed": true,
+    "staging_performed": true,
+    "jumpdrive_present": false,
+    "physical_reset_requested": true,
+    "m68_n45_or_media_written": false,
+    "automount_resumed": true,
+    "automount_observed_processes": {
+      "udiskie": 1632,
+      "gvfs_udisks_volume_monitor": 250303
+    },
+    "passive_uart_observed": true,
+    "physical_camera_run": false,
+    "passive_uart_log": "work/iphone313-camera-20261003-001/physical-camera-owner1/passive1/report.json",
+    "passive_uart_sha256": "d8c5122d65ff8441cd93d9f13ffb743791ca1e6913da6cd71af407b106a7fac8",
+    "running_profile": "profile11-native-preview: diagnostic, RAM writes, owner-disabled timed watchdog",
+    "remote_reboot_listener_available": false,
+    "raw_device_writes": false,
+    "automount_paused_during_this_task": true,
+    "diagnostic_profile_booted": true,
+    "clean_profile_booted": false,
+    "physical_camera_acceptance": false,
+    "m68_n45_written": false,
+    "m68_n45_hash_read": true,
+    "ahvboot_7e18_profile_files_written": true,
+    "post_run_integrity_pending": true,
+    "pre_run_hashes_are_post_run_proof": false,
+    "cs_invalid_page_count_in_boot_capture": 0,
+    "signing_checks_suppressed": false,
+    "userland_text_patch_words": 14,
+    "capture": {
+      "path": "work/iphone313-camera-20261003-001/physical-camera-owner1/phone2/report.json",
+      "sha256": "62bfc54ca14217a910daf1af62890a5db5678306dc6f1efe30c670bac474ff8e"
+    },
+    "passive_capture": {
+      "path": "work/iphone313-camera-20261003-001/physical-camera-owner1/passive1/report.json",
+      "sha256": "926a3d6d3cd3c088b6d092f429859b34d9c742c796dd287c25b6018113381480"
+    },
+    "stage": {
+      "path": "work/iphone313-camera-20261003-001/stage-preview1/report.json",
+      "sha256": "fe795dcc6012f3dc65b303ff83125a44e675cf22b026a837b604c846f3838dd3"
+    },
+    "protected_before": {
+      "path": "work/iphone313-camera-20261003-001/physical-camera-owner1/protected-before.json",
+      "sha256": "59cb0f7dafd041c1775a23079ab2db33cfdc08bc77386e624ae5270431e958c9"
+    },
+    "hfs_clean_before": {
+      "path": "work/iphone313-camera-20261003-001/physical-camera-owner1/hfs-clean-before.json",
+      "sha256": "654b961a9a096e3980c59ab94c9f21f961fb757d6c038394ac029404476e6cd3"
+    },
+    "automount_resume": {
+      "path": "work/iphone313-camera-20261003-001/physical-camera-owner1/automount-resumed1.json",
+      "sha256": "ea1e3ffaff995bbedaf9cf8de47b27b18274db531a41d1d472731dce1e7c2ae8"
+    },
+    "uart_cleanup_verified": true
+  },
+  "clean_hardware_trial": {
+    "build": "7E18",
+    "profile": "profile14-clean-persistent",
+    "physical_executed": true,
+    "user_feedback": {
+      "live_preview": true,
+      "preview_upside_down": true,
+      "shutter_does_not_freeze": true,
+      "thumbnail_appeared": false,
+      "photos_after_one_minute": false,
+      "power_slider_black_with_backlight": true
+    },
+    "jpeg_ipc": [
+      {
+        "request": 1,
+        "error": "00000000",
+        "bytes": 176097
+      },
+      {
+        "request": 2,
+        "error": "00000000",
+        "bytes": 174352
+      }
+    ],
+    "thumbnail_results": [
+      "e00002c7",
+      "e00002c7",
+      "e00002c7",
+      "e00002c7"
+    ],
+    "cs_invalid_page_count": 0,
+    "panic_count": 0,
+    "launchd_rb_halt_observed": true,
+    "camera_shutdown_clean": true,
+    "usb_policy_restored": true,
+    "mach_reboot_observed": false,
+    "owner_reset_to_jumpdrive": true,
+    "uart_close_acknowledged": true,
+    "physical_camera_acceptance": false,
+    "uart": {
+      "path": "work/iphone313-camera-20261003-001/physical-clean-camera-owner1/phone1/uart-live.raw",
+      "sha256": "377fd5a549ae27c2e3d2159185b1a0dfb0dbe8e6b8df4aac05391641c9904503"
+    },
+    "runner": {
+      "path": "work/iphone313-camera-20261003-001/physical-clean-camera-owner1/phone1/report.json",
+      "sha256": "52c817ed5c351a13651039eb940e73d10fe881c9155e42db4f091abd1275a37c"
+    }
+  },
+  "shutdown_failure": {
+    "user_observed": "Power slider completes into black panel with backlight left on",
+    "last_guest_markers": [
+      "launchd reboot(RB_HALT)",
+      "camera shutdown error=0 stopped=1 pending=0",
+      "USB input restore error=0 active=0 pending=0"
+    ],
+    "MACH_Reboot_observed": false,
+    "kernel_unmount_or_platform_halt_failure_localized": false,
+    "owner_reset_to_jumpdrive": true,
+    "timed_watchdog_reenabled": false
+  },
+  "candidate15_fixes": {
+    "preparation": {
+      "path": "work/iphone313-camera-20261003-001/profile15-preparation.json",
+      "sha256": "2dc0fcd64c5de4908eb99fb34747c3188305f4dec9b4ace7a7375c86f21a9483"
+    },
+    "camera_service": {
+      "path": "work/iphone313-camera-20261003-001/service9-upright-thumbnail/report.json",
+      "sha256": "57359e35ff2d568d2b1a3ae09db051da3079e2f8b87fc395a0fb7f46e69895cc"
+    },
+    "input": {
+      "path": "work/iphone313-camera-20261003-001/input7-home-power/report.json",
+      "sha256": "0557f902bedb7755e895d08b63fa7970b139aa533e517a9a3d389cfb61508512"
+    },
+    "camera_raw_rotation_degrees": 180,
+    "legacy_rotation_unchanged": true,
+    "thumbnail_validation": "Ignore unused LayerID only for H1ISP with compositor flags zero; asynchronous and compositor requests remain rejected",
+    "screenshot": "7E18 Volume Down emits Home down, Power down, Home up, Power up; preserves held physical keys; 4A102 retains Home+ringer",
+    "hardware_executed": true,
+    "apple_userland_text_words_modified": 0,
+    "activation_unchanged": true,
+    "kernel_jpeg_unchanged": true,
+    "storage_policy_unchanged": true,
+    "timed_watchdogs_disabled": true,
+    "staged": true,
+    "stage": {
+      "path": "work/iphone313-camera-20261003-001/stage-clean-upright15/report.json",
+      "sha256": "6d92fe4b59a2599013dc4b682775cd57862e740111491c2f7d819e2190ddd9d5"
+    },
+    "ready_receipt": {
+      "path": "work/iphone313-camera-20261003-001/profile15-ready-receipt.json",
+      "sha256": "07f52634209ef93c547458683dc949b9a7e2a377dba4a616b6251375611c52d2"
+    },
+    "manifest_sha256": "ead7561f92faf6be2a860aa1d154c3595e57bcf29641dfd838bf2daf56d74dbb",
+    "boot_requested": true,
+    "uart_capture_active": false,
+    "capture_directory": "work/iphone313-camera-20261003-001/physical-clean-camera-owner2/phone1",
+    "boot_observed": {
+      "source_receipt": "work/iphone313-camera-20261003-001/physical-clean-camera-owner2/phone1/source-sent.json",
+      "root_mount": true,
+      "launchd": true,
+      "H1_provider_published": true,
+      "kernel_JPEG_published": true,
+      "cs_invalid_page_count_so_far": 0,
+      "uart_snapshot_is_post_run_proof": false,
+      "manual_camera_retest_pending": false
+    },
+    "uart_capture_ended_before_owner_test": true
+  },
+  "clean_hardware_recovery": {
+    "report": {
+      "path": "work/iphone313-camera-20261003-001/physical-clean-camera-owner1/recovery-report.json",
+      "sha256": "79ed607252c37d21ea1263e3327749a29c16004b75a5f1e6358dad8aeb490cf7"
+    },
+    "full_1g_bytes": 1073741824,
+    "full_1g_sha256": "e4e34696e46121c9f59312e1ebad01a2fa13914bf585a36e1e6d98159d733ade",
+    "root": {
+      "first_sector": 6293504,
+      "bytes": 433274880,
+      "sha256": "cd86af7b7531c025ddb410f14481427415cdf54691616c9fa8f3f1cdce247636",
+      "fsck_exit": 0,
+      "attributes": "0x100",
+      "unmounted_clean_bit": true
+    },
+    "data": {
+      "first_sector": 7141376,
+      "bytes": 536870912,
+      "sha256": "1519733e4e9bcc037c034a2026f67fa9add7f06e9a68f6eae41e02aeab056d9a",
+      "fsck_exit": 0,
+      "attributes": "0x80000100",
+      "unmounted_clean_bit": true
+    },
+    "outside_private_data_unchanged": true,
+    "m68_n45_and_gpt_unchanged": true,
+    "photos_directories": {
+      "path": "work/iphone313-camera-20261003-001/physical-clean-camera-owner1/photo-directories-after.json",
+      "sha256": "6f418c27e77f6c13486d6f8f9530ea90f0774029d2c38ddd03a1ea021daf430a"
+    },
+    "guest_photo_directories_empty": true,
+    "guest_clean_reboot_observed": false,
+    "owner_reset_to_jumpdrive": true
+  },
+  "owner_acceptance": {
+    "date": "2026-10-04",
+    "source": "Owner hand test reported in conversation",
+    "profile": "profile15-upright-thumbnail",
+    "manifest_sha256": "ead7561f92faf6be2a860aa1d154c3595e57bcf29641dfd838bf2daf56d74dbb",
+    "preview": true,
+    "shutter": true,
+    "thumbnail": true,
+    "photo_opened_in_Photos": true,
+    "performance": "Owner reports slow operation; timing not measured in this test",
+    "photo_survives_reboot": true,
+    "data_region_JPEG_verified": true,
+    "upright_orientation_separately_confirmed": true,
+    "physical_screenshot_saved_confirmed": true,
+    "successful_test_UART_available": false,
+    "UART_gap": "Previous one-hour capture ended before the owner test started; no UART signing-error or encoder result is asserted for that test window.",
+    "reboot_confirmation": "Owner confirms same photo reopened in Photos after reboot, 2026-10-04",
+    "orientation_evidence": "Recovered stock Camera screenshot shows upright R2D2 preview and thumbnail"
+  },
+  "persistence_test": {
+    "state": "passed_owner_reboot_and_physical_private_data_readback",
+    "capture_directory": "work/iphone313-camera-20261003-001/physical-camera-persistence1",
+    "passive_capture": true,
+    "expires_automatically": false,
+    "UART_writes": false,
+    "capture_cleanup_pending": false,
+    "pre_reboot_extracted_JPEG_hash_available": false,
+    "CPU_clock_changed": false,
+    "automount_resume_required_on_pause_or_finish": true,
+    "uart_captures": [
+      {
+        "path": "work/iphone313-camera-20261003-001/physical-camera-persistence1/capture-report.json",
+        "sha256": "d3e366558699ea9ea9b854ff05fa43067f7ce5cff371392b40fa7e93f1df843d"
+      },
+      {
+        "path": "work/iphone313-camera-20261003-001/physical-camera-persistence2/capture-report.json",
+        "sha256": "d30f7a0f2ba07ff684934c98d2d185f6373a5aa05e2475d2b55f761ae31ac10d"
+      }
+    ],
+    "recovery": {
+      "path": "work/iphone313-camera-20261003-001/physical-camera-persistence2/recovery/recovery-repaired-report.json",
+      "sha256": "2e3a9735b6262abec9698ada6f93a6a6e97ed7b2e3f4333052f42a5a7fe3ec80"
+    },
+    "original_dirty_recovery": {
+      "path": "work/iphone313-camera-20261003-001/physical-camera-persistence2/recovery/recovery-report.json",
+      "sha256": "ce0ee500e9173dd34becc5926464106d6ffbd1dca7af20017b7b051bbc34e392"
+    },
+    "fsck_repair": {
+      "path": "work/iphone313-camera-20261003-001/physical-camera-persistence2/recovery/data-repair-restored.json",
+      "sha256": "f2e3b248abe9d2e45b3a2c26719c4b91475a86bd2b29a44349a7028ef175f6ad"
+    },
+    "photos": {
+      "path": "work/iphone313-camera-20261003-001/physical-camera-persistence2/recovery/photos/report.json",
+      "sha256": "b789597c23e55a884617cb19b6a20d5e3f4acc45701f594b1b7e260e624a6034"
+    },
+    "JPEGs": [
+      {
+        "guest_path": "/mobile/Media/DCIM/100APPLE/IMG_0001.JPG",
+        "file": "IMG_0001.JPG",
+        "bytes": 183524,
+        "sha256": "2158a70777c288e5267f8fa47d2864af17f9e65183e0ee50193dfb646b4ac498",
+        "format": "JPEG",
+        "width": 1600,
+        "height": 1200,
+        "mode": "RGB",
+        "EXIF_orientation": 6,
+        "decoded": true,
+        "pixel_extrema": [
+          [
+            0,
+            255
+          ],
+          [
+            0,
+            255
+          ],
+          [
+            0,
+            255
+          ]
+        ]
+      },
+      {
+        "guest_path": "/mobile/Media/DCIM/100APPLE/IMG_0002.JPG",
+        "file": "IMG_0002.JPG",
+        "bytes": 175384,
+        "sha256": "65544bc341d5294e43d33854e20fb727037be8991a6b313c8e15353c85e4894c",
+        "format": "JPEG",
+        "width": 1600,
+        "height": 1200,
+        "mode": "RGB",
+        "EXIF_orientation": 6,
+        "decoded": true,
+        "pixel_extrema": [
+          [
+            0,
+            255
+          ],
+          [
+            1,
+            255
+          ],
+          [
+            3,
+            255
+          ]
+        ]
+      },
+      {
+        "guest_path": "/mobile/Media/DCIM/100APPLE/IMG_0004.JPG",
+        "file": "IMG_0004.JPG",
+        "bytes": 179042,
+        "sha256": "6026d2df105c602fcc0b7ba5428b905db7d842d891c2607c6e685805d9d84269",
+        "format": "JPEG",
+        "width": 1600,
+        "height": 1200,
+        "mode": "RGB",
+        "EXIF_orientation": 6,
+        "decoded": true,
+        "pixel_extrema": [
+          [
+            0,
+            255
+          ],
+          [
+            0,
+            255
+          ],
+          [
+            0,
+            255
+          ]
+        ]
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "IMG_0003.PNG",
+        "sha256": "548b062bd89129cf4c781a6e2b3aae05b8130ae1ba02fa3945dc9d420e36c726",
+        "width": 320,
+        "height": 480,
+        "decoded": true
+      },
+      {
+        "file": "IMG_0005.PNG",
+        "sha256": "a921ead73e2b0fa1a94b1ebc625d33d6d0280329e2389e9f047ab05e667acc4b",
+        "width": 320,
+        "height": 480,
+        "decoded": true
+      },
+      {
+        "file": "IMG_0006.PNG",
+        "sha256": "d345fd9de82a87e98bca1256784dd720147bd30d610791499182bcdc91e7c0a3",
+        "width": 320,
+        "height": 480,
+        "decoded": true
+      }
+    ],
+    "root_sha256": "cd86af7b7531c025ddb410f14481427415cdf54691616c9fa8f3f1cdce247636",
+    "data_readback_sha256": "0a10973ed65ce16046dd7430e3978d4703e48db05980cf7f1cb466e874f2cdec",
+    "full_1g_readback_sha256": "7a80c029d3c1f1acf34566602cc66037dbb85b2a2d4693bc17f5d99db21d06ff",
+    "protected_regions_scope": "All 14 intervals were read after hardware execution, before the fsck-only single-sector data repair. Repair bounds and post-write full 7E18 readback verified; no M68/N45/GPT writes.",
+    "automount_resumed": true
+  },
+  "owner_acceptance_checks": {
+    "make_test_exit": 0,
+    "c_tests": 56,
+    "python_tests": 562,
+    "python_skipped": 0,
+    "log": "work/iphone313-camera-20261003-001/make-test11-owner-acceptance.log",
+    "log_sha256": "56011a3a6d90dc2b678feaf7cb796013eae4c49ca079c336b5e8fa4735c3f4e5",
+    "audit": "pass",
+    "audit_log": "work/iphone313-camera-20261003-001/audit14-owner-acceptance-final.log",
+    "change_scope": "Documentation and owner acceptance; no implementation change"
+  },
+  "shutdown_failure_current": {
+    "captured": true,
+    "uart_sha256": "31f6d578d5162a931ce3f65ac38fe8ec895907ae6fe3a80ff4d2ee6c2e405c31",
+    "RB_HALT": true,
+    "camera_error": -7,
+    "CSI_restored": true,
+    "sensor_standby": true,
+    "DMA_guards": true,
+    "camera_power_restored": false,
+    "camera_frames": 494,
+    "panic_on_failed_restore": true,
+    "signing_failure_observed": false,
+    "clean_guest_shutdown": false,
+    "native_platform_halt_implemented": false
+  },
+  "current_step_checks": {
+    "make_test_exit": 0,
+    "c_tests": 56,
+    "python_tests": 562,
+    "log": "work/iphone313-camera-20261003-001/make-test12-roadmap-persistence.log",
+    "log_sha256": "61790652ae56d5940759241dd8100e53dc0e34e32013dcbfc99c249dbf68af79",
+    "scope": "Roadmap and persistence documentation; no new Camera runtime source in this step"
+  }
+}

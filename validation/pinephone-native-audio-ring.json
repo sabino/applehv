@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "apple_executed": false,
+  "physical_pinephone_executed": false,
+  "xnu_service_integrated": false,
+  "physical_audio_output": false,
+  "clock_or_dma_validated": false,
+  "source_sha256": {
+    "platform/baremetal/pinephone-audio-ring-probe/probe.c": "4f6088e2d629d053e3b6b6f95f0be97278965f13f1a9b2a14d82abf284a54fd0",
+    "platform/native/pinephone-xnu-audio/ring.c": "7b7d70d1edb83dd3f696681ab08402334e5d6b4a38a007d48bdc2b34f78734bf",
+    "platform/native/pinephone-xnu-audio/ring.h": "94d6367c403dbce66ffd0c464374d732b1283f9d74c0db8fbe69ad655176edf9",
+    "platform/baremetal/pinephone-a32-irq-probe/start.S": "080670e84a52b4d151316040571e57514bd0a6b2c29ab8cf9236f51d67e33b35",
+    "platform/baremetal/pinephone-a32-irq-probe/a32.S": "1aae5cb73886a8717963a7211719ce13844b1956e161fd38a77112d6df5cceb8",
+    "platform/baremetal/pinephone-a32-irq-probe/link.ld": "7581f2c6a9c9c286f7a4e2e93297edaa66e6bc07422adddaf7fc8aa4db35f204",
+    "platform/baremetal/pinephone-a32-irq-probe/a32.ld": "e69682794c2a462f457d2d70813cf931b158b15cde1cd1cc5a47dcf156ddaef1",
+    "scripts/run_pinephone_audio_ring_probe.py": "1e3fef1fcac861fa2062e1abda930f3bee0cdb195752cb5c7ca87d18a792c9be",
+    "scripts/run_pinephone_a32_irq_probe.py": "6868c8b14ea13d697a5feb952706a4b6339cea7e94f41c62629f38504d087d64",
+    "scripts/check_pinephone_framebuffer.py": "e020a09215820070e900c2e1d89c660158396847d431df6438711813b3fcf4c2"
+  },
+  "qemu_sha256": "8116e007c2fae9b524882ed6f0e7f749500c933fb90813c1baa4688160cef0eb",
+  "image_sha256": "b72cc2690b73f5e0cbeca4ac0ee48baaaf3ab772b56d4e9773a82d8bb4f40eea",
+  "a32_sha256": "bccc9d8d4c8093a3a08c38c6e48e95a156aac002af93a957f0fc7a4c51615dd4",
+  "qemu_exit_code": 0,
+  "samples_sha256": "dae277992eaf625f42331325f32de25d07c7c762ed2d95e576b04d03daa17b41",
+  "uart_sha256": "efaa1b808192901cf04f32191070ba8a5342236bd9fcfbd9393b47f93d867a0b",
+  "serial_valid": true,
+  "all_samples_valid": true,
+  "sources_unchanged": true,
+  "issue": "AHV-020",
+  "run": "work/native-audio-ring-a32-002",
+  "earlier_failed_capture": "work/native-audio-ring-a32-001",
+  "tests": {
+    "ctest": 9,
+    "python": 197,
+    "passed": true,
+    "log": "work/native-audio-ring-tests-002.log",
+    "log_sha256": "5930e5c4ed51a4e030a67609a7656078b5bf08f165495ed16f9af7bcb891f1b8"
+  },
+  "documentation": "docs/61-native-audio-provider.md"
+}

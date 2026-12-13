@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "private_stage_report": "work/native-xnu-console-firstline-001/stage-report.json",
+  "private_qemu_report": "work/native-xnu-console-firstline-run-001/report.json",
+  "private_physical_observation": "work/native-xnu-console-firstline-physical-001/observation.json",
+  "diagnostic": {
+    "kernel_sha256": "9014b11ac490e169e4e190f925669c9f5f610bb4c3b33cbb09f501a6ecb867a9",
+    "console_module_sha256": "b20b1bc8c15e48aaf0be6fd7f5ba16bef0a707412886c1cf22d5d5cd86646892",
+    "original_pmap_call_retained": true,
+    "original_printf_init_call_retained": true,
+    "original_serial_callback_forwarded": true,
+    "first_line_terminal": true,
+    "qemu_captured_bytes": 111,
+    "qemu_uart_bytes_matched": true,
+    "qemu_report_sha256": "59cafa471a5867104c2b852d83be9e20a17ceedbbec2a3e0cf3273716c0af7f7"
+  },
+  "physical_observation": {
+    "camera_handoff_frame_18_sha256": "7fea9e7233c06fe20513c54c81ee83b4d63dde14c2b697da036e64eede4ebd35",
+    "camera_saturated_frame_20_sha256": "7fb1ae4652eaf67f623a5536f60d08c07c0c9ed642528f7b9283955f4b305a30",
+    "camera_saturated_frame_31_sha256": "310ae772ffee3a7020fec2a5ae6e90c94e9c1d5bbdb5f4505e77a782db89b495",
+    "saturated_rows_first_sample_utc": "2026-09-25T04:17:26Z",
+    "saturated_rows_last_sample_utc": "2026-09-25T04:17:37Z",
+    "camera_phone_sideways": true,
+    "camera_text_overexposed": true,
+    "exact_physical_line_bytes_verified": false,
+    "first_original_serial_line_path_supported": false,
+    "usb_export_absent_from_sample": 11,
+    "usb_export_returned_at_sample": 43,
+    "selector_marker_after": "D",
+    "later_xnu_boot_observed": false,
+    "springboard_observed": false
+  },
+  "restoration": {
+    "kernel_sha256": "5b8e93c1df8573fa2029ac7aba7dca17a9a94b983c0e598b9693e9b223a3ab29",
+    "console_module_sha256": "30bd43589eda33ffb7702ad9c85d82a8045e6dd02a6189f3b4ed4b4e727a4411",
+    "all_host_partitions_unmounted": true,
+    "jumpdrive_returned": true
+  },
+  "interpretation": "The physical rows can be explained by the preexisting loader handoff text, as shown by the subsequent four-line control. The QEMU first-line capture is valid, but physical entry to the original serial callback is unproven."
+}

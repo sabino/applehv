@@ -1,0 +1,148 @@
+--- a/boards/arm64/a64/pinephone/src/pinephone_display.c
++++ b/boards/arm64/a64/pinephone/src/pinephone_display.c
+@@ -40,9 +40,11 @@
+  ****************************************************************************/
+ 
+ #include <nuttx/config.h>
++#include <errno.h>
+ #include <stdint.h>
+ #include <stdbool.h>
+ #include <nuttx/debug.h>
++#include <nuttx/cache.h>
+ #include <errno.h>
+ 
+ #include <nuttx/board.h>
+@@ -59,6 +61,7 @@
+ #include "pinephone_pmic.h"
+ #include "pinephone_display.h"
+ #include "a64_boottrace.h"
++#include "framebuffer_console.h"
+ 
+ /****************************************************************************
+  * Pre-processor Definitions
+@@ -661,6 +664,16 @@
+   a64_boottrace_status((int)(value >> 16));
+ }
+ 
++static void display_clean_buffers(void)
++{
++  up_clean_dcache((uintptr_t)g_pinephone_fb0,
++                  (uintptr_t)g_pinephone_fb0 + sizeof(g_pinephone_fb0));
++  up_clean_dcache((uintptr_t)g_pinephone_fb1,
++                  (uintptr_t)g_pinephone_fb1 + sizeof(g_pinephone_fb1));
++  up_clean_dcache((uintptr_t)g_pinephone_fb2,
++                  (uintptr_t)g_pinephone_fb2 + sizeof(g_pinephone_fb2));
++}
++
+ /****************************************************************************
+  * Name: up_fbinitialize
+  *
+@@ -1028,6 +1041,8 @@
+           UP_MB();
+         }
+     }
++
++  display_clean_buffers();
+ 
+   /* Read-only physical pipeline and backing-buffer diagnostics after the
+    * pixels are written.  Every 32-bit word is logged as low/high halves.
+@@ -1045,3 +1060,62 @@
+   display_trace_word(69, g_pinephone_fb0[fb0_len / 2]);
+   display_trace_word(70, g_pinephone_fb0[fb0_len - 1]);
+ }
++
++int pinephone_display_boot_text(void)
++{
++  AhvFbConsole console;
++  char frame_line[] = "FRAME 0 / 8\n";
++  int frame;
++
++  /* Keep the proven color pattern visible briefly before the text pages. */
++
++  up_mdelay(700);
++  a64_boottrace_stage(71);
++
++  for (frame = 1; frame <= 8; frame++)
++    {
++      /* Both ARGB overlay channels must be transparent so the text in the
++       * base UI channel remains visible.
++       */
++
++      memset(g_pinephone_fb1, 0, sizeof(g_pinephone_fb1));
++      memset(g_pinephone_fb2, 0, sizeof(g_pinephone_fb2));
++      if (!ahv_fbcon_init(&console, g_pinephone_fb0, PANEL_WIDTH,
++                         PANEL_HEIGHT, PANEL_WIDTH * 4,
++                         sizeof(g_pinephone_fb0), 4,
++                         0xffe8f4fa, 0xff091424))
++        {
++          a64_boottrace_status(-EINVAL);
++          return -EINVAL;
++        }
++
++      ahv_fbcon_clear(&console);
++      ahv_fbcon_write(&console,
++                      "PINEPHONE DISPLAY DIAGNOSTIC\n"
++                      "NUTTX A64 / DIRECT FEL\n"
++                      "\n"
++                      "INIT CHECKPOINTS\n"
++                      "RSB AND PMIC: OK\n"
++                      "ST7703 AND DSI: OK\n"
++                      "DISPLAY ENGINE: OK\n"
++                      "FRAMEBUFFER: OK\n"
++                      "\n");
++      frame_line[6] = (char)('0' + frame);
++      ahv_fbcon_write(&console, frame_line);
++      ahv_fbcon_write(&console,
++                      "\n"
++                      "720 X 1440 XRGB8888\n"
++                      "WATCHDOG RETURNS TO FEL\n");
++
++      /* NuttX maps the DRAM framebuffers cacheable.  DE reads them by DMA,
++       * so barriers alone do not publish the pixel and alpha writes.
++       */
++
++      display_clean_buffers();
++      a64_boottrace_status(frame);
++      up_mdelay(900);
++    }
++
++  a64_boottrace_stage(72);
++  return OK;
++}
+--- a/boards/arm64/a64/pinephone/src/pinephone_display.h
++++ b/boards/arm64/a64/pinephone/src/pinephone_display.h
+@@ -51,4 +51,8 @@
+ 
+ void pinephone_display_test_pattern(void);
+ 
++/* Show measured direct-FEL NuttX status on the already initialized panel. */
++
++int pinephone_display_boot_text(void);
++
+ #endif /* __BOARDS_ARM64_A64_PINEPHONE_SRC_PINEPHONE_DISPLAY_H */
+--- a/boards/arm64/a64/pinephone/src/pinephone_bringup.c
++++ b/boards/arm64/a64/pinephone/src/pinephone_bringup.c
+@@ -128,6 +128,12 @@
+       a64_boottrace_stage(14);
+       pinephone_display_test_pattern();
+       a64_boottrace_stage(15);
++      ret = pinephone_display_boot_text();
++      if (ret < 0)
++        {
++          syslog(LOG_ERR, "ERROR: framebuffer diagnostic text failed: %d\n",
++                 ret);
++        }
+     }
+ #endif
+ 
+--- a/boards/arm64/a64/pinephone/src/Makefile
++++ b/boards/arm64/a64/pinephone/src/Makefile
+@@ -37,7 +37,7 @@
+ endif
+ 
+ ifeq ($(CONFIG_VIDEO_FB),y)
+-CSRCS += pinephone_display.c pinephone_lcd.c
++CSRCS += pinephone_display.c pinephone_lcd.c framebuffer_console.c
+ endif
+ 
+ ifeq ($(CONFIG_INPUT_GT9XX),y)

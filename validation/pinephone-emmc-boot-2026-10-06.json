@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-055",
+  "environment": "Physical PinePhone: SD-free eMMC 7E18 Camera/Photos/full shutdown owner accepted; reinserted SD override reaches Jumpdrive; daily production promotion/legacy menu gates pending",
+  "staging_installed": true,
+  "bootloader_written": false,
+  "gpt_written": false,
+  "physical_os_payload_writes": false,
+  "microsd_written": false,
+  "cpu_clock_changed": false,
+  "staged_files": {
+    "boot.scr": "21227aabe6e97caf2e7c9d923ee422842ca1ec71eeec9f56ed723f49afb8d019",
+    "applehv-selector.itb": "5d61279a30dcb46284db6b68fc31da6f32b56b1dec56dc299bb16630588108f0",
+    "report.json": "2ea6f64a45b0f65173af54532b42dc1074c98e29f513d4bd27726e8241e1dae8",
+    "jumpdrive/Image.gz": "5edfd8b7e7e489c1a474c4fa798cc90135d6d191871b9a4868c2831644a4a89f",
+    "jumpdrive/initramfs.gz": "ba23894a9528c62afd0c137d74aca9a452ded603ac98ef802ee5e32c63336aa1",
+    "jumpdrive/sun50i-a64-pinephone-1.2.dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6"
+  },
+  "router_storage": "emmc",
+  "router_path": "/boot.scr",
+  "file_readbacks_verified": true,
+  "readonly_exports_restored": true,
+  "automount_resumed": true,
+  "rollback": {
+    "full_fat_retained": true,
+    "old_fat_sha256": "7d9f4642513020d20c502261d558e2631dbeef472c9dff15786ff5dffcd98850",
+    "file_preimages": {
+      "boot.scr": "e81a7d7feb09b23bf782df7d6d7662cb009104c0d9fee42dab97bdfc112147c1",
+      "applehv-selector.itb": "5d61279a30dcb46284db6b68fc31da6f32b56b1dec56dc299bb16630588108f0",
+      "report.json": "3fa8a49cc76cb974ab2dc3a72b63dcd3aa9a139b9e1de8307f6ab964694d880a",
+      "jumpdrive/Image.gz": null,
+      "jumpdrive/initramfs.gz": null,
+      "jumpdrive/sun50i-a64-pinephone-1.2.dtb": null
+    },
+    "explicit_restore_host_check": "pass",
+    "device_restore_executed": false,
+    "router_persisted_before_payload_removal": true
+  },
+  "first_cold_boot_record": "0x5aad52a5",
+  "rtc_trial_record": "0x5aab54a5",
+  "rtc_trial_profile": "/profiles/iphone313-emmc-camera-adopt1/native.guarded.scr",
+  "ahvonce_removed": false,
+  "signed_apple_userland_text_changes": 0,
+  "source_checks": {
+    "make_test_exit": 0,
+    "ctests": 64,
+    "python_tests": 684,
+    "optional_skips": 3,
+    "audit": "pass"
+  },
+  "hardware_acceptance": {
+    "emmc_bootloader_cold_boot": true,
+    "emmc_jumpdrive_without_sd": true,
+    "post_staging_protected_recovery": true,
+    "rtc_automatic_trial_recovery": true,
+    "all_three_ios_profiles_without_sd": false,
+    "sd_override": true,
+    "emmc_7e18_camera_photos_poweroff_owner": true
+  },
+  "receipts": {
+    "stage": {
+      "path": "work/emmc-boot-20261006-001/stage1/report.json",
+      "sha256": "7eea667808f3d79f064243ee0b8b8a1542ee6f1494761ce909def49eecfa77f0"
+    },
+    "pre_staging_recovery": {
+      "path": "work/ahvboot-growth-20261006-001/recovery313-2/report.json",
+      "sha256": "30eeae466861cadb0e50c90180ef84e4c47f31c83408655ee8431d3bab66c5a0"
+    },
+    "host_restore_check": {
+      "path": "work/emmc-boot-20261006-001/rollback-fixture1-report.json",
+      "sha256": "c396154cdff685b8d1728375243983eedae854c55c9c25408f899cbeba122ffb"
+    },
+    "restore_source_tests": {
+      "path": "work/emmc-boot-20261006-001/make-test-restore2.log",
+      "sha256": "c789f03f058d4e3e4e04f60b2a4720f30bc892436972b38f960dd1822fc75864"
+    },
+    "cold_boot_uart": {
+      "path": "work/emmc-boot-20261006-001/coldboot1/report.json",
+      "sha256": "232f5471644065f8dc0f5a204b5a27e85f1226fb7b8fb6c6b0ecac3fbe1e838c"
+    },
+    "sd_free_protected_recovery": {
+      "path": "work/emmc-boot-20261006-001/recovery-emmc2/report.json",
+      "sha256": "f8f8dd4cf6978d3d98499761158ce875383389099cbe0ee8e6baeb2b6b49584b"
+    },
+    "active_loader_hwparts": {
+      "path": "work/emmc-boot-20261006-001/boot-hwparts1.log",
+      "sha256": "71fc9786ccb882a61e540342dea6b571c959e261b6343d2900714c05c84b9da5"
+    },
+    "jumpdrive_no_sd_identity": {
+      "path": "work/emmc-boot-20261006-001/jumpdrive-emmc-identity1.log",
+      "sha256": "1a183cbdfb64de794742f823d592ae8ebbc54b98e1c3bf424dcfe9d50a708460"
+    },
+    "empty_sd_lun_runtime": {
+      "path": "work/emmc-boot-20261006-001/empty-lun-live1.json",
+      "sha256": "4a14911e4cba79f7ecec7dec8a1b716ebf720f9d295edba0c1da33bec56f8d13"
+    },
+    "empty_lun_source_tests": {
+      "path": "work/emmc-boot-20261006-001/make-test-empty-lun1.log",
+      "sha256": "4930866a7dd384dec044acf866b03562d2c35b66e9f6f4b515ef95337dd0d8df"
+    },
+    "empty_sd_lun_initial_refusal": {
+      "path": "work/emmc-boot-20261006-001/recovery-emmc1/report.json",
+      "sha256": "99a24f3c0b0171b989eb06545cc5d7db16b1ced6b8ede4975ce68414285893e8"
+    },
+    "rtc_only_trial": {
+      "path": "work/emmc-boot-20261006-001/rtc-proof1.json",
+      "sha256": "6a297c60dd0630b676359baf8996368b5951afa84cda9de4b4a0b517bccf80fc"
+    },
+    "rtc_post_run_recovery": {
+      "path": "work/emmc-boot-20261006-001/recovery-rtc1/report.json",
+      "sha256": "3ab8aeabf33d2b08218711d49a55827608d995c30345a073fecba7d63ea67266"
+    },
+    "current_trial_stage": {
+      "path": "work/emmc-boot-20261006-001/stage-ram-trial1/report.json",
+      "sha256": "56fe7d1c7da04a9fa83051e950bb9e026875d4ee6aa8147dba785c42b0e2dd2a"
+    },
+    "current_trial_preflight": {
+      "path": "work/emmc-boot-20261006-001/ram-prepare1/report.json",
+      "sha256": "ec4f9d1da61c0b7228c75cd35b9ce07bd23fc45c58f9d66ff0309b6ce3dcb1ef"
+    },
+    "isolated_production_build": {
+      "path": "work/emmc-boot-20261006-001/production313-build1.json",
+      "sha256": "3fd97d1ca138b642a10d56a7605dc9d64d9afd3673fcc05dc70f8b4af5f48069"
+    },
+    "isolated_production_host_flow": {
+      "path": "work/emmc-boot-20261006-001/production313-offline-flow1.json",
+      "sha256": "7e23e4a734759aa07c36a61b2f0c5e2d83dce65e09f1ccf934c6d5106f06421b"
+    },
+    "production_route_source_tests": {
+      "path": "work/emmc-boot-20261006-001/make-test-production-route1.log",
+      "sha256": "f79015514eef463bb8a2c3d62be094cc3bd5f4b32b85001d94fdbaa2d908f476"
+    },
+    "production_route_audit": {
+      "path": "work/emmc-boot-20261006-001/audit-production-route2.json",
+      "sha256": "0d53a24878a5997c07e91d73ae02b63e048a415c3123420ec50498faf23a1d8a"
+    },
+    "ram_trial_outcome": {
+      "path": "work/emmc-boot-20261006-001/ram-hand1/outcome.json",
+      "sha256": "b31a75ee82ae758589d75979f411e59b450414c97f3c493f247e8bc9a5dec1ec"
+    },
+    "ram_trial_uart": {
+      "path": "work/emmc-boot-20261006-001/ram-hand1/report.json",
+      "sha256": "ed3d5f0ed46cb62e9a71716ea805d866b6bf85aca9fa99ee5ef0fc5081317d2a"
+    },
+    "ram_trial_protected_recovery": {
+      "path": "work/emmc-boot-20261006-001/recovery-ram2/report.json",
+      "sha256": "249036bbf1de2169d753fd5b39073438fd81e4c94b54cda2a1fcd8e7229312b2"
+    },
+    "camera_cleanup_source_checks": {
+      "path": "work/emmc-boot-20261006-001/make-test-camera-cleanup2.log",
+      "sha256": "5248cdb0077e7aedc4b71fdd88d96971e0a8192de00b113c6b93974983617273"
+    },
+    "camera_cleanup_audit": {
+      "path": "work/emmc-boot-20261006-001/audit-camera-cleanup3.json",
+      "sha256": "0d53a24878a5997c07e91d73ae02b63e048a415c3123420ec50498faf23a1d8a"
+    },
+    "legacy_post_cleanup_regression": {
+      "path": "work/emmc-boot-20261006-001/legacy-production-regression1/report.json",
+      "sha256": "4cb0dd6caf5c8bab9f349969ca484336fa327866ee94d6bd876cde6543e3a64f"
+    },
+    "camera_cleanup_relink": {
+      "path": "work/emmc-boot-20261006-001/input-camera-cleanup1/report.json",
+      "sha256": "1098e66146c839bc670907f907188a55f9d96741c8783b353efcb635ff428318"
+    },
+    "camera_cleanup_trial_prepare": {
+      "path": "work/emmc-boot-20261006-001/camera-diag-prepare1.json",
+      "sha256": "19ecd187bc3f959226b2fa037e8200f777e22664da8602b9828427bd427af8bc"
+    },
+    "camera_cleanup_host_flow": {
+      "path": "work/emmc-boot-20261006-001/candidate5-host-flow1.json",
+      "sha256": "d1eee1b32bc0738cd73ee163f003975ff147f2b096a621c73261c3374fdb2dc2"
+    },
+    "camera_cleanup_stage": {
+      "path": "work/emmc-boot-20261006-001/stage-camera-diag1/report.json",
+      "sha256": "a4530101a5bcd11e92df5fd35828a09e0470e8cdacbd308b13a23c64a30160a6"
+    },
+    "camera_cleanup_rtc_prepare": {
+      "path": "work/emmc-boot-20261006-001/camera-diag-prepare-rtc1/report.json",
+      "sha256": "c036766a8d4bd6fc4b76b0a98ae1a8003d7a3d416ca7e6bbf121b1b0f3bd1477"
+    },
+    "camera_diag_outcome": {
+      "path": "work/emmc-boot-20261006-001/camera-diag-hand1/outcome.json",
+      "sha256": "692e7fb74fb5a83ebce3849da2d9c91455328139423ab3d223febab217fe51df"
+    },
+    "camera_diag_uart_closed": {
+      "path": "work/emmc-boot-20261006-001/camera-diag-hand1/report.json",
+      "sha256": "3b45c3799b3a684eb163f44078a8ddc4921723adbcdc47988447787e9caba09c"
+    },
+    "camera_diag_recovery": {
+      "path": "work/emmc-boot-20261006-001/recovery-camera-diag1/report.json",
+      "sha256": "e6288c3e19bbc3c6af980c302733cfaee5fce5997c865f8030e55305ef16b14c"
+    },
+    "camera_adopt_owner_acceptance": {
+      "path": "work/emmc-boot-20261006-001/camera-adopt-hand1/owner-acceptance.json",
+      "sha256": "cb0694a20714cdaa4a8c63fa3e688abbc100eec674e7ea76ffc841b38302e749"
+    },
+    "camera_adopt_uart_closed": {
+      "path": "work/emmc-boot-20261006-001/camera-adopt-hand1/report.json",
+      "sha256": "03eeb6c3386adc69c403cd3635025ccf906d692278c524c527b7277597d643c4"
+    },
+    "camera_adopt_stage": {
+      "path": "work/emmc-boot-20261006-001/stage-camera-adopt1/report.json",
+      "sha256": "c43c71138ea83de80984054012b3bcd766cce26cf30ac54877c74f5145973127"
+    },
+    "camera_adopt_protected_recovery": {
+      "path": "work/emmc-boot-20261006-001/recovery-camera-adopt1/report.json",
+      "sha256": "9025a8952feb17a2174e13119eab70a159cad073c89dafbccd80fb7acddfb71c"
+    },
+    "complete_two_loader_handoff": {
+      "path": "validation/pinephone-firmware-handoff-diff-2026-10-07.json",
+      "sha256": "3e73450d9bbc46d6183d415cd150c89a83ee00d92d55e2f2a353b237722707ab"
+    },
+    "post_sd_handoff_protected_recovery": {
+      "path": "work/emmc-boot-20261006-001/recovery-handoff-sd1/report.json",
+      "sha256": "256f7fe4cf97f20e839350ebdd34fe0830817dc043bdb8425d959462fa53be6b"
+    }
+  },
+  "limitations": [
+    "RTC R was written/read back in memory and stock Jumpdrive poweroff requested; USB disappeared, which alone does not prove physical poweroff.",
+    "Current primary profile contents preserved; accepted candidate production promotion remains separate.",
+    "Full SD-free protected recovery passes 12 available regions and all 218 boot files; two SD intervals are correctly recorded as absent.",
+    "Jumpdrive starts with its gadget detached; the existing ensure-usb preflight restores peripheral mode, then the host enumerates eMMC and an empty removable SD LUN.",
+    "RTC-only SD-absent automatic recovery and reinserted SD override pass. Both legacy daily eMMC menu entries and accepted production promotion remain pending.",
+    "Owner accepts the corrected eMMC 7E18 COW Camera/Photos/full poweroff; its new photo was RAM-only. Post-run recovery passes 14 intervals and 265 boot files with protected OS/SD bytes unchanged.",
+    "Identical complete two-loader snapshots and 26-record diff pass; no further probe retries. CPU voltage/unknown CPUX bit, Wi-Fi, Type-C and HSIC differences stay unowned; future driver gates are explicit in Chapter 120."
+  ],
+  "first_observed_return": {
+    "media": "microSD",
+    "script_device": "mmc 0:1",
+    "router_bytes": 3624,
+    "jumpdrive_shell_reached": true,
+    "emmc_cold_boot_proven": false
+  },
+  "active_bootloader": {
+    "version": "Tow-Boot 2023.07 007",
+    "variant": "mmcboot",
+    "spl_source": "MMC2",
+    "firmware_storage": "/dev/mmcblk2boot0",
+    "boot0_bytes": 4194304,
+    "boot0_force_ro": true,
+    "boot0_sha256": "e25990933e7a70a383aaa762ceccb06f4567ff3adf9780302a3697bc55bfbb26",
+    "boot1_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+    "user_area_uboot_2020_is_not_the_observed_active_loader": true,
+    "replacement_needed": false,
+    "written": false
+  },
+  "owner_acceptance": {
+    "sd_removed": true,
+    "jumpdrive_running_from_emmc": true
+  },
+  "sd_free_recovery": {
+    "passed": true,
+    "regions": 12,
+    "files": 218,
+    "sd_present": false,
+    "sd_regions": "absent, not re-read",
+    "fat_fsck_exit": 0,
+    "hfs_fsck_exit": 0,
+    "reserved_partitions_ignored": true,
+    "automount_resumed": true,
+    "protected_payloads_byte_identical": true
+  },
+  "rtc_only_trial": {
+    "passed": true,
+    "watchdog_reset_after_entry_seconds": 14.336,
+    "jumpdrive_after_entry_seconds": 23.287,
+    "serial_commands_after_initial_reboot": 0,
+    "owner_reset_requested": false,
+    "xnu_started": false,
+    "post_run_protected_recovery": "pass",
+    "all_ahvboot_bytes_unchanged_since_first_sd_free_recovery": true
+  },
+  "ahvonce_used": false,
+  "initial_staged_files": {
+    "boot.scr": "07e36e38d7ca83c9ad2f5bef400a6659412b0bb2824b5b2d181c6067600384ae",
+    "applehv-selector.itb": "5d61279a30dcb46284db6b68fc31da6f32b56b1dec56dc299bb16630588108f0",
+    "report.json": "bf93ec4ae878d7798a55fe0989d7aa8b34a706133bfeefa52ac31f77ddc19ad4",
+    "jumpdrive/Image.gz": "5edfd8b7e7e489c1a474c4fa798cc90135d6d191871b9a4868c2831644a4a89f",
+    "jumpdrive/initramfs.gz": "ba23894a9528c62afd0c137d74aca9a452ded603ac98ef802ee5e32c63336aa1",
+    "jumpdrive/sun50i-a64-pinephone-1.2.dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6"
+  },
+  "current_trial": {
+    "build": "7E18",
+    "volatile_data_only": true,
+    "early_watchdog": true,
+    "kernel_timer_petting_observed": true,
+    "runtime_deadline": null,
+    "launchd_observed": true,
+    "owner_acceptance": false,
+    "post_run_recovery": "pass",
+    "finished": true,
+    "partial_owner_acceptance": [
+      "battery",
+      "touch",
+      "Power wake"
+    ],
+    "camera_preview": false,
+    "shutdown": false,
+    "automatic_watchdog_recovery": true
+  },
+  "production_preparation": {
+    "directory": "profiles/iphone313-emmc-production1",
+    "staged": false,
+    "physical_executed": false,
+    "watchdogs_off": true,
+    "prior_primary_profiles_preserved": true,
+    "userland_text_changes": 0,
+    "cpu_clock_changed": false,
+    "host_dry_run_publish_restore": "pass"
+  },
+  "camera_cleanup_diagnostic_trial": {
+    "profile": "/profiles/iphone313-emmc-camera-diag1/native.guarded.scr",
+    "manifest_sha256": "6e9382542cea6427e3b605291e95fe5457b8a25141e44113488bbba64cf0a1b5",
+    "staged_and_verified": true,
+    "early_watchdog_seconds": 16,
+    "runtime_deadline": null,
+    "physical_os_writes": false,
+    "camera_power_guards_changed": false,
+    "signed_apple_userland_text_changes": 0,
+    "owner_acceptance": "Camera preview rejected; complete physical poweroff unconfirmed",
+    "post_run_recovery": "pass",
+    "uart_capture": "work/emmc-boot-20261006-001/camera-diag-hand1",
+    "power_rejection": 2,
+    "camera_cleanup_error": 0,
+    "pmic_poweroff_request_observed": true,
+    "owner_complete_poweroff_confirmation": null
+  },
+  "historical_trial_failures": [
+    "Tow-Boot COW trial: owner accepts battery, touch and Power wake, but Camera preflight fails before acquisition (error -2, stage 1). Power-slider shutdown then panics on misclassified cleanup and WDOG returns automatically to eMMC Jumpdrive. No production promotion; PMIC rejection cause still needs diagnostic values."
+  ],
+  "handoff_comparison_complete": true
+}

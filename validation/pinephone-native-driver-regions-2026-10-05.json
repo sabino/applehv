@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "kind": "software-7e18-native-driver-regions",
+  "passed": true,
+  "hardware_executed": false,
+  "staged": false,
+  "owner_acceptance": false,
+  "kernel_sha256": "f36a88d611d3b906ae858f377e21853b40b214b2bea99cb2f988e380698e6ce9",
+  "allocator_frontier": "0x50900000",
+  "additional_reserved_bytes": 786432,
+  "input_bytes": 27264,
+  "camera_bytes": 31884,
+  "input_slot_bytes": 65536,
+  "camera_slot_bytes": 65536,
+  "usb_slot_bytes": 131072,
+  "legacy_payloads_byte_identical": true,
+  "storage_jpeg_unchanged": true,
+  "apple_userland_words_modified": 0,
+  "signature_checks_modified": false,
+  "cpu_clock_changed": false,
+  "runtime_watchdog": false,
+  "ordinary_selector": true,
+  "prepared_profile_manifest_sha256": "3fdccb60189a4b23b44b40183d3014621be4690e269b3a2d50a8db4adeeb82b7",
+  "records": {
+    "preparation.json": {
+      "path": "work/native-driver-regions-20261005-001/preparation.json",
+      "sha256": "ebe0f847220d951af14e72b011a5964c84718c767b92b64b67d5a8250cf27997"
+    },
+    "boot-layout.json": {
+      "path": "work/native-driver-regions-20261005-001/boot-layout.json",
+      "sha256": "10892147d6e9064ff400a54f33b4480d77f37584bbeb1c568b311e7fd61a913e"
+    },
+    "legacy-identity.json": {
+      "path": "work/native-driver-regions-20261005-001/legacy-identity.json",
+      "sha256": "d69a8b454441c76d989f454bf9219ffe990ed6df9071a5229fd0a739116a9a21"
+    },
+    "input1/report.json": {
+      "path": "work/native-driver-regions-20261005-001/input1/report.json",
+      "sha256": "29dcb58dd0524ea7f32206628a6caf1eaeba7fa47cfc300bcfa7ed1c96976280"
+    },
+    "camera2/report.json": {
+      "path": "work/native-driver-regions-20261005-001/camera2/report.json",
+      "sha256": "c3ee89a079aa2f5b097784a3031cde0ee3c503bed92bd0519b7860d1b78dfe9f"
+    }
+  },
+  "pending": [
+    "ordinary restart of corrected relocated profile",
+    "production promotion"
+  ],
+  "required_checks": {
+    "ctest_passed": 62,
+    "python_passed": 646,
+    "make_test": {
+      "path": "work/native-driver-regions-20261005-001/make-test-002.log",
+      "sha256": "29c100279cbbafe65210336390c9be9b9bba2945b870d7fb9ff15fd4e8ca3b89"
+    },
+    "audit": {
+      "path": "work/native-driver-regions-20261005-001/audit-001.json",
+      "sha256": "fea7ffd3305e587267c9b3dd450332293f11e123cf80f831233c8cebb3ded5c9"
+    }
+  },
+  "followup": {
+    "record": "validation/pinephone-owner-feedback-2026-10-06.json",
+    "date": "2026-10-06",
+    "original_candidate_superseded": true,
+    "physical_trial_passed": false,
+    "cpu_guard_corrected": true,
+    "corrected_qemu_root_and_battery": true,
+    "corrected_candidate_staged": true,
+    "corrected_physical_trial_owner_accepted": true,
+    "corrected_physical_receipt": "validation/pinephone-ram-hand-acceptance-2026-10-06.json"
+  }
+}

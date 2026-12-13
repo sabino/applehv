@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-020",
+  "original_binary_analysis": {
+    "firmware_build": "4A102",
+    "private_input": "work/iphone-4a102-preparation-001/kernel.raw",
+    "private_analysis": "work/native-button-hid-001/AppleM68Buttons.analysis.macho",
+    "kernel_sha256": "82e538d71c8d867566f26678f08e8ecf27b74eab8e6a9e2ec30608ebbbcf2b5f",
+    "analysis_copy_metadata_normalized_only": true,
+    "tool": "Ghidra MCP",
+    "n45_buttons": ["hold", "menu"],
+    "consumer_usages": {"hold": "0x30", "menu": "0x40"}
+  },
+  "cross_build": {
+    "object": "work/native-button-hid-001/hid-arm.o",
+    "sha256": "3bb9770b0394979d9964dd714c8f50957669159a5d4c2d3ee533c62f2f4d29cd",
+    "elf_class": "ELF32",
+    "machine": "ARM",
+    "type": "REL",
+    "simd_instruction_found": false
+  },
+  "source_checks": {
+    "ctest_passed": 18,
+    "python_unittest_passed": 309,
+    "repository_audit": "pass",
+    "whitespace_check": "pass"
+  },
+  "live_guest_button_event": false,
+  "physical_pinephone_executed": false,
+  "next_acceptance": "original HID service receives a Power or Home press/release in native QEMU, LayerKit unblanks, and scanout shows a new nonblack frame"
+}

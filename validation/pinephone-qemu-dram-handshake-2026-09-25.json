@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "kind": "bounded-qemu-a64-dram-handshake-and-unchanged-spl-frontier",
+  "source": {
+    "qemu_commit": "2aa1c24ce34e82cab0c66f12df902d8eb561c1ea",
+    "qemu_tree": "5478c2a19a5018252f2e84a8a8d0125a6c8ae666",
+    "patch44_sha256": "30d5efe688e45672e3f5d10e9a0d22630f0dc8390a78af8c3404e413b69dc99e",
+    "qemu_binary_sha256": "60fb2d0054b46571277145a23ec4571442334b98391a2ee3da9636979451b5a9",
+    "unchanged_spl_sha256": "8515217a431cd62988d9475d615162826bb474d97dce35d634ddcba297c6a8b0"
+  },
+  "checks": {
+    "synthetic_qtest": "passed: reset unready, bare PIR unready, clock and update sequence, unsupported PIR unready, missing lane unready, delayed nominal PIR ready, clock loss clears ready, reset cancels pending training",
+    "source_lock": "python3 scripts/external_source.py verify qemu-ios: matches_recorded_tree=true",
+    "unchanged_spl": "PGSR0=1 at PC 0x10cb8, STATR=1 at PC 0x10d74, size probe reached at PC 0x10e1c",
+    "next_stop": "EL3 data abort at PC 0x10554, FAR 0x140000000, while probing rank geometry; no detected RAM MiB or U-Boot proper observed",
+    "emmc": "snapshot=on; host image size/mtime and first 1 MiB SHA-256 matched before and after; no physical device accessed"
+  },
+  "limits": "QEMU acknowledges only the pinned nominal PHY recipe after prerequisites. It does not calibrate hardware DRAM or model rank-geometry aliasing. It does not demonstrate SPL completion, XNU boot, or full-image durability.",
+  "evidence": [
+    {
+      "path": "work/qemu-emmc-dram-044/report.md",
+      "sha256": "1626043ee7dfbfa256f2c7efcb935daccb4f2d9e78af8596ba69b6d21f8c7ef5"
+    },
+    {
+      "path": "work/qemu-emmc-dram-044/gdb-final-003/gdb.txt",
+      "sha256": "f5a3cc6068e85c39c77c8c6eaafb345df6641146bbc36035ba56e61c068e193d"
+    },
+    {
+      "path": "work/qemu-emmc-dram-044/gdb-final-003/qemu.log",
+      "sha256": "0ab347e802c32e45a95881a235f661d0718ab5aa856ec739f0acd6ff9362796b"
+    },
+    {
+      "path": "work/qemu-dram-size-frontier-001/report.md",
+      "sha256": "1e5e46848c01a16658c5bb5145c50f38f48f0e91ff8dbc18dfd752a0ead25bd4"
+    }
+  ]
+}

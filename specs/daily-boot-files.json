@@ -1,0 +1,230 @@
+{
+  "default": "iphone-3.1.3",
+  "files": {
+    "selector/applehv-selector.itb": {
+      "source": "daily-profiles-20261007-001/daily-router-candidate1/applehv-selector.itb",
+      "sha256": "5d61279a30dcb46284db6b68fc31da6f32b56b1dec56dc299bb16630588108f0",
+      "bytes": 204076
+    },
+    "jumpdrive/Image.gz": {
+      "source": "daily-profiles-20261007-001/daily-router-candidate1/jumpdrive/Image.gz",
+      "sha256": "5edfd8b7e7e489c1a474c4fa798cc90135d6d191871b9a4868c2831644a4a89f",
+      "bytes": 8914341
+    },
+    "jumpdrive/initramfs.gz": {
+      "source": "daily-profiles-20261007-001/daily-router-candidate1/jumpdrive/initramfs.gz",
+      "sha256": "ba23894a9528c62afd0c137d74aca9a452ded603ac98ef802ee5e32c63336aa1",
+      "bytes": 1073833
+    },
+    "jumpdrive/sun50i-a64-pinephone-1.2.dtb": {
+      "source": "daily-profiles-20261007-001/daily-router-candidate1/jumpdrive/sun50i-a64-pinephone-1.2.dtb",
+      "sha256": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+      "bytes": 35950
+    },
+    "profiles/iphone313-emmc-daily-production1/aes.bin": {
+      "source": "emmc-boot-20261006-001/iphone313-emmc-daily-production1/aes.bin",
+      "sha256": "c76c6be6b766c20ed1d6eb745b056e668a9239c45119940089bf5ad1aace2ea4",
+      "bytes": 65536
+    },
+    "profiles/iphone313-emmc-daily-production1/applelogo-grey.bin": {
+      "source": "emmc-boot-20261006-001/iphone313-emmc-daily-production1/applelogo-grey.bin",
+      "sha256": "ee260e7648b6830be7e4b4e05339313ac53d5847c69e816a3eb807a5ed331e16",
+      "bytes": 15360
+    },
+    "profiles/iphone313-emmc-daily-production1/applelogo-xrgb8888.bin": {
+      "source": "emmc-boot-20261006-001/iphone313-emmc-daily-production1/applelogo-xrgb8888.bin",
+      "sha256": "3f4c7dffe1f3e713c9648aaee55c9d4b00d2fdc38dbc803a92e48eb3b887fb31",
+      "bytes": 614400
+    },
+    "profiles/iphone313-emmc-daily-production1/board.dtb": {
+      "source": "emmc-boot-20261006-001/iphone313-emmc-daily-production1/board.dtb",
+      "sha256": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+      "bytes": 35950
+    },
+    "profiles/iphone313-emmc-daily-production1/bootargs.bin": {
+      "source": "emmc-boot-20261006-001/iphone313-emmc-daily-production1/bootargs.bin",
+      "sha256": "131081d14fbf594425e61136b30764fa714167e6f9b387c2e3712e58b0f3e7c4",
+      "bytes": 4096
+    },
+    "profiles/iphone313-emmc-daily-production1/camera.bin": {
+      "source": "emmc-boot-20261006-001/iphone313-emmc-daily-production1/camera.bin",
+      "sha256": "1539b8129a2d0efad112b46c672a4331171d6fb1fadbd43a1093148f7c5ca2e3",
+      "bytes": 32180
+    },
+    "profiles/iphone313-emmc-daily-production1/device-tree.bin": {
+      "source": "emmc-boot-20261006-001/iphone313-emmc-daily-production1/device-tree.bin",
+      "sha256": "1752a51fd26ecfcfb6c768b13007b41d20d61550ba2877ad5d6df51063e59439",
+      "bytes": 6724
+    },
+    "profiles/iphone313-emmc-daily-production1/initializer.bin": {
+      "source": "emmc-boot-20261006-001/iphone313-emmc-daily-production1/initializer.bin",
+      "sha256": "e2b03b4f005a5255d971620a32f2d41a089c8c18e5d88dc6520350af7ca79fd6",
+      "bytes": 5998368
+    },
+    "profiles/iphone313-emmc-daily-production1/input.bin": {
+      "source": "emmc-boot-20261006-001/iphone313-emmc-daily-production1/input.bin",
+      "sha256": "c87a9c4d532d7238496e5be4ab4c87d16c446eaec96541543b7ad6e7ccc867d5",
+      "bytes": 27304
+    },
+    "profiles/iphone313-emmc-daily-production1/kernel.bin": {
+      "source": "emmc-boot-20261006-001/iphone313-emmc-daily-production1/kernel.bin",
+      "sha256": "066d6a0ebf2d47735a69d134f95ff326403a02eb27d76314118d437b09e2d7c4",
+      "bytes": 8196096
+    },
+    "profiles/iphone313-emmc-daily-production1/module.bin": {
+      "source": "emmc-boot-20261006-001/iphone313-emmc-daily-production1/module.bin",
+      "sha256": "06579c67af3bb02560368c8500e1288cd1d67ec07cdbafb75e778f2ace4d64b1",
+      "bytes": 65536
+    },
+    "profiles/iphone313-emmc-daily-production1/native.guarded.scr": {
+      "source": "emmc-boot-20261006-001/iphone313-emmc-daily-production1/native.guarded.scr",
+      "sha256": "37dedf30dee9368452d6aa848ba05fb10670ec85f689efe8c0bdc8410e835cd2",
+      "bytes": 12639
+    },
+    "profiles/iphone313-emmc-daily-production1/policy.bin": {
+      "source": "emmc-boot-20261006-001/iphone313-emmc-daily-production1/policy.bin",
+      "sha256": "277cbd6fc1494a16bfa1216a8431012faef7a247efdb5a86f375354485849862",
+      "bytes": 65536
+    },
+    "profiles/iphone313-emmc-daily-production1/storage.bin": {
+      "source": "emmc-boot-20261006-001/iphone313-emmc-daily-production1/storage.bin",
+      "sha256": "9a4dab499e6a041bacfb634564eab61e995425e091d935c62ef1f77436ef55f2",
+      "bytes": 65536
+    },
+    "profiles/iphone313-emmc-daily-production1/trace.bin": {
+      "source": "emmc-boot-20261006-001/iphone313-emmc-daily-production1/trace.bin",
+      "sha256": "db4817dc0058d3b735ba65faa72f886c6d9a5180f056c7fed87b9b05ec5c97e3",
+      "bytes": 4072
+    },
+    "profiles/m68ap-emmc-daily-production1/applelogo-grey.bin": {
+      "source": "emmc-boot-20261006-001/m68ap-emmc-daily-production1/applelogo-grey.bin",
+      "sha256": "ee260e7648b6830be7e4b4e05339313ac53d5847c69e816a3eb807a5ed331e16",
+      "bytes": 15360
+    },
+    "profiles/m68ap-emmc-daily-production1/applelogo-xrgb8888.bin": {
+      "source": "emmc-boot-20261006-001/m68ap-emmc-daily-production1/applelogo-xrgb8888.bin",
+      "sha256": "3f4c7dffe1f3e713c9648aaee55c9d4b00d2fdc38dbc803a92e48eb3b887fb31",
+      "bytes": 614400
+    },
+    "profiles/m68ap-emmc-daily-production1/audio.bin": {
+      "source": "emmc-boot-20261006-001/m68ap-emmc-daily-production1/audio.bin",
+      "sha256": "de4c52259ade65b2ed3639d8abd2584f7cb59f9b95d18513dcae202be82a25f4",
+      "bytes": 46920
+    },
+    "profiles/m68ap-emmc-daily-production1/board.dtb": {
+      "source": "emmc-boot-20261006-001/m68ap-emmc-daily-production1/board.dtb",
+      "sha256": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+      "bytes": 35950
+    },
+    "profiles/m68ap-emmc-daily-production1/bootargs.bin": {
+      "source": "emmc-boot-20261006-001/m68ap-emmc-daily-production1/bootargs.bin",
+      "sha256": "8a5476a8f1c1865b42f9810d3b1e67399474a55028345d658735791c58394a82",
+      "bytes": 4096
+    },
+    "profiles/m68ap-emmc-daily-production1/console.bin": {
+      "source": "emmc-boot-20261006-001/m68ap-emmc-daily-production1/console.bin",
+      "sha256": "717a42133bd442db74e3cf4ae980af1c243a6dbbc4cf7bd2e081762cef4b0c24",
+      "bytes": 65536
+    },
+    "profiles/m68ap-emmc-daily-production1/device-tree.bin": {
+      "source": "emmc-boot-20261006-001/m68ap-emmc-daily-production1/device-tree.bin",
+      "sha256": "6afcaacc8704582d088d171d985ee401181d2ad588a57ffc6537149360d6a846",
+      "bytes": 29500
+    },
+    "profiles/m68ap-emmc-daily-production1/display.bin": {
+      "source": "emmc-boot-20261006-001/m68ap-emmc-daily-production1/display.bin",
+      "sha256": "8f713bd88cff3ff6d24a607117c88b39c5d2b344c68828ee3ba983a3a8a41990",
+      "bytes": 45188
+    },
+    "profiles/m68ap-emmc-daily-production1/initializer.bin": {
+      "source": "emmc-boot-20261006-001/m68ap-emmc-daily-production1/initializer.bin",
+      "sha256": "e1a1ffd6cfb8a1676a6c295afaff5208ff1f55dbfc1316cb64bb26ab387dd1bc",
+      "bytes": 5998368
+    },
+    "profiles/m68ap-emmc-daily-production1/kernel.bin": {
+      "source": "emmc-boot-20261006-001/m68ap-emmc-daily-production1/kernel.bin",
+      "sha256": "8ab6ec27f713d9d1ab1e22c2c50bd4ba341658927784dd79729533a90a511799",
+      "bytes": 6726500
+    },
+    "profiles/m68ap-emmc-daily-production1/native.guarded.scr": {
+      "source": "emmc-boot-20261006-001/m68ap-emmc-daily-production1/native.guarded.scr",
+      "sha256": "b48be3a0f0054a8cfce89438dd45936e3ea9c3e6fff014513306ee521189de80",
+      "bytes": 10164
+    },
+    "profiles/m68ap-emmc-daily-production1/storage.bin": {
+      "source": "emmc-boot-20261006-001/m68ap-emmc-daily-production1/storage.bin",
+      "sha256": "56b75e3d2ba00fbd58a4f245b849b528d58de0e7fd4ac379535933c6ef4690c7",
+      "bytes": 32768
+    },
+    "profiles/m68ap-emmc-daily-production1/timer.bin": {
+      "source": "emmc-boot-20261006-001/m68ap-emmc-daily-production1/timer.bin",
+      "sha256": "4e144cc055ada0377fe72285f892364bf6a29d716c34eb07de7f4449ab5e5f35",
+      "bytes": 65536
+    },
+    "profiles/n45ap-emmc-daily-production1/applelogo-grey.bin": {
+      "source": "emmc-boot-20261006-001/n45ap-emmc-daily-production1/applelogo-grey.bin",
+      "sha256": "ee260e7648b6830be7e4b4e05339313ac53d5847c69e816a3eb807a5ed331e16",
+      "bytes": 15360
+    },
+    "profiles/n45ap-emmc-daily-production1/applelogo-xrgb8888.bin": {
+      "source": "emmc-boot-20261006-001/n45ap-emmc-daily-production1/applelogo-xrgb8888.bin",
+      "sha256": "3f4c7dffe1f3e713c9648aaee55c9d4b00d2fdc38dbc803a92e48eb3b887fb31",
+      "bytes": 614400
+    },
+    "profiles/n45ap-emmc-daily-production1/audio.bin": {
+      "source": "emmc-boot-20261006-001/n45ap-emmc-daily-production1/audio.bin",
+      "sha256": "0ac260cb94e7379807a4fd2fda72c63d4b03f0b2729a998b23c02aca3d73fdce",
+      "bytes": 4040
+    },
+    "profiles/n45ap-emmc-daily-production1/board.dtb": {
+      "source": "emmc-boot-20261006-001/n45ap-emmc-daily-production1/board.dtb",
+      "sha256": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+      "bytes": 35950
+    },
+    "profiles/n45ap-emmc-daily-production1/bootargs.bin": {
+      "source": "emmc-boot-20261006-001/n45ap-emmc-daily-production1/bootargs.bin",
+      "sha256": "7711759dd34c533e8f086d74b0e0e6e8f824a5bc62cb578d0c51db6d0e23824c",
+      "bytes": 4096
+    },
+    "profiles/n45ap-emmc-daily-production1/console.bin": {
+      "source": "emmc-boot-20261006-001/n45ap-emmc-daily-production1/console.bin",
+      "sha256": "717a42133bd442db74e3cf4ae980af1c243a6dbbc4cf7bd2e081762cef4b0c24",
+      "bytes": 65536
+    },
+    "profiles/n45ap-emmc-daily-production1/device-tree.bin": {
+      "source": "emmc-boot-20261006-001/n45ap-emmc-daily-production1/device-tree.bin",
+      "sha256": "bf36cf9c2a506961719c3b22d5f1cae37ff10b7647c6ba79166c98d22e709678",
+      "bytes": 29372
+    },
+    "profiles/n45ap-emmc-daily-production1/display.bin": {
+      "source": "emmc-boot-20261006-001/n45ap-emmc-daily-production1/display.bin",
+      "sha256": "61e49a29d716fa1b03e24f6e1772110ac3099682c6270c66f186ef9b6f13bfbe",
+      "bytes": 36024
+    },
+    "profiles/n45ap-emmc-daily-production1/initializer.bin": {
+      "source": "emmc-boot-20261006-001/n45ap-emmc-daily-production1/initializer.bin",
+      "sha256": "e1a1ffd6cfb8a1676a6c295afaff5208ff1f55dbfc1316cb64bb26ab387dd1bc",
+      "bytes": 5998368
+    },
+    "profiles/n45ap-emmc-daily-production1/kernel.bin": {
+      "source": "emmc-boot-20261006-001/n45ap-emmc-daily-production1/kernel.bin",
+      "sha256": "7c0213d738b61990fc6645dc45ab78b3b7ff3f1f6c82d9db254965e973b61025",
+      "bytes": 6726500
+    },
+    "profiles/n45ap-emmc-daily-production1/native.guarded.scr": {
+      "source": "emmc-boot-20261006-001/n45ap-emmc-daily-production1/native.guarded.scr",
+      "sha256": "38f7eaaa32fe5f1e3cc6290a2f4798caad6b82262a4e68b8934bccf95f1905a8",
+      "bytes": 10162
+    },
+    "profiles/n45ap-emmc-daily-production1/storage.bin": {
+      "source": "emmc-boot-20261006-001/n45ap-emmc-daily-production1/storage.bin",
+      "sha256": "cfff9a0209583d9aca1386c74219608c64b40c49290712ec926012fcc889d516",
+      "bytes": 24576
+    },
+    "profiles/n45ap-emmc-daily-production1/timer.bin": {
+      "source": "emmc-boot-20261006-001/n45ap-emmc-daily-production1/timer.bin",
+      "sha256": "edab2d6ee81de9199e69e81110ecdcb96a31dfa7385f0b8b548b97cb4cf9bf30",
+      "bytes": 65536
+    }
+  }
+}

@@ -1,0 +1,540 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-031",
+  "date": "2026-10-01",
+  "status": "accepted-vga-jpeg-gallery-and-fresh-boot-persistence",
+  "host_tests": {
+    "ctest": 45,
+    "python": 466,
+    "still_asan_ubsan": "pass",
+    "repository_audit": "pass"
+  },
+  "candidate": {
+    "single_core": true,
+    "sensor_frame": [
+      640,
+      480
+    ],
+    "thumbnail": [
+      400,
+      300
+    ],
+    "upscaling": false,
+    "software_jpeg": "stock Camera fallback",
+    "camera_module_bytes": 32424,
+    "camera_module_limit_bytes": 32768,
+    "root_and_kernel_unchanged": true,
+    "storage_symbols_unchanged": true,
+    "storage_change": "disable optional RAM overlay; preserve existing bounded M68 data write policy",
+    "full_pretrial_data_rollback_retained": true,
+    "jpeg_service_policy": "exact Samsung JPEG class client open returns unsupported; original stock CPU fallback remains responsible for encoding",
+    "el0_helper_bytes": 2592,
+    "still_metadata_policy": "direct exact-build JPEG-entry Lock(3), validation and Unlock(3) before unchanged stock encoder dimension reads",
+    "jpeg_surface_diagnostic": "task-matched read-only descriptor and bounded first/last pixel reads",
+    "guarded_patch_words": 10,
+    "guarded_patch_pages": 3,
+    "transaction_max_words": 12,
+    "jpeg_entry_failure_policy": "clear output and return failure for missing, un-lockable or mismatched surfaces"
+  },
+  "qemu_runs": [
+    {
+      "run": "qemu12",
+      "passed": false,
+      "elapsed_seconds": 85.12,
+      "markers": {
+        "storage": 0.4,
+        "armed": 0.6,
+        "root_mount": 0.8,
+        "client": 32.88,
+        "published": 33.28
+      },
+      "changed_sectors": 29,
+      "changed_sectors_outside_m68_data": 0,
+      "data_fsck_exit": 0,
+      "data_clean_bit": false,
+      "source_unchanged": true,
+      "note": "Early exit before requested reboot; cause unclassified. Retained as failed gate."
+    },
+    {
+      "run": "qemu13",
+      "passed": true,
+      "elapsed_seconds": 100.16,
+      "markers": {
+        "storage": 0.6,
+        "armed": 1.0,
+        "root_mount": 1.0,
+        "client": 21.66,
+        "published": 24.67,
+        "token_sent": 90.12,
+        "camera_shutdown": 90.32,
+        "reboot": 91.74
+      },
+      "changed_sectors": 29,
+      "changed_sectors_outside_m68_data": 0,
+      "data_fsck_exit": 0,
+      "data_clean_bit": true,
+      "source_unchanged": true,
+      "note": "Exact unchanged candidate passes boot, camera shutdown and requested reboot."
+    },
+    {
+      "run": "qemu14",
+      "passed": true,
+      "elapsed_seconds": 100.57,
+      "markers": {
+        "storage": 0.4,
+        "armed": 0.8,
+        "root_mount": 0.8,
+        "published": 23.26,
+        "client": 23.86,
+        "token_sent": 90.11,
+        "camera_shutdown": 91.72,
+        "reboot": 92.72
+      },
+      "changed_sectors": 29,
+      "changed_sectors_outside_m68_data": 0,
+      "data_fsck_exit": 0,
+      "data_clean_bit": true,
+      "source_unchanged": true,
+      "note": "Exact unchanged candidate passes boot, camera shutdown and requested reboot."
+    },
+    {
+      "run": "qemu17",
+      "candidate": "class-specific JPEG client rejection",
+      "passed": true,
+      "elapsed_seconds": 104.3,
+      "markers": {
+        "storage": 0.4,
+        "armed": 0.6,
+        "root_mount": 0.6,
+        "boot_time": 12.43,
+        "jpeg_unsupported": 19.85,
+        "published": 19.85,
+        "client": 25.47,
+        "token_sent": 90.11,
+        "camera_shutdown": 90.91,
+        "reboot": 91.92
+      },
+      "changed_sectors": 29,
+      "changed_sectors_outside_m68_data": 0,
+      "data_fsck_exit": 0,
+      "data_clean_bit": true,
+      "source_unchanged": true,
+      "note": "Exact revised candidate installs the guarded class-only JPEG client rejection and passes boot, camera shutdown and requested reboot. No still request is modeled."
+    },
+    {
+      "run": "qemu18",
+      "candidate": "photo-event metadata preparation and read-only JPEG surface diagnostic",
+      "passed": true,
+      "elapsed_seconds": 104.83,
+      "markers": {
+        "storage": 0.4,
+        "armed": 0.6,
+        "root_mount": 0.6,
+        "boot_time": 14.03,
+        "jpeg_unsupported": 20.46,
+        "published": 20.46,
+        "client": 26.28,
+        "token_sent": 90.13,
+        "camera_shutdown": 92.35,
+        "reboot": 93.15
+      },
+      "changed_sectors": 29,
+      "changed_sectors_outside_m68_data": 0,
+      "data_fsck_exit": 0,
+      "data_clean_bit": true,
+      "source_unchanged": true,
+      "note": "Exact candidate passes boot and requested clean reboot; no still request, sensor or CoreSurface lock is modeled."
+    },
+    {
+      "run": "qemu19",
+      "candidate": "direct JPEG-entry metadata preparation with ten-word three-page checked installation",
+      "passed": true,
+      "elapsed_seconds": 101.3,
+      "markers": {
+        "storage": 0.4,
+        "armed": 0.6,
+        "root_mount": 0.6,
+        "boot_time": 17.84,
+        "jpeg_unsupported": 20.66,
+        "published": 20.66,
+        "client": 24.87,
+        "token_sent": 90.1,
+        "camera_shutdown": 91.92,
+        "reboot": 92.72
+      },
+      "changed_sectors": 29,
+      "changed_sectors_outside_m68_data": 0,
+      "data_fsck_exit": 0,
+      "data_clean_bit": true,
+      "source_unchanged": true,
+      "note": "Exact candidate passes boot and requested clean reboot; QEMU models neither sensor capture nor CoreSurface lock."
+    }
+  ],
+  "physical_capture_executed": true,
+  "jpeg_saved": true,
+  "gallery_accepted": true,
+  "fresh_boot_persistence_accepted": true,
+  "limitations": [
+    "QEMU does not model sensor or CSI DMA.",
+    "First emulator exit remains unclassified; two identical repeats pass.",
+    "Distinct preview rendering remains about 7.9 images/s; its diagnosis is AHV-032.",
+    "Still capture uses genuine 640x480 sensor pixels; higher-resolution modes are untested.",
+    "The first photo initially displayed black on the phone; its JPEG decoded normally on the host and both photos reopened after reboot. The transient display cause is unclassified."
+  ],
+  "private_evidence": "work/camera-app-20261001-001/",
+  "physical_runs": [
+    {
+      "run": "phone8",
+      "owner_feedback": "shutter stays closed after photo",
+      "still_request_received": true,
+      "still_capture_completed": true,
+      "still_completion_error": 0,
+      "thumbnail_transfer_observed": false,
+      "preview_resumed": false,
+      "jpeg_saved": false,
+      "native_restoration_passed": true,
+      "guest_mach_reboot_observed": false,
+      "panic_count": 0,
+      "full_data_copy_matches_phone": true,
+      "all_nine_protected_regions_unchanged": true,
+      "data_fsck_exit": 0,
+      "data_clean_bit": false,
+      "post_trial_data_sha256": "de18164a0b451a6427e29b48764923e957efb5f289bf170224460ac2ab036d3f",
+      "uart_sha256": "83fe1ff96ac4f1987a9233a59c299fd16c42c612cded8b622a9314cd3bfb52f3",
+      "markers": {
+        "uboot": 2.83,
+        "prompt": 3.43,
+        "booted": 9.63,
+        "armed": 28.7,
+        "published": 67.61,
+        "ui_done": 91.41,
+        "bitmap_install": 244.62,
+        "request": 246.84,
+        "capture": 247.25,
+        "frame": 248.06,
+        "still_request": 252.3,
+        "still_complete": 252.3,
+        "restore": 255.32,
+        "camera_shutdown": 356.97,
+        "jumpdrive": 374.51
+      },
+      "diagnosis": "Stock Samsung hardware JPEG client opened after capture; software fallback was not reached.",
+      "recovery": {
+        "clean_baseline_restored": true,
+        "changed_chunks_verified": 3,
+        "final_data_sha256": "324a907c74745fabdbb5cbce1b8b010263ca2d211912df52b4411e60d0a0f7e3",
+        "all_nine_protected_regions_unchanged": true,
+        "boot_profile_changed": false
+      }
+    },
+    {
+      "run": "phone9",
+      "owner_feedback": "Camera exits immediately after taking photo",
+      "still_request_received": true,
+      "still_capture_completed": true,
+      "still_completion_error": 0,
+      "unsupported_hardware_jpeg_client_rejected": true,
+      "thumbnail_transfer_observed": false,
+      "preview_resumed": false,
+      "jpeg_saved": false,
+      "native_restoration_passed": true,
+      "guest_mach_reboot_observed": true,
+      "panic_count": 0,
+      "full_data_copy_matches_phone": true,
+      "all_nine_protected_regions_unchanged": true,
+      "data_fsck_exit": 0,
+      "data_clean_bit": true,
+      "post_trial_data_sha256": "5b7f8a9d705970b23ee4fa0c3c83c636d84ce39d42d2e4d5fde59db4b727f642",
+      "uart_sha256": "b6b25a2591ddd39e259bda2b7282833eaaee87e46c44007583c7cbf15461f40f",
+      "markers": {
+        "uboot": 2.78,
+        "prompt": 3.68,
+        "booted": 8.83,
+        "armed": 9.63,
+        "jpeg_unsupported": 26.13,
+        "published": 26.13,
+        "ui_done": 92.03,
+        "bitmap_install": 2916.0,
+        "request": 2918.19,
+        "capture": 2918.92,
+        "frame": 2919.44,
+        "still_request": 2924.73,
+        "still_complete": 2924.73,
+        "restore": 2924.94,
+        "camera_shutdown": 3034.16,
+        "mach_reboot": 3037.55,
+        "jumpdrive": 3052.37
+      },
+      "app_crash_report_available": false,
+      "exact_physical_exit_cause_established": false,
+      "recovery": {
+        "clean_post_trial_data_retained": true,
+        "restoration_needed": false
+      }
+    },
+    {
+      "run": "phone10",
+      "owner_feedback": "Camera exits after taking the photo",
+      "still_request_received": true,
+      "still_capture_completed": true,
+      "still_completion_error": 0,
+      "unsupported_hardware_jpeg_client_rejected": true,
+      "photo_event_preparation_observed": false,
+      "photo_event_route_finding": "PhotoLibrary consumes event 16 and calls image-queue helper only for preview event 8",
+      "jpeg_surface_diagnostic_observed": true,
+      "thumbnail_transfer_observed": false,
+      "preview_resumed": false,
+      "jpeg_saved": false,
+      "native_restoration_passed": true,
+      "guest_mach_reboot_observed": true,
+      "panic_count": 0,
+      "full_data_copy_matches_phone": true,
+      "all_nine_protected_regions_unchanged": true,
+      "data_fsck_exit": 0,
+      "data_clean_bit": true,
+      "post_trial_data_sha256": "e43d35c0a450e16e657e24fd7fe732b2cd01152e48d972dfdcc94355a36b16aa",
+      "uart_sha256": "5c00ba14d912c55c9324a56dc0c9ffbc36c6bf8a881fba15a08fb3c2afa5d0a9",
+      "markers": {
+        "uboot": 2.72,
+        "prompt": 3.33,
+        "booted": 8.07,
+        "armed": 8.77,
+        "jpeg_unsupported": 25.58,
+        "published": 25.68,
+        "ui_done": 91.62,
+        "bitmap_install": 92.02,
+        "request": 94.24,
+        "capture": 94.75,
+        "frame": 97.07,
+        "still_request": 342.93,
+        "jpeg_surface": 343.03,
+        "still_complete": 343.03,
+        "restore": 344.16,
+        "camera_shutdown": 411.9,
+        "mach_reboot": 415.78,
+        "jumpdrive": 429.61
+      },
+      "valid_jpeg_count": 0,
+      "exact_physical_exit_cause_established": false,
+      "recovery": {
+        "clean_post_trial_data_retained": true,
+        "restoration_needed": false
+      }
+    },
+    {
+      "run": "phone11",
+      "candidate": "direct JPEG-entry metadata preparation",
+      "owner_feedback": "IT WORKS! first photo I took went black (but thumbnail shows as if ok), but second one is there (just low resolution apparently)",
+      "guest_mach_reboot_observed": true,
+      "panic_count": 0,
+      "full_data_copy_bytes": 536870912,
+      "full_data_copy_matches_phone": true,
+      "all_nine_protected_regions_unchanged": true,
+      "data_fsck_exit": 0,
+      "data_clean_bit": true,
+      "post_trial_data_sha256": "d346182b8bfda56021107a424435d9e663f3b503d83d782bee84ed0e1be22fea",
+      "uart_sha256": "980371dbaee7c364661952d91c99a134ed6ef04b76e580411903c19a4f543454",
+      "markers": {
+        "uboot": 2.77,
+        "prompt": 3.38,
+        "booted": 8.93,
+        "armed": 9.03,
+        "jpeg_unsupported": 27.15,
+        "published": 27.15,
+        "bitmap_install": 63.31,
+        "request": 66.34,
+        "capture": 66.84,
+        "frame": 67.55,
+        "still_request": 68.96,
+        "still_complete": 68.96,
+        "jpeg_surface": 69.06,
+        "thumbnail": 69.36,
+        "restore": 82.65,
+        "camera_shutdown": 200.66,
+        "mach_reboot": 202.98,
+        "jumpdrive": 218.19
+      },
+      "valid_jpeg_count": 2,
+      "recovery": {
+        "clean_post_trial_data_retained": true,
+        "restoration_needed": false
+      },
+      "still_requests_completed": 2,
+      "still_completion_errors": [
+        0,
+        0
+      ],
+      "unsupported_hardware_jpeg_client_rejected": true,
+      "jpeg_surface_descriptor_initialized": true,
+      "thumbnail_transfers_completed": 2,
+      "thumbnail_errors": [
+        0,
+        0
+      ],
+      "preview_resumed": true,
+      "jpeg_saved": true,
+      "first_photo_initially_displayed_black": true,
+      "both_host_jpegs_decode_nonblack": true,
+      "transient_display_cause_established": false,
+      "photos": [
+        {
+          "guest_path": "mobile/Media/DCIM/100APPLE/IMG_0001.JPG",
+          "bytes": 33327,
+          "sha256": "caa09e2b70c1f9b989f08e4224a383473bba124dc17370c70388c2e423c1aa79",
+          "encoded_size": [
+            640,
+            480
+          ],
+          "exif_orientation": 6,
+          "displayed_size": [
+            480,
+            640
+          ],
+          "rgb_extrema": [
+            [
+              0,
+              255
+            ],
+            [
+              3,
+              255
+            ],
+            [
+              0,
+              255
+            ]
+          ],
+          "rgb_sha256": "274180dbd60769dd2c6c4848d5515fcf8d1e69dae4a4bdaec8bf6541dd15f697",
+          "nonflat": true,
+          "thumbnail": {
+            "guest_path": "mobile/Media/DCIM/100APPLE/IMG_0001.THM",
+            "sha256": "e5176327a316a07ee703a81f126e95d330e5594dbb14daea93069b9e038244ed",
+            "format": "JPEG",
+            "size": [
+              75,
+              75
+            ],
+            "bytes": 4195
+          }
+        },
+        {
+          "guest_path": "mobile/Media/DCIM/100APPLE/IMG_0002.JPG",
+          "bytes": 33397,
+          "sha256": "3d05f47667aa4df22eeb42211d196a6fdf795812bde736117b85452ea5e21a01",
+          "encoded_size": [
+            640,
+            480
+          ],
+          "exif_orientation": 6,
+          "displayed_size": [
+            480,
+            640
+          ],
+          "rgb_extrema": [
+            [
+              0,
+              255
+            ],
+            [
+              2,
+              255
+            ],
+            [
+              0,
+              255
+            ]
+          ],
+          "rgb_sha256": "d1eff53c19f7cb8e9d54ed3d473ef15613d567c7497b2de96e4e6ef91d24681a",
+          "nonflat": true,
+          "thumbnail": {
+            "guest_path": "mobile/Media/DCIM/100APPLE/IMG_0002.THM",
+            "sha256": "f612cc1fe808898f3fd1ffcac262f70c32ad80ec0dab5096f11cf4d3a76d7159",
+            "format": "JPEG",
+            "size": [
+              75,
+              75
+            ],
+            "bytes": 4263
+          }
+        }
+      ]
+    },
+    {
+      "run": "phone12",
+      "candidate": "direct JPEG-entry metadata preparation",
+      "owner_feedback": "yep it works!!!",
+      "guest_mach_reboot_observed": true,
+      "panic_count": 0,
+      "full_data_copy_bytes": 536870912,
+      "full_data_copy_matches_phone": true,
+      "all_nine_protected_regions_unchanged": true,
+      "data_fsck_exit": 0,
+      "data_clean_bit": true,
+      "post_trial_data_sha256": "dc142079bee6056427af26a92ed5edfc492110c638c1151ae0da51af4902130b",
+      "uart_sha256": "3bb412e791dbf27103b6fc64f3c4eabd889e1c6c8ef6fa079f80263ab61d0ced",
+      "markers": {
+        "uboot": 2.77,
+        "prompt": 3.38,
+        "booted": 8.37,
+        "armed": 9.07,
+        "jpeg_unsupported": 25.87,
+        "published": 25.87,
+        "ui_done": 91.65,
+        "bitmap_install": 154.26,
+        "camera_shutdown": 216.26,
+        "mach_reboot": 220.1,
+        "jumpdrive": 232.34
+      },
+      "valid_jpeg_count": 2,
+      "recovery": {
+        "clean_post_trial_data_retained": true,
+        "restoration_needed": false
+      },
+      "fresh_boot": true,
+      "no_new_photo_requested": true,
+      "new_still_requests_observed": 0,
+      "gallery_owner_accepted": true,
+      "both_original_jpegs_byte_identical": true,
+      "expected_jpegs": {
+        "mobile/Media/DCIM/100APPLE/IMG_0001.JPG": "caa09e2b70c1f9b989f08e4224a383473bba124dc17370c70388c2e423c1aa79",
+        "mobile/Media/DCIM/100APPLE/IMG_0002.JPG": "3d05f47667aa4df22eeb42211d196a6fdf795812bde736117b85452ea5e21a01"
+      },
+      "observed_jpegs": {
+        "mobile/Media/DCIM/100APPLE/IMG_0001.JPG": "caa09e2b70c1f9b989f08e4224a383473bba124dc17370c70388c2e423c1aa79",
+        "mobile/Media/DCIM/100APPLE/IMG_0002.JPG": "3d05f47667aa4df22eeb42211d196a6fdf795812bde736117b85452ea5e21a01"
+      }
+    }
+  ],
+  "isolated_jpeg_probe": {
+    "passed": true,
+    "input": "original synthetic 640x480 packed YUYV gradient",
+    "actual_generated_direct_entry_helper_executed": true,
+    "stock_cpu_encoder_executed": true,
+    "services_stubbed": true,
+    "metadata_initially_zero": true,
+    "metadata_prepared_before_encoder_dimensions": true,
+    "displaced_prologue_continuation_executed": true,
+    "lock_unlock_balanced": true,
+    "missing_surface_and_failed_lock_controls": "pass",
+    "failure_clears_output_without_allocation": true,
+    "encoded_size": [
+      640,
+      480
+    ],
+    "jpeg_bytes": 27991,
+    "jpeg_sha256": "19c039b619ff06532c0fd8cccdae328a42f017ed7fe3c7cef91596f937b57d7b",
+    "physical_capture_proven": false,
+    "actual_phone_direct_entry_result_known": true
+  },
+  "acceptance": {
+    "sensor_jpeg_and_thumbnail": true,
+    "orientation_and_color": true,
+    "preview_resumes": true,
+    "stock_gallery_owner_accepted": true,
+    "fresh_boot_both_jpeg_hashes_identical": true,
+    "full_data_copy_and_fsck": true,
+    "nine_protected_regions_unchanged": true,
+    "single_core": true,
+    "owner_feedback_before_each_shutdown": true
+  }
+}

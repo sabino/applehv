@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "diagnostic_only": true,
+  "complete_pinephone_machine": false,
+  "physical_pinephone_executed": false,
+  "root_filesystem_mounted": false,
+  "userspace_booted": false,
+  "source_sha256": {
+    "platform/native/pinephone-xnu-storage/nub.c": "090dcd2b4d472ee8c01447b551906676ac7bc3dad07072f076d7b61e72353bd4",
+    "platform/native/pinephone-xnu-storage/nub.h": "56761c076f02aa598eef6e9134620eb846bbb50cba7c095d69def4173617d8a8",
+    "platform/native/pinephone-xnu-storage/nub_entry.S": "4c759b296f1faf8502a2ab96edb94990ca21d1718792201fe75c14ffe9d538ae",
+    "platform/native/pinephone-xnu-storage/complete.S": "40bddb8c7d4ea3f121897bb0d9d5740b5b830902cd64f9925986fc529467e3c4",
+    "platform/native/pinephone-xnu-storage/complete.h": "df3e5a1e96260424007b5e6d6ab8c13eb23b344415077f90d1a7606763ebd32d",
+    "platform/native/pinephone-xnu-storage/transfer.c": "bea73515b65bf66df2e441a9b536cd6139d023629dc4d3322b8a90bbbdf52622",
+    "platform/native/pinephone-xnu-storage/transfer.h": "0b05734f96267c2b8eec36e78a0eca0257612c0f618abbafe8494fad727f990a",
+    "platform/baremetal/pinephone-a32-mmc-probe/mmc_transport.c": "6eb5d5c2a1feffe3ff3d9488c51117e91aba81e3f90216cddf4094b907d179e0",
+    "platform/baremetal/pinephone-a32-mmc-probe/mmc_transport.h": "ba571b7678580657e300496177a1eb6c272235834500f2ffcff5ed79d619208f"
+  },
+  "original_relocatable_adapter_sha256": "6e0221ff15bd271da590f7dad97d454932257222fa4fd9000331742417c127ff",
+  "stage": {
+    "source_kernel_sha256": "c2a0d5dde77cfb583851b4103c20c50c0e4a304b430bdc0d689f686b5392cd22",
+    "source_bootargs_sha256": "12973af9c17d92ea8e0847f566457b40bd4e5cc8c367684154a16dc73e40f1a6",
+    "module_bytes": 7144,
+    "input_object_sha256": "6e0221ff15bd271da590f7dad97d454932257222fa4fd9000331742417c127ff",
+    "module_sha256": "c802fa79e2c6b642ef22ca6533ce5ff3d0e60b97fe78f3fd6a1db8a0048e914e",
+    "derived_kernel_sha256": "00a2b5a17d801c004c95f917734f1d71980c0d5290d6008253564b0f4532235c",
+    "derived_bootargs_sha256": "8fcb604def08ba5968c086b5a6eeefe5f6dbdcf62c0ef4f1f956583efe2ab5eb",
+    "handoff_image_sha256": "cb9af748a0f79477d5605139f62dfe009a57bad67a79476c700e531c92813e3e",
+    "module_virtual_address": "0xc0664000",
+    "tree_physical_address": "0x50668000",
+    "bootargs_physical_address": "0x50670000",
+    "top_of_kernel_data": "0x50674000",
+    "reads_enabled": true
+  },
+  "positive": {
+    "evidence_directory": "work/native-xnu-mmc-run-007",
+    "report_sha256": "8a8a392384e02f033fe9522f165f405060195f42bcbe25257b00335690fa0b76",
+    "checked_sha256": "04c60a409526f7072d933824c28d420c54091096d203af8ab42ed704af14b62a",
+    "input_sha256": {
+      "qemu": "e4003566144420b8d54348a13a164921cd2b198b0ab806f2bc1ab1ccd2d239ce",
+      "image": "cb9af748a0f79477d5605139f62dfe009a57bad67a79476c700e531c92813e3e",
+      "kernel": "00a2b5a17d801c004c95f917734f1d71980c0d5290d6008253564b0f4532235c",
+      "bootargs": "8fcb604def08ba5968c086b5a6eeefe5f6dbdcf62c0ef4f1f956583efe2ab5eb",
+      "tree": "2a2618b2d28f9f4e54e80f6c212d33fee62ea0c6e5f0d1a8e2a6913ced71a7cf",
+      "dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+      "card": "571663b106e2ef3ea4324a8e4b2bc5bc95ed7bd30fc35bc5d684e838a8297e78"
+    },
+    "inputs_preserved": true,
+    "exception_counts": {
+      "6 [FIQ]": 1201,
+      "5 [IRQ]": 286,
+      "4 [Data Abort]": 98,
+      "1 [Undefined Instruction]": 0
+    },
+    "elapsed_seconds": 10.06437236801139,
+    "checks": {
+      "schema_version": 1,
+      "passed": true,
+      "expected": "positive",
+      "uart_sha256": "fdae98e36d11918f48e58310d94900188999c6da654b87df57c9194bbf0cffac",
+      "uart_bytes": 32805,
+      "card_bytes": 67108864,
+      "completed_reads": 39,
+      "transfer_sequences_valid": true,
+      "module_loaded": true,
+      "class_registered": true,
+      "controller_ready": true,
+      "service_registration_requested": true,
+      "driver_started": true,
+      "gpt_probe_failed": false,
+      "gpt_started": true,
+      "synthetic_partition_registered": true,
+      "boot_device_seen": true,
+      "gpt_boot_device_seen": true,
+      "fdisk_fallback_boot_device_seen": false,
+      "rejected_requests_absent": true,
+      "panic_absent": true,
+      "root_mount_verified": false,
+      "userspace_boot_verified": false,
+      "errors": []
+    },
+    "checked_file": "checked-final.json"
+  },
+  "negative": {
+    "evidence_directory": "work/native-xnu-mmc-invalid-gpt-run-002",
+    "report_sha256": "e15f3b42340e985885621c6eb04507b408cca74922ff882b7d1d9117ae960126",
+    "checked_sha256": "c234e5d74e255256e7f50c381e75b281c84e959230e12cec3cf412cfbafb707a",
+    "input_sha256": {
+      "qemu": "e4003566144420b8d54348a13a164921cd2b198b0ab806f2bc1ab1ccd2d239ce",
+      "image": "cb9af748a0f79477d5605139f62dfe009a57bad67a79476c700e531c92813e3e",
+      "kernel": "00a2b5a17d801c004c95f917734f1d71980c0d5290d6008253564b0f4532235c",
+      "bootargs": "8fcb604def08ba5968c086b5a6eeefe5f6dbdcf62c0ef4f1f956583efe2ab5eb",
+      "tree": "2a2618b2d28f9f4e54e80f6c212d33fee62ea0c6e5f0d1a8e2a6913ced71a7cf",
+      "dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+      "card": "d30318987344e47cbd1c87f4ed14e6d015236eb5fd184fb0b8b8fd1ca4ad26e5"
+    },
+    "inputs_preserved": true,
+    "exception_counts": {
+      "6 [FIQ]": 1197,
+      "5 [IRQ]": 256,
+      "4 [Data Abort]": 98,
+      "1 [Undefined Instruction]": 0
+    },
+    "elapsed_seconds": 10.057051409006817,
+    "checks": {
+      "schema_version": 1,
+      "passed": true,
+      "expected": "invalid-gpt",
+      "uart_sha256": "8567e1fd2aee136fce20f305a9554252d572f6dd77142b4f2d7e9d7790fcba2b",
+      "uart_bytes": 26054,
+      "card_bytes": 67108864,
+      "completed_reads": 7,
+      "transfer_sequences_valid": true,
+      "module_loaded": true,
+      "class_registered": true,
+      "controller_ready": true,
+      "service_registration_requested": true,
+      "driver_started": true,
+      "gpt_probe_failed": true,
+      "gpt_started": false,
+      "synthetic_partition_registered": false,
+      "boot_device_seen": true,
+      "gpt_boot_device_seen": false,
+      "fdisk_fallback_boot_device_seen": true,
+      "rejected_requests_absent": true,
+      "panic_absent": true,
+      "root_mount_verified": false,
+      "userspace_boot_verified": false,
+      "errors": []
+    },
+    "checked_file": "checked-final.json"
+  },
+  "earlier_experiments": [
+    {
+      "directory": "work/native-xnu-mmc-run-001",
+      "result": "named meta and MMC init worked; IOResources parent not a service registry member"
+    },
+    {
+      "directory": "work/native-xnu-mmc-run-003",
+      "result": "Generic property and root attachment worked; parent IOStorageFamily meta not initialized"
+    },
+    {
+      "directory": "work/native-xnu-mmc-run-004",
+      "result": "prelinked dependency load allowed real storage driver match and first read request; reads deliberately unsupported"
+    },
+    {
+      "directory": "work/native-xnu-mmc-run-005",
+      "result": "17 real reads/copies completed before synchronous callback recursion hit stack guard"
+    },
+    {
+      "directory": "work/native-xnu-mmc-run-006",
+      "result": "deferred completion fixed recursion and GPT/root selection; final007 repeats after using typed transport sector storage"
+    }
+  ],
+  "limitations": [
+    "One outstanding completion slot; concurrent requests can be rejected",
+    "Read-only 64MiB byte-addressed synthetic SDSC fixture; no HFS filesystem",
+    "PIO model timing, physical SD clocks/DMA, SDHC and eMMC unverified",
+    "98 pre-existing page-stepping Data Aborts unresolved",
+    "Private platform adaptation, not a packaged kext or flash image"
+  ],
+  "checker_sha256": "81366fb88d64af57c4408611543200db198adca5e531af1812ddf3f34895d474"
+}

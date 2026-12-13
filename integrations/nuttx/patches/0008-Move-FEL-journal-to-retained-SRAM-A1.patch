@@ -1,0 +1,40 @@
+--- a/arch/arm64/src/common/arm64_head.S
++++ b/arch/arm64/src/common/arm64_head.S
+@@ -117,7 +117,7 @@
+ real_start:
+     /* The caller seeded 4 KiB of retained SRAM with zeroes after SPL. */
+ 
+-    ldr     x16, =0x28000
++    ldr     x16, =0x12000
+     mov     w17, #1
+     str     w17, [x16, #4]       /* Version */
+     mov     w17, #508
+@@ -250,7 +250,7 @@
+ 
+     bl    arm64_data_initialize
+ 
+-    ldr     x16, =0x28000
++    ldr     x16, =0x12000
+     ldr     w17, =0x01000002
+     str     w17, [x16, #40]
+     mov     w17, #2
+@@ -324,7 +324,7 @@
+     isb
+ 
+ jump_to_c_entry:
+-    ldr     x16, =0x28000
++    ldr     x16, =0x12000
+     ldr     w17, =0x01000003
+     str     w17, [x16, #48]
+     mov     w17, #3
+--- a/arch/arm64/src/a64/a64_boottrace.h
++++ b/arch/arm64/src/a64/a64_boottrace.h
+@@ -6,7 +6,7 @@
+ 
+ #include <stdint.h>
+ 
+-#define A64_BOOTTRACE_BASE       0x28000u
++#define A64_BOOTTRACE_BASE       0x12000u
+ #define A64_BOOTTRACE_MAGIC      0x31564841u /* bytes AHV1 */
+ #define A64_BOOTTRACE_CAPACITY   508u
+ 

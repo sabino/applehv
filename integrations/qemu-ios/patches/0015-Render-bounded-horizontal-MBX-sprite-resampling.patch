@@ -1,0 +1,41 @@
+From 9922d045eef11a7ea59f2e879384a699457bce8d Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Thu, 24 Sep 2026 02:43:10 -0300
+Subject: [PATCH] Render bounded horizontal MBX sprite resampling
+
+
+diff --git a/hw/arm/s5lbox-mbx/mbx.c b/hw/arm/s5lbox-mbx/mbx.c
+index 8ef20f8..829737b 100644
+--- a/hw/arm/s5lbox-mbx/mbx.c
++++ b/hw/arm/s5lbox-mbx/mbx.c
+@@ -3153,14 +3153,15 @@ static bool mbx_execute_textured_sprite(s5l_mbx_t *m,
+                 scale_x > 0.0f && scale_y > 0.0f &&
+                 scale_x <= 1.0f + epsilon && scale_y <= 1.0f + epsilon &&
+                 scale_difference <= 0.00001f;
+-            /* One-dimensional filtered resampling can reduce a wide source
+-             * rectangle in X while keeping its height exactly 1:1. Both
+-             * direct and modulated sampler packets use this geometry; no
+-             * vertical or mixed-axis scaling is admitted by this family. */
+-            bool horizontal_minification =
++            /* One-dimensional filtered resampling can change X while
++             * keeping the conservative source height exactly 1:1. Direct
++             * and modulated packets both narrow and widen these strips.
++             * Destination extent, source allocation, clip and staged sample
++             * checks below still bound the operation. */
++            bool horizontal_resample =
+                 (direct_sampler || modulated_sampler) &&
+                 half_texel_layout && source_width > 2u &&
+-                scale_x > 0.0f && scale_x <= 1.0f + epsilon &&
++                scale_x > 0.0f &&
+                 scale_y >= 1.0f - epsilon && scale_y <= 1.0f + epsilon;
+             /* The compact blit producer used while unlocking back into
+              * Safari carries the same direct filtered sampler as the older
+@@ -3211,7 +3212,7 @@ static bool mbx_execute_textured_sprite(s5l_mbx_t *m,
+                 scale_difference <= 0.00001f;
+             if (source_width > MBX_3D_WIDTH || source_height > 480u ||
+                 (!direct_magnification && !direct_uniform_minification &&
+-                 !horizontal_minification &&
++                 !horizontal_resample &&
+                  !compact_full_extent_uniform_minification &&
+                  !filtered_narrow_strip_resample &&
+                  !modulated_uniform_scale &&

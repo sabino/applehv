@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-06",
+  "profile": "M68AP 7E18 enlarged native-driver RAM",
+  "physical_executed": true,
+  "owner_accepted": true,
+  "production_installed": false,
+  "volatile_data_trial": true,
+  "allocator_frontier": "0x50900000",
+  "input_bytes": 27304,
+  "input_slot_bytes": 65536,
+  "camera_bytes": 31884,
+  "camera_slot_bytes": 65536,
+  "usb_reserved_bytes": 131072,
+  "apple_userland_words_modified": 0,
+  "signature_checks_modified": false,
+  "cpu_clock_changed": false,
+  "owner_checks": [
+    "unlock and touch",
+    "battery level and charging",
+    "Camera preview and shutter",
+    "new photo opened in Photos",
+    "Power slider and return to Jumpdrive (owner reported)"
+  ],
+  "uart_capture_continuous": true,
+  "uart_sha256": "a99b309bf6084b0bb8fd609e65bd9d9d6f8fb685bda197512b39f8d99031c692",
+  "uart_halt_marker_observed": false,
+  "jumpdrive_shell_verified_after_capture": true,
+  "recovery": {
+    "passed": true,
+    "read_only": true,
+    "region_count": 14,
+    "protected_nonboot_regions_byte_identical": true,
+    "7e18_window_sha256": "102fa845204385c8fd11029ad2e05d416947fba7f8990de229c52423acf305e9",
+    "fsck_passed": true,
+    "automount_resumed": true
+  },
+  "records": {
+    "ram-window1/owner-acceptance.json": {
+      "path": "work/queued-candidates-20261006-001/ram-window1/owner-acceptance.json",
+      "sha256": "4f91fe78097c5e0fba9b583cce57994390646818ab200900c79f54bb94c83600"
+    },
+    "ram-window1/report.json": {
+      "path": "work/queued-candidates-20261006-001/ram-window1/report.json",
+      "sha256": "18be9e847b2a6e3cd5c853562ee5e2627797ed8ffa50a00c59825214dda24b82"
+    },
+    "ram-delta1/manifest.json": {
+      "path": "work/queued-candidates-20261006-001/ram-delta1/manifest.json",
+      "sha256": "b21aca82d0f92fb7d7f491d299fcd7308e76af5f426c105653ddd5171fe86d76"
+    },
+    "recovery-ram-2/report.json": {
+      "path": "work/queued-candidates-20261006-001/recovery-ram-2/report.json",
+      "sha256": "aa8ca8680f558becadd9a37c335aa04500f86c522a95d929c6a4a91286a37d50"
+    },
+    "ram-after-owner-probe1.log": {
+      "path": "work/queued-candidates-20261006-001/ram-after-owner-probe1.log",
+      "sha256": "fc1656f7af09666116b5c77f1adabce810332616f920d4b583a1f55b147aa064"
+    }
+  },
+  "pending": [
+    "ordinary restart of relocated profile to selector",
+    "production promotion"
+  ],
+  "new_photo_persistence_tested": false
+}

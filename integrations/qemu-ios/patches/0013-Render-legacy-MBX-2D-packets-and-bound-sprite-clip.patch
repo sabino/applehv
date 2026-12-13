@@ -1,0 +1,407 @@
+From 05611438acf602b5f057e4f2dcc2a7c7d3dab626 Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Thu, 24 Sep 2026 01:59:45 -0300
+Subject: [PATCH] Render legacy MBX 2D packets and bound sprite clip rounding
+
+---
+ hw/arm/ipod_touch_adm.c          |   7 ++
+ hw/arm/ipod_touch_lcd.c          |   3 +
+ hw/arm/ipod_touch_mbx.c          |  11 ++-
+ hw/arm/ipod_touch_mbx_renderer.c | 151 +++++++++++++++++++++++++++----
+ hw/arm/ipod_touch_mbx_renderer.h |   3 +
+ hw/arm/ipod_touch_multitouch.c   |   7 +-
+ hw/arm/s5lbox-mbx/mbx.c          |  29 +++++-
+ hw/arm/trace-events              |   8 ++
+ 8 files changed, 198 insertions(+), 21 deletions(-)
+
+diff --git a/hw/arm/ipod_touch_adm.c b/hw/arm/ipod_touch_adm.c
+index 390309f..3cf8f94 100644
+--- a/hw/arm/ipod_touch_adm.c
++++ b/hw/arm/ipod_touch_adm.c
+@@ -2,6 +2,7 @@
+ #include "hw/qdev-properties.h"
+ #include "hw/arm/ipod_touch_nand.h"
+ #include "qapi/error.h"
++#include "trace.h"
+ 
+ static void set_bank(ITNandState *s, uint8_t activate_bank) {
+     for(int bank = 0; bank < 8; bank++) {
+@@ -17,6 +18,7 @@ static uint64_t ipod_touch_adm_read(void *opaque, hwaddr offset, unsigned size)
+ {
+     //IPodTouchADMState *s = (IPodTouchADMState *)opaque;
+ 
++    trace_ipod_touch_adm_read(offset, size);
+     //fprintf(stderr, "s5l8900_adm_read(): offset = 0x%08x\n", offset);
+ 
+     switch (offset) {
+@@ -35,6 +37,7 @@ static void ipod_touch_adm_write(void *opaque, hwaddr offset, uint64_t value, un
+ {
+     IPodTouchADMState *s = (IPodTouchADMState *)opaque;
+ 
++    trace_ipod_touch_adm_write(offset, value, size);
+     //fprintf(stderr, "s5l8900_adm_write: offset = 0x%08x, val = 0x%08x\n", offset, value);
+ 
+     switch(offset) {
+@@ -64,6 +67,8 @@ static void ipod_touch_adm_write(void *opaque, hwaddr offset, uint64_t value, un
+                 uint32_t *buf = malloc(80);
+                 address_space_read(&s->downstream_as, s->data2_sec_addr + 0x1104 + 0x24, MEMTXATTRS_UNSPECIFIED, buf, 80);
+                 int cmd = *buf;
++                trace_ipod_touch_adm_command(cmd, s->data2_sec_addr,
++                                             s->data3_sec_addr);
+                 // printf("Setting command: 0x%08x\n", cmd);
+                 // for(int i = 0; i < 20; i++) {
+                 //     printf("0x%08x ", buf[i]);
+@@ -197,9 +202,11 @@ static void ipod_touch_adm_write(void *opaque, hwaddr offset, uint64_t value, un
+                         break;
+                 }
+                 qemu_irq_raise(s->irq);
++                trace_ipod_touch_adm_irq(true);
+             }
+             if((value & 0x2) == 0) {
+                 qemu_irq_lower(s->irq);
++                trace_ipod_touch_adm_irq(false);
+             }
+             break;
+         case ADM_CODE_SEC_ADDR:
+diff --git a/hw/arm/ipod_touch_lcd.c b/hw/arm/ipod_touch_lcd.c
+index 7fb5f3c..f75f82e 100644
+--- a/hw/arm/ipod_touch_lcd.c
++++ b/hw/arm/ipod_touch_lcd.c
+@@ -2,6 +2,7 @@
+ #include "ui/pixel_ops.h"
+ #include "ui/console.h"
+ #include "hw/display/framebuffer.h"
++#include "trace.h"
+ 
+ static void lcd_update_irq(IPodTouchLCDState *s)
+ {
+@@ -243,6 +244,8 @@ static void ipod_touch_lcd_mouse_event(void *opaque, int x, int y, int z, int bu
+     lcd->mt->prev_touch_y = lcd->mt->touch_y;
+     lcd->mt->touch_x = fx;
+     lcd->mt->touch_y = fy;
++    trace_ipod_touch_mt_host(x, y, buttons_state,
++                             fx * 10000, fy * 10000);
+ 
+     if(buttons_state && !lcd->mt->touch_down) {
+         ipod_touch_multitouch_on_touch(lcd->mt);
+diff --git a/hw/arm/ipod_touch_mbx.c b/hw/arm/ipod_touch_mbx.c
+index dc86895..f660925 100644
+--- a/hw/arm/ipod_touch_mbx.c
++++ b/hw/arm/ipod_touch_mbx.c
+@@ -179,7 +179,16 @@ static void mbx_ring_write(IPodTouchMBXState *s, uint32_t offset, uint32_t value
+     s->ring[(offset - MBX_RING_BASE) / 4] = value;
+     if (offset == MBX_RING_BASE && value == MBX_2D_SUBMIT) {
+         if (!mbx_fill_batch(s)) {
+-            trace_ipod_touch_mbx_reject(s->packet_start, s->packet_words);
++            uint64_t pixels;
++            if (!s->packet_invalid && (REG(s, 0x1020) & 1) &&
++                ipod_mbx_render_2d(s->renderer, s->regs, s->packet,
++                                   s->packet_words, &pixels)) {
++                s->status |= 0x400;
++                trace_ipod_touch_mbx_2d(pixels, s->packet_words);
++            } else {
++                trace_ipod_touch_mbx_reject(s->packet_start,
++                                            s->packet_words);
++            }
+         }
+         s->packet_words = 0;
+         s->packet_invalid = false;
+diff --git a/hw/arm/ipod_touch_mbx_renderer.c b/hw/arm/ipod_touch_mbx_renderer.c
+index 6586762..967c0fe 100644
+--- a/hw/arm/ipod_touch_mbx_renderer.c
++++ b/hw/arm/ipod_touch_mbx_renderer.c
+@@ -14,6 +14,8 @@ struct IPodMBXRenderer {
+     bool failed;
+ };
+ 
++#define MBX_MAX_STAGED_WORDS (320u * 480u * 16u)
++
+ typedef struct MBXWrite {
+     uint32_t address;
+     uint32_t value;
+@@ -52,14 +54,52 @@ static void mbx_ram_write(void *opaque, uint32_t address, uint32_t value)
+      * must still leave guest memory untouched. This also prevents an aliased
+      * page-table destination from redirecting subsequent translation.
+      */
+-    if (!mbx_host_ram(opaque, address, 4) || (address & 3) ||
+-        renderer->writes->len >= 320 * 480) {
++    if (address < 0x08000000 || address >= 0x10000000 ||
++        (address & 3) || renderer->writes->len >= MBX_MAX_STAGED_WORDS) {
+         renderer->failed = true;
+         return;
+     }
+     g_array_append_val(renderer->writes, write);
+ }
+ 
++static bool mbx_commit_writes(IPodMBXRenderer *renderer)
++{
++    /* Check every contiguous span before the first guest-visible store.
++     * The S5LBox decoder has already validated GART pages, but this also
++     * catches any unexpected callback address without a partial frame.
++     */
++    for (unsigned i = 0; i < renderer->writes->len;) {
++        MBXWrite first = g_array_index(renderer->writes, MBXWrite, i);
++        unsigned length = 4;
++        i++;
++        while (i < renderer->writes->len && length < 4096 &&
++               g_array_index(renderer->writes, MBXWrite, i).address ==
++                   first.address + length) {
++            length += 4;
++            i++;
++        }
++        if (!mbx_host_ram(renderer, first.address, length)) {
++            return false;
++        }
++    }
++    for (unsigned i = 0; i < renderer->writes->len;) {
++        uint8_t bytes[4096];
++        MBXWrite first = g_array_index(renderer->writes, MBXWrite, i);
++        unsigned length = 0;
++        do {
++            MBXWrite write = g_array_index(renderer->writes, MBXWrite, i);
++            if (write.address != first.address + length) {
++                break;
++            }
++            stl_le_p(bytes + length, write.value);
++            length += 4;
++            i++;
++        } while (i < renderer->writes->len && length < sizeof(bytes));
++        cpu_physical_memory_write(first.address, bytes, length);
++    }
++    return true;
++}
++
+ IPodMBXRenderer *ipod_mbx_renderer_new(void)
+ {
+     IPodMBXRenderer *renderer = g_new0(IPodMBXRenderer, 1);
+@@ -104,22 +144,99 @@ uint32_t ipod_mbx_render(IPodMBXRenderer *renderer, const uint32_t *registers,
+         *pixels = 0;
+         return 0;
+     }
+-    for (unsigned i = 0; i < renderer->writes->len;) {
+-        uint8_t bytes[4096];
+-        MBXWrite first = g_array_index(renderer->writes, MBXWrite, i);
+-        unsigned length = 0;
+-        do {
+-            MBXWrite write = g_array_index(renderer->writes, MBXWrite, i);
+-            if (write.address != first.address + length) {
+-                break;
+-            }
+-            stl_le_p(bytes + length, write.value);
+-            length += 4;
+-            i++;
+-        } while (i < renderer->writes->len && length < sizeof(bytes));
+-        /* Preserve dirty tracking and LCD visibility, after successful decode. */
+-        cpu_physical_memory_write(first.address, bytes, length);
++    /* Preserve dirty tracking and LCD visibility, after successful decode. */
++    if (!mbx_commit_writes(renderer)) {
++        *pixels = 0;
++        return 0;
+     }
+     *pixels = renderer->telemetry.pixels_3d - before;
+     return renderer->mbx.status & 0x4c;
+ }
++
++bool ipod_mbx_render_2d(IPodMBXRenderer *renderer, const uint32_t *registers,
++                        const uint32_t *packet, unsigned words,
++                        uint64_t *pixels)
++{
++    arm_bus_t bus = { .ctx = renderer, .host_ram = mbx_host_ram,
++                     .write32 = mbx_ram_write };
++    unsigned cursor = 0;
++    uint32_t ring = S5L_MBX_2D_RING_BASE;
++    uint64_t before = renderer->telemetry.bytes_2d;
++
++    *pixels = 0;
++    if (!words) {
++        return false;
++    }
++    memcpy(renderer->mbx.reg, registers, sizeof(renderer->mbx.reg));
++    renderer->mbx.reg[S5L_MBX_STATUS / 4] = 0; /* private pending marker */
++    renderer->mbx.status = 0;
++    g_array_set_size(renderer->writes, 0);
++    renderer->failed = false;
++
++    /* The 1.1.4 producer emits one END word for a copy or blend; the later
++     * captured producer emits six. Normalize either measured form into the
++     * S5LBox decoder's six-END ring, keeping packet ordering and atomicity.
++     */
++    while (cursor < words) {
++        bool blend;
++        unsigned short_words, long_words, input_words;
++
++        if (packet[cursor] != S5L_MBX_2D_COMMAND_HEADER ||
++            words - cursor < 11) {
++            return false;
++        }
++        blend = packet[cursor + 5] == 0x20000004;
++        short_words = blend ? 13 : 11;
++        long_words = blend ? 18 : 16;
++        if (words - cursor < short_words ||
++            packet[cursor + short_words - 1] != 0x70000000) {
++            return false;
++        }
++        if (blend) {
++            if (packet[cursor + 8] != 0x8002cccc) {
++                return false;
++            }
++        } else if (packet[cursor + 6] != 0x8000cccc &&
++                   packet[cursor + 6] != 0x8000f0f0) {
++            return false;
++        }
++        input_words = short_words;
++        if (words - cursor >= long_words) {
++            bool padded = true;
++            for (unsigned i = short_words; i < long_words; i++) {
++                padded &= packet[cursor + i] == 0x70000000;
++            }
++            if (padded) {
++                input_words = long_words;
++            }
++        }
++        if (ring + long_words * 4 >
++            S5L_MBX_2D_RING_BASE + S5L_MBX_2D_RING_SIZE) {
++            return false;
++        }
++        for (unsigned i = 0; i < long_words; i++) {
++            uint32_t word = i < input_words ? packet[cursor + i] : 0x70000000;
++            s5l_mbx_write(&renderer->mbx, ring + i * 4, word);
++            if (i == 0) {
++                s5l_mbx_process_2d(&renderer->mbx, &bus, ring, word,
++                                   &renderer->telemetry);
++            }
++        }
++        ring += long_words * 4;
++        cursor += input_words;
++    }
++
++    s5l_mbx_write(&renderer->mbx, S5L_MBX_2D_RING_BASE,
++                  S5L_MBX_2D_SUBMIT);
++    if (!s5l_mbx_process_2d(&renderer->mbx, &bus, S5L_MBX_2D_RING_BASE,
++                            S5L_MBX_2D_SUBMIT, &renderer->telemetry) ||
++        renderer->failed) {
++        g_array_set_size(renderer->writes, 0);
++        return false;
++    }
++    if (!mbx_commit_writes(renderer)) {
++        return false;
++    }
++    *pixels = (renderer->telemetry.bytes_2d - before) / 4;
++    return true;
++}
+diff --git a/hw/arm/ipod_touch_mbx_renderer.h b/hw/arm/ipod_touch_mbx_renderer.h
+index 74b7f67..aa1e311 100644
+--- a/hw/arm/ipod_touch_mbx_renderer.h
++++ b/hw/arm/ipod_touch_mbx_renderer.h
+@@ -7,4 +7,7 @@ void ipod_mbx_renderer_free(IPodMBXRenderer *renderer);
+ void ipod_mbx_renderer_reset(IPodMBXRenderer *renderer);
+ uint32_t ipod_mbx_render(IPodMBXRenderer *renderer, const uint32_t *registers,
+                         uint64_t *pixels);
++bool ipod_mbx_render_2d(IPodMBXRenderer *renderer, const uint32_t *registers,
++                        const uint32_t *packet, unsigned words,
++                        uint64_t *pixels);
+ #endif
+diff --git a/hw/arm/ipod_touch_multitouch.c b/hw/arm/ipod_touch_multitouch.c
+index 8a1c94d..d2b3461 100644
+--- a/hw/arm/ipod_touch_multitouch.c
++++ b/hw/arm/ipod_touch_multitouch.c
+@@ -1,4 +1,5 @@
+ #include "hw/arm/ipod_touch_multitouch.h"
++#include "trace.h"
+ 
+ static void prepare_interface_version_response(IPodTouchMultitouchState *s) {
+     memset(s->out_buffer + 1, 0, 15);
+@@ -195,6 +196,8 @@ static uint32_t ipod_touch_multitouch_transfer(SSIPeripheral *dev, uint32_t valu
+         }
+         else if(value == MT_CMD_FRAME_READ) {
+             printf("Will read frame!\n");
++            trace_ipod_touch_mt_read(s->next_frame ?
++                s->next_frame->finger_data.event : 0xff, s->frame_counter);
+             s->buf_size = sizeof(MTFrame);
+             free(s->out_buffer);
+             s->out_buffer = (uint8_t *) s->next_frame;
+@@ -311,7 +314,7 @@ static MTFrame *get_frame(IPodTouchMultitouchState *s, uint8_t event, float x, f
+ 
+     // compute the velocity
+     int diff_x = (int)((x - s->prev_touch_x) * MT_INTERNAL_SENSOR_SURFACE_WIDTH);
+-    int diff_y = (int)((x - s->prev_touch_y) * MT_INTERNAL_SENSOR_SURFACE_HEIGHT);
++    int diff_y = (int)((y - s->prev_touch_y) * MT_INTERNAL_SENSOR_SURFACE_HEIGHT);
+ 
+     // Add 1 to elapsed_ns to prevent crash with error "Floating point exception"
+     // due to click fast on emulator
+@@ -341,6 +344,8 @@ static MTFrame *get_frame(IPodTouchMultitouchState *s, uint8_t event, float x, f
+ }
+ 
+ static void ipod_touch_multitouch_inform_frame_ready(IPodTouchMultitouchState *s) {
++    trace_ipod_touch_mt_ready(s->next_frame ?
++        s->next_frame->finger_data.event : 0xff, s->frame_counter);
+     s->sysic->gpio_int_status[4] |= (1 << 27); // the multitouch interrupt bit is in group 4 (32 interrupts per group), and the 27th of the 4th group
+     qemu_irq_raise(s->sysic->gpio_irqs[4]);
+ }
+diff --git a/hw/arm/s5lbox-mbx/mbx.c b/hw/arm/s5lbox-mbx/mbx.c
+index 381eb4f..c178f16 100644
+--- a/hw/arm/s5lbox-mbx/mbx.c
++++ b/hw/arm/s5lbox-mbx/mbx.c
+@@ -3392,8 +3392,33 @@ static bool mbx_execute_textured_sprite(s5l_mbx_t *m,
+     uint32_t expected_yclip = (clip_bottom << 16) | clip_top;
+     if (m->reg[S5L_MBX_FBXCLIP / 4u] != expected_xclip ||
+         m->reg[S5L_MBX_FBYCLIP / 4u] != expected_yclip) {
+-        if (why) *why = "sprite clip registers disagree with producer geometry";
+-        return false;
++        /* The N45AP 4A102 modulated perspective producer also uses a
++         * half-pixel guard. At a fractional top edge just above .5 it aligns
++         * to the following 16-row tile, while the later captured producer's
++         * 0.4685 bias aligns to the preceding tile. Admit the second exact
++         * register/geometry relationship, with all other sprite, boundary,
++         * tile, source and GART checks still required below. */
++        uint32_t half_left = (uint32_t)(producer_x0 + 0.5f) & ~7u;
++        uint32_t half_top = (uint32_t)(producer_y0 + 0.5f) & ~15u;
++        uint32_t half_right =
++            ((uint32_t)(producer_x1 + 0.5f) + 7u) & ~7u;
++        uint32_t half_bottom =
++            ((uint32_t)(producer_y1 + 0.5f) + 15u) & ~15u;
++        if (!perspective_copy || !modulated_sampler ||
++            !half_texel_layout || half_left >= half_right ||
++            half_top >= half_bottom || half_right > MBX_3D_WIDTH ||
++            half_bottom > 480u ||
++            m->reg[S5L_MBX_FBXCLIP / 4u] !=
++                ((half_right << 16) | half_left) ||
++            m->reg[S5L_MBX_FBYCLIP / 4u] !=
++                ((half_bottom << 16) | half_top)) {
++            if (why) *why = "sprite clip registers disagree with producer geometry";
++            return false;
++        }
++        clip_left = half_left;
++        clip_right = half_right;
++        clip_top = half_top;
++        clip_bottom = half_bottom;
+     }
+ 
+     uint32_t tile_x0 = clip_left / 8u;
+diff --git a/hw/arm/trace-events b/hw/arm/trace-events
+index 191e3b2..e0246fe 100644
+--- a/hw/arm/trace-events
++++ b/hw/arm/trace-events
+@@ -1,11 +1,19 @@
+ # See docs/devel/tracing.rst for syntax documentation.
+ 
+ # ipod_touch.c
++ipod_touch_adm_read(uint64_t offset, unsigned size) "offset=0x%" PRIx64 " size=%u"
++ipod_touch_adm_write(uint64_t offset, uint64_t value, unsigned size) "offset=0x%" PRIx64 " value=0x%" PRIx64 " size=%u"
++ipod_touch_adm_command(uint32_t command, uint32_t data2_address, uint32_t data3_address) "command=0x%x data2=0x%x data3=0x%x"
++ipod_touch_adm_irq(bool asserted) "asserted=%d"
+ ipod_touch_mbx_write(uint64_t offset, uint64_t value, unsigned size) "offset=0x%"PRIx64" value=0x%"PRIx64" size=%u"
+ ipod_touch_mbx_pool(uint32_t first, uint32_t last, uint32_t count) "first=%u last=%u free_pages=%u"
+ ipod_touch_mbx_fill(uint32_t target, uint32_t left, uint32_t top, uint32_t right, uint32_t bottom, uint32_t color) "target=0x%x rect=%u,%u-%u,%u color=0x%x"
+ ipod_touch_mbx_reject(uint32_t start, unsigned words) "unsupported 2D packet offset=0x%x words=%u"
+ ipod_touch_mbx_render(bool accepted, uint64_t pixels) "accepted=%d pixels=%" PRIu64
++ipod_touch_mbx_2d(uint64_t pixels, unsigned words) "software 2D pixels=%" PRIu64 " words=%u"
++ipod_touch_mt_host(int x, int y, int buttons, int fx, int fy) "host x=%d y=%d buttons=%d normalized_1e4=%d,%d"
++ipod_touch_mt_ready(unsigned event, unsigned frame) "frame ready event=%u frame=%u"
++ipod_touch_mt_read(unsigned event, unsigned frame) "frame read event=%u frame=%u"
+ ipod_touch_usb_read(uint64_t offset, unsigned size) "offset=0x%" PRIx64 " size=%u"
+ ipod_touch_usb_write(uint64_t offset, uint64_t value, unsigned size) "offset=0x%" PRIx64 " value=0x%" PRIx64 " size=%u"
+ ipod_touch_usb_endpoint(bool in, unsigned endpoint, uint32_t control, uint32_t transfer_size, uint64_t dma_address) "in=%d ep=%u control=0x%x transfer=0x%x dma=0x%" PRIx64
+-- 
+2.55.0
+

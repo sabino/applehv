@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "profiles": {
+    "7E18": {
+      "build": "7E18",
+      "kernel_sha256": "f36a88d611d3b906ae858f377e21853b40b214b2bea99cb2f988e380698e6ce9",
+      "images": {
+        "kernel": {
+          "bytes": 8196096,
+          "base": 3221225472,
+          "sha256": "a76e5de5a61fad2b92a989d2c3cff2f92b0c2493bfb594a285a5098e28bef0fa"
+        },
+        "storage": {
+          "bytes": 65536,
+          "base": 3229679616,
+          "sha256": "9a4dab499e6a041bacfb634564eab61e995425e091d935c62ef1f77436ef55f2"
+        },
+        "policy": {
+          "bytes": 65536,
+          "base": 3229810688,
+          "sha256": "958be2883c97f71363b55121edb63f8b3ac71c373d74c2e6bcf63f8a4126f80c"
+        }
+      },
+      "symbols": {
+        "halt_restart": {
+          "image": "kernel",
+          "address": 3222890425,
+          "prefix_sha256": "5b2c592293cc62378e70e702a68f881415f2d7895859be3500928cc0b94dc9f2"
+        },
+        "restart": {
+          "image": "policy",
+          "address": 3229828589,
+          "prefix_sha256": "630aed1668f30dfaa55f693e7a91e41a87a5e57119a746df390803aaa442a88c"
+        },
+        "drain": {
+          "image": "storage",
+          "address": 3229680377,
+          "prefix_sha256": "38470980b5244fc11e689b4aceb98b6d8ff295157c5b48d32fb4adb0b7b3e4ac"
+        }
+      },
+      "policy": "stock-final-halt-after-bsd-unmount-drained-axp803-poweroff",
+      "native_watchdog_enabled": false
+    }
+  }
+}

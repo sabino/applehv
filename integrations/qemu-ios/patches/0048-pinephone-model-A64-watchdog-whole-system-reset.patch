@@ -1,0 +1,201 @@
+From 9555b6a42d10bc99e2f935176c6a8d6ec2c14c8b Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Sun, 27 Sep 2026 13:43:07 -0300
+Subject: [PATCH] pinephone: model A64 watchdog whole-system reset
+
+---
+ hw/arm/virt.c | 129 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 129 insertions(+)
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 279ae7a..8690489 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -2911,6 +2911,7 @@ typedef struct PinephoneContractMachineState {
+     MemoryRegion dram_ctl;
+     MemoryRegion dram_rank_probe_alias[2];
+     MemoryRegion prcm;
++    MemoryRegion watchdog;
+     MemoryRegion r_pio;
+     MemoryRegion r_pwm;
+     MemoryRegion tcon0;
+@@ -2924,6 +2925,7 @@ typedef struct PinephoneContractMachineState {
+     MemoryRegion secure_dram_com_alias;
+     MemoryRegion secure_dram_ctl_alias;
+     MemoryRegion secure_prcm_alias;
++    MemoryRegion secure_watchdog_alias;
+     MemoryRegion secure_r_pio_alias;
+     MemoryRegion secure_r_pwm_alias;
+     MemoryRegion secure_tcon0_alias;
+@@ -3032,6 +3034,9 @@ typedef struct PinephoneContractMachineState {
+     uint32_t dsi_regs[0x400 / 4];
+     uint32_t dphy_regs[0x60 / 4];
+     QEMUTimer *dsi_tx_timer;
++    QEMUTimer *watchdog_timer;
++    uint32_t watchdog_cfg;
++    uint32_t watchdog_mode;
+     bool dsi_tx_pending;
+     uint32_t dsi_tx_clock_generation;
+     uint32_t dsi_tx_start_generation;
+@@ -3095,6 +3100,110 @@ static const MemoryRegionOps pinephone_contract_unmapped_ops = {
+     .impl = { .min_access_size = 1, .max_access_size = 8 },
+ };
+ 
++/* A64 WDOG0 occupies 0x01c20ca0..0x01c20cbf.  Linux's sun6i watchdog
++ * driver uses offsets 0x10, 0x14 and 0x18 from this resource base; the
++ * A64 manual names them CTRL, CFG and MODE respectively.  Only the reset
++ * mode is needed here: interrupt mode deliberately has no fake IRQ.
++ */
++static const unsigned pinephone_watchdog_intervals_ms[12] = {
++    500, 1000, 2000, 3000, 4000, 5000, 6000,
++    8000, 10000, 12000, 14000, 16000,
++};
++
++static void pinephone_contract_watchdog_arm(PinephoneContractMachineState *s)
++{
++    unsigned interval = (s->watchdog_mode >> 4) & 0xf;
++
++    timer_del(s->watchdog_timer);
++    if (!(s->watchdog_mode & 1) || s->watchdog_cfg != 1) {
++        return;
++    }
++    if (interval >= ARRAY_SIZE(pinephone_watchdog_intervals_ms)) {
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "applehv-pinephone-contract: invalid watchdog interval %u\n",
++                      interval);
++        return;
++    }
++    timer_mod(s->watchdog_timer,
++              qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL) +
++              pinephone_watchdog_intervals_ms[interval]);
++}
++
++static void pinephone_contract_watchdog_expire(void *opaque)
++{
++    PinephoneContractMachineState *s = opaque;
++
++    if ((s->watchdog_mode & 1) && s->watchdog_cfg == 1) {
++        qemu_system_reset_request(SHUTDOWN_CAUSE_GUEST_RESET);
++    }
++}
++
++static uint64_t pinephone_contract_watchdog_read(void *opaque, hwaddr offset,
++                                                 unsigned size)
++{
++    PinephoneContractMachineState *s = opaque;
++
++    if (size != 4) {
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "applehv-pinephone-contract: invalid watchdog read size %u\n",
++                      size);
++        return 0;
++    }
++    switch (offset) {
++    case 0x10: /* CTRL reads as zero */
++        return 0;
++    case 0x14:
++        return s->watchdog_cfg;
++    case 0x18:
++        return s->watchdog_mode;
++    default:
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "applehv-pinephone-contract: unsupported watchdog read +0x%" HWADDR_PRIx "\n",
++                      offset);
++        return 0;
++    }
++}
++
++static void pinephone_contract_watchdog_write(void *opaque, hwaddr offset,
++                                              uint64_t value, unsigned size)
++{
++    PinephoneContractMachineState *s = opaque;
++
++    if (size != 4) {
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "applehv-pinephone-contract: invalid watchdog write size %u\n",
++                      size);
++        return;
++    }
++    switch (offset) {
++    case 0x10: /* CTRL key 0xa57 and reload bit */
++        if ((value & 0x1fff) == ((0xa57 << 1) | 1)) {
++            pinephone_contract_watchdog_arm(s);
++        }
++        break;
++    case 0x14:
++        s->watchdog_cfg = value & 3;
++        pinephone_contract_watchdog_arm(s);
++        break;
++    case 0x18:
++        s->watchdog_mode = value & 0xf1;
++        pinephone_contract_watchdog_arm(s);
++        break;
++    default:
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "applehv-pinephone-contract: unsupported watchdog write +0x%" HWADDR_PRIx "\n",
++                      offset);
++    }
++}
++
++static const MemoryRegionOps pinephone_contract_watchdog_ops = {
++    .read = pinephone_contract_watchdog_read,
++    .write = pinephone_contract_watchdog_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid.min_access_size = 4,
++    .valid.max_access_size = 4,
++};
++
+ static void pinephone_contract_set_buttons(PinephoneContractMachineState *s,
+                                            uint32_t mask)
+ {
+@@ -5354,6 +5463,9 @@ static void pinephone_contract_reset(void *opaque)
+ {
+     PinephoneContractMachineState *s = opaque;
+ 
++    timer_del(s->watchdog_timer);
++    s->watchdog_cfg = 1;
++    s->watchdog_mode = 0;
+     pinephone_contract_dsi_tx_abort(s);
+     s->dsi_tx_clock_generation = 0;
+     s->dsi_tx_start_generation = 0;
+@@ -5482,6 +5594,8 @@ static void pinephone_contract_init(MachineState *machine)
+     }
+     s->dsi_tx_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL,
+                                    pinephone_contract_dsi_tx_complete, s);
++    s->watchdog_timer = timer_new_ms(QEMU_CLOCK_VIRTUAL,
++                                     pinephone_contract_watchdog_expire, s);
+     if (vms->secure) {
+         /* virt maps pflash0 directly in the secure view, above its fallback
+          * to system memory. The A64 GIC windows therefore need their own
+@@ -5646,6 +5760,17 @@ static void pinephone_contract_init(MachineState *machine)
+         memory_region_add_subregion_overlap(secure_sysmem, 0x01f01400,
+                                             &s->secure_prcm_alias, 1);
+     }
++    memory_region_init_io(&s->watchdog, OBJECT(machine),
++                          &pinephone_contract_watchdog_ops, s,
++                          "a64-pinephone-wdog0", 0x20);
++    memory_region_add_subregion_overlap(get_system_memory(), 0x01c20ca0,
++                                        &s->watchdog, 1);
++    if (secure_sysmem) {
++        memory_region_init_alias(&s->secure_watchdog_alias, OBJECT(machine),
++                                 "a64-secure-wdog0", &s->watchdog, 0, 0x20);
++        memory_region_add_subregion_overlap(secure_sysmem, 0x01c20ca0,
++                                            &s->secure_watchdog_alias, 1);
++    }
+     memory_region_init_io(&s->r_pio, OBJECT(machine),
+                           &pinephone_contract_r_pio_ops, s,
+                           "a64-pinephone-r-pio-pl", 0x400);
+@@ -5871,6 +5996,10 @@ static void pinephone_contract_instance_finalize(Object *obj)
+         timer_del(s->dsi_tx_timer);
+         timer_free(s->dsi_tx_timer);
+     }
++    if (s->watchdog_timer) {
++        timer_del(s->watchdog_timer);
++        timer_free(s->watchdog_timer);
++    }
+     if (s->dram_training_timer) {
+         timer_del(s->dram_training_timer);
+         timer_free(s->dram_training_timer);
+-- 
+2.55.0
+

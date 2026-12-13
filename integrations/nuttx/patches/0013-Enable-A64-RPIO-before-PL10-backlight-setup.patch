@@ -1,0 +1,30 @@
+--- a/boards/arm64/a64/pinephone/src/pinephone_lcd.c
++++ b/boards/arm64/a64/pinephone/src/pinephone_lcd.c
+@@ -66,6 +66,12 @@
+ /* Period of LCD Backlight PWM (Number of cycles of PWM Clock) */
+ 
+ #define BACKLIGHT_PWM_PERIOD 1199
++
++/* R_PIO (PL bank) is clocked/reset through R_PRCM APB0 bit 0. */
++
++#define R_PRCM_APB0_GATE   0x01f01428
++#define R_PRCM_APB0_RESET  0x01f014b0
++#define R_PIO_APB0_BIT     (1 << 0)
+ 
+ /* LCD Panel Reset connected on PD23 */
+ 
+@@ -865,6 +871,14 @@
+   uint32_t period;
+   uint32_t ctrl;
+ 
++  /* Standalone direct-FEL SPL leaves R_PIO gated and held in reset.  The
++   * PL10 PWM mux write would otherwise be ignored.  Preserve other APB0
++   * peripherals while enabling this bank before configuring the pin.
++   */
++
++  modreg32(R_PIO_APB0_BIT, R_PIO_APB0_BIT, R_PRCM_APB0_GATE);
++  modreg32(R_PIO_APB0_BIT, R_PIO_APB0_BIT, R_PRCM_APB0_RESET);
++
+   /* Configure PL10 for PWM */
+ 
+   ginfo("Configure PL10 for PWM\n");

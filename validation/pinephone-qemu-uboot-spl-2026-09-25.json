@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "kind": "pinephone-qemu-egon-spl-entry-with-emmc-snapshot",
+  "passed": false,
+  "status": "stopped-in-dram-phy-init",
+  "boot_claims": {
+    "bootrom_executed": false,
+    "cold_boot": false,
+    "boot_from_emmc": false,
+    "uboot_prompt": false,
+    "dram_layout_validated": false,
+    "mmc_discovery_reached": false,
+    "physical_phone_used": false
+  },
+  "spl": {
+    "combined_bundle_sha256": "64dd1c0d6f66fc9db449c00faaaf262c825581bede7a9dcc408800f9e22ef9e8",
+    "staged_first_32k_sha256": "8515217a431cd62988d9475d615162826bb474d97dce35d634ddcba297c6a8b0",
+    "load_address": "0x10000",
+    "entry_address": "0x10060",
+    "configured_stack_top": "0x54000",
+    "stack_top_is_exclusive": true,
+    "qemu_mapped_sram_a1": "0x10000..0x17fff",
+    "qemu_mapped_sram_a2": false,
+    "first_rejected_stack_write": "0x51ec4",
+    "first_failure": "descending early stack/global-data setup writes into low virt.flash0 before DRAM initialization"
+  },
+  "runs": [
+    {
+      "secure": true,
+      "initial_cpu_state": "EL3h, PC=0x10060",
+      "outcome": "instruction trace reads zero at the entry and takes undefined-instruction loop at vector 0x200",
+      "reason": "secure pflash mapping overlays the system-memory fallback; the loader-provided A1 code is not visible to secure instruction fetch",
+      "uart_bytes": 0
+    },
+    {
+      "secure": false,
+      "initial_cpu_state": "EL1; SPL executes its early A64 path",
+      "outcome": "first stores at 0x51ec4 and 0x51ec8 are rejected as pflash writes; prefetch abort at ELR/FAR=0xffffffffffffffff, then UDF loop at 0x200",
+      "first_missing_memory": "A2 SRAM range 0x44000..0x53fff; 0x51ec4 is below the descending stack top 0x54000",
+      "uart_bytes": 0
+    }
+  ],
+  "memory_layout_observed": {
+    "dram_size_reported": false,
+    "dram_controller_touched_before_stop": false,
+    "uboot_relocation_completed": false,
+    "final_stack_bounds_reported": false,
+    "malloc_reservation_completed": false,
+    "fdt_reserved_regions_reported": false,
+    "bdinfo_captured": false
+  },
+  "storage": {
+    "backing_image": "work/pinephone-emmc-image-002/pinephone-standalone.img",
+    "image_sha256_from_manifest": "6c10463991604c455e4c6de7361670f31aa18d5d43884cf07b1568fc46bb5632",
+    "drive": "if=sd,index=1,format=raw,snapshot=on,cache=writethrough",
+    "snapshot_cow": true,
+    "mmc_access_observed": false
+  },
+  "qemu": {
+    "machine": "applehv-pinephone-contract",
+    "ram_bytes": 3221225472,
+    "source_revision_base": "fa46f926f7e469f4bacf6c1fa28d02c3dca247da",
+    "executable_sha256_at_run": null,
+    "executable_note": "QEMU binary was rebuilt by concurrent work after the run; exact executed-file hash was not captured"
+  },
+  "evidence": [
+    {
+      "path": "work/qemu-emmc-spl-001/report.md",
+      "sha256": "db85eaeab0cb4c099de5e6ed2444a16699bf20c265a93f06af7aed1d8bbbae3c"
+    },
+    {
+      "path": "work/qemu-emmc-spl-001/secure-view.txt",
+      "sha256": "96be14e9b47203abdca9b50f31261b6527add4a8c9761bdc30af6367b54cc475"
+    },
+    {
+      "path": "work/qemu-emmc-spl-001/qemu-trace.log",
+      "sha256": "3d69a628d137abe7e3ba7b3ca71d4c4685ce6f37d359332cc7280189e48de35d"
+    },
+    {
+      "path": "work/qemu-emmc-spl-002/qemu.log",
+      "sha256": "4de9e7347584203b481f72437eaf0136119513ebe9a822abf1c8c4cf619343cb"
+    },
+    {
+      "path": "work/qemu-emmc-spl-002/qemu-int-first.txt",
+      "sha256": "b96bbfa2863642d1dcfa1a0963719d1d5a4ab38ecdd0e4e9ab7fccb5300e3a92"
+    },
+    {
+      "path": "work/pinephone-emmc-image-002/manifest.json",
+      "sha256": "cdb1b3a0293abd8f7f8fafb5cb0ac2e5a7f22e35e4918667df391d2bb4e26156"
+    }
+  ],
+  "next_gate": "Review and model only the observed A64 DRAM clock/PHY initialization needed to test the PGSR init-done wait; measure trained capacity separately before making any boot/layout claim.",
+  "follow_up": {
+    "qemu_source_base": "ac485502f2278d9f7c23307d6ac8c04c24471a73",
+    "qemu_source_tree_after_patch41": "5dfcee04762afe4d7126e90dca462bb77d204a5d",
+    "qemu_executable_sha256": "17ca8703921865d77635e891d1d096aca9e6f8a21981e04b2637470d024d828b",
+    "outcome": "A1 secure fetch and A2 descending stack now succeed; SPL reaches clock_init_safe and polls unsupported PLL6 lock at CCU+0x28",
+    "unsupported_ccu_accesses": {
+      "write_0x320": 1,
+      "write_0x50": 2,
+      "write_0x0": 1,
+      "write_0x28": 1,
+      "read_0x28": 874268
+    },
+    "uart_bytes": 0,
+    "dram_controller_reached": false,
+    "mmc_discovery_reached": false,
+    "snapshot_cow": true,
+    "evidence": [
+      {
+        "path": "work/qemu-emmc-spl-003/qemu-first-errors.txt",
+        "sha256": "123ceae27bdd65dddb16c9f38ddae3e95b54fb232cd3528319d84c4303885eff"
+      },
+      {
+        "path": "work/qemu-emmc-spl-003/uart.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "work/qemu-emmc-spl-001/report.md",
+        "sha256": "db85eaeab0cb4c099de5e6ed2444a16699bf20c265a93f06af7aed1d8bbbae3c"
+      }
+    ]
+  },
+  "follow_up_patch43": {
+    "qemu_source_parent": "846cd9e1a16ce3e58251a86d1e9abb0b7cdd053d",
+    "qemu_source_commit": "a52fdd3b6450989b482fb66f58b38d0f824c5847",
+    "qemu_source_tree": "48cb435da1160d55b17a50bb86ab1728496bb856",
+    "patch_file": "integrations/qemu-ios/patches/0043-Model-A64-PLL6-lock-for-PinePhone-SPL.patch",
+    "qemu_executable_sha256": "359eb53b4c0d86bf2a43b623231a1f57b1d018c2e72cdfd0c46b9ec6204c2276",
+    "outcome": "PLL6/PLL_PERIPH0 setup and lock polling pass; SPL enters DRAM PHY init, then times out waiting for PGSR init-done and parks in reset_cpu after panic.",
+    "pll_model": {
+      "ccu_registers": [
+        "+0x00 CPUX PLL (observed 408 MHz setup)",
+        "+0x50 CPUX/AXI",
+        "+0x320 PLL lock control",
+        "+0x28 PLL_PERIPH0 (U-Boot name PLL6)"
+      ],
+      "lock_status": "read-only bit 28 appears after 1 ms virtual-time settle only when PLL enabled and +0x320 bit 5 enabled",
+      "timing_note": "1 ms is an emulator simplification, not a measured analog lock time"
+    },
+    "next_failure": {
+      "first_dram_com_write": "0x01c62000",
+      "dram_ctl0_base": "0x01c63000",
+      "first_wait": "mctl_await_completion(&mctl_ctl->pgsr[0], PGSR_INIT_DONE, 1)",
+      "status_address": "0x01c63010",
+      "observed_cpu_pc_after_timeout": "0x00000000000104ec",
+      "pc_symbol": "reset_cpu wait loop after panic() timeout",
+      "uart_bytes": 0,
+      "mmio_fallback": "COM/CTL0 writes are caught by generic virt pflash fallback; no DRAM PHY/controller model is present",
+      "unsupported_ccu_offsets": [
+        "+0x20 PLL_DDR0",
+        "+0x4c PLL_DDR1",
+        "+0xf4 DRAM clock",
+        "+0xfc MBUS reset",
+        "+0x15c MBUS clock"
+      ],
+      "dram_training_passed": false,
+      "dram_capacity_observed": false,
+      "mmc_discovery_reached": false,
+      "uboot_relocation_observed": false
+    },
+    "runs": [
+      {
+        "path": "work/qemu-emmc-spl-004",
+        "duration_s": 8,
+        "timeout_exit": 124,
+        "snapshot_cow": true,
+        "qemu_log_lines": 89,
+        "qemu_log_sha256": "0afe6cc6e64273aa7e10889c95008edd1fde5fce3d4ecd858661daee81871aa6",
+        "uart_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "work/qemu-emmc-spl-005",
+        "qmp_cpu_snapshot_after_s": 4,
+        "qmp_registers_sha256": "5a814752853e26ea09214e8c0701dff5fe3b62599612ea453806f0cc3193056d",
+        "snapshot_cow": true
+      }
+    ],
+    "report": {
+      "path": "work/qemu-emmc-spl-001/report.md",
+      "sha256": "db85eaeab0cb4c099de5e6ed2444a16699bf20c265a93f06af7aed1d8bbbae3c"
+    },
+    "tests": {
+      "qemu_build": "passed",
+      "source_lock_unit_tests": "passed 2 tests",
+      "external_source_verify": "passed with recorded tree match"
+    }
+  },
+  "current_frontier": "stopped-after-passing PLL_PERIPH0 lock, at DRAM PHY PGSR init-done wait"
+}

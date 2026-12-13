@@ -1,0 +1,342 @@
+From fa46f926f7e469f4bacf6c1fa28d02c3dca247da Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Fri, 25 Sep 2026 09:04:31 -0300
+Subject: [PATCH] Model PinePhone TWI0 empty-bus address NACK
+
+---
+ hw/arm/virt.c | 231 +++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 227 insertions(+), 4 deletions(-)
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 8f2a148..716c9a8 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -2898,6 +2898,7 @@ typedef struct PinephoneContractMachineState {
+     MemoryRegion unmapped_hole;
+     MemoryRegion secure_unmapped_hole_alias;
+     MemoryRegion pio;
++    MemoryRegion twi0;
+     MemoryRegion ccu;
+     MemoryRegion prcm;
+     MemoryRegion r_pio;
+@@ -2907,6 +2908,7 @@ typedef struct PinephoneContractMachineState {
+     MemoryRegion dphy;
+     MemoryRegion rsb;
+     MemoryRegion secure_pio_alias;
++    MemoryRegion secure_twi0_alias;
+     MemoryRegion secure_ccu_alias;
+     MemoryRegion secure_prcm_alias;
+     MemoryRegion secure_r_pio_alias;
+@@ -2958,6 +2960,14 @@ typedef struct PinephoneContractMachineState {
+     uint32_t ccu_ahb_reset0;
+     uint32_t ccu_mmc2_clk;
+     uint32_t ccu_mipi_dsi_clk;
++    uint32_t ccu_apb2_gate;
++    uint32_t ccu_apb2_reset;
++    uint32_t twi0_data;
++    uint32_t twi0_cntr;
++    uint32_t twi0_stat;
++    uint32_t twi0_ccr;
++    uint32_t twi0_efr;
++    bool twi0_address_written;
+     uint32_t prcm_apb0_gate;
+     uint32_t prcm_apb0_reset;
+     uint32_t r_pio_cfg0;
+@@ -3316,7 +3326,10 @@ static MemTxResult pinephone_contract_pio_write(void *opaque, hwaddr offset,
+         }
+         break;
+     case 0xfc:
+-        if (((value ^ s->ph_cfg0) & ~(0xfu << 16)) == 0 &&
++        if (((value ^ s->ph_cfg0) & ~(0xffu | (0xfu << 16))) == 0 &&
++            (((value & 0xfu) == 2) || ((value & 0xfu) == 7)) &&
++            ((((value >> 4) & 0xfu) == 2) ||
++             (((value >> 4) & 0xfu) == 7)) &&
+             (((value >> 16) & 0xf) == 0 ||
+              ((value >> 16) & 0xf) == 7)) {
+             s->ph_cfg0 = value;
+@@ -3335,7 +3348,9 @@ static MemTxResult pinephone_contract_pio_write(void *opaque, hwaddr offset,
+         break;
+     case 0x10c:
+         if (((value ^ s->ph_data_latch) &
+-             ~((1u << 4) | (1u << 10) | (1u << 11))) == 0) {
++             ~((1u << 0) | (1u << 1) | (1u << 4) |
++               (1u << 10) | (1u << 11))) == 0 &&
++            !(value & 3u)) {
+             s->ph_data_latch = (s->ph_data_latch & ~((1u << 10) |
+                                                    (1u << 11))) |
+                                (value & ((1u << 10) | (1u << 11)));
+@@ -3343,13 +3358,15 @@ static MemTxResult pinephone_contract_pio_write(void *opaque, hwaddr offset,
+         }
+         break;
+     case 0x110:
+-        if (((value ^ s->ph_drive0) & ~(3u << 20)) == 0) {
++        if (((value ^ s->ph_drive0) & ~(0xfu | (3u << 20))) == 0) {
+             s->ph_drive0 = value;
+             return MEMTX_OK;
+         }
+         break;
+     case 0x118:
+-        if (((value ^ s->ph_pull0) & ~(3u << 20)) == 0 &&
++        if (((value ^ s->ph_pull0) & ~(0xfu | (3u << 20))) == 0 &&
++            ((value & 3u) != 3u) &&
++            (((value >> 2) & 3u) != 3u) &&
+             (((value >> 20) & 3u) != 3u)) {
+             s->ph_pull0 = value;
+             return MEMTX_OK;
+@@ -3372,6 +3389,171 @@ static const MemoryRegionOps pinephone_contract_pio_ops = {
+     .impl = { .min_access_size = 4, .max_access_size = 4 },
+ };
+ 
++/* The A64 TWI0 controller is exposed as a polling-only empty I2C bus.  The
++ * board has no attached Goodix target model, so an addressed transfer must
++ * receive the manual's address NACK status, never a fabricated ACK or data.
++ * IRQ mode is rejected until the inherited virt GIC input-38 collision is
++ * resolved; its virtio MMIO transport currently owns that input.
++ */
++static void pinephone_contract_twi0_reset_state(PinephoneContractMachineState *s)
++{
++    s->twi0_data = 0;
++    s->twi0_cntr = 0;
++    s->twi0_stat = 0xf8u;
++    s->twi0_ccr = 0;
++    s->twi0_efr = 0;
++    s->twi0_address_written = false;
++}
++
++static bool pinephone_contract_twi0_ready(PinephoneContractMachineState *s)
++{
++    return (s->ccu_apb2_gate & s->ccu_apb2_reset & 1u) != 0;
++}
++
++static bool pinephone_contract_twi0_pins(PinephoneContractMachineState *s)
++{
++    return (s->ph_cfg0 & 0xffu) == 0x22u;
++}
++
++static MemTxResult pinephone_contract_twi0_read(void *opaque, hwaddr offset,
++                                                uint64_t *data, unsigned size,
++                                                MemTxAttrs attrs)
++{
++    PinephoneContractMachineState *s = opaque;
++
++    (void)attrs;
++    if (size != 4 || !pinephone_contract_twi0_ready(s)) {
++        goto unsupported;
++    }
++    switch (offset) {
++    case 0x00: /* Slave address: never configured in master-only slice. */
++    case 0x04: /* Extended slave address. */
++    case 0x18: /* Self-clearing software reset. */
++        *data = 0;
++        return MEMTX_OK;
++    case 0x08:
++        *data = s->twi0_data;
++        return MEMTX_OK;
++    case 0x0c:
++        *data = s->twi0_cntr;
++        return MEMTX_OK;
++    case 0x10:
++        *data = s->twi0_stat;
++        return MEMTX_OK;
++    case 0x14:
++        *data = s->twi0_ccr;
++        return MEMTX_OK;
++    case 0x1c:
++        *data = s->twi0_efr;
++        return MEMTX_OK;
++    case 0x20:
++        *data = 0x3au; /* Undriven SCL/SDA both high. */
++        return MEMTX_OK;
++    default:
++        break;
++    }
++unsupported:
++    qemu_log_mask(LOG_GUEST_ERROR,
++                  "applehv-pinephone-contract: unsupported or gated TWI0 read +0x%" HWADDR_PRIx "\n",
++                  offset);
++    return MEMTX_ERROR;
++}
++
++static MemTxResult pinephone_contract_twi0_write(void *opaque, hwaddr offset,
++                                                 uint64_t value, unsigned size,
++                                                 MemTxAttrs attrs)
++{
++    PinephoneContractMachineState *s = opaque;
++
++    (void)attrs;
++    if (size != 4 || !pinephone_contract_twi0_ready(s)) {
++        goto unsupported;
++    }
++    switch (offset) {
++    case 0x08:
++        if (value <= 0xffu && s->twi0_stat == 0x08u &&
++            (s->twi0_cntr & 8u)) {
++            s->twi0_data = value;
++            s->twi0_address_written = true;
++            return MEMTX_OK;
++        }
++        break;
++    case 0x0c:
++        if (value & ~0x7cu) {
++            break; /* IRQ mode and reserved bits are not modeled. */
++        }
++        if (value & 0x10u) { /* STOP returns the controller to idle. */
++            if (!(value & 0x40u) || s->twi0_stat == 0xf8u) {
++                break;
++            }
++            s->twi0_stat = 0xf8u;
++            s->twi0_address_written = false;
++            s->twi0_cntr = value & 0x44u;
++            return MEMTX_OK;
++        }
++        if (value & 0x20u) { /* START requires bus enable and PH0/PH1 mux. */
++            if (!(value & 0x40u) || (value & 8u) ||
++                !pinephone_contract_twi0_pins(s) ||
++                s->twi0_stat != 0xf8u) {
++                break;
++            }
++            s->twi0_stat = 0x08u;
++            s->twi0_address_written = false;
++            s->twi0_cntr = (value & 0x44u) | 8u;
++            return MEMTX_OK;
++        }
++        if ((value & 8u) && s->twi0_stat == 0x08u &&
++            s->twi0_address_written) {
++            /* There is no target on this bus. The address phase completes
++             * with NACK, for either the read or write direction. */
++            s->twi0_stat = (s->twi0_data & 1u) ? 0x48u : 0x20u;
++            s->twi0_cntr = (value & 0x44u) | 8u;
++            return MEMTX_OK;
++        }
++        if (!(value & 8u) && s->twi0_stat == 0xf8u) {
++            s->twi0_cntr = value & 0x44u;
++            return MEMTX_OK;
++        }
++        break;
++    case 0x14:
++        if (!(value & ~0x7fu)) {
++            s->twi0_ccr = value;
++            return MEMTX_OK;
++        }
++        break;
++    case 0x18:
++        if (value == 1u) {
++            s->twi0_stat = 0xf8u;
++            s->twi0_data = 0;
++            s->twi0_cntr &= 0x44u;
++            s->twi0_address_written = false;
++            return MEMTX_OK;
++        }
++        break;
++    case 0x1c:
++        if (value <= 3u) {
++            s->twi0_efr = value;
++            return MEMTX_OK;
++        }
++        break;
++    default:
++        break;
++    }
++unsupported:
++    qemu_log_mask(LOG_GUEST_ERROR,
++                  "applehv-pinephone-contract: unsupported or gated TWI0 write +0x%" HWADDR_PRIx " value 0x%" PRIx64 "\n",
++                  offset, value);
++    return MEMTX_ERROR;
++}
++
++static const MemoryRegionOps pinephone_contract_twi0_ops = {
++    .read_with_attrs = pinephone_contract_twi0_read,
++    .write_with_attrs = pinephone_contract_twi0_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = { .min_access_size = 4, .max_access_size = 4 },
++    .impl = { .min_access_size = 4, .max_access_size = 4 },
++};
++
+ static void pinephone_contract_mmc2_bus_update(PinephoneContractMachineState *s)
+ {
+     /* Only bus visibility is modeled. The MMC2 module-clock value and PC
+@@ -3403,12 +3585,16 @@ static uint64_t pinephone_contract_ccu_read(void *opaque, hwaddr offset,
+         return s->ccu_de_pll;
+     case 0x60:
+         return s->ccu_ahb_gate0;
++    case 0x6c:
++        return s->ccu_apb2_gate;
+     case 0x90:
+         return s->ccu_mmc2_clk;
+     case 0x168:
+         return s->ccu_mipi_dsi_clk;
+     case 0x2c0:
+         return s->ccu_ahb_reset0;
++    case 0x2d8:
++        return s->ccu_apb2_reset;
+     default:
+         qemu_log_mask(LOG_GUEST_ERROR,
+                       "applehv-pinephone-contract: unsupported CCU read +0x%" HWADDR_PRIx "\n",
+@@ -3448,6 +3634,17 @@ static void pinephone_contract_ccu_write(void *opaque, hwaddr offset,
+         s->ccu_ahb_gate0 = value;
+         pinephone_contract_mmc2_bus_update(s);
+         break;
++    case 0x6c:
++        /* A64 APB2 gate word: TWI0 bit 0 and UART0 bit 16 are the only
++         * devices consumed by this board profile. Preserve both fields. */
++        if (value & ~0x10001u) {
++            qemu_log_mask(LOG_GUEST_ERROR,
++                          "applehv-pinephone-contract: unsupported APB2 gate bits 0x%" PRIx64 "\n",
++                          value & ~0x10001u);
++        } else {
++            s->ccu_apb2_gate = value;
++        }
++        break;
+     case 0x90:
+         s->ccu_mmc2_clk = value;
+         break;
+@@ -3468,6 +3665,18 @@ static void pinephone_contract_ccu_write(void *opaque, hwaddr offset,
+         s->ccu_ahb_reset0 = value;
+         pinephone_contract_mmc2_bus_update(s);
+         break;
++    case 0x2d8:
++        if (value & ~0x10001u) {
++            qemu_log_mask(LOG_GUEST_ERROR,
++                          "applehv-pinephone-contract: unsupported APB2 reset bits 0x%" PRIx64 "\n",
++                          value & ~0x10001u);
++        } else {
++            if ((s->ccu_apb2_reset & 1u) && !(value & 1u)) {
++                pinephone_contract_twi0_reset_state(s);
++            }
++            s->ccu_apb2_reset = value;
++        }
++        break;
+     default:
+         qemu_log_mask(LOG_GUEST_ERROR,
+                       "applehv-pinephone-contract: unsupported CCU write +0x%" HWADDR_PRIx "\n",
+@@ -4477,6 +4686,9 @@ static void pinephone_contract_reset(void *opaque)
+     s->axp803_gpio0_voltage = 0x1a;
+     s->ccu_de_pll = 0x03006207;
+     s->ccu_mipi_dsi_clk = 0;
++    s->ccu_apb2_gate = 0;
++    s->ccu_apb2_reset = 0;
++    pinephone_contract_twi0_reset_state(s);
+     s->ccu_de_pll_enable_ns = -1;
+     s->button_mask = 0;
+     s->button_sequence = 0;
+@@ -4576,6 +4788,17 @@ static void pinephone_contract_init(MachineState *machine)
+         memory_region_add_subregion_overlap(secure_sysmem, 0x01c20800,
+                                             &s->secure_pio_alias, 1);
+     }
++    memory_region_init_io(&s->twi0, OBJECT(machine),
++                          &pinephone_contract_twi0_ops, s,
++                          "a64-pinephone-twi0-empty-bus", 0x400);
++    memory_region_add_subregion_overlap(get_system_memory(), 0x01c2ac00,
++                                        &s->twi0, 1);
++    if (secure_sysmem) {
++        memory_region_init_alias(&s->secure_twi0_alias, OBJECT(machine),
++                                 "a64-secure-twi0", &s->twi0, 0, 0x400);
++        memory_region_add_subregion_overlap(secure_sysmem, 0x01c2ac00,
++                                            &s->secure_twi0_alias, 1);
++    }
+     memory_region_init_io(&s->ccu, OBJECT(machine), &pinephone_contract_ccu_ops,
+                           s, "a64-pinephone-mmc2-ccu", 0x400);
+     memory_region_add_subregion_overlap(get_system_memory(), 0x01c20000,
+-- 
+2.55.0
+

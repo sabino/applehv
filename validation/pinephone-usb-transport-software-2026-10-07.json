@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-07",
+  "issue": "AHV-036",
+  "classification": "software-only guarded native USB transport foundation",
+  "hardware_executed": false,
+  "laptop_enumeration_proven": false,
+  "pairing_proven": false,
+  "production_installed": false,
+  "original_kernel_sha256": "f36a88d611d3b906ae858f377e21853b40b214b2bea99cb2f988e380698e6ce9",
+  "passing_scope": [
+    "original full-speed MUSB PIO packet/control contract",
+    "native Device-map clock/PHY ownership and conflict detection",
+    "independent VBUS-present/available read through existing native RSB path",
+    "whole real family gate serialization and interrupt-context admission",
+    "safe disconnect/drain uncertainty retains resource claims"
+  ],
+  "tests": {
+    "ctests": 65,
+    "python_tests": 727,
+    "skips": 0,
+    "make_test_log": "work/usb-device-unattended-20261007-001/make-test-transport1.log",
+    "make_test_sha256": "47862e06f3bee63483d4e000bbb1522590c164bcea60146321ffce5b8dd5fd6f",
+    "post_gate_change_focused_tests": 4,
+    "cable_compiled_arm_cases": 20,
+    "parent_ubsan_scenarios": 19
+  },
+  "private_receipts": {
+    "work/usb-phy0-20261007-001/verification-native2.json": "2d8687b5ef677b558a4283646d5de1d500c8ed276a9e68f1c6c14eee35f58d9a",
+    "work/usb-device-unattended-20261007-001/abi/musb-pio-receipt.json": "5a224a65302e123f895780d42260302a8372c92428c059f62007a2e97fe255d0",
+    "work/usb-device-unattended-20261007-001/abi/native-parent-arm1/receipt.json": "5e5944a4d6eb9fefc91abc50a34667e22cd507f1a19e14ad7800ee45c2d0f8ca",
+    "work/usb-device-unattended-20261007-001/transport-object3/receipt.json": "18ea2ba27ce2da5793a49c713c18e0c0cc502150818df70531164dd169e0fa41",
+    "work/usb-device-unattended-20261007-001/transport-build3.json": "a18605dc62e367efbfa28efa18fcfa33e21cfd3f4c04cc97c3a315102785d814",
+    "work/usb-device-unattended-20261007-001/transport-router4.json": "1e2082c1ab98a0cca72eaf05076a437c6620a122dcb6023ac28e97305dfda2fa"
+  },
+  "missing_boundaries": [
+    "actual silicon enumeration",
+    "stock usbmux/lockdownd identity alignment and pairing",
+    "measured fast timer cadence",
+    "native request timeout quiescence",
+    "published child teardown/join",
+    "AFC and networking"
+  ],
+  "candidate": {
+    "profile": "iphone313-emmc-usb-transport4",
+    "manifest_sha256": "5308128ff178816066c0d6893d63a462cf66e7d60858b90dc126b297a42e849f",
+    "usb_bytes": 49516,
+    "input_bytes": 27888,
+    "slot_bytes": 131072,
+    "owned_input_hook_changes": 18,
+    "accepted_input_rebuild_identical": true,
+    "early_watchdog_seconds": 16,
+    "runtime_pet_lease_seconds": 120,
+    "RTC_recovery": "F",
+    "volatile_guest_writes": true,
+    "apple_userland_text_changes": 0,
+    "physical_os_writes": false,
+    "cpu_clock_changed": false,
+    "PMIC_regulator_charger_writes": false
+  }
+}

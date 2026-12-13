@@ -1,0 +1,17 @@
+--- a/newfs_hfs.tproj/makehfs.c
++++ b/newfs_hfs.tproj/makehfs.c
+@@ -38,8 +38,8 @@
+ #endif
+ #include <sys/errno.h>
+ #include <sys/stat.h>
+-#include <sys/sysctl.h>
+ #if !LINUX
++#include <sys/sysctl.h>
+ #include <sys/vmmeter.h>
+ #endif
+ 
+@@ -1666,4 +1666,3 @@
+ 	} while ((newVolumeID->v.high == 0) || (newVolumeID->v.low == 0));
+ }
+ 
+-

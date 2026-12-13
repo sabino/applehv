@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "private_stage_report": "work/native-xnu-pmap-clean-continue-008/stage-report.json",
+  "private_qemu_report": "work/native-xnu-pmap-clean-continue-run-008/report.json",
+  "private_physical_observation": "work/native-xnu-pmap-clean-continue-physical-008/observation.json",
+  "diagnostic": {
+    "kernel_sha256": "258db7744770c337071983d262c6cf9e3d484d69e1bb4c54705d652a39ada330",
+    "console_module_sha256": "c8f9e1ea54153e5be452ba08d64879a3a5013dd06c2dbdab8f260cfa943e1241",
+    "stage_report_sha256": "27c03a1f6f99be35fecbb760e5521b6ea19402b295b5e7954c79cbf9faa060aa",
+    "qemu_report_sha256": "4e917c262780d03c452602d6597d6a279499cc1d9ad191afee06bed744f1f717",
+    "qemu_sctlr": "0x30d0380d",
+    "qemu_prrr": "0x00000000",
+    "qemu_nmrr": "0x00000000",
+    "qemu_memory_class": "Device nGnRnE",
+    "qemu_original_console_line_bytes": 111,
+    "qemu_full_width_return_checkpoints": [32, 64, 96]
+  },
+  "physical_observation": {
+    "camera_frame_30_sha256": "dad9f4da8b292fd30ddd6057f045388db7ac7f55f8eb5b12b8fa07ff01862280",
+    "observation_sha256": "c991b49738bb59370177680cc48a034f1d4edf113e73d25679333358d78e58a7",
+    "device_or_strongly_ordered_class_band_visible": true,
+    "normal_class_band_visible": false,
+    "gray_byte_progress_bar_visible": true,
+    "return_32_full_width_band_visible": false,
+    "complete_111_byte_line_visible": false,
+    "usb_export_first_absent_sample": 12,
+    "usb_export_returned_sample": 43
+  },
+  "restoration": {
+    "selector_after": "D",
+    "original_kernel_sha256": "5b8e93c1df8573fa2029ac7aba7dca17a9a94b983c0e598b9693e9b223a3ab29",
+    "original_console_module_sha256": "30bd43589eda33ffb7702ad9c85d82a8045e6dd02a6189f3b4ed4b4e727a4411",
+    "restoration_record_sha256": "d79f46ed42c222dfcdbd6272e4bd5f330fa4359aeee47a43600fc4597c4e1a23",
+    "all_host_partitions_unmounted": true
+  },
+  "interpretation": "The physical scanout classification band indicates Device or Strongly Ordered memory under the measured descriptor and live CP15 registers. The conditional Normal-memory VA clean was not taken. The partial original callback count and missing return-32 band persisted. Exact callback count and failing instruction remain unknown."
+}

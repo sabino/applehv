@@ -1,0 +1,106 @@
+/* Original integration glue; all kernel addresses come from the selected table. */
+#include "nub.h"
+extern const AhvMmcNubLayout private_layout;
+extern const AhvMmcNubBindings private_bindings;
+#define FN(role, type) ((type)K_##role)
+static void *lookup(const char *name)
+{
+    void *symbol = FN(symbol_create, void *(*)(const char *))(name);
+    if (!symbol) return 0;
+    void *result = FN(meta_lookup, void *(*)(void *))(symbol);
+    FN(object_release, void (*)(void *))(symbol);
+    return result;
+}
+/* This integration is QEMU-only. A hardware candidate requires measured
+ * power handoff and A53 low-level handling before this precondition is valid. */
+static int qemu_power_ready(void) { return 1; }
+static uintptr_t map_mmc_device(uint32_t physical, uint32_t length)
+{
+    if (!(length == 0x1000u && (physical == 0x01c20000u ||
+          physical == 0x01c11000u))) return 0;
+    uintptr_t mapped = FN(io_map, uintptr_t (*)(uint32_t,uint32_t))(physical,length);
+    if (!mapped) return 0;
+    uintptr_t end = FN(map_device, uintptr_t (*)(uint32_t,uint32_t,uint32_t,int))(
+        mapped,physical,physical+length,3);
+    if (end != mapped+length) return 0;
+    FN(log, int (*)(const char *,...))(
+        "AppleHV MMC2: device map pa=%x va=%x end=%x\n",physical,mapped,end);
+    return mapped;
+}
+static unsigned storage_sleep_event;
+static void storage_sleep_ms(uint32_t milliseconds)
+{
+    if (!milliseconds) return;
+    FN(assert_wait_timeout, int (*)(void *,int,uint32_t,uint32_t))(
+        &storage_sleep_event,0,milliseconds,1000000u);
+    FN(thread_block, void (*)(void *))(0);
+}
+static int inspect_init(void *object, void *dictionary)
+{
+    int ok = FN(object_init, int (*)(void *,void *))(object,dictionary);
+    FN(log, int (*)(const char *,...))("AppleHV MMC: base-init=%u\n",ok);
+    return ok;
+}
+#define F(field, role) .field = (__typeof__(((AhvMmcNubBindings *)0)->field))K_##role
+const AhvMmcNubBindings private_bindings = {
+    F(object_vtable,object_vtable), F(meta_vtable,meta_vtable), F(parent_meta,parent_meta),
+    F(pre_load,pre_load), F(post_load,post_load), F(meta_construct,meta_construct),
+    .meta_lookup=lookup, F(instance_constructed,instance_constructed), F(meta_destruct,meta_destruct),
+    F(object_alloc,object_alloc), F(object_delete,object_delete), F(object_construct,object_construct),
+    F(object_destruct,object_destruct), .object_init=inspect_init, F(object_release,object_release),
+    F(parent_service,parent_service), F(attach,attach), F(register_service,register_service),
+    .map_io=map_mmc_device, F(log,log), F(panic,panic), F(call_allocate,call_allocate),
+    F(call_enter,call_enter), F(call_free,call_free),
+    .fixture_blocks=CARD_BLOCKS, .logical_block_count=LOGICAL_BLOCKS,
+    .controller_profile=AHV_MMC_PROFILE_EMMC2,
+    .reads_enabled=1, .writes_enabled=0, .emmc_exclusive_owner=1,
+    F(delay_us,delay_us), .emmc_power_ready=qemu_power_ready,
+    F(descriptor_length,descriptor_length), F(descriptor_direction,descriptor_direction),
+    F(descriptor_write,descriptor_write), F(descriptor_read,descriptor_read),
+    F(queue_lock_alloc,queue_lock_alloc), F(queue_lock_free,queue_lock_free),
+    F(queue_lock,queue_lock), F(queue_unlock,queue_unlock), F(current_thread,current_thread),
+    .sleep_ms=storage_sleep_ms
+};
+
+#if REQUIRE_KEXT_RECORD
+static void *module_kext;
+static const char module_info[] =
+    "<dict><key>CFBundleIdentifier</key><string>org.applehv.A64MMC</string>"
+    "<key>CFBundleVersion</key><string>1.0.0</string>"
+    "<key>CFBundlePackageType</key><string>KEXT</string>"
+    "<key>OSBundleRequired</key><string>Root</string></dict>";
+#endif
+int private_storage_bootstrap(void)
+{
+    /* Native calendar setup does not imply asynchronous platform matching is
+     * complete. IOStorageFamily registers a power interest while it starts. */
+    void *matching=FN(service_matching,void *(*)(const char *,void *))("IOPMrootDomain",0);
+    uint32_t timeout[2]={10,0};
+    if (!matching) return 0;
+    /* waitForService consumes the matching dictionary and returns a borrowed service. */
+    void *ready=FN(wait_for_service,void *(*)(void *,const uint32_t *))(matching,timeout);
+    void *platform=FN(get_platform,void *(*)(void))();
+    void *power=FN(get_power_root,void *(*)(void))();
+    FN(log,int (*)(const char *,...))(
+        "AppleHV MMC: platform ready=%p power=%p matched=%p\n",platform,power,ready);
+    if (!ready || !platform || !power) return 0;
+    int loaded = FN(load_storage, int (*)(const char *,int))(
+        "com.apple.iokit.IOStorageFamily",0);
+    FN(log, int (*)(const char *,...))(
+        "AppleHV MMC: storage loaded=%u parent=%p\n",loaded,lookup("IOBlockStorageDevice"));
+    if (!loaded) return 0;
+#if REQUIRE_KEXT_RECORD
+    void *error = 0;
+    void *info = FN(unserialize_xml, void *(*)(const char *,void **))(module_info,&error);
+    if (error) FN(object_release,void (*)(void *))(error);
+    if (!info) return 0;
+    module_kext = FN(register_kext,void *(*)(void *,const char *))(
+        info,"/AppleHV/A64MMC.kext");
+    FN(object_release,void (*)(void *))(info);
+    FN(log,int (*)(const char *,...))("AppleHV MMC: original module registry=%p\n",module_kext);
+    if (!module_kext) return 0;
+#endif
+    int result = ahv_mmc_nub_bootstrap_with_layout(&private_bindings,&private_layout);
+    FN(log,int (*)(const char *,...))("AppleHV MMC: bootstrap result=%u\n",result);
+    return result;
+}

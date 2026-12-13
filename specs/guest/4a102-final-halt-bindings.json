@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "slot": [
+    31744,
+    32768
+  ],
+  "profiles": {
+    "m68ap": {
+      "build": "4A102",
+      "stock_kernel_sha256": "82e538d71c8d867566f26678f08e8ecf27b74eab8e6a9e2ec30608ebbbcf2b5f",
+      "images": {
+        "kernel": {
+          "bytes": 6726500,
+          "sha256": "7f9b13b664fa4c8da1156676e2163a61b0a7f5ee87ac03d045378f9dceb7ab16"
+        },
+        "timer": {
+          "bytes": 65536,
+          "sha256": "e2c011e7892eca673088da3cb252908a90df307fd66cf45b5aaa676d4bcfa3af"
+        },
+        "storage": {
+          "bytes": 32768,
+          "sha256": "56b75e3d2ba00fbd58a4f245b849b528d58de0e7fd4ac379535933c6ef4690c7"
+        },
+        "audio": {
+          "bytes": 46712,
+          "sha256": "81fc1af3a0d1f96da521939cc37a855373c090bb5e13a2c23d879ced6b58aa1a"
+        }
+      },
+      "symbols": {
+        "halt": {
+          "image": "kernel",
+          "address": 3222583473,
+          "prefix_sha256": "9a798e9b42ca40543ca8a9218f3dcc2a47852185ada85c93a9e3f8610f9d2e72"
+        },
+        "restart": {
+          "image": "timer",
+          "address": 3228403597,
+          "prefix_sha256": "ec4063c0eea5a45248c13deaf6930adf48db7ab09f6cdcf856b57731d053ffed"
+        },
+        "drain": {
+          "image": "storage",
+          "address": 3228041561,
+          "prefix_sha256": "38470980b5244fc11e689b4aceb98b6d8ff295157c5b48d32fb4adb0b7b3e4ac"
+        },
+        "rsb_byte": {
+          "image": "timer",
+          "address": 3228417172,
+          "prefix_sha256": "9d09d39c5208333f3a7c20c2876a77f0247cabd2616946f116a9503aa97e4c1d"
+        },
+        "print": {
+          "image": "kernel",
+          "address": 3221357319,
+          "prefix_sha256": "842f0c1031ab9543c3a859d14e34f633614b7fd7101a54e68bc1c6492fa82dc7"
+        },
+        "bsd_boot": {
+          "image": "kernel",
+          "address": 3222263181,
+          "prefix_sha256": "48af1cb7aca70f5e872cc6827344b7bb6076a913e19550e9ec262415d9c9335a"
+        },
+        "camera_boot": {
+          "image": "audio",
+          "address": 3228272924,
+          "prefix_sha256": "c931a552688f472a3af2b60bee58dfc6c7b671e462e4444fba1227cbd3560588"
+        }
+      },
+      "rsb_pointer": 3228434008,
+      "pio_pointer": 3228434016,
+      "bsd_prologue_sha256": "f9f7b76ce70578c57d6413bab6c41c9eeb76f10bf439bea26cdb6e0a3db9dd57"
+    },
+    "n45ap": {
+      "build": "4A102",
+      "stock_kernel_sha256": "82e538d71c8d867566f26678f08e8ecf27b74eab8e6a9e2ec30608ebbbcf2b5f",
+      "images": {
+        "kernel": {
+          "bytes": 6726500,
+          "sha256": "583447d2873e41d35dfb4c748e530328350d932460b3e22faca9fffe2fc9656b"
+        },
+        "timer": {
+          "bytes": 65536,
+          "sha256": "7bc6c80bdbcf8258f356890015a988bae65f37de817db0b3bc7c3f5b1272515d"
+        },
+        "storage": {
+          "bytes": 24576,
+          "sha256": "cfff9a0209583d9aca1386c74219608c64b40c49290712ec926012fcc889d516"
+        }
+      },
+      "symbols": {
+        "halt": {
+          "image": "kernel",
+          "address": 3222583473,
+          "prefix_sha256": "9a798e9b42ca40543ca8a9218f3dcc2a47852185ada85c93a9e3f8610f9d2e72"
+        },
+        "restart": {
+          "image": "timer",
+          "address": 3228403597,
+          "prefix_sha256": "ec4063c0eea5a45248c13deaf6930adf48db7ab09f6cdcf856b57731d053ffed"
+        },
+        "drain": {
+          "image": "storage",
+          "address": 3228041921,
+          "prefix_sha256": "f1cc94bac0147afb2a5f149987de3fe88ef8c8e2cec8b983d16f04b769306a4c"
+        },
+        "rsb_byte": {
+          "image": "timer",
+          "address": 3228417084,
+          "prefix_sha256": "609d6855d935b52a1ba555e24b117c59ddf2bfb7dd1d3b6776a31a1985eb40e4"
+        },
+        "print": {
+          "image": "kernel",
+          "address": 3221357319,
+          "prefix_sha256": "842f0c1031ab9543c3a859d14e34f633614b7fd7101a54e68bc1c6492fa82dc7"
+        }
+      },
+      "rsb_pointer": 3228433920,
+      "pio_pointer": 3228433928
+    }
+  }
+}

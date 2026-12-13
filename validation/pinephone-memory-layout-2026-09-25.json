@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "kind": "pinephone-a64-physical-address-and-boot-layout-review",
+  "a64_low_memory_half_open": {
+    "bootrom_secure_or_union_extent": ["0x0", "0x10000"],
+    "bootrom_nonsecure_extent_per_manual": ["0x0", "0xc000"],
+    "sram_a1": ["0x10000", "0x18000"],
+    "sram_c_extent_per_manual": ["0x18000", "0x40000"],
+    "sram_c_experimentally_usable": ["0x18000", "0x33000"],
+    "sram_c_community_observed_raz_wi": ["0x33000", "0x40000"],
+    "arisc_exception_vectors": ["0x40000", "0x44000"],
+    "sram_a2": ["0x44000", "0x54000"]
+  },
+  "a64_dram_aperture_half_open": ["0x40000000", "0x100000000"],
+  "installed_ram_variants_mib": [2048, 3072],
+  "installed_ram_variant_ranges_half_open": {
+    "2048_mib": ["0x40000000", "0xc0000000"],
+    "3072_mib": ["0x40000000", "0x100000000"]
+  },
+  "current_board_spl_reported_mib": 3072,
+  "sram_c_full_range_tested_on_current_phone": false,
+  "restored_diagnostic_uboot_config_dram_max_bytes": "0xc0000000",
+  "uboot_proper_runtime_dram_report_observed_in_qemu": false,
+  "current_board_pattern_test": {
+    "address": "0x43000000",
+    "bytes": 4096,
+    "patterns_matched": 2,
+    "original_page_restored": true
+  },
+  "qemu_backed_dram_half_open": ["0x40000000", "0x60000000"],
+  "qemu_paused_ram_size_probe_mib": [2048, 3072],
+  "qemu_runtime_fdt_ram_sizes_match_probe": true,
+  "current_bundle_ranges_half_open": {
+    "qemu_runtime_fdt_guard": ["0x40000000", "0x40080000"],
+    "initializer_and_heap": ["0x40080000", "0x43000000"],
+    "a32_handoff_code": ["0x43000000", "0x43010000"],
+    "a32_handoff_stack": ["0x430f0000", "0x43100000"],
+    "display_descriptor": ["0x43200000", "0x43201000"],
+    "scanout": ["0x47c00000", "0x47ff5000"],
+    "qemu_fdt_window": ["0x48000000", "0x48010000"],
+    "reviewed_uboot_proper_window": ["0x4a000000", "0x4a100000"],
+    "uboot_staging_guard": ["0x4fa00000", "0x50000000"],
+    "xnu_arena": ["0x50000000", "0x57400000"]
+  },
+  "xnu_handoff_advertised_ram_mib": 116,
+  "fixed_ranges_disjoint_and_inside_qemu_backing": true,
+  "headroom_after_xnu_arena_mib": 140,
+  "legacy_mmio_hole_half_open": ["0x02000000", "0x04000000"],
+  "legacy_mmio_hole_is_dram": false,
+  "commpage_fault_address_0x40000054_is_virtual": true,
+  "cold_boot_uboot_dynamic_reservations_verified": false,
+  "direct_uboot_proper_emmc_snapshot_probe_stopped_before_dram_reservations": true,
+  "spl_entry_snapshot_probe_before_sram_fix": {
+    "bootrom_emulated": false,
+    "configured_entry": "0x10060",
+    "configured_stack_top": "0x54000",
+    "stack_first_rejected_write": "0x51ec4",
+    "stack_write_is_inside_a64_sram_a2": true,
+    "qemu_sram_a2_mapped_at_probe": false,
+    "secure_a1_fetch_visible_at_probe": false,
+    "dram_initialization_reached": false,
+    "uboot_proper_reached": false
+  },
+  "spl_entry_snapshot_probe_after_sram_fix": {
+    "qemu_commit": "b719d9c98b9d5a77683bb484fe9625d69cb99386",
+    "a1_secure_fetch_passed": true,
+    "a2_descending_stack_passed": true,
+    "next_stop": "PLL6 lock poll at CCU+0x28 in clock_init_safe",
+    "dram_initialization_reached": false,
+    "uboot_proper_reached": false,
+    "bootrom_emulated": false
+  },
+  "spl_entry_snapshot_probe_after_pll6_fix": {
+    "qemu_commit": "a52fdd3b6450989b482fb66f58b38d0f824c5847",
+    "pll6_lock_poll_passed": true,
+    "dram_controller_init_entered": true,
+    "next_stop": "PGSR_INIT_DONE wait at DRAM CTL0+0x10 (physical 0x01c63010)",
+    "dram_training_passed": false,
+    "dram_capacity_measured": false,
+    "uboot_proper_reached": false,
+    "bootrom_emulated": false
+  },
+  "spl_entry_snapshot_probe_after_dram_handshake_model": {
+    "qemu_commit": "2aa1c24ce34e82cab0c66f12df902d8eb561c1ea",
+    "unchanged_spl_sha256": "8515217a431cd62988d9475d615162826bb474d97dce35d634ddcba297c6a8b0",
+    "pgsr_init_done_observed": true,
+    "statr_ready_observed": true,
+    "dram_size_probe_reached": true,
+    "next_stop_physical_address": "0x140000000",
+    "next_stop_cause": "flat QEMU RAM lacks controller-dependent rank-geometry alias; first rank inferred as 4 GiB",
+    "dram_capacity_measured": false,
+    "uboot_proper_reached": false,
+    "bootrom_emulated": false
+  },
+  "experimental_module_address_0x506e0000_conflicts_initial_tables": true,
+  "synthetic_gic_slot_layout_regression_passed": true,
+  "synthetic_gic_slot_half_open": ["0x506d8000", "0x506e0000"],
+  "synthetic_timer_split_half_open": ["0x506d0000", "0x506d1000"],
+  "synthetic_old_timer_overlap_and_table_collision_rejected": true,
+  "current_physical_bundle_manifest_hashes_and_layout_checked": true,
+  "current_physical_bundle_has_gic_module": false,
+  "current_physical_bundle_timer_reserves_64_kib": true,
+  "durable_gic_module_suballocation_verified": false,
+  "full_installed_ram_tested": false,
+  "current_xnu_qemu_launch_uses_full_installed_ram": false,
+  "complete_pinephone_2_or_3_gib_qemu_model": false,
+  "evidence": [
+    {
+      "path": "work/pinephone-fel-dram-001/report.json",
+      "sha256": "938b8aa5beb081a174d5ed54036225b922e4da8e46a9f77cce3eb30def05ea54"
+    },
+    {
+      "path": "work/native-physical-graphical-001/bundle-fixed/report.json",
+      "sha256": "523a114fcbb65f31835d45702528bb0ca4ede98215aab5e63609a32cb2111d94"
+    },
+    {
+      "path": "work/pinephone-memory-review-001/layout-check.json",
+      "sha256": "7e838df0d47f499da10215a0793a24eaf609f31d15c910c81ce5a7424015c534"
+    },
+    {
+      "path": "work/pinephone-memory-review-001/qemu-full-ram.md",
+      "sha256": "71c5f3c9bfc50abe1fd36cdd7e662ca05750ca9768e6138fda202125ecec1678"
+    },
+    {
+      "path": "work/native-xnu-gic-runtime-041/report.md",
+      "sha256": "43a8d00529fb524b7dbb760ea9bbf5f2ca89bea2b83aaea7106ad25a187be727"
+    },
+    {
+      "path": "work/qemu-emmc-uboot-002/report.md",
+      "sha256": "27a9adcbb1fb70db8e648f8c41fcb1a933d92ef3381167be5354f9fc599b1493"
+    },
+    {
+      "path": "work/qemu-emmc-spl-001/report.md",
+      "sha256": "db85eaeab0cb4c099de5e6ed2444a16699bf20c265a93f06af7aed1d8bbbae3c"
+    },
+    {
+      "path": "work/pinephone-memory-independent-002/report.md",
+      "sha256": "07872316cbab94f950628fd1a624419c7fc4c5c76518720db3093f74f07ceba1"
+    },
+    {
+      "path": "work/pinephone-memory-review-001/physical-manifest-check.json",
+      "sha256": "4cae2401b5b7ff42e83dda33bfc5a463532725ba57178b3acc69a17ff48b5aed"
+    },
+    {
+      "path": "work/qemu-emmc-dram-044/report.md",
+      "sha256": "1626043ee7dfbfa256f2c7efcb935daccb4f2d9e78af8596ba69b6d21f8c7ef5"
+    },
+    {
+      "path": "work/qemu-dram-size-frontier-001/report.md",
+      "sha256": "1e5e46848c01a16658c5bb5145c50f38f48f0e91ff8dbc18dfd752a0ead25bd4"
+    }
+  ],
+  "sources": [
+    "https://linux-sunxi.org/images/b/b4/Allwinner_A64_User_Manual_V1.1.pdf",
+    "https://linux-sunxi.org/A64/Memory_map",
+    "https://files.pine64.org/doc/PinePhone/PinePhone_User_Manual.pdf",
+    "https://files.pine64.org/doc/PinePhone/PinePhone%20v1.2a%20Released%20Schematic.pdf",
+    "https://pine64.org/documentation/PinePhone/FAQ/",
+    "https://raw.githubusercontent.com/u-boot/u-boot/v2020.07/include/configs/sunxi-common.h",
+    "https://github.com/u-boot/u-boot/blob/master/configs/pinephone_defconfig"
+  ]
+}

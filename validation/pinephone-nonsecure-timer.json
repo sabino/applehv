@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-024",
+  "issue_complete": false,
+  "kind": "physical-nonsecure-timer-prerequisite",
+  "physical_original_probe_executed": true,
+  "physical_xnu_executed": false,
+  "storage_sectors_written": false,
+  "physical_run": {
+    "path": "work/pinephone-lcd-physical-018",
+    "image_sha256": "463f5cc529994aec91e2c4ca345dfb2ea5c682960c228b3d6159d6158d9458de",
+    "counter_hz": 24000000,
+    "secure_group_before": "0x00000000",
+    "secure_group_after": "0x48000000",
+    "irq_ids": [
+      30,
+      30,
+      30
+    ],
+    "unexpected_irq_count": 0,
+    "counter_elapsed_ticks": 18000886,
+    "counter_elapsed_seconds": 0.7500369166666667,
+    "timer_controls_before": [
+      2,
+      2
+    ],
+    "timer_controls_after": [
+      2,
+      2
+    ],
+    "latest_stage": 94,
+    "committed_records": 210,
+    "recovered_to_fel": true,
+    "sram_restored": true,
+    "camera_frame": "frame-059.jpg"
+  },
+  "qemu": {
+    "path": "work/a32-ns-timer-qemu-004",
+    "secure": true,
+    "valid_three_irqs": true,
+    "missing_group_timeout": true,
+    "negative_preserves_pmr_setup": true,
+    "source_commit": "5c8020ef6e6a5b1e25b1348f7dbfc51700cf33c9"
+  },
+  "private_early_uart": {
+    "path": "work/native-console-720-uart-init-run-002",
+    "unimplemented_uart_writes": 0,
+    "bounded_console_guard_passed": true,
+    "later_divisor_calls_verified": false
+  },
+  "remaining": [
+    "XNU clock ABI adaptation from Group0 FIQ to nonsecure IRQ",
+    "Security-enabled bounded real kernel console",
+    "Multi-blob FEL preloader",
+    "Physical XNU entry and readable console",
+    "Storage, input and applications"
+  ],
+  "evidence_sha256": {
+    "work/pinephone-lcd-physical-018/report.json": "8117e6485f735bcd74d9fdba941538d977643805692777220b8fecfb32da492e",
+    "work/pinephone-lcd-physical-018/decoded.json": "1450651c38970a92720d54b2fb6b89641e932a5952c6711fdd49a922c374dcaf",
+    "work/pinephone-lcd-physical-018/sram-log.bin": "1198f648965d1a8efd93aa5d0601c07c1dfb41e1300a9ad8c69b1e2527e91ec3",
+    "work/pinephone-lcd-physical-018/frame-059.jpg": "e30f4c240179d598cb2417f5fbc7e9e8d75c7e2c2fc06f6ba5aff550ed41fad2",
+    "work/pinephone-fel-lcd-upload-017/report.json": "e10d35fd6319cefa118e90a2667588a85cf414cb702606b5bafa2ebbe5c343c8",
+    "work/a32-ns-timer-qemu-004/report.json": "d27af1528166d65d2dac80d4df5d82fe1881a6e18ec42f1ca0c7fee7844002cb",
+    "work/a32-ns-timer-qemu-004/valid/journal.bin": "7c9236ba59b56286c73446fb914a8e90082c5aa4b0c0c24f65cafbe64645c61e",
+    "work/a32-ns-timer-qemu-004/missing-group/journal.bin": "8eff6c41ce9f3b48b2439a048dac07a393a38641d07e5032d16eabb8c2b4f14a",
+    "work/ns-timer-journal-verification.json": "6cd3444432126c37bfb449b1e6a02322f9c61583102492853ef7032792650afd",
+    "work/a32-handoff-timer-retire-qemu-001/report.json": "1b93c27587c3bcbcd037b04a7c556e6d2f1ef845bdc49517c53e2e56eb98ea73",
+    "work/nuttx-pinephone-lcd-trace-001/ns-timer-image-check.json": "1841803f4e6460db00a59f55ca52be5d66672fe936f7f69f1f391b56c13f1153",
+    "work/nuttx-ns-timer-patch-series-check.json": "5c22f444947c9d769f9851ca5fbb706763ba9d2539c2ad44a5e371e5d2019750",
+    "work/native-console-720-uart-init-001/analysis.md": "c2e377cd7be7d5df050fed398ec646d695bec946bcf70a6bb39d9ba4fc19dedb",
+    "work/native-console-720-uart-init-run-002/report.json": "03478e10a95e0bdf8fa87b0b553210a400e9987c39d383c6daf336f8a64ab899",
+    "work/nuttx-pinephone-lcd-trace-001/ns-timer-build-manifest.json": "79bb2fdbe368c8b27ca700135ddf0dffebd15ccdf5a239cf39c7546075c28c0c",
+    "work/ns-timer-final-tests-003.log": "e2347501bbc3014b5cecca0ca7965efefcb9a411c9619b38983a629496556ec4",
+    "work/ns-timer-audit.json": "7d8b8159e7b37410a474d7daaf5fee6b752716cdbe5a1d3af8868e8c36903494"
+  },
+  "verification": {
+    "ctests": 13,
+    "python_tests": 269,
+    "nuttx_patch_count": 18,
+    "qemu_source_pin_verified": true,
+    "repository_audit": "pass"
+  }
+}

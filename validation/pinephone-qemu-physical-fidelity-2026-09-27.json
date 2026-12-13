@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-024",
+  "date": "2026-09-27",
+  "physical_device_changed": false,
+  "qemu_commit": "0f037d6cdd42c7beadb8e626d47ccba522ee0ce7",
+  "qemu_tree": "ddf587c0f7584e88d85f34469380b0fab0c522de",
+  "qemu_aarch64_sha256": "d815ce42dfd31a2f578c3b31a03cc3d9c63a09b6f48b98e0879bb0ef6367309d",
+  "clock": {
+    "pinephone_default_hz": 24000000,
+    "ordinary_virt_default_hz": 62500000,
+    "exact_conversion_default_on_other_machines": false,
+    "counter_rounding": "floor(ns * Hz / 1000000000)",
+    "deadline_rounding": "ceil(ticks * 1000000000 / Hz), saturating at INT64_MAX",
+    "timer_unit_cases_passed": 2,
+    "unit_log": {
+      "path": "work/qemu-physical-fidelity-20260927-001/timer-unit.log",
+      "sha256": "dd7a44086ee44ef451a7a67aa4e8530da49da3591ea2c29d7cb6bd6d60790365"
+    },
+    "default_guest_irq_and_missing_group": {
+      "path": "work/qemu-physical-fidelity-20260927-001/timer-24mhz/report.json",
+      "sha256": "5b3bebb4e4ce17f2a80403a0e856a601f9288f79847dabaa11d594b3f0bb0ece",
+      "passed": true
+    },
+    "legacy_62500000_guest_irq_and_missing_group": {
+      "path": "work/qemu-physical-fidelity-20260927-001/timer-legacy/report.json",
+      "sha256": "322ba532362e4822b863d62e9c65e330bca22f73cf10a684f2e301c8313da672",
+      "passed": true
+    },
+    "property_and_invalid_frequency_controls": {
+      "path": "work/qemu-physical-fidelity-20260927-001/clock-properties-3/report.json",
+      "sha256": "a26d5080463df9413208e10f0961f4d627a0fead42ffc76dda0fcaa336ef735c",
+      "passed": true
+    },
+    "prior_binary_failed_expected_frequency_check": {
+      "path": "work/qemu-physical-fidelity-20260927-001/old-clock-control/report.json",
+      "sha256": "79b2475dbd1ce2387f764c709d3831e878bf28f0fc60241f9e853fcf77cdaaec"
+    }
+  },
+  "mmc2": {
+    "ntsr_bit31_write_ignored": true,
+    "mmc0_mode_behavior_preserved": true,
+    "readonly_qtest": {
+      "path": "work/qemu-physical-fidelity-20260927-001/mmc-ro/report.json",
+      "sha256": "87f2391dcbd2a771b67b58036f1f49b8f17110aca0296f482ba631b714e8f1f3",
+      "passed": true
+    },
+    "writable_qtest": {
+      "path": "work/qemu-physical-fidelity-20260927-001/mmc-rw/report.json",
+      "sha256": "8d366b4f0bbf4c3610f272a20c380fb10a445e94e5bfa3b5d172a17c6e0fc812",
+      "passed": true
+    },
+    "original_a32_transport_guest": {
+      "path": "work/qemu-physical-fidelity-20260927-001/emmc-guest/report.json",
+      "sha256": "c10254437098bb4f3571dacbeb4bf50295e4d0bd88e7a71bf72a3d12734aa8e9",
+      "passed": true
+    },
+    "corrupt_sector_negative_control": {
+      "path": "work/qemu-physical-fidelity-20260927-001/emmc-corrupt/report.json",
+      "sha256": "b066880e855cd6154ae203ad9026a16226c63c45224d346396c2dfea19a3b0b6",
+      "passed": true
+    },
+    "prior_binary_failed_ntsr_check": {
+      "path": "work/qemu-physical-fidelity-20260927-001/old-ntsr-control/report.json",
+      "sha256": "bdc250018d4eafc3972757b842ac63271ae1f2c1f798ab47752237b1dc20cfe7"
+    }
+  },
+  "native_cases": [
+    {
+      "case": 1,
+      "description": "old QEMU boot bundle with current storage core",
+      "report": {
+        "path": "work/native-xnu-qemu-physical-20260927-001/boot/report.json",
+        "sha256": "ae1469c5265d53886e53a7ec3cca9da7d1cb7bcbc16098b6b18e596e38a9cbbf"
+      },
+      "markers_seconds": {
+        "BSD root:": 0.8032170759979635
+      },
+      "boot_time_observed": false,
+      "passed_boot_time_gate": false,
+      "classification_correction": {
+        "path": "work/native-xnu-qemu-physical-20260927-001/boot/classification-correction.json",
+        "sha256": "dd95ec51a53d5e44a778cdfbae59d8f5d30071fcff5efb7ef51215270c8cf5a9"
+      }
+    },
+    {
+      "case": 2,
+      "description": "physical kernel, console, timer, tree and candidate 044 storage",
+      "report": {
+        "path": "work/native-xnu-qemu-physical-20260927-002/boot/report.json",
+        "sha256": "03b8dac53d4064463ed56b8e2991e3e40741a69925c39f4e4c0dcf8943c21e69"
+      },
+      "markers_seconds": {
+        "BSD root:": 0.8037685499875806
+      },
+      "boot_time_observed": false,
+      "passed_boot_time_gate": false
+    },
+    {
+      "case": 3,
+      "description": "EdgeIC and GPIO matches disabled",
+      "report": {
+        "path": "work/native-xnu-qemu-physical-20260927-003/boot/report.json",
+        "sha256": "e3fd6e9ebe83bf686a8c0cab0264fb380740042077af66cc601f4730478ec65f"
+      },
+      "markers_seconds": {
+        "BSD root:": 0.703399068035651
+      },
+      "boot_time_observed": false,
+      "passed_boot_time_gate": false
+    },
+    {
+      "case": 4,
+      "description": "plus legacy clock controller disabled",
+      "report": {
+        "path": "work/native-xnu-qemu-physical-20260927-004/boot/report.json",
+        "sha256": "febd737cf7e9d9ded2d95d2ce05bddeb1bdb45d08966fa0f00f364dc24c39d8e"
+      },
+      "markers_seconds": {
+        "BSD root:": 0.8039591780398041
+      },
+      "boot_time_observed": false,
+      "passed_boot_time_gate": false
+    },
+    {
+      "case": 5,
+      "description": "plus both legacy DMA matches disabled",
+      "report": {
+        "path": "work/native-xnu-qemu-physical-20260927-005/boot/report.json",
+        "sha256": "33d681606c375f11e3d62356c7fc3d5a263f144e2c166e046bc46212bc645676"
+      },
+      "markers_seconds": {
+        "BSD root:": 0.7031966189970262
+      },
+      "boot_time_observed": false,
+      "passed_boot_time_gate": false
+    },
+    {
+      "case": 6,
+      "description": "34 Samsung/PL080/PL192 compatible matches disabled; headless diagnostic only",
+      "report": {
+        "path": "work/native-xnu-qemu-physical-20260927-006/boot/report.json",
+        "sha256": "f83fd361efa70f145b3c28a07a96d6dfb7e9edbbddb8c4c68d185cd868e19baa"
+      },
+      "markers_seconds": {
+        "BSD root:": 0.8042387330206111,
+        "/dev/disk0s1 on /": 17.579917201015633,
+        "/dev/disk0s2 on /private/var": 17.680340699036606
+      },
+      "boot_time_observed": false,
+      "passed_boot_time_gate": false,
+      "kernel_abort_observed": false,
+      "storage_failure_observed": false,
+      "sleep_observed": true,
+      "sleep_pc": "0xc005a6d0",
+      "sleep_function": "ml_arm_sleep",
+      "completed_request_progress_at_least": 75776,
+      "dependency_inventory_unchanged": true,
+      "prepare_report": {
+        "path": "work/native-xnu-qemu-physical-20260927-006/prepare-report.json",
+        "sha256": "a4c387f754606e8d6f2a48382666668326a93282c73fffd658863b150590fb4a"
+      },
+      "root_mount": "read-only",
+      "data_mount": "read-write"
+    }
+  ],
+  "patch_replay": {
+    "path": "work/qemu-physical-fidelity-20260927-001/patch-replay.json",
+    "sha256": "fccd557640ab0dc0f422122606d11dede4a59b2f60f856e9a4cbb5f0008620be"
+  },
+  "host_suite": {
+    "ctests": 24,
+    "python_tests": 383,
+    "passed": true,
+    "log": {
+      "path": "work/qemu-physical-fidelity-20260927-001/make-test-final.log",
+      "sha256": "d82e06460dc239c2420b2808a8e3d9f40d1bd881db5a4622dfa939b3c825649d"
+    }
+  },
+  "reference_sysic_aarch64_binary": {
+    "passed": true,
+    "log": {
+      "path": "work/qemu-physical-fidelity-20260927-001/ipod-reference.log",
+      "sha256": "1cf3c004275e57fe6d687156e428584b84aec339142bb2cfc5751517114eef21"
+    }
+  },
+  "native_sector_persistence": {
+    "volume_comparison": {
+      "path": "work/native-xnu-qemu-physical-20260927-006/volume-comparison.json",
+      "sha256": "346cdb5bf3a45050e72927d47a3f3ec160c9ac98e88fdc914f8c6134c72d4ded"
+    },
+    "root_changed_sectors": 23,
+    "data_changed_sectors": 134,
+    "fresh_qemu_readback": {
+      "path": "work/native-xnu-qemu-physical-20260927-006/fresh-readback/report.json",
+      "sha256": "160cd9f7040e436434716c390835e6c748f2267311044c1f3674b72d4f4c4e67"
+    },
+    "fresh_readback_lbas": [
+      6744,
+      673840
+    ],
+    "readback_passed": true,
+    "whole_card_diff_performed": false,
+    "guest_file_persistence_proven": false
+  },
+  "filesystem_checks": {
+    "repairs_performed": false,
+    "report": {
+      "path": "work/native-xnu-qemu-physical-20260927-006/fsck-report.json",
+      "sha256": "dc6641c08f77a6306a74e6a7dc89c0d97ddcc0b2adab64e1abdb4b43033c85c7"
+    },
+    "source_root_log": {
+      "path": "work/native-xnu-qemu-physical-20260927-006/root-source-fsck.txt",
+      "sha256": "26117b51fe94df2a0f7f0ecedb4b425bcb2c53dc3af368fbdc874cbc508823db"
+    },
+    "after_root_log": {
+      "path": "work/native-xnu-qemu-physical-20260927-006/root-after-fsck.txt",
+      "sha256": "7961bf0a93c59bdec739d57378be11d9b199a0d235398dc897b27e649eca9121"
+    },
+    "after_data_log": {
+      "path": "work/native-xnu-qemu-physical-20260927-006/data-after-fsck.txt",
+      "sha256": "a901f48749f07043eac6e3fbfdc050fab820f3b53fcb97c2c6af7d96b2e09805"
+    },
+    "root_exit": 8,
+    "data_exit": 8,
+    "root_legacy_folder_count_findings_preexisting": true,
+    "root_new_bitmap_underallocation_and_header_findings": true,
+    "data_findings": "HasFolderCount flags for catalog IDs 32 and 33",
+    "clean_filesystem_acceptance_passed": false
+  },
+  "limits": [
+    "No new literal launchd BOOT_TIME marker in the 180-second headless run",
+    "Legacy ARM sleep loop reached; native resume and clean reboot remain unimplemented or unverified",
+    "No physical phone modification; wider storage candidate and diagnostic tree not staged",
+    "No guest-created known-file sync and subsequent guest boot readback",
+    "No complete peripheral model or graphical session",
+    "No new physical SWP fault/COW/atomicity or counter-erratum validation",
+    "No representative eMMC electrical timing, enabled cache, or all host write-error propagation"
+  ],
+  "reference_arm_build": {
+    "qemu_sha256": "8af2f06dd12e3323d002dea78c9e51ea40ae9f657cbd67e0ca93ae0b25834c27",
+    "build_log": {
+      "path": "work/qemu-physical-fidelity-20260927-001/build-arm-reference.log",
+      "sha256": "f7edf38abe750c9c3cb92610d8d275fe4e7cb4b28d51df2fb89b7280401a80fe"
+    },
+    "sysic_register_regression_passed": true,
+    "sysic_log": {
+      "path": "work/qemu-physical-fidelity-20260927-001/ipod-arm-reference.log",
+      "sha256": "1cf3c004275e57fe6d687156e428584b84aec339142bb2cfc5751517114eef21"
+    },
+    "apple_guest_boot_executed": false
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-020",
+  "scope": "private native software AES and first userspace execution on partial PinePhone QEMU",
+  "source_sha256": {
+    "platform/native/pinephone-xnu-crypto/aes.c": "13c7bdd42b207ac89d62257a8d662da97f644770df261b55b920a54958cbff62",
+    "platform/native/pinephone-xnu-crypto/aes.h": "02f62c2d7bfe93e70c9d4e726b85ae7dabbdca0af0c626dc97c43c6f32aa6e82",
+    "platform/native/pinephone-xnu-crypto/service.c": "f8feede4d19b62dcd141356f7ef3d51764861f488c3061dcfef0521913086f27",
+    "platform/native/pinephone-xnu-crypto/service.h": "4dcec5ef05e242bce2c5c31aabfbcc0de1e704ed478540be4d73beccafe211d8",
+    "platform/native/pinephone-xnu-crypto/entry.S": "0eeb48ce2e56b6defa3c321133dc03fbb5c2dc92ba90c693ca345d5e6b95084d",
+    "tests/native_aes_kat.c": "33e4592771b148c8be449f9a96eb7dc53d34c5b9f1100a03c9dd2d83a33dc5de",
+    "tests/native_aes_service_probe.c": "25beb8f9f9d3122baf772dfa9f12bac5de6082d7ff0924fe7618b876636ef0e9",
+    "scripts/build_pinephone_xnu_crypto.py": "98ef7c2856a6a91fed18f1521b35a7966503a7ab2925b3144888e1e12e9374c0",
+    "tests/test_pinephone_xnu_crypto.py": "e17a0ec2200e9ff711b65192126fdbc576af242002b880ff3ac70ba0cc064e38",
+    "tests/test_pinephone_xnu_crypto_build.py": "c975649b0f9d294798dcb1c075317ce9877a1077614a9f0b6307fd9110e77d1b"
+  },
+  "artifacts": {
+    "work/xnu-crypto-build-007/report.json": "0dc354573461f68394e98426ef12ec02b6e03b69fd7dced8532a5169c41b58a0",
+    "work/native-xnu-aes-service-006/stage-report.json": "02b4cc0b975a00fedb618148567a253bf21f61a19814379527d440e811522986",
+    "work/native-xnu-aes-service-run-006/report.json": "5d9857f1a1c971b67044a31e82bce7220eaf5ac7df90a638702a3291d9629061",
+    "work/native-xnu-aes-service-run-006/uart0.txt": "7abb2c3c6f9aaa4ef6f8b810903b087d4770947e0d453c7b71795d0a4ba2e082",
+    "work/native-xnu-aes-service-run-006/qemu.log": "365ebd7e5d232fbb6542e77ec3072b95a292fcab3f83d92201cf01df4c9dbcf7",
+    "work/native-xnu-aes-service-run-007/report.json": "7af963e3103c86066e219d6cf7942c0633e781d60eb22a84218437896a2f32a1",
+    "work/native-xnu-aes-service-run-007/uart0.txt": "5f4d491d6675ef14cc46abddce577bf1521872ffdf2d70fd710826d33f246262",
+    "work/native-xnu-aes-service-run-007/qemu.log": "621e848cb8f3ece01e3cb0dc4b47c9f6c5dca7f74bb6c842d3a4c9c249a28052",
+    "work/native-xnu-aes-service-debug-001/gdb.txt": "b51902cbe1e02a137138e538c3b98f4eadf5040eac8c9c6524e25094750bb3ee",
+    "work/native-xnu-aes-service-undef-debug-001/gdb.txt": "c7d490d017674c7eed4de657138ca4cc7214fe1bf6c3bb461a92eb06f78fa3cf",
+    "work/native-xnu-aes-service-undef-debug-001/report.json": "2f42b3b13ca80edb3672ce2eedf1b6f35b5ce10d428f81ecff530c46812d3589",
+    "work/native-xnu-aes-service-vfp-debug-002/gdb.txt": "a43c366ad244865f62bb198d98ee361d8c3a271d8d45e037d7841a277e69651a",
+    "work/native-xnu-aes-service-vfp-debug-002/report.json": "eb20d6a8028c2759743c4977a21edda45bac041cad2b19a436d0c08a62454305",
+    "work/native-aes-tests-002.log": "660fd9c7f822401ed1c8c3a77e38902182a744acd5757f327a7178a965ba6578",
+    "work/native-xnu-aes-service-run-003/uart0.txt": "5d9323d8183cc6386a7faa52ee5ceadedf33e315dc5e39986d39c6e39b9a71e3",
+    "work/native-xnu-aes-service-run-004/uart0.txt": "6bfdadf78dfd1179eec6623a9a6b718f093ce542123524eb9aae8ddd649d90b2",
+    "work/native-xnu-aes-service-run-005/uart0.txt": "2ea51d2bbfbccee5361701bd83212167fbe09eb4829578002c4899b37f4caeb5"
+  },
+  "inputs": {
+    "qemu": "e4003566144420b8d54348a13a164921cd2b198b0ab806f2bc1ab1ccd2d239ce",
+    "image": "4bd7645d7c337fa33da73cd31a86d179790a74e79a2c2ecb7ced8569efc16793",
+    "kernel": "3b187ac78436205db2d6431c2d68642aa249ea812e63f3b4163dcc9cfb96bb6a",
+    "bootargs": "f8a9db75fd8504476e46200187dcf1ace87030e6dcfe0e6a026f4f4268ef0846",
+    "tree": "5b2f12baca7b9c90a0c90006f6dce7e5ff877de4a5d20819720b2ac30ffbce9e",
+    "dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+    "card": "94486d1e904a9182b3416752cb394934abd9b5b5bac6cecf687f475d9826d6b2"
+  },
+  "inputs_preserved": true,
+  "ordinary_run": {
+    "elapsed_seconds": 20.112932695017662,
+    "stop_reason": "timeout",
+    "exception_counts": {
+      "6 [FIQ]": 4138,
+      "5 [IRQ]": 128,
+      "4 [Data Abort]": 627,
+      "1 [Undefined Instruction]": 3
+    },
+    "uart_bytes": 1082590,
+    "trace_bytes": 1304702
+  },
+  "extended_run": {
+    "elapsed_seconds": 55.10660073001054,
+    "stop_reason": "timeout",
+    "exception_counts": {
+      "6 [FIQ]": 11599,
+      "5 [IRQ]": 264,
+      "4 [Data Abort]": 3579,
+      "1 [Undefined Instruction]": 14
+    },
+    "uart_bytes": 2231657,
+    "trace_bytes": 4024997,
+    "completed_sector_read_log_records": 10205,
+    "last_kernel_marker": "MACH Reboot",
+    "cause_established": false,
+    "userspace_diagnostics": [
+      "root disk0s1 mounted hfs read-only",
+      "mount_hfs: No such file or directory",
+      "launchctl mount_tool error",
+      "nvram auto-boot setting failed",
+      "launchctl nvram_tool error"
+    ]
+  },
+  "crypto": {
+    "nist_cases_passed": 6,
+    "service_cases_passed": 7,
+    "deferred_quanta_passed": 4,
+    "quantum_bytes": 4096,
+    "readonly_output_rejected_unchanged": true,
+    "uid_gid_rejected_unchanged": true,
+    "real_userclient_tested": false
+  },
+  "boot": {
+    "original_platform_handshake_completed": true,
+    "root_vnode_installed": true,
+    "init_loader_reached": true,
+    "pid1_observed": true,
+    "dyld_executed": true,
+    "el0_svc_observed": true,
+    "first_use_vfp_trap_returned_and_instruction_completed": true,
+    "launchd_main_proven": false,
+    "springboard_observed": false,
+    "userland_programs_observed": [
+      "mount",
+      "mount_hfs",
+      "launchctl",
+      "nvram"
+    ]
+  },
+  "debug_observations": {
+    "root_and_init_stage": "native-xnu-aes-service-005",
+    "vfp_completion_stage": "native-xnu-aes-service-006",
+    "vfp_debug_inputs": {
+      "qemu": "e4003566144420b8d54348a13a164921cd2b198b0ab806f2bc1ab1ccd2d239ce",
+      "image": "4bd7645d7c337fa33da73cd31a86d179790a74e79a2c2ecb7ced8569efc16793",
+      "kernel": "3b187ac78436205db2d6431c2d68642aa249ea812e63f3b4163dcc9cfb96bb6a",
+      "bootargs": "f8a9db75fd8504476e46200187dcf1ace87030e6dcfe0e6a026f4f4268ef0846",
+      "tree": "5b2f12baca7b9c90a0c90006f6dce7e5ff877de4a5d20819720b2ac30ffbce9e",
+      "dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+      "card": "94486d1e904a9182b3416752cb394934abd9b5b5bac6cecf687f475d9826d6b2"
+    },
+    "root_debug_inputs": {
+      "qemu": "e4003566144420b8d54348a13a164921cd2b198b0ab806f2bc1ab1ccd2d239ce",
+      "image": "4bd7645d7c337fa33da73cd31a86d179790a74e79a2c2ecb7ced8569efc16793",
+      "kernel": "0f9b873179b367d1debeded05dd8c17997e88a2ebce281845da7a299432f36ed",
+      "bootargs": "f8a9db75fd8504476e46200187dcf1ace87030e6dcfe0e6a026f4f4268ef0846",
+      "tree": "5b2f12baca7b9c90a0c90006f6dce7e5ff877de4a5d20819720b2ac30ffbce9e",
+      "dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+      "card": "94486d1e904a9182b3416752cb394934abd9b5b5bac6cecf687f475d9826d6b2"
+    },
+    "seven_same_breakpoint_stops": "duplicate debugger observations; only one real Undefined in that capture, not a guest trap loop"
+  },
+  "failed_controls": [
+    "wrong output descriptor direction rejects first cipher write",
+    "wrong input descriptor direction prevents test prefill",
+    "inherited 1MiB maximum quantum exceeds original adapter 4KiB bound"
+  ],
+  "checks": {
+    "python_tests": 165,
+    "ctest_cases": 6,
+    "passed": true
+  },
+  "limits": {
+    "all_undefined_exceptions_classified": false,
+    "all_data_aborts_classified": false,
+    "uid_gid_available": false,
+    "xnu_storage_writable": false,
+    "physical_pinephone_executed": false,
+    "physical_storage_written": false,
+    "full_userspace_boot": false,
+    "testable_flash_image": false
+  },
+  "storage_frontier": {
+    "firmware_fstab_data_device": "/dev/disk0s2",
+    "mountpoint": "/private/var",
+    "filesystem": "hfs",
+    "options": [
+      "rw",
+      "noexec",
+      "nodev"
+    ],
+    "mountpoint_exists": true,
+    "test_card_partition_count": 1,
+    "data_partition_present": false,
+    "failed_mount_explanation": "missing expected data device; reboot caller not yet observed"
+  }
+}

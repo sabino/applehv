@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-07",
+  "issue": "AHV-038",
+  "classification": "physical PinePhone, finite raw accelerometer diagnostic, no owner hand test",
+  "passed": true,
+  "passing_scope": [
+    "all five live sensor-slot pages admitted before bus access",
+    "100 successive actual MPU6050 samples with monotonic timestamps",
+    "finite MPU/TWI restoration",
+    "automatic RTC/watchdog Jumpdrive recovery",
+    "unchanged immutable storage intervals and complete staged boot-file tree"
+  ],
+  "physical_pinephone_executed": true,
+  "owner_hand_test": false,
+  "profile": {
+    "path": "work/emmc-boot-20261006-001/iphone313-emmc-sensor-stream2-normal1",
+    "manifest_sha256": "21e70e97be2c61b0895217e67ccda8529ef5de758843fa7be36a346a5e05069d",
+    "proof_path": "work/sensor-parent-wrapper-20261007-001/profile-stream2-normal1-proof.json",
+    "proof_sha256": "60e9dbc89166cf92899ab5f5d9d2f37cbfd78d22059d8bc7d5743932cf48af2c",
+    "header_path": "work/sensor-parent-wrapper-20261007-001/profile-input2-normal1/trial.h",
+    "header_sha256": "4a131dfc78001a0e08ad4d69696f1bc3edad8b5aa5a675b6d69bf9a128bb24f2",
+    "input_bytes": 33760,
+    "input_sha256": "2ed7f0328d21c7faa411412d60f4f95ca3e0ec8e07b15ff3eb86d504d14d607e",
+    "input_crc32": "626579c6",
+    "input_end": "0xc08483e0",
+    "guard_symbol": "0xc08465fc",
+    "undefined_symbols": [],
+    "sensor_bytes": 16944,
+    "sensor_sha256": "a9bbc1bc60ef50c30fcfff2012869fb088f146a2f41fb638c01a553d6bf8823d",
+    "sensor_crc32": "6611de7e",
+    "exports": {
+      "ahv_hardware_trial_run": "0xc0883be4",
+      "ahv_sensor_hardware_trial_poll": "0xc0883c14",
+      "ahv_hardware_trial_cleanup": "0xc0883c18",
+      "ahv_hardware_trial_clean_status": "0xc0883c30"
+    },
+    "kernel_bytes": 8196096,
+    "kernel_sha256": "9e55a81ef65d68e52854848d57812d853ac616f4cc9805378174cac31cb71bdb",
+    "kernel_crc32": "24846902",
+    "builder_path": "work/sensor-parent-wrapper-20261007-001/build_sensor_stream2_normal1.py",
+    "builder_sha256": "fa87d5676f7617b99e150f1677939c27572fef4db65dce316a04adbb45b9c227"
+  },
+  "profile_name": "iphone313-emmc-sensor-stream2-normal1",
+  "span": {
+    "admitted": true,
+    "fields_hex": {
+      "table": "5090703c",
+      "cpsr": "60000113",
+      "ttbr1": "50904018",
+      "ttbcr": "00000002",
+      "sctlr": "00c5383d",
+      "dacr": "00000001",
+      "mpidr": "80000000"
+    },
+    "pages": [
+      {
+        "line": 214,
+        "va": "c0880000",
+        "pa": "50880000",
+        "par": "5000027e",
+        "l1": "5004040e",
+        "l2": "00000000"
+      },
+      {
+        "line": 215,
+        "va": "c0881000",
+        "pa": "50881000",
+        "par": "5000027e",
+        "l1": "5004040e",
+        "l2": "00000000"
+      },
+      {
+        "line": 216,
+        "va": "c0882000",
+        "pa": "50882000",
+        "par": "5000027e",
+        "l1": "5004040e",
+        "l2": "00000000"
+      },
+      {
+        "line": 217,
+        "va": "c0883000",
+        "pa": "50883000",
+        "par": "5000027e",
+        "l1": "5004040e",
+        "l2": "00000000"
+      },
+      {
+        "line": 218,
+        "va": "c0884000",
+        "pa": "50884000",
+        "par": "5000027e",
+        "l1": "5004040e",
+        "l2": "00000000"
+      }
+    ],
+    "five_exact_sensor_pages": true,
+    "format": "below-4GiB repeated supersection",
+    "privileged_ap": 1,
+    "domain": 0,
+    "dacr_domain_client": true,
+    "xn": 0,
+    "pxn": 0,
+    "tex": 0,
+    "c": 1,
+    "b": 1,
+    "scope": "current kernel stage-1 sensor span/table aliases only; not complete alias audit or repeated lifetime proof"
+  },
+  "chronology_lines": {
+    "span": 213,
+    "last_page": 218,
+    "first_bus_map": 219,
+    "open": 222,
+    "trial_start": 223,
+    "first_sample": 225,
+    "last_sample": 348,
+    "driver_cleanup": 349,
+    "finite_limit": 350
+  },
+  "start": {
+    "mode": 1,
+    "limit": 100,
+    "rc": 0,
+    "snapshot_id": "68",
+    "initial_power1": "40",
+    "initial_power2": "00",
+    "initial_accel_config": "00"
+  },
+  "samples": {
+    "count": 100,
+    "sequence_1_through_100": true,
+    "ticks_strictly_monotonic": true,
+    "errors_logged": 0,
+    "units": "Q16 g, signed16 MPU output multiplied by4 at +-2g range",
+    "axis_statistics": {
+      "x": {
+        "q16_mean": 2718.56,
+        "q16_min": 2096,
+        "q16_max": 3120,
+        "q16_population_stddev": 218.87970760214387,
+        "mean_g": 0.04148193359375,
+        "min_g": 0.031982421875,
+        "max_g": 0.047607421875,
+        "population_stddev_g": 0.003339839288362791,
+        "all_multiples_of_four": true
+      },
+      "y": {
+        "q16_mean": 406.72,
+        "q16_min": 0,
+        "q16_max": 960,
+        "q16_population_stddev": 188.17768624361392,
+        "mean_g": 0.0062060546875,
+        "min_g": 0.0,
+        "max_g": 0.0146484375,
+        "population_stddev_g": 0.002871363620660613,
+        "all_multiples_of_four": true
+      },
+      "z": {
+        "q16_mean": 67281.92,
+        "q16_min": 66128,
+        "q16_max": 67920,
+        "q16_population_stddev": 304.20439444557667,
+        "mean_g": 1.026640625,
+        "min_g": 1.009033203125,
+        "max_g": 1.036376953125,
+        "population_stddev_g": 0.004641790686730601,
+        "all_multiples_of_four": true
+      }
+    },
+    "magnitude_g": {
+      "mean": 1.0275065793486218,
+      "min": 1.0098796020168757,
+      "max": 1.0372296567086388
+    },
+    "counter_hz": 24000000,
+    "first_ticks": 781978634,
+    "last_ticks": 1131477026,
+    "first_to_last_seconds": 14.562433,
+    "inter_sample_interval_ms": {
+      "min": 111.22970833333333,
+      "mean": 147.09528282828282,
+      "median": 134.88216666666668,
+      "max": 225.13116666666667
+    },
+    "observed_callback_sample_rate_hz": 6.798314539884922,
+    "sensor_output_data_rate_measured": false,
+    "orientation_changes_tested": false,
+    "calibration_proven": false
+  },
+  "finite_driver_restoration": {
+    "attempts": 100,
+    "samples": 100,
+    "ready_wait": 0,
+    "cleanup_rc": 0,
+    "mpu_pending": 0,
+    "twi_pending": 0,
+    "stop_pending": 0,
+    "last_operation_error": 0,
+    "accepted": true
+  },
+  "parent_cleanup_hook_executed": false,
+  "parent_clean_status_executed": false,
+  "parent_clean_status_accepted": false,
+  "native_hid_publication_enabled": false,
+  "stock_rotation_proven": false,
+  "unaccepted_gates": [
+    "six-face signed-axis calibration and orientation transitions",
+    "parent explicit CLEANUP/CLEAN_STATUS on the shutdown route",
+    "stock PM/client lifetime admission and IOHID motion publication",
+    "stock app rotation"
+  ],
+  "run_report": "work/emmc-boot-20261006-001/sensor-stream2-normal1-run1/report.json",
+  "run_report_sha256": "e49165472330ed18e61070469601897831c61ffde530afcc96a847236a775a22",
+  "uart": "work/emmc-boot-20261006-001/sensor-stream2-normal1-run1/uart-live.raw",
+  "uart_sha256": "4a6ecccb0b8c471cd960ceedf0551d3c1f25e499513d01263611cf326bc1b31a",
+  "analysis_receipt": "work/sensor-parent-wrapper-20261007-001/physical-span-analysis1/receipt.json",
+  "analysis_receipt_sha256": "8834fea19ae4559dc4c380680867fdcb423e518129b135f306a427a84d023700",
+  "physical_analysis": "docs/drafts/7e18-sensor-stream2-physical.md",
+  "physical_analysis_sha256": "1633b48013d16e93cf3a6f866a88204969499c794e0c58e8838c02e6697c1d2c",
+  "safety": {
+    "early_watchdog_seconds": 16,
+    "finite_pet_lease_seconds": 120,
+    "rtc_recovery": "T/F",
+    "ram_only_guest_writes": true,
+    "automatic_jumpdrive_recovery": true,
+    "recovery_seconds": 154.018,
+    "panic": false,
+    "uart_reader_released": true,
+    "automount_resumed": true,
+    "sd_present": false,
+    "physical_os_writes": false,
+    "partition_table_changed": false,
+    "bootloader_changed": false,
+    "sd_changed": false,
+    "pmic_changed": false,
+    "apple_userland_text_changed": false,
+    "cpu_clock_changed": false,
+    "daily_profiles_changed": false
+  },
+  "recovery": {
+    "report": "work/emmc-boot-20261006-001/recovery-sensor-stream2-normal1/report.json",
+    "report_sha256": "bc3fb14c08fc4a3f94e8878eea287e75d01f118df7afdbc90d078c7704f383e0",
+    "passed": true,
+    "checked_intervals": 12,
+    "immutable_interval_count": 11,
+    "immutable_intervals_sha256": {
+      "n45_root": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+      "n45_data": "2e8660cc0e9d6117db7ae29454cbf7b05ddf04bd85283e0776a8a0efc8891f45",
+      "physical_gpt_primary": "4b5cf65a49474bb12aaca92d697ad75eb05a4d1261998ba534b4fc9c51e8b76f",
+      "physical_gpt_backup": "380943922bd15859a3608e7de15d91b4177d6e66c155339e73557275415b5a04",
+      "m68_root": "14fbd2206049e6d48a17791a92c1ddda0ff82a71638f0b9bfdb4107dcc576b90",
+      "m68_data": "d89824ceb725656c71b40f60ce91617850834bea0bd6bb826443c025185bed2f",
+      "m68_gpt_primary": "a80e517d7bab6a4dc7a31e7dfdc4cbbaeaabc80f621a258ae489b51d525ef67a",
+      "m68_gpt_backup": "128750904c5a72b8f335110f511fb71631dd38df91532443211177463ea3679b",
+      "emmc_boot_prefix": "d9baf1b590dca91e4b09d1ce215143d0ba4049db5e84195c25ce19eaab7dead9",
+      "m68_full_window": "ca1ad8eff281435a0779ad4e3461afb0b0a309befa685f6c927b0ac7529c1888",
+      "proposed_313_window": "102fa845204385c8fd11029ad2e05d416947fba7f8990de229c52423acf305e9"
+    },
+    "immutable_intervals_byte_identical": true,
+    "staged_boot_files": 575,
+    "staged_file_tree_verified": true,
+    "ahvboot_sha256": "c839900cd182f4a93c3ebcd36cca1049066fa1f199e8863d048a034a15c84c66",
+    "ahvboot_delta": "approved diagnostic profile and RTC T router files only; normal 3/M/N entries unchanged",
+    "fat_fsck_exit": 0,
+    "7e18_root_data_fsck_exit": {
+      "root": 0,
+      "data": 0
+    },
+    "7e18_root_data_clean_bits": {
+      "root": true,
+      "data": true
+    },
+    "hfs_header_scope": "N45/M68 headers unchanged, including the existing N45 read-only root clean-bit baseline",
+    "reserved_regions_ignored": true
+  },
+  "combined_checks": {
+    "ctests": 65,
+    "python_tests": 757,
+    "skips": 0,
+    "result": "PASS",
+    "python_seconds": 146.599,
+    "log": "work/usb-device-unattended-20261007-001/make-test-sensor-span1.log",
+    "log_sha256": "c4d28df97e2274e940db83b4e5fa4e51bbb760b5924234f367e57ed02e48382c",
+    "audit": "work/usb-device-unattended-20261007-001/audit-sensor-span1.json",
+    "audit_sha256": "977d4adf1cb09796e67545cf6baef408d2c04bbf8e7e057565400a3511cdfd8c"
+  },
+  "references": [
+    "validation/pinephone-sensor-parent-wrapper-2026-10-07.json",
+    "validation/pinephone-sensor-span-guard-2026-10-07.json",
+    "docs/OWNER-TODO.md"
+  ],
+  "integration_audit": {
+    "path": "work/usb-device-unattended-20261007-001/audit-sensor-physical1.json",
+    "sha256": "62f439f09b2b1820b6ff03390e1566753da427728ca244a8cf537ca89f5bf619",
+    "result": "PASS"
+  }
+}

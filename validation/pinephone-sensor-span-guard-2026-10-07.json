@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "kind": "original exact 7E18 sensor-span guard offline validation",
+  "passed": true,
+  "physical_pinephone_executed": false,
+  "apple_userland_text_changed": false,
+  "mapping_permission_cache_tlb_clock_writes": false,
+  "source_sha256": {
+    "platform/native/pinephone-xnu-input/native_buttons.c": "65cda19a0b296bc44a45638615d9a7cc271b4c29f9f4029afc54c3a77d360f27",
+    "platform/native/pinephone-xnu-input/sensor_span_guard.c": "9c03224bbed164888a74d5cd2cde7efa048cceb2da0ae2a1f70015ac228bdf45",
+    "platform/native/pinephone-xnu-input/sensor_span_guard.h": "bef2bf7a59a12217bd55300dc47fd7241e0078b3547acc582c53a7a467b0f35f",
+    "tests/sensor_span_guard_test.c": "212214fc1c389be33949b3d04a5c8b9cfc3c938b39a3d0b3160724273398a32d",
+    "tests/sensor_span_guard_cpu_entry.S": "3a0e65c35d916dba63477114972c8c8f2ffae3ec6136bacea5ff230ebd6235e5",
+    "tests/sensor_span_guard_cpu_a32.S": "589daa381749588b11da1895dac444f653366edede380550daafdf04cb31fae8",
+    "tests/sensor_span_guard_cpu_test.c": "48bc71b59fb0db1430f544d62f05f20794f08187ec834cce20788981cc0fb251",
+    "tests/test_sensor_span_guard.py": "05349448cebf36e5d1415fb775e275a673c688ae3d7a110b37114b6fc162f6e6"
+  },
+  "receipt_path": "work/sensor-parent-wrapper-20261007-001/span-guard1/receipt.json",
+  "receipt_sha256": "7093c5f81632084a04e90ec944012653478e2eff063143840800fcde75625642",
+  "profile": {
+    "path": "work/emmc-boot-20261006-001/iphone313-emmc-sensor-stream2-normal1",
+    "manifest_sha256": "21e70e97be2c61b0895217e67ccda8529ef5de758843fa7be36a346a5e05069d",
+    "proof_path": "work/sensor-parent-wrapper-20261007-001/profile-stream2-normal1-proof.json",
+    "proof_sha256": "60e9dbc89166cf92899ab5f5d9d2f37cbfd78d22059d8bc7d5743932cf48af2c",
+    "header_path": "work/sensor-parent-wrapper-20261007-001/profile-input2-normal1/trial.h",
+    "header_sha256": "4a131dfc78001a0e08ad4d69696f1bc3edad8b5aa5a675b6d69bf9a128bb24f2",
+    "input_bytes": 33760,
+    "input_sha256": "2ed7f0328d21c7faa411412d60f4f95ca3e0ec8e07b15ff3eb86d504d14d607e",
+    "input_crc32": "626579c6",
+    "input_end": "0xc08483e0",
+    "guard_symbol": "0xc08465fc",
+    "undefined_symbols": [],
+    "sensor_bytes": 16944,
+    "sensor_sha256": "a9bbc1bc60ef50c30fcfff2012869fb088f146a2f41fb638c01a553d6bf8823d",
+    "sensor_crc32": "6611de7e",
+    "exports": {
+      "ahv_hardware_trial_run": "0xc0883be4",
+      "ahv_sensor_hardware_trial_poll": "0xc0883c14",
+      "ahv_hardware_trial_cleanup": "0xc0883c18",
+      "ahv_hardware_trial_clean_status": "0xc0883c30"
+    },
+    "kernel_bytes": 8196096,
+    "kernel_sha256": "9e55a81ef65d68e52854848d57812d853ac616f4cc9805378174cac31cb71bdb",
+    "kernel_crc32": "24846902",
+    "builder_path": "work/sensor-parent-wrapper-20261007-001/build_sensor_stream2_normal1.py",
+    "builder_sha256": "fa87d5676f7617b99e150f1677939c27572fef4db65dce316a04adbb45b9c227"
+  },
+  "focused_checks": {
+    "command": [
+      "python",
+      "-m",
+      "unittest",
+      "tests.test_sensor_span_guard",
+      "tests.test_input_trial_admission",
+      "tests.test_sensor_hardware_trial",
+      "-v"
+    ],
+    "environment": {
+      "PYTHONPATH": "work/emmc-boot-20261006-001/handoff-testdeps2"
+    },
+    "methods": 8,
+    "passed": true,
+    "log_sha256": "6554835a5bdf50b1d74f24739df5e60fbe784aa3c7008d9b17d43cf43b84b0e0"
+  },
+  "macro_disabled_identity": {
+    "7e18-default": {
+      "bytes": 29648,
+      "sha256": "797968a259c57d608b93d1835d1c4674e79a378cc9321e1e0a77c4362e51a0ca",
+      "reference": "work/input-trial-admission-20261007-001/7e18-default-before.o",
+      "byte_identical": true,
+      "correct_4a102_header": false
+    },
+    "4a102-correct-minimal": {
+      "bytes": 4424,
+      "sha256": "25bcc3a342327b5768b57206b1ba53c1cd9a2504d08351c76a12a10f18246d4e",
+      "reference": "work/input-trial-admission-20261007-001/4a102-correct-minimal-before.o",
+      "byte_identical": true,
+      "correct_4a102_header": true
+    },
+    "4a102-correct-battery-touch": {
+      "bytes": 26940,
+      "sha256": "02a0cf2ff1f6e71e2b5bf48880a1387803716213023848308eec34a96d2dc3a1",
+      "reference": "work/input-trial-admission-20261007-001/4a102-correct-battery-touch-before.o",
+      "byte_identical": true,
+      "correct_4a102_header": true
+    }
+  },
+  "accepted_full_input": {
+    "bytes": 27304,
+    "sha256": "c87a9c4d532d7238496e5be4ab4c87d16c446eaec96541543b7ad6e7ccc867d5",
+    "byte_identical": true
+  },
+  "span": {
+    "virtual_start": "0xc0880000",
+    "physical_start": "0x50880000",
+    "payload_bytes": 16944,
+    "page_rounded_bytes": 20480,
+    "pages": 5,
+    "physical_end_exclusive": "0x50885000"
+  },
+  "runtime_contract": {
+    "context": "CPU0 IRQ-enabled little-endian ARM SVC, exact N2/EAE0/PD0=PD1=0, M and legacy XP/RES1 set, AFE/TRE/WXN/UWXN/EE clear",
+    "formats": "repeated below-4GiB supersection or coarse+small only",
+    "privileged_permissions": "client DACR, AP1..3 RW (payload includes BSS), XN/PXN clear",
+    "memory": "native observed TEX0 C1 B1 Normal only",
+    "alias_admission": "each aligned table word PA in 50000000..57400000, ATS-verified PA+70000000 linear alias before dereference",
+    "bounded_reads": "at most90 ATS and85 table-word reads",
+    "saved_restored": "incoming IRQ/FIQ and complete PAR64 before reopening interrupts; fixed r9",
+    "before_crc_run": true,
+    "live_phone_mapping_proven": false,
+    "code_execution_proven": false,
+    "stable_retained_tables_and_el2_hcr_vm0": "existing accepted single-CPU native policy/parent ownership, not rediscovered by EL1 ATS",
+    "no_mapping_permission_cache_tlb_clock_changes": true
+  },
+  "early_watchdog_seconds": 16,
+  "finite_pet_lease_seconds": 120,
+  "rtc_recovery_record": "0x5ab946a5",
+  "stream1_unchanged": true,
+  "staged": false,
+  "router_changed": false,
+  "physical_gate": "All five live span records rc0 before CRC/RUN, finite samples, cleanup clean, automatic recovery and protected readback",
+  "issue": "AHV-038",
+  "combined_checks": {
+    "ctests": 65,
+    "python_tests": 757,
+    "skips": 0,
+    "result": "PASS",
+    "python_seconds": 146.599,
+    "log": "work/usb-device-unattended-20261007-001/make-test-sensor-span1.log",
+    "log_sha256": "c4d28df97e2274e940db83b4e5fa4e51bbb760b5924234f367e57ed02e48382c",
+    "audit": "work/usb-device-unattended-20261007-001/audit-sensor-span1.json",
+    "audit_sha256": "977d4adf1cb09796e67545cf6baef408d2c04bbf8e7e057565400a3511cdfd8c"
+  },
+  "parent_clean_status_executed": false,
+  "subsequent_physical_validation": {
+    "path": "validation/pinephone-sensor-physical-stream-2026-10-07.json",
+    "sha256": "8570cc5c8208752379b7238ee89144e72a1656e580a7e59559adaefaacd0b27a",
+    "passing_scope": "live mapping, finite actual raw samples/restoration, automatic recovery and protected readback",
+    "parent_clean_status_accepted": false,
+    "stock_rotation_accepted": false
+  }
+}

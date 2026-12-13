@@ -1,0 +1,143 @@
+From 95e0467b4150eff493d61ab24b421e4a4bd9de77 Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Mon, 28 Sep 2026 08:29:38 -0300
+Subject: [PATCH] pinephone: add opt-in AXP803 CDP current-limit test state
+
+---
+ hw/arm/virt.c | 82 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 82 insertions(+)
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 8690489..62798d4 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -3054,6 +3054,8 @@ typedef struct PinephoneContractMachineState {
+     uint8_t axp803_dldo2_voltage;
+     uint8_t axp803_gpio0_ctrl;
+     uint8_t axp803_gpio0_voltage;
++    bool pmic_test_cdp;
++    uint8_t axp803_vbus_limit;
+     uint32_t ccu_de_pll;
+     int64_t ccu_de_pll_enable_ns;
+     uint32_t button_mask;
+@@ -5088,9 +5090,57 @@ static bool pinephone_contract_axp803_read(PinephoneContractMachineState *s,
+                                           uint32_t reg, uint32_t *value)
+ {
+     switch (reg) {
++    case 0x00:
++        if (!s->pmic_test_cdp) {
++            return false;
++        }
++        *value = 0x20; /* Synthetic VBUS present, no analog validity claim. */
++        return true;
++    case 0x01:
++        if (!s->pmic_test_cdp) {
++            return false;
++        }
++        *value = 0x30; /* Battery valid; charging is not modeled. */
++        return true;
+     case 0x03:
+         *value = 0x51; /* Measured AXP803 ID. */
+         return true;
++    case 0x2c:
++        if (!s->pmic_test_cdp) {
++            return false;
++        }
++        *value = 0; /* Synthetic completed BC detection. */
++        return true;
++    case 0x2e:
++        if (!s->pmic_test_cdp) {
++            return false;
++        }
++        *value = 0x40; /* USB2, no SuperSpeed flag. */
++        return true;
++    case 0x2f:
++        if (!s->pmic_test_cdp) {
++            return false;
++        }
++        *value = 0x40; /* Explicit test-only CDP result. */
++        return true;
++    case 0x30:
++        if (!s->pmic_test_cdp) {
++            return false;
++        }
++        *value = 0x01;
++        return true;
++    case 0x33:
++        if (!s->pmic_test_cdp) {
++            return false;
++        }
++        *value = 0xc5;
++        return true;
++    case 0x35:
++        if (!s->pmic_test_cdp) {
++            return false;
++        }
++        *value = s->axp803_vbus_limit;
++        return true;
+     case 0x12:
+         *value = s->axp803_output_ctrl2;
+         return true;
+@@ -5115,6 +5165,13 @@ static bool pinephone_contract_axp803_write(PinephoneContractMachineState *s,
+                                            uint32_t reg, uint32_t value)
+ {
+     switch (reg) {
++    case 0x35: /* Test-only BC-selected 900/1500 mA REG35[7:4]. */
++        if (s->pmic_test_cdp &&
++            (value == 0x28 || value == 0x38)) {
++            s->axp803_vbus_limit = value;
++            return true;
++        }
++        break;
+     case 0x15: /* DLDO1: 0.7 V + 26 * 0.1 V = 3.3 V. */
+         if (value == 0x1a) {
+             s->axp803_dldo1_voltage = value;
+@@ -5389,6 +5446,27 @@ static bool pinephone_contract_get_framebuffer(Object *obj, Error **errp)
+     return s->framebuffer_enabled;
+ }
+ 
++static bool pinephone_contract_get_pmic_test_cdp(Object *obj, Error **errp)
++{
++    PinephoneContractMachineState *s =
++        OBJECT_CHECK(PinephoneContractMachineState, obj,
++                     TYPE_APPLEHV_PINEPHONE_CONTRACT);
++    return s->pmic_test_cdp;
++}
++
++static void pinephone_contract_set_pmic_test_cdp(Object *obj, bool value,
++                                                 Error **errp)
++{
++    PinephoneContractMachineState *s =
++        OBJECT_CHECK(PinephoneContractMachineState, obj,
++                     TYPE_APPLEHV_PINEPHONE_CONTRACT);
++    if (s->initialized) {
++        error_setg(errp, "pmic-test-cdp is set at machine creation");
++        return;
++    }
++    s->pmic_test_cdp = value;
++}
++
+ static void pinephone_contract_set_framebuffer(Object *obj, bool value,
+                                                Error **errp)
+ {
+@@ -5523,6 +5601,7 @@ static void pinephone_contract_reset(void *opaque)
+     s->axp803_dldo2_voltage = 0x16;
+     s->axp803_gpio0_ctrl = 7;
+     s->axp803_gpio0_voltage = 0x1a;
++    s->axp803_vbus_limit = 0x18;
+     s->ccu_de_pll = 0x03006207;
+     s->ccu_cpux_pll = 0;
+     s->ccu_cpux_axi_cfg = 0;
+@@ -5980,6 +6059,9 @@ static void pinephone_contract_instance_init(Object *obj)
+     object_property_add_bool(obj, "framebuffer-pinephone",
+                              pinephone_contract_get_framebuffer_pinephone,
+                              pinephone_contract_set_framebuffer_pinephone);
++    object_property_add_bool(obj, "pmic-test-cdp",
++                             pinephone_contract_get_pmic_test_cdp,
++                             pinephone_contract_set_pmic_test_cdp);
+     object_property_add(obj, "button-mask", "uint32",
+                         pinephone_contract_get_button_mask,
+                         pinephone_contract_set_button_mask, NULL, NULL);
+-- 
+2.55.0
+

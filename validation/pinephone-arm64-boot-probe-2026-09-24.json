@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-24",
+  "experiment": "AHV-019 shared ARM64 boot probe",
+  "qemu": {
+    "machine": "virt-11.1",
+    "cpu": "cortex-a53",
+    "accelerator": "tcg",
+    "image_sha256": "21bbbad329ecab2227ae7d785682271cbb901906f7d5fc1e2232e0718c7d6cd8",
+    "image_size_bytes": 8352,
+    "image_header_checked": true,
+    "serial_markers": [
+      "BOARD=QEMU_VIRT",
+      "CURRENT_EL=0x0000000000000008",
+      "BOOT_PROBE_PASS"
+    ],
+    "passed": true,
+    "private_evidence": "work/pinephone-arm64-probe-002/report.json"
+  },
+  "card_staging": {
+    "existing_partition": "49 MiB FAT partition on user-supplied card",
+    "raw_bootloader_written": false,
+    "partition_table_written": false,
+    "emmc_written": false,
+    "original_kernel_retained_on_card": "Image.jumpdrive.gz",
+    "original_boot_files_backed_up": [
+      "boot.scr",
+      "Image.gz",
+      "initramfs.gz",
+      "sun50i-a64-pinephone-1.2.dtb"
+    ],
+    "original_boot_files_sha256": {
+      "boot.scr": "43fdd0bf6a85ceecbf18ad1c2904e0168d87a47d3e0114adc06714a0e1ff30b6",
+      "Image.gz": "5edfd8b7e7e489c1a474c4fa798cc90135d6d191871b9a4868c2831644a4a89f",
+      "initramfs.gz": "ba23894a9528c62afd0c137d74aca9a452ded603ac98ef802ee5e32c63336aa1",
+      "sun50i-a64-pinephone-1.2.dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6"
+    },
+    "staged_image_gzip_sha256": "902b4007bdffd582205da93319db12c63e61535d27d1b3c4162984212ade9646",
+    "readback_verified": true,
+    "flushed_and_unmounted": true,
+    "private_backup": "work/pinephone-arm64-probe-002/jumpdrive-backup",
+    "capacity_beyond_existing_partition_tested": false
+  },
+  "apple_executed": false,
+  "pinephone_executed": false,
+  "pinephone_qemu_machine_emulated": false,
+  "physical_serial_capture": false,
+  "native_xnu_booted": false
+}

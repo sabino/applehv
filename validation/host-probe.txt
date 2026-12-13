@@ -1,0 +1,4 @@
+$ ./build/applehv-host-probe
+{"schema_version":1,"architecture":"x86_64","kvm_opened":false,"kvm_api_version":-1,"arm_el1_32bit_capability":-1,"arm1176_compatibility":"not_tested","ios_boot_tested":false}
+
+Exit code: 0

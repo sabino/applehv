@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-020",
+  "scope": "HID startup dependency isolated; native UI and physical sensor remain unimplemented",
+  "runs": [
+    {
+      "private_run": "native-hid-workers-001",
+      "elapsed_seconds": 93.93204688001424,
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "snapshot_card_unchanged": true,
+      "uart_sha256": "061ffaec4a354ab1c89180a0f16ab71d2e4100800f0567fc3cb63b69ff54075a",
+      "process_snapshot_sha256": "8f726c6a42cb3eaceed61e7583bda967ee850affc6986c3f612509a26811b2c1"
+    },
+    {
+      "private_run": "native-hid-workers-002",
+      "elapsed_seconds": 94.15080664199195,
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "snapshot_card_unchanged": true,
+      "uart_sha256": "f7c655c7d15e52b45c7a06b41c84741e104792ba36e274f2f51a9d4e7dfed305",
+      "process_snapshot_sha256": "a188a82f120c2ae1547f8464d1f1b8bd0843e0b31a4362d816d7d853a360abd3"
+    },
+    {
+      "private_run": "native-sensor-absence-run-001",
+      "elapsed_seconds": 94.80475530200056,
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "snapshot_card_unchanged": true,
+      "uart_sha256": "3e6fab449ba7d575e8f2b38b15389e040a94bb9b94548ea2fc88df1f2dc5350b",
+      "process_snapshot_sha256": "2c5fb08893c0dedf824b28c637621c518646bb9c44864ea87551f31ab868f177"
+    }
+  ],
+  "capture_helper_sha256": "e6ebe73eab58fe06ceb750d24f5cc123594aca11eeb25cd65c55b717b466bbe4",
+  "private_analysis_sha256": "fee747d374e6bc20f07f815569f801f0ea3cf66c4ac42d9f3e5a13caf7d10703",
+  "control_stage": {
+    "diagnostic_only": true,
+    "base_inputs_unchanged": true,
+    "base_sha256": {
+      "Image": "4bd7645d7c337fa33da73cd31a86d179790a74e79a2c2ecb7ced8569efc16793",
+      "kernel.bin": "e59a0ae60eff902823038756cdd7014bf3c6f9871dc73e0c7fe469928f74af64",
+      "module-full.bin": "8f1cce994e0f8fb4f41f609daea665498e3dbc2499aa246a2b1ca56ca237b94b",
+      "device-tree.bin": "5b2f12baca7b9c90a0c90006f6dce7e5ff877de4a5d20819720b2ac30ffbce9e",
+      "bootargs.bin": "489f8bdb09096aca945cd0149cf2b70b010ab6db725c0d535eb0e9c66481b1c6"
+    },
+    "derived_sha256": {
+      "Image": "4bd7645d7c337fa33da73cd31a86d179790a74e79a2c2ecb7ced8569efc16793",
+      "kernel.bin": "e59a0ae60eff902823038756cdd7014bf3c6f9871dc73e0c7fe469928f74af64",
+      "module-full.bin": "8f1cce994e0f8fb4f41f609daea665498e3dbc2499aa246a2b1ca56ca237b94b",
+      "device-tree.bin": "d1c41f00cfa9d53e351fa9498a47cdaeaa2ae17be87babfce348a1fcd504e58f",
+      "bootargs.bin": "17bcb3d1c605079b884369df49a6ddae248521323b8a0a03a014f67cec01fbff"
+    },
+    "change": "Omit exactly one absent legacy als,isl29003 node and update bootargs tree length; all other nodes and kernel/module bytes preserved",
+    "physical_pinephone_executed": false,
+    "native_sensor_implemented": false
+  },
+  "sensor_reference": {
+    "repo": "https://github.com/torvalds/linux",
+    "revision": "f49a343b305c0b6c19a3b50c0bbf10bcd0e2e8fd",
+    "files": [
+      {
+        "path": "drivers/iio/light/stk3310.c",
+        "sha256": "0e7640c2bc732b53cfaa41209e9255c9c785362522f2db150071020003e2bade"
+      },
+      {
+        "path": "arch/arm64/boot/dts/allwinner/sun50i-a64-pinephone.dtsi",
+        "sha256": "de3d17846a5bcac860980b13243d0077e8985197825b940a7b9f84da1313537c"
+      },
+      {
+        "path": "Documentation/devicetree/bindings/iio/light/stk33xx.yaml",
+        "sha256": "da26973c53cc9ba3780d5f614f55a018677c2c781223f9bfdadfd2826ae50bf9"
+      }
+    ],
+    "failed_lookup": "sensortek,stk3310.yaml does not exist; resolved stk33xx.yaml from directory listing"
+  },
+  "tests": {
+    "ctest_passed": 7,
+    "python_passed": 191,
+    "synthetic_cross_page_frame_and_bad_shadow": "pass"
+  },
+  "physical_hardware_executed": false,
+  "graphical_session": false
+}

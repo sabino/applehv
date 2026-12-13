@@ -1,0 +1,28 @@
+From 44ccae2c3c7dde98dd64dd64d893c39313a592da Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Thu, 24 Sep 2026 02:59:36 -0300
+Subject: [PATCH] Ignore idle zero bytes on multitouch SPI
+
+---
+ hw/arm/ipod_touch_multitouch.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/hw/arm/ipod_touch_multitouch.c b/hw/arm/ipod_touch_multitouch.c
+index d2b3461..113ebac 100644
+--- a/hw/arm/ipod_touch_multitouch.c
++++ b/hw/arm/ipod_touch_multitouch.c
+@@ -124,6 +124,11 @@ static uint32_t ipod_touch_multitouch_transfer(SSIPeripheral *dev, uint32_t valu
+     //printf("<MULTITOUCH> Got value: 0x%02x\n", value);
+ 
+     if(s->cur_cmd == 0) {
++        /* An idle zero can be clocked during power/sleep transitions. It is
++         * not a command and must not terminate the entire QEMU process. */
++        if (value == 0) {
++            return 0;
++        }
+         //printf("Starting command 0x%02x\n", value);
+         // we're currently not in a command - start a new command
+         s->cur_cmd = value;
+-- 
+2.55.0
+

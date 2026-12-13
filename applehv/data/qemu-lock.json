@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/devos50/qemu-ios.git",
+  "branch": "ipod_touch_1g",
+  "commit": "501c85c4f8a3503965e38d5d4f30a02c4bc9171c",
+  "observed_date": "2026-09-17",
+  "commit_date": "2023-11-07",
+  "evidence": "GitHub branch API; independently retrieved during scaffold preparation",
+  "source_bundled": false,
+  "binary_bundled": false,
+  "built_in_this_environment": false,
+  "recipe": "published 1G iBoot-entry recipe, with isolated input copies and network disabled",
+  "license": "QEMU family includes GPL-2.0 and component-specific terms; review upstream files"
+}

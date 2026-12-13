@@ -1,0 +1,41 @@
+--- a/boards/arm64/a64/pinephone/src/Makefile
++++ b/boards/arm64/a64/pinephone/src/Makefile
+@@ -39,6 +39,7 @@
+ ifeq ($(CONFIG_VIDEO_FB),y)
+ CSRCS += pinephone_display.c pinephone_lcd.c framebuffer_console.c
+ CSRCS += ahv_a32_producer.c ahv_handoff_validate.c ahv_a32_payload.c
++CSRCS += boot_selector_backend.c menu.c render.c run.c
+ endif
+ 
+ ifeq ($(CONFIG_INPUT_GT9XX),y)
+--- a/boards/arm64/a64/pinephone/src/pinephone_bringup.c
++++ b/boards/arm64/a64/pinephone/src/pinephone_bringup.c
+@@ -32,7 +32,7 @@
+ #include "pinephone.h"
+ #include "a64_boottrace.h"
+ #include "pinephone_pmic.h"
+-extern void ahv_a64_prepare_a32_handoff(void);
++extern void ahv_boot_selector_start(void) __attribute__((noreturn));
+ 
+ #ifdef CONFIG_I2C
+ #  include <nuttx/i2c/i2c_master.h>
+@@ -128,17 +128,8 @@
+ 
+       a64_boottrace_stage(14);
+       pinephone_display_test_pattern();
+-      a64_boottrace_stage(15);
+-      ret = pinephone_display_boot_text();
+-      if (ret < 0)
+-        {
+-          syslog(LOG_ERR, "ERROR: framebuffer diagnostic text failed: %d\n",
+-                 ret);
+-        }
+-      else
+-        {
+-          ahv_a64_prepare_a32_handoff();
+-        }
++      a64_boottrace_stage(90);
++      ahv_boot_selector_start();
+     }
+ #endif
+ 

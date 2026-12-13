@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "question": "Which exception stops the physical original XNU first-print path, and what return/status state was saved?",
+  "method": "Private terminal vector probes in module padding; original XNU vector literal slots only; QEMU controls before one-shot eMMC tests; camera barcodes are image-derived, not direct CPU dumps.",
+  "spatial_stage_003": {
+    "build": {
+      "path": "work/native-xnu-firstprint-state-003/build-report.json",
+      "sha256": "40f040c2ebfcc45e13e75e67f7f8b0cd887b1ca6ac1277bddd33d49bc1ed0783"
+    },
+    "qemu_normal": {
+      "path": "work/native-xnu-firstprint-state-003/normal-qemu/report.json",
+      "sha256": "3b11c05dd9608e37edd054c32b4b0dd28e9a5150c1cb13eb9f4defc8558565a5"
+    },
+    "qemu_data_abort": {
+      "path": "work/native-xnu-firstprint-state-003/fault-qemu/report.json",
+      "sha256": "2a1c16721ed6d3d0d06a4755d9675f0af32e48e547d7d9d1725c03fbc4167047"
+    },
+    "qemu_forced_class_layout": [
+      {
+        "path": "work/native-xnu-firstprint-state-003/class1-qemu/report.json",
+        "sha256": "f954b12880408527a6a63f36d53b84312d3ddbebf82ecd2aa8c741beaf878a6d"
+      },
+      {
+        "path": "work/native-xnu-firstprint-state-003/class2-qemu/report.json",
+        "sha256": "f300d189cc62f4f89838a1e5fe66c4e81af8374bffd26f77d044d7b2b1a1976c"
+      },
+      {
+        "path": "work/native-xnu-firstprint-state-003/class4-qemu/report.json",
+        "sha256": "4360d0ca9d610958d9e4c685e592e66cd7184be75b81fa10e71d9876f8364ef9"
+      }
+    ],
+    "physical_observation": {
+      "path": "work/native-xnu-firstprint-state-physical-003/observation.json",
+      "sha256": "5806a47f663c4914654a1b2cd601f87e9d13592bcf9b04b887ffedc6743cf5a2"
+    },
+    "physical_frame_18": {
+      "path": "work/native-xnu-firstprint-state-physical-003/frame-18.jpg",
+      "sha256": "ac45d72b325ac6c92955d5e33aa71d64f9571caef42084e28a27e2be706548fa"
+    },
+    "independent_analysis": {
+      "path": "work/native-xnu-firstprint-state-003/physical-analysis.md",
+      "sha256": "be73a828f9bd0942c2ee09b38faecb33a79c5eb5655176a8216368b779f7e211"
+    },
+    "restoration": {
+      "path": "work/native-xnu-firstprint-state-physical-003/restoration.json",
+      "sha256": "114ba4922e78e07fbae28996f2a78e207f3e6e7f5a8c828a628dc5cabf49e0ce"
+    },
+    "class": "undefined instruction, high confidence by row32 band with other class bands absent",
+    "raw_lr_und_camera_candidate": "0xc00e33fc",
+    "candidate_repeated_frames": "10..20"
+  },
+  "status_stage_004": {
+    "build": {
+      "path": "work/native-xnu-firstprint-state-004/build-report.json",
+      "sha256": "cc9e4802925f947a2d9fd170cacb9e31e5535239a48718732e111883a3003839"
+    },
+    "qemu_normal": {
+      "path": "work/native-xnu-firstprint-state-004/normal-qemu/report.json",
+      "sha256": "fb23c1989cf6b0ef57f379e2a27d1691adb2afae0fceb2d55c55949ce31f11d0"
+    },
+    "qemu_data_abort": {
+      "path": "work/native-xnu-firstprint-state-004/fault-qemu/report.json",
+      "sha256": "f2c339d017843f1151961e8fc840cdf91344f561424aad7c308b666f6f689972"
+    },
+    "qemu_true_thumb_undefined": {
+      "path": "work/native-xnu-firstprint-state-004/undef-qemu/report.json",
+      "sha256": "4ace6bf4f6d6b8e4158ef0ebe11e573e1e740c8484f83ec877c09c33c322e40a"
+    },
+    "physical_observation": {
+      "path": "work/native-xnu-firstprint-state-physical-004/observation.json",
+      "sha256": "9ffc8d62cb67c7dad1086802b77e21cd628fdd57c56687e4318b37f67a79f191"
+    },
+    "physical_frame_18": {
+      "path": "work/native-xnu-firstprint-state-physical-004/frame-18.jpg",
+      "sha256": "cbf16508f70f5231683ed84bd64b9f5a7c256ec404f449e1742fe554b5ca89e8"
+    },
+    "camera_decode": {
+      "path": "work/native-xnu-firstprint-state-physical-004/photo-decode.json",
+      "sha256": "a9b7d3d19ae624cf86620867488efa7e206376bb389fa8d6867e58cf2d9bf979"
+    },
+    "restoration": {
+      "path": "work/native-xnu-firstprint-state-physical-004/restoration.json",
+      "sha256": "6e16c951bd5c0fb7d64aecf4a4ab7c686b4c6eea59c2d7869d250583a94d6d93"
+    },
+    "raw_lr_und_camera_candidate": "0xc00e33fc",
+    "saved_spsr_camera_candidate": "0x800003f3",
+    "saved_thumb_bit": true,
+    "saved_mode": "SVC",
+    "candidate_fault_pc": "0xc00e33fa",
+    "original_fault_site_bytes_hex": "ffff",
+    "fault_site_kind": "inline data island in HFS B-tree code; not a normal first-print instruction"
+  },
+  "svc_stage_005": {
+    "build": {
+      "path": "work/native-xnu-firstprint-state-005/build-report.json",
+      "sha256": "1afdf875a5da719f4da1d2cf1da7a58ad42734507e5e76b4435a35250bb00d5c"
+    },
+    "qemu_normal": {
+      "path": "work/native-xnu-firstprint-state-005/normal-qemu/report.json",
+      "sha256": "db9df3d6ae19d5127a7fb384e5bc287d9e21de2017d9c8ebba333c007676de26"
+    },
+    "qemu_data_abort": {
+      "path": "work/native-xnu-firstprint-state-005/fault-qemu/report.json",
+      "sha256": "339569d80bbed84df68084c376639e604acb53e8475b27d20cac86c8b02782bb"
+    },
+    "qemu_true_thumb_undefined": {
+      "path": "work/native-xnu-firstprint-state-005/undef-qemu/report.json",
+      "sha256": "42921eb3ed0859d25d99d27167b7ba21ec2deb928e7c9202fd4c5d0606c534f8"
+    },
+    "physical_observation": {
+      "path": "work/native-xnu-firstprint-state-physical-005/observation.json",
+      "sha256": "930a18c1191594c6c9b875ee220cc8cfed783d6bb2a8c4b7997ee7ae8ad0e519"
+    },
+    "physical_frame_18": {
+      "path": "work/native-xnu-firstprint-state-physical-005/frame-18.jpg",
+      "sha256": "970fa9535b5aedeb855a38a72c34d7de94c58359bc6fd85f4cdc3e79af7b8ad8"
+    },
+    "camera_decode": {
+      "path": "work/native-xnu-firstprint-state-physical-005/photo-decode.json",
+      "sha256": "f693e72906383e35ca6f84707da601fbfddb1531c862d07610d50787dd1f73b2"
+    },
+    "decoder": {
+      "path": "work/native-xnu-firstprint-state-005/decode-physical-followups.py",
+      "sha256": "8b2c3de48cb46ddbab07caac2c4123bbc4c1d106ad89b8053b3643ed6fb5663e"
+    },
+    "restoration": {
+      "path": "work/native-xnu-firstprint-state-physical-005/restoration.json",
+      "sha256": "578dfa79db36ba26626bc7c1197306a45b2ddce101c1eea040ba39197920ff8a"
+    },
+    "raw_lr_und_camera_candidate": "0xc00e33fc",
+    "interrupted_svc_lr_camera_candidate": "0xc03e7bf4",
+    "candidate_repeated_frames": "10..20",
+    "interpretation_limit": "The SVC LR can be stale; it does not identify the branch source."
+  },
+  "phone_after_tests": {
+    "selector": "D",
+    "usb_jumpdrive_export_present": true,
+    "kernel_sha256": "5b8e93c1df8573fa2029ac7aba7dca17a9a94b983c0e598b9693e9b223a3ab29",
+    "console_sha256": "30bd43589eda33ffb7702ad9c85d82a8045e6dd02a6189f3b4ed4b4e727a4411",
+    "all_exported_host_partitions_unmounted": true
+  },
+  "conclusion": "The physical stop reaches the undefined-instruction vector in Thumb SVC state, apparently after unintended control flow into an inline data island. The branch source and possible diagnostic-hook contribution remain unproven. No complete original verbose line or physical userspace boot is established.",
+  "next_control": "Keep the terminal vector marker and compare the first-print path with the capture hook isolated before modifying A64 drivers or claiming a root-cause fix."
+}

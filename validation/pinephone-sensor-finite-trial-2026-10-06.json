@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "kind": "offline-finite-raw-sensor-trial",
+  "passed": true,
+  "hardware_executed": false,
+  "installed": false,
+  "native_publication_enabled": false,
+  "focused_tests": 25,
+  "flat_payload_bytes": 16568,
+  "flat_payload_sha256": "24be685340fe5b5e9d3c46fc13e63947f83ea4104eecb4d99c989b004cb4a89d",
+  "old_trial_slot": "0xc07e8000..0xc07f0000",
+  "new_reserved_slot_not_integrated": true,
+  "source_sha256": {
+    "platform/native/pinephone-xnu-sensors/trial_poll.c": "439b41e207d061b82454fefa29163778b06d4e407042710ed0ad215cb7066a8c",
+    "platform/native/pinephone-xnu-sensors/trial_poll.h": "99d7b4049d9fecf1ec2a3449d6ccabd896a1ff62bd7ce611af7fdd2ace6e056d",
+    "tests/sensor_poll_trial_test.c": "c97c58fde70a6f6833b13e96c2d0ac32479dce9e39909cf0ed74f1913a0c1168",
+    "tests/test_sensor_poll_trial.py": "d91a5e893d54fcdd7c7b6fdf61cfe32eb88d1b61b19fbed10a8cc00fe096c293",
+    "docs/drafts/7e18-sensors-coverage.md": "37ecf4476e80ab4f14c2064300dc3518102f133ee956ed2d760d7356c074feff"
+  },
+  "records": {
+    "receipt.json": {
+      "path": "work/sensors-7e18-20261006-001/trial-review-001/receipt.json",
+      "sha256": "2fdb981717acc44d97cd2cb3f6e84f906cd20ebe50a3b4b4028217af7d2412c6"
+    },
+    "handoff.json": {
+      "path": "work/sensors-7e18-20261006-001/trial-review-001/handoff.json",
+      "sha256": "f67a24f299160e9df3f1296ee139e273e6f0b16350116d1ba2aebabe7ffc00c0"
+    },
+    "regression-reproduced.json": {
+      "path": "work/sensors-7e18-20261006-001/trial-review-001/regression-reproduced.json",
+      "sha256": "4a75de95f6108df0b3ab2157f26b41550d0ae1fc864b0d164bb0185637b07d9a"
+    },
+    "focused-tests-final.json": {
+      "path": "work/sensors-7e18-20261006-001/trial-review-001/focused-tests-final.json",
+      "sha256": "e8a7dd48cc5de98135e3aaa242f0f673987c7380732abd52962c3cfe4df5141a"
+    }
+  },
+  "pending": [
+    "Parent explicit trial/input selection and full payload CRC before BSS mutation",
+    "Parent delayed-callback admission/rearm cancellation and admitted-work acknowledgement before stop/restore",
+    "Successful cached cleanup required before final halt",
+    "Physical continuous sample and six-position signed-axis calibration",
+    "PM registration plus stock publication/termination lifecycle before rotation"
+  ]
+}

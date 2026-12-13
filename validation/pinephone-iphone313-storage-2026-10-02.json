@@ -1,0 +1,511 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-02",
+  "issue": "AHV-033",
+  "status": "stage_1_passed",
+  "stage_1_passed": true,
+  "scope": "Shared exact-kernel storage/AES ABI bindings and isolated read-only 7E18 root/first-userspace gate",
+  "physical_executed": false,
+  "stage_1": {
+    "status": "passed",
+    "acceptance": "Read-only disk0s1 root mount and original launchd/dyld EL0 entry, working exercised storage/AES service, passing final-source 4A102 regression and required repository checks.",
+    "accepted_run": "matching2/run1",
+    "passed": true,
+    "first_user_seconds": 2.516,
+    "elapsed_seconds": 2.888,
+    "bsd_root": "disk0s1",
+    "root_mounted_readonly": true,
+    "first_original_userspace_entry": true,
+    "userspace_entry_kind": "PID 1 original dyld entry",
+    "userspace_entry_pc": "0x2fe01028",
+    "el0_evidence": "SVC-to-user exception return to PC 0x2fe01028 followed by original dyld instructions and demand paging.",
+    "user_exception_return": true,
+    "stop_reason": "userspace entry and AES service test completed",
+    "kernel_nist_cbc_cases_passed": 6,
+    "ioaes_service_suite_passed": true,
+    "ioaes_service_cases_passed": 7,
+    "ioaes_service_suite_result": 0,
+    "undefined_instruction_count": 0,
+    "data_abort_count": 9,
+    "data_abort_interpretation": "Includes normal demand paging; no zero-fault result is claimed.",
+    "fatal_panic_observed": false,
+    "launchd_boot_time_observed": false,
+    "stock_amfi_started": true,
+    "stock_bsd_startup_preserved": true,
+    "unsupported_soc_matching_removed": true,
+    "uart_sha256": "16392594972923882e6f9e2bf083b9ff51aa928bde8e7ce603a1a93fb426a2f6",
+    "trace_sha256": "222cb6facae9b3d01f754e72cf069fd2367943d2a644ab764fe8d2d8994927a6",
+    "final_source_runtime_revalidation": "pass"
+  },
+  "stage_2": {
+    "status": "not_started",
+    "first_swp_scan_executed": false,
+    "headless_springboard_executed": false
+  },
+  "qemu": {
+    "sha256": "fc5b34c3af2f48b774d5b683f0544dfad9469b58ec4b7b76972767a52f28c01c",
+    "machine": "applehv-pinephone-contract",
+    "cpu": "cortex-a53",
+    "accelerator": "tcg",
+    "cpus": 1,
+    "new_emulator_model_changes": false,
+    "network_attached": false,
+    "storage_attached": true
+  },
+  "shared_abi": {
+    "table": "specs/guest/native-bindings.json",
+    "selection": "exact original kernel SHA-256, optional matching build name",
+    "kernel_sha256": {
+      "4A102": "82e538d71c8d867566f26678f08e8ecf27b74eab8e6a9e2ec30608ebbbcf2b5f",
+      "7E18": "f36a88d611d3b906ae858f377e21853b40b214b2bea99cb2f988e380698e6ce9"
+    },
+    "legacy_bootstrap_abi_preserved": true,
+    "legacy_binding_structs_preserved": true,
+    "separate_os_driver_fork_added": false,
+    "storage_inherited_table_bytes": {
+      "4A102": 940,
+      "7E18": 952
+    },
+    "storage_new_tail_methods_inherited": 3,
+    "storage_max_request_bytes": 65536,
+    "storage_fifo_entries": 128,
+    "transport_backpressure_completion_and_cow_code_unchanged": true,
+    "aes_cipher_adapter_unchanged": true,
+    "aes_command_bytes": {
+      "4A102": 72,
+      "7E18": 72
+    },
+    "aes_explicit_keys_only": true,
+    "uid_gid_selectors_rejected": true,
+    "7e18_original_oskext_records_required": true,
+    "module_identifiers": [
+      "org.applehv.A64MMC",
+      "org.applehv.SoftwareAES"
+    ],
+    "normal_platform_and_power_root_readiness_required": true,
+    "original_secure_root_callback_retained": true,
+    "stock_file_integrity_service_start_observed": true,
+    "file_integrity_or_security_policy_checks_changed": false,
+    "aes_physical_alignment_offset": {
+      "4A102": 0,
+      "7E18": 112
+    },
+    "aes_7e18_software_physical_alignment_bytes": 1,
+    "aes_alignment_initialization_runtime_status": "pass on 7E18 and preserved 4A102 behavior"
+  },
+  "isolated_root": {
+    "hfsx_bytes": 433274880,
+    "root_sha256": "c3251e7f092c939d5818e92086cb47680981cfb03731de7b55d238c942eb5e82",
+    "copied_root_sha256": "c3251e7f092c939d5818e92086cb47680981cfb03731de7b55d238c942eb5e82",
+    "source_copy_preserved": true,
+    "read_only_fsck_exit_code": 0,
+    "logical_disk_bytes": 536870912,
+    "logical_disk_sha256": "6d08b3c398324c0779b7e32afe8feb62adb3f1fb535a698773a3e266167aced7",
+    "root_first_lba": 2048,
+    "root_last_lba": 848287,
+    "physical_backing_bytes": 4294967296,
+    "physical_backing_kind": "new sparse QEMU eMMC image",
+    "logical_disk_includes_own_backup_gpt": true,
+    "backend_readonly": true,
+    "guest_writes_enabled": false,
+    "writable_data_partition_attached": false,
+    "logical_before_runtime_sha256": "6d08b3c398324c0779b7e32afe8feb62adb3f1fb535a698773a3e266167aced7",
+    "logical_after_runtime_sha256": "6d08b3c398324c0779b7e32afe8feb62adb3f1fb535a698773a3e266167aced7",
+    "logical_runtime_hash_unchanged": true
+  },
+  "mmio_mapping": {
+    "capture_id": "matching2/run1",
+    "passed": true,
+    "bindings_request_uncached_mapping": true,
+    "mapped_end_checked": true,
+    "observed_registers": {
+      "SCTLR": "0xc5383d",
+      "TCR_EL1": "0x2",
+      "TTBR0_EL1": "0x50b75018",
+      "TTBR1_EL1": "0x50834018",
+      "HCR_EL2": "0x0",
+      "MAIR_EL1": "0x0"
+    },
+    "decoded_controls": {
+      "mmu_enabled": true,
+      "short_descriptors": true,
+      "ttbcr_n": 2,
+      "tex_remap": false,
+      "access_flag_enable": false,
+      "extended_short_descriptors": true,
+      "stage2_enabled": false,
+      "hcr_dc": false,
+      "hcr_tge": false
+    },
+    "mappings": [
+      {
+        "physical": "0x1c20000",
+        "virtual": "0xe3642000",
+        "end": "0xe3643000",
+        "ttbr_selected": 1,
+        "ttbr": "0x50834018",
+        "ttbr_base": "0x50834000",
+        "l1_address": "0x508378d8",
+        "l1": "0x50a01001",
+        "pte_address": "0x50a01108",
+        "pte": "0x1c20013",
+        "translated_physical": "0x1c20000",
+        "tex": 0,
+        "c": 0,
+        "b": 0,
+        "descriptor_s": 0,
+        "execute_never": 1,
+        "ap": 1,
+        "memory_type": "Strongly-ordered",
+        "effective_shareable": true,
+        "normal_memory": false,
+        "inner_cacheable": false,
+        "outer_cacheable": false
+      },
+      {
+        "physical": "0x1c11000",
+        "virtual": "0xe3649000",
+        "end": "0xe364a000",
+        "ttbr_selected": 1,
+        "ttbr": "0x50834018",
+        "ttbr_base": "0x50834000",
+        "l1_address": "0x508378d8",
+        "l1": "0x50a01001",
+        "pte_address": "0x50a01124",
+        "pte": "0x1c11013",
+        "translated_physical": "0x1c11000",
+        "tex": 0,
+        "c": 0,
+        "b": 0,
+        "descriptor_s": 0,
+        "execute_never": 1,
+        "ap": 1,
+        "memory_type": "Strongly-ordered",
+        "effective_shareable": true,
+        "normal_memory": false,
+        "inner_cacheable": false,
+        "outer_cacheable": false
+      }
+    ],
+    "complete_memory_type_interpretation": "Strongly-ordered and inherently Shareable under the observed extended short-descriptor regime with TRE=0; neither inner nor outer cacheable.",
+    "descriptor_s_zero_does_not_override_shareability": true,
+    "primary_sources": [
+      {
+        "title": "ARM Architecture Reference Manual ARMv7-A and ARMv7-R edition, DDI0406C.d",
+        "section": "B3.8.2, Table B3-10, page B3-1363",
+        "url": "https://documentation-service.arm.com/static/5f8daeb7f86e16515cdb8c4e",
+        "fact": "With TRE=0, TEX000/C0/B0 selects Strongly-ordered and Shareable; the clear descriptor S bit does not change that classification."
+      },
+      {
+        "title": "ARM System Memory Management Unit Architecture Specification, SMMUv2",
+        "section": "2.4 Memory type and shareability attribute determination",
+        "url": "https://documentation-service.arm.com/static/5f900d34f86e16515cdc08fb",
+        "fact": "ARMv8 Device-nGnRnE is the equivalent of the ARMv7 Strongly-ordered memory type."
+      }
+    ],
+    "physical_mmio_validated": false,
+    "limitations": [
+      "This establishes the programmed architecture state of the captured QEMU guest, not execution on the PinePhone.",
+      "QEMU TCG does not model physical caches or interconnect ordering; successful MMC polling alone is not evidence of the memory type.",
+      "A physical 7E18 candidate must preserve or re-observe the same translation controls and PTE semantics."
+    ]
+  },
+  "legacy_regressions": {
+    "storage_only_passed": true,
+    "previous_shared_aes_snapshot": {
+      "adapter_sha256": "3359ac54f19b7fbd90800bbed067ac86ccd0a607c879735b0c369e08ec111c10",
+      "passed": true,
+      "elapsed_seconds": 65.45,
+      "kernel_nist_cbc_cases_passed": 6,
+      "ioaes_service_cases_passed": 7,
+      "root_mount_seconds": 0.8,
+      "boot_time_seconds": 17.24,
+      "client_start_seconds": 23.26,
+      "clean_reboot_seconds": 62.01,
+      "panic_count": 0,
+      "backend_readonly": true,
+      "guest_writes_volatile_only": true,
+      "ram_overlay_bytes": 33554432,
+      "logical_window_before_sha256": "c6b2ecfc31b277373fbcb2bcdafe1e298e4fa501102cfd8829e25f84f8f73c32",
+      "logical_window_after_sha256": "c6b2ecfc31b277373fbcb2bcdafe1e298e4fa501102cfd8829e25f84f8f73c32",
+      "logical_window_unchanged": true,
+      "applies_to_final_source": false
+    },
+    "final_source_runtime_status": "pass",
+    "prior_unexplained_early_emulator_exit_retained": true,
+    "final_source_runtime": {
+      "run_id": "aes-legacy4/run1",
+      "adapter_sha256": "e94cd8489709e1f2edca28c45d4ee9d756030b599fa4fbf6caee1a267127d52b",
+      "passed": true,
+      "elapsed_seconds": 69.2,
+      "kernel_nist_cbc_cases_passed": 6,
+      "ioaes_service_cases_passed": 7,
+      "root_mount_seconds": 0.6,
+      "client_start_seconds": 21.06,
+      "clean_reboot_seconds": 65.66,
+      "panic_count": 0,
+      "backend_readonly": true,
+      "guest_writes_volatile_only": true,
+      "ram_overlay_bytes": 33554432,
+      "logical_window_before_sha256": "c6b2ecfc31b277373fbcb2bcdafe1e298e4fa501102cfd8829e25f84f8f73c32",
+      "logical_window_after_sha256": "c6b2ecfc31b277373fbcb2bcdafe1e298e4fa501102cfd8829e25f84f8f73c32",
+      "logical_window_unchanged": true,
+      "source_stat_unchanged": true,
+      "applies_to_final_source": true
+    }
+  },
+  "checks": {
+    "checked_snapshot": "Shared storage/AES layouts with zero-inherited-slot rejection and optional physical-alignment initialization.",
+    "make_test_returncode": 0,
+    "make_test_elapsed_seconds": 71.573,
+    "ctest_passed": 48,
+    "python_tests_passed": 492,
+    "python_test_seconds": 66.085,
+    "tested_sources_unchanged_during_run": true,
+    "tested_source_sha256": {
+      "applehv/native_bindings.py": "35e906a5857f53ecea7e5a0c69514983388df66226e731d4422492de8c07bda0",
+      "platform/native/pinephone-xnu-crypto/aes.c": "13c7bdd42b207ac89d62257a8d662da97f644770df261b55b920a54958cbff62",
+      "platform/native/pinephone-xnu-crypto/aes.h": "02f62c2d7bfe93e70c9d4e726b85ae7dabbdca0af0c626dc97c43c6f32aa6e82",
+      "platform/native/pinephone-xnu-crypto/entry.S": "61de8138ea6ddfdf4c92373a3e36b390402a1248953f009119dc9351a659f67f",
+      "platform/native/pinephone-xnu-crypto/layout.c": "f731bc741642f51ad01158dcbbf20361541ae733b46c2e10337132d91f1efc56",
+      "platform/native/pinephone-xnu-crypto/layout.h": "0561ef2af9fc953c9a9d8d032f5578a4d472afb0fa320a02e37b04f307cb8b52",
+      "platform/native/pinephone-xnu-crypto/service.c": "638c72d03d5b20322e15797a720d969cfdbed11ad12a474e346cb6654bf08648",
+      "platform/native/pinephone-xnu-crypto/service.h": "d5be9825522893126cc3c4fc8e96e50f945d90566bda011f90768d5b31ba4611",
+      "platform/native/pinephone-xnu-storage/EMMC.md": "1eb724b5448f1e9dae0a4b53be75939b6355342df396c864688b81b77a79ffe9",
+      "platform/native/pinephone-xnu-storage/complete.S": "40bddb8c7d4ea3f121897bb0d9d5740b5b830902cd64f9925986fc529467e3c4",
+      "platform/native/pinephone-xnu-storage/complete.h": "df3e5a1e96260424007b5e6d6ab8c13eb23b344415077f90d1a7606763ebd32d",
+      "platform/native/pinephone-xnu-storage/cow.c": "d9eb93b44150f6fe1acb0ae8d3b061cd16528a6c77270a2e6cbed31488f31ecf",
+      "platform/native/pinephone-xnu-storage/cow.h": "085d1b9c931dd5f29db122720f34fba47366191416f1297495c9f2a6dd4519bb",
+      "platform/native/pinephone-xnu-storage/emmc_board.c": "6ea5048199b316798fd04d2a8b7b43d9a223c0b7a2cb38d8afff001696fad580",
+      "platform/native/pinephone-xnu-storage/emmc_board.h": "adef3785feb4c2d7575526e7008ea2946ccc57416c24baa832cc9541babbde70",
+      "platform/native/pinephone-xnu-storage/emmc_transport.c": "70e297e0cc8c89412c7f681a322312593b0a949ad6907ba7f278418234ddceb5",
+      "platform/native/pinephone-xnu-storage/emmc_transport.h": "3294463dc4c16506ae9dfb2b4d760e76551da0bb3b0b85a2915ac78fe55c8705",
+      "platform/native/pinephone-xnu-storage/layout.c": "e1514b69f877c71143281e3090f67fc9ba39f4edb6950e6e745cc90eeead4b9a",
+      "platform/native/pinephone-xnu-storage/layout.h": "97e589cb2a12454e3f80d9fec69ef69388dfdb339140eec0bd67c63884546f1b",
+      "platform/native/pinephone-xnu-storage/nub.c": "496995af4047b0534cd77f7c2246aa52466ebb7439e58bf39dd95d7f8a915b60",
+      "platform/native/pinephone-xnu-storage/nub.h": "256d81acb95c5886b0b89c9ffb9281465d6286680a8568781721d8967a74fbb2",
+      "platform/native/pinephone-xnu-storage/nub_entry.S": "212aa99ac34e493bc1a2eb99d260cda107ca9182182a19eabe81c58e1470712e",
+      "platform/native/pinephone-xnu-storage/order.c": "2c5b1efec1181a1b458c16c27b2c933b1aff453705b0caa35c677bb529e412f7",
+      "platform/native/pinephone-xnu-storage/order.h": "3e0753a1c27f29b327e2e28a0281ca78dc595ff10d16cc3a3d1f6ec24821475b",
+      "platform/native/pinephone-xnu-storage/transfer.c": "4e074655ef63282fbc50eb2a9c18c37ac9332ea22eb37c5b481d397af2b4659d",
+      "platform/native/pinephone-xnu-storage/transfer.h": "1697725ea1b9d29c95717999a7664699fd3090e7ebebedf666fc75f8d1e585c8",
+      "platform/native/pinephone-xnu-storage/window.c": "c3dcd8ad34359040ae50f12b4234ca45c849bf643776b34b52bec1fa0f58ed8d",
+      "platform/native/pinephone-xnu-storage/window.h": "f666b3bab32f0ce3c9dbfec3eb05e17df187b053a3273e4532faa0f46df274c6",
+      "scripts/build_pinephone_xnu_crypto.py": "3bc880f716a7861e159ded18ea1c6d1da038f791c9007bea852549ee79f0d706",
+      "scripts/build_pinephone_xnu_mmc.py": "79dac2bfa3016247edc4e42871f582aa78648fd67e97894ec965108bffae4523",
+      "specs/guest/native-bindings.json": "c49d13c9804e54db9b061c61b7adaab5a2f407256f6dc242e2cbddb52a09949b",
+      "tests/aes_layout_test.c": "f7795ea60673295a71a94174d90289d02927f5b5d28b7b1319b6c52fd36e38e3",
+      "tests/native_aes_service_probe.c": "8d96a644cccbe03d9e3883b4bad2bcc87db74504d8ba35419257508d8d366fac",
+      "tests/storage_layout_test.c": "6a91bb31496a7eca804771b77e63cea162c3f7d07886c7aa120eb638ff495967",
+      "tests/test_native_bindings.py": "e46636a11869fee5b67641514e2eeed8785210dd5d9d24bda7308de9b8b31061"
+    },
+    "focused_storage_and_aes_asan_ubsan_passed": true,
+    "leak_detection_enabled": false,
+    "process_local_synthetic_git_signing_disabled": true,
+    "initial_sandbox_run": {
+      "passed": false,
+      "ctest_passed": 48,
+      "python_tests_run": 491,
+      "failures": 14,
+      "errors": 5,
+      "skipped": 1,
+      "environment_causes": [
+        "UNIX socket bind EPERM",
+        "inherited signing for temporary synthetic Git commits",
+        "LeakSanitizer ptrace restriction"
+      ]
+    },
+    "repository_audit": {
+      "audit": "pass",
+      "source_files": 986,
+      "json_files": 193,
+      "markdown_files": 147,
+      "errors": [],
+      "limitations": "Not a comprehensive secret scan, copyright audit or hardware validation."
+    },
+    "final_source_checks_after_submission_correction": "pass"
+  },
+  "physical_state": {
+    "profile_staged": false,
+    "phone_storage_written": false,
+    "pmic_changed": false,
+    "existing_profiles_changed": false,
+    "saved_photos_changed": false,
+    "recovery_selector_changed": false
+  },
+  "retained_evidence": [
+    {
+      "id": "root-card1/report.json",
+      "sha256": "31e5c196a4c7ce765d09ab1fc9052c9342059e4b46c0d399dc409e8c529ce8bb"
+    },
+    {
+      "id": "root-emmc1/report.json",
+      "sha256": "494b93fccf6aff44e86a94eedc831190b8cdaa82a8f9f29e2496beb204e5cbb5"
+    },
+    {
+      "id": "root-readonly-fsck.log",
+      "sha256": "a2b68d7e6ff45e025fb8b89661c7903524456b35d255a6f7bedbf24741388f9c"
+    },
+    {
+      "id": "storage-legacy1/run1/report.json",
+      "sha256": "d2095ce1ff18f478107fec551f5fe4a65893776671a0df1f88b4e70f4ab3acbf"
+    },
+    {
+      "id": "aes-legacy2/run2/report.json",
+      "sha256": "5c6dd5cd0c859d990958d9f51a5d120b6d3ad88d41a75855d2d6da22a1595e60"
+    },
+    {
+      "id": "aes2/diagnostic1/report.json",
+      "sha256": "c372221fa097e8d45b539b09a3201ca5d0aad8bf49b578fbc06d72222a1ee35b"
+    },
+    {
+      "id": "preexec3/diagnostic1/report.json",
+      "sha256": "63d08c94580651019b7f6567e1f7ad46db15e4c5201c9999cf7d5f812691aa71"
+    },
+    {
+      "id": "matching1/run1/report.json",
+      "sha256": "a5ed1aa692136eb4cb3fba1e7abb455b0eeddc1ceebb49fd89a4dee1223c9c89"
+    },
+    {
+      "id": "mmc-device-pte-inspection.json",
+      "sha256": "f223fa2ec83b0f41a6e0a6a60fb7e6e80200a49d6b0039a09d5b8e1ef1758e2f"
+    },
+    {
+      "id": "parallel-validation/make-test.log",
+      "sha256": "67255521722003afaf3f9b891b45e025f2eb0e9de202fb54abef9e088172a2ea"
+    },
+    {
+      "id": "parallel-validation/make-test-final.log",
+      "sha256": "bab55becca3f7c031bc267b8e179e818b92a20e45b3a2670ad8e17b18717bff5"
+    },
+    {
+      "id": "parallel-validation/make-test-final-report.json",
+      "sha256": "c68962ccce95878b729dd6e6b2311f0daa77905ec0c977e429d6663ce9945284"
+    },
+    {
+      "id": "parallel-validation/layout-sanitizers-final/report.json",
+      "sha256": "73191643239d8ab5b2a2150430cf706e2d92d9bc6d7b36209fea06f8975374e1"
+    },
+    {
+      "id": "parallel-validation/repository-audit-draft.json",
+      "sha256": "746d4483d03a43d20ba5616d9a02e18281603371ef46b9a40f4575d9f5105797"
+    },
+    {
+      "id": "parallel-validation/make-test-alignment-final.log",
+      "sha256": "5f306ae614dfc0060a33624635180f316ed2dead276ac305d606e3e36615e149"
+    },
+    {
+      "id": "parallel-validation/make-test-alignment-final-report.json",
+      "sha256": "eb8cdf1f2a1763f5a3bc9c14efb293848c596eb5b90355fc990d11d43d4878f8"
+    },
+    {
+      "id": "parallel-validation/layout-sanitizers-alignment-final/report.json",
+      "sha256": "3dba36a1f5776bc2d3f3b6ca7292d77530d3fde9563c92cdf9bd0c6c8bf61307"
+    },
+    {
+      "id": "parallel-validation/repository-audit-alignment-final.json",
+      "sha256": "746d4483d03a43d20ba5616d9a02e18281603371ef46b9a40f4575d9f5105797"
+    },
+    {
+      "id": "matching2/run1/report.json",
+      "sha256": "b6525885aec731bcd3fe17b33f9a0e08986cd3c91f1c4146790b7414d249af49"
+    },
+    {
+      "id": "aes-legacy4/run1/report.json",
+      "sha256": "66802bf95d2c49d6c31e3939599cde743d31d3fb418ca1705a21609f6baf4607"
+    },
+    {
+      "id": "aes-shared-build4/report.json",
+      "sha256": "749c6d0f9665d58e2438d158b5b1c3f76d1baf5ca3b514a82f8ed3411f67d40c"
+    },
+    {
+      "id": "storage4/public/report.json",
+      "sha256": "e68091a6fc3132c973edce163169a65cbdf48a3b899aed253a14b08939d151d8"
+    },
+    {
+      "id": "parallel-storage/mmio-proof.json",
+      "sha256": "d9d3bde3c6b71415b3cd9e0150a2b1fcd21664cafb699a685c83a8f4715352de"
+    },
+    {
+      "id": "parallel-storage/resource-race-evidence.json",
+      "sha256": "414374ace3e8693abd408cce6e888506cf4399a98998af1d15c53d618a6d8658"
+    },
+    {
+      "id": "parallel-storage/publication-and-mmu-startup-evidence.json",
+      "sha256": "9853ec4eaf21f13145142e9a49fe8cf616cae098d171615ea24239972e32a3a0"
+    }
+  ],
+  "limitations": [
+    "Stage 1 accepts the isolated read-only root and first original userspace entry with passing exercised storage/AES interfaces; it is not a full 3.1.3 boot.",
+    "First original dyld entry is not completed launchd startup, BOOT_TIME, SpringBoard, or a usable operating system.",
+    "Nine Data Aborts occur in the final bounded trace, including demand paging; no zero-fault result is claimed.",
+    "No first 3.1.3 SWP inventory or stage 2 userspace work has started.",
+    "No 3.1.3 physical execution, writable data volume, graphics, input or complete A53 reset port is established.",
+    "The ARM1176 PPMR omission remains diagnostic-only and needs a reviewed A53 handling decision before hardware execution.",
+    "MMIO proof describes observed QEMU architectural configuration, not physical cache/interconnect behavior.",
+    "Stock file-integrity initialization proceeds through device matching; its checks and policies remain unchanged.",
+    "No 3.1.3 activation, signature, code-signing or FairPlay behavior is changed.",
+    "No accepted phone profile, saved photo, physical root/data volume, recovery selector or rollback file is changed."
+  ],
+  "shared_builds": {
+    "storage_trace": {
+      "passed": true,
+      "adapter_sha256": "89ca66a1c1e6df7ce20e5af8c4d7cae3ece094bd53a0d3f4f190688658ac46f4",
+      "adapter_bytes": 36204,
+      "legacy_layout_sha256": "7c960efb443e54dcb92d88e780c3fe58bfdc288f7e4130639349e5007d1d9819",
+      "soft_float": true,
+      "fixed_r9": true,
+      "unresolved_symbols": [],
+      "simd_instruction_found": false,
+      "build_sources_match_worktree": true,
+      "common_build_sources_match_tested_manifest": true,
+      "apple_code_executed_by_build": false,
+      "physical_executed_by_build": false
+    },
+    "aes": {
+      "passed": true,
+      "adapter_sha256": "e94cd8489709e1f2edca28c45d4ee9d756030b599fa4fbf6caee1a267127d52b",
+      "adapter_bytes": 15020,
+      "legacy_layout_sha256": "e0efb25da05ab8ccffe577bb14e2c28399d77866b90b3c7f023a99a8edb35831",
+      "soft_float": true,
+      "fixed_r9": true,
+      "unresolved_symbols": [],
+      "simd_instruction_found": false,
+      "build_sources_match_worktree": true,
+      "common_build_sources_match_tested_manifest": true,
+      "apple_code_executed_by_build": false,
+      "physical_executed_by_build": false
+    }
+  },
+  "resolved_diagnostics": [
+    {
+      "id": "aes2/diagnostic1",
+      "root_mounted": true,
+      "first_userspace_entry": false,
+      "result": "Null lock panic before stock file-integrity service initialization.",
+      "resolution": "Unsupported SoC matching removed; stock file-integrity service and unchanged BSD startup complete in matching2."
+    },
+    {
+      "id": "preexec3/diagnostic1",
+      "root_mounted": true,
+      "first_userspace_entry": false,
+      "result": "Bounded stock-service readiness wait exposes the missing startup dependency.",
+      "resolution": "Final profile retains normal startup without a security-policy change."
+    },
+    {
+      "id": "matching1/run1",
+      "root_mounted": true,
+      "first_userspace_entry": true,
+      "ioaes_service_suite_result": 4,
+      "result": "First encryption submission rejects an uninitialized subclass physical-alignment field.",
+      "resolution": "Optional exact-build field initialization to software alignment 1; both final target suites pass."
+    },
+    {
+      "id": "stock_iobsd_publication_timing",
+      "result": "Stock IOMediaBSDClient resource ordering and captured IOSurface/IOResources waits support an IOBSD notification timing diagnosis. The wait captures came from runs that had already mounted root; no root-stalled thread stack or exact notification order was captured.",
+      "resolution": "Final tree removes unsupported hardware matches and retains the stock resource/service startup path; accepted matching2 reaches BSD root and original userspace.",
+      "transport_or_backpressure_code_changed": false,
+      "causal_status": "inferred from stock ordering and related captured waits"
+    }
+  ]
+}

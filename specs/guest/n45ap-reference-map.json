@@ -1,0 +1,391 @@
+{
+  "schema_version": 1,
+  "status": "reference-inventory-not-executable",
+  "profile": "n45ap",
+  "source_commit": "501c85c4f8a3503965e38d5d4f30a02c4bc9171c",
+  "source_ids": [
+    "S04",
+    "S20"
+  ],
+  "warning": "Addresses originate in an emulator implementation. Unknown sizes/register semantics are null. Loader placements, aliases and helpers must not be mapped as unrelated physical devices.",
+  "regions": [
+    {
+      "name": "ram",
+      "base_hex": "0x8000000",
+      "category": "ram",
+      "size_bytes": 134217728,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S20"
+      ]
+    },
+    {
+      "name": "iboot-placement",
+      "base_hex": "0x18000000",
+      "category": "loader-placement",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "name": "vrom",
+      "base_hex": "0x20000000",
+      "category": "rom",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "name": "llb-placement",
+      "base_hex": "0x22000000",
+      "category": "loader-placement",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "name": "sram1",
+      "base_hex": "0x22020000",
+      "category": "sram",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "name": "nor",
+      "base_hex": "0x24000000",
+      "category": "flash",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "name": "clock0",
+      "base_hex": "0x38100000",
+      "category": "mmio",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "name": "clock1",
+      "base_hex": "0x3c500000",
+      "category": "mmio",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "name": "sysic",
+      "base_hex": "0x39a00000",
+      "category": "mmio",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "name": "vic0",
+      "base_hex": "0x38e00000",
+      "category": "mmio",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "name": "vic1",
+      "base_hex": "0x38e01000",
+      "category": "mmio",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "name": "timer1",
+      "base_hex": "0x3e200000",
+      "category": "mmio",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "name": "gpio",
+      "base_hex": "0x3e400000",
+      "category": "mmio",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "name": "i2c0",
+      "base_hex": "0x3c600000",
+      "category": "mmio",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "name": "i2c1",
+      "base_hex": "0x3c900000",
+      "category": "mmio",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "name": "spi0",
+      "base_hex": "0x3c300000",
+      "category": "mmio",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "name": "spi1",
+      "base_hex": "0x3ce00000",
+      "category": "mmio",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "name": "spi2",
+      "base_hex": "0x3d200000",
+      "category": "mmio",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "name": "display",
+      "base_hex": "0x38900000",
+      "category": "mmio",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "name": "chipid",
+      "base_hex": "0x3e500000",
+      "category": "mmio",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "name": "nand",
+      "base_hex": "0x38a00000",
+      "category": "mmio",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "name": "nand-ecc",
+      "base_hex": "0x38f00000",
+      "category": "mmio",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "name": "uart0",
+      "base_hex": "0x3cc00000",
+      "category": "mmio",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "name": "dma0",
+      "base_hex": "0x38200000",
+      "category": "mmio",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "name": "dma1",
+      "base_hex": "0x39900000",
+      "category": "mmio",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "name": "usb-otg",
+      "base_hex": "0x38400000",
+      "category": "mmio",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "name": "sdio",
+      "base_hex": "0x38d00000",
+      "category": "mmio",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "name": "mbx",
+      "base_hex": "0x3b000000",
+      "category": "mmio",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "name": "framebuffer-placement",
+      "base_hex": "0xfe00000",
+      "category": "ram-placement",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    },
+    {
+      "name": "8900-helper",
+      "base_hex": "0x3f000000",
+      "category": "emulator-helper-not-verified-silicon",
+      "size_bytes": null,
+      "register_widths": null,
+      "reset_values": null,
+      "implemented_in_applehv": false,
+      "source_ids": [
+        "S04"
+      ]
+    }
+  ],
+  "interrupts": {
+    "source_ids": [
+      "S04"
+    ],
+    "status": "source-derived-not-implemented",
+    "vic_count": 2,
+    "lines_per_vic": 32,
+    "timer1": 7,
+    "spi0": 9,
+    "spi1": 10,
+    "spi2": 11,
+    "lcd": 13,
+    "dma0": 16,
+    "dma1": 17,
+    "i2c0": 21,
+    "i2c1": 22,
+    "nand_ecc": 43
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "semantics": "Bounded, environment-specific experiment results and unrun candidates; not complete device support claims",
+  "experiments": [
+    {
+      "profile": "n45ap",
+      "build": "3A101a",
+      "boot_entry": "iboot",
+      "kernel": "locally-reached",
+      "userspace": "springboard-reached",
+      "display": "guest-frame-observed",
+      "input": "user-navigation-observed",
+      "storage_persistence": "unvalidated",
+      "evidence": [
+        "private:work/baseline-run-001/evidence.json",
+        "private:work/baseline-run-002/evidence.json",
+        "private:work/baseline-run-003/evidence.json"
+      ],
+      "environment": "qemu-ios-reference"
+    },
+    {
+      "profile": "n45ap",
+      "build": "4A102",
+      "boot_entry": "iboot",
+      "kernel": "locally-reached",
+      "userspace": "interactive-springboard-reached",
+      "display": "guest-frame-observed",
+      "input": "user-navigation-observed",
+      "storage_persistence": "unvalidated",
+      "evidence": [
+        "docs/24-ipod-1g-4a102.md",
+        "docs/25-legacy-device-setup.md",
+        "docs/51-project-status.md"
+      ],
+      "environment": "qemu-ios-reference"
+    },
+    {
+      "profile": "n45ap",
+      "build": "7E18",
+      "boot_entry": "undecided",
+      "kernel": "not-run",
+      "userspace": "not-run",
+      "display": "not-run",
+      "input": "not-run",
+      "storage_persistence": "not-run",
+      "evidence": [],
+      "environment": "candidate-unselected"
+    },
+    {
+      "profile": "m68ap",
+      "build": "4A102",
+      "boot_entry": "iboot",
+      "kernel": "not-run",
+      "userspace": "not-run",
+      "display": "not-run",
+      "input": "not-run",
+      "storage_persistence": "not-run",
+      "evidence": [
+        "docs/20-iphone-1g-4a102.md",
+        "private:work/iphone1,1-1.1.4-4A102/inventory.json",
+        "private:work/iphone1,1-1.1.4-4A102/member-hashes.json",
+        "private:work/iphone-ibec-on-ipod-smoke-001/run-result.json",
+        "private:work/iphone-ibec-on-ipod-smoke-002/run-result.json",
+        "specs/guest/m68ap-bringup.json",
+        "private:work/iphone-4a102-preparation-001/component-metadata.json",
+        "private:work/iphone-iboot-on-ipod-smoke-004/experiment.json"
+      ],
+      "environment": "qemu-ios-reference"
+    },
+    {
+      "profile": "n82ap",
+      "build": "4.2.1-build-to-verify",
+      "boot_entry": "undecided",
+      "kernel": "not-run",
+      "userspace": "not-run",
+      "display": "not-run",
+      "input": "not-run",
+      "storage_persistence": "not-run",
+      "evidence": [],
+      "environment": "candidate-unselected"
+    },
+    {
+      "profile": "n88ap",
+      "build": "6.1.6-build-to-verify",
+      "boot_entry": "undecided",
+      "kernel": "not-run",
+      "userspace": "not-run",
+      "display": "not-run",
+      "input": "not-run",
+      "storage_persistence": "not-run",
+      "evidence": [],
+      "environment": "candidate-unselected"
+    },
+    {
+      "profile": "n90ap",
+      "build": "7.1.2-build-to-verify",
+      "boot_entry": "undecided",
+      "kernel": "not-run",
+      "userspace": "not-run",
+      "display": "not-run",
+      "input": "not-run",
+      "storage_persistence": "not-run",
+      "evidence": [],
+      "environment": "candidate-unselected"
+    },
+    {
+      "profile": "n45ap",
+      "build": "4A102",
+      "environment": "partial-pinephone-qemu",
+      "boot_entry": "adapted-aarch32-kernel-handoff",
+      "kernel": "locally-reached",
+      "userspace": "original-framebuffer-and-power-consumers-verified",
+      "display": "guest-frame-observed",
+      "input": "buttons-verified-headless-z2-disabled",
+      "storage_persistence": "guest-file-sync-reset-fresh-process-readback-with-data-fsck",
+      "limitations": [
+        "intermittent-early-reset",
+        "spi2-touch-tree-early-abort",
+        "incomplete-board-model"
+      ],
+      "evidence": [
+        "docs/81-pinephone-qemu-physical-feedback.md",
+        "docs/82-pinephone-power-and-hfs-integrity.md",
+        "docs/85-pinephone-touch-gate0.md",
+        "docs/88-pinephone-settings-brightness.md"
+      ]
+    },
+    {
+      "profile": "n45ap",
+      "build": "4A102",
+      "environment": "physical-original-pinephone",
+      "boot_entry": "sd-recovery-selector-uboot-adapted-xnu",
+      "kernel": "physically-reached",
+      "userspace": "interactive-springboard-reached",
+      "display": "guest-frames-physically-confirmed",
+      "input": "unlock-tap-home-power-and-synced-photo-pinch-confirmed",
+      "storage_persistence": "auto-lock-setting-survives-clean-reboot-data-fsck-and-unchanged-root",
+      "brightness": "visible-minimum-slider-and-blank-wake-confirmed",
+      "screenshots": "stock-tiff-capture-and-host-extraction-confirmed-gallery-hidden-by-n45-camera-gate",
+      "battery": "original-power-source-with-real-read-only-pmic-samples",
+      "limitations": [
+        "full-m68ap-profile-unvalidated",
+        "systematic-app-keyboard-coverage-pending",
+        "power-loss-durability-unvalidated",
+        "audio-playback-wifi-modem-gpu-unimplemented-or-unvalidated",
+        "matched-app-speed-benchmark-and-smp-contention-pending",
+        "spinlock-cold-start-slowdown-unresolved"
+      ],
+      "evidence": [
+        "docs/51-project-status.md",
+        "docs/85-pinephone-touch-gate0.md",
+        "docs/86-pinephone-native-battery-and-power.md",
+        "docs/87-pinephone-offline-pinch-fixture.md",
+        "docs/88-pinephone-settings-brightness.md",
+        "docs/89-pinephone-screenshots.md",
+        "docs/90-pinephone-spinlock-speed.md"
+      ],
+      "spinlock": "native-exclusive-helper-with-launch-callbacks-physical-paired-ui-timing-startup-diagnosis-pending"
+    },
+    {
+      "profile": "m68ap",
+      "build": "4A102",
+      "environment": "partial-pinephone-qemu",
+      "boot_entry": "separate-M-selector-adapted-xnu-logical-storage-window",
+      "kernel": "locally-reached",
+      "userspace": "stock-activation-emergency-springboard-reached",
+      "display": "guest-frame-observed",
+      "input": "headless-z2-disabled-not-touch-evidence",
+      "storage_persistence": "clean-reboot-full-data-fsck-0-and-original-root-hash-match",
+      "limitations": [
+        "home-and-camera-roll-not-reached",
+        "activation-state-unchanged",
+        "telephony-proximity-als-vibrator-audio-routing-not-accepted",
+        "incomplete-board-model"
+      ],
+      "evidence": [
+        "docs/91-pinephone-m68ap-profile.md",
+        "docs/92-iphone-offline-preservation-research.md",
+        "validation/pinephone-m68ap-stock-2026-09-30.json"
+      ]
+    },
+    {
+      "profile": "m68ap",
+      "build": "4A102",
+      "environment": "physical-original-pinephone",
+      "boot_entry": "separate-M-selector-adapted-xnu-logical-storage-window",
+      "kernel": "physically-reached",
+      "userspace": "stock-activation-emergency-springboard-reached",
+      "display": "guest-frames-physically-confirmed",
+      "input": "emergency-slider-and-information-panel-user-confirmed",
+      "storage_persistence": "clean-reboot-full-data-fsck-0-and-original-root-hash-match",
+      "limitations": [
+        "home-and-camera-roll-not-reached",
+        "activation-state-unchanged",
+        "telephony-proximity-als-vibrator-audio-routing-not-accepted",
+        "screenshot-presses-no-saved-files"
+      ],
+      "evidence": [
+        "docs/91-pinephone-m68ap-profile.md",
+        "docs/92-iphone-offline-preservation-research.md",
+        "validation/pinephone-m68ap-stock-2026-09-30.json"
+      ]
+    },
+    {
+      "profile": "m68ap",
+      "build": "4A102",
+      "environment": "physical-original-pinephone",
+      "boot_entry": "read-only-uart-load-of-separate-m68-home-profile",
+      "kernel": "physically-reached",
+      "userspace": "existing-private-home-profile-stock-springboard",
+      "display": "stock-320x480-lock-screen-tiff-visually-confirmed",
+      "input": "existing-screenshot-chord-recorded",
+      "stock_screenshot": {
+        "preference": "SBMobileScreenshotr",
+        "domain": "com.apple.springboard",
+        "format": "binary-plist",
+        "owner": "501:501",
+        "tiff": "mobile/Media/DCIM/999APPLE/IMG_0001.TIF",
+        "png_pixels_match": true,
+        "button_code_changed": false
+      },
+      "storage_persistence": "full-512MiB-copy-matches-phone-fsck-0-clean-reboot-nine-protected-regions-unchanged",
+      "limitations": [
+        "one-lock-screen-capture-no-gallery-or-unlocked-home-capture-acceptance",
+        "user-reported-temporary-pause-duration-and-cause-unmeasured",
+        "camera-app-frame-bridge-not-implemented",
+        "telephony-and-full-phone-peripherals-not-accepted"
+      ],
+      "evidence": [
+        "docs/97-m68ap-screenshot-preference.md",
+        "validation/pinephone-m68ap-screenshot-2026-10-01.json"
+      ]
+    },
+    {
+      "profile": "m68ap",
+      "build": "4A102",
+      "environment": "physical-original-pinephone",
+      "boot_entry": "separate-m68-camera-profile",
+      "kernel": "physically-reached",
+      "userspace": "stock-camera-preview-owner-accepted",
+      "display": "upright-room-light-preview-7.904-distinct-renderer-images-per-second",
+      "camera_native_delivery_fps": 29.507,
+      "camera_still_saving": "owner-accepted-two-genuine-vga-stock-jpegs-gallery-and-byte-identical-fresh-boot-persistence",
+      "limitations": [
+        "single-core",
+        "distinct-camera-rendering-below-15-fps-under-diagnosis",
+        "higher-resolution-still-modes-untested",
+        "initial-gallery-black-view-resolved-after-reboot-cause-unclassified"
+      ],
+      "evidence": [
+        "docs/100-pinephone-camera-app-bridge.md",
+        "docs/101-pinephone-camera-still-saving.md",
+        "validation/pinephone-camera-app-bridge-2026-10-01.json",
+        "validation/pinephone-camera-still-saving-2026-10-01.json"
+      ],
+      "camera_still_resolution": [
+        640,
+        480
+      ]
+    },
+    {
+      "profile": "m68ap",
+      "product": "iPhone1,1",
+      "version": "3.1.3",
+      "build": "7E18",
+      "environment": "offline-original-archive-inspection",
+      "boot_entry": "undecided",
+      "kernel": "decoded-size-and-adler32-verified-not-executed",
+      "userspace": "full-root-and-ramdisk-extraction-not-executed",
+      "display": "not-run",
+      "input": "not-run",
+      "storage_persistence": "not-run",
+      "pinephone_port_ready": false,
+      "boot_menu_selectable": false,
+      "evidence": [
+        "docs/103-iphone-3.1.3-and-boot-selector.md",
+        "validation/iphone-3.1.3-inspection-2026-10-02.json"
+      ]
+    },
+    {
+      "profile": "m68ap",
+      "product": "iPhone1,1",
+      "version": "3.1.3",
+      "build": "7E18",
+      "environment": "partial-pinephone-qemu-contract",
+      "boot_entry": "original-aarch64-to-aarch32-handoff",
+      "kernel": "adapted-original-kernel-mounts-isolated-read-only-root",
+      "userspace": "original-springboard-main-uikit-quartzcore-startup-missing-display-abort",
+      "display": "missing-window-server-display-assertion-preserved",
+      "input": "not-run",
+      "storage_persistence": "independent-data-volume-in-volatile-overlay-no-clean-shutdown-acceptance",
+      "root_device_wait": "disk0s1",
+      "root_mounted": true,
+      "pinephone_port_ready": false,
+      "boot_menu_selectable": false,
+      "physical_executed": false,
+      "evidence": [
+        "docs/104-iphone-3.1.3-qemu-entry.md",
+        "validation/iphone-3.1.3-qemu-2026-10-02.json",
+        "specs/guest/7e18-kernel-entry.json",
+        "specs/guest/7e18-block-device-vtable.json",
+        "specs/guest/native-bindings.json",
+        "docs/105-iphone313-native-storage.md",
+        "validation/pinephone-iphone313-storage-2026-10-02.json",
+        "docs/106-iphone313-headless-userspace.md",
+        "validation/pinephone-iphone313-userspace-2026-10-02.json"
+      ],
+      "limitations": [
+        "no-sustained-springboard-session-or-home-screen",
+        "A53-private-integration-required-before-phone",
+        "stopped-mounted-data-fsck8-cause-not-proven",
+        "DataMigrator-bad-access-unresolved",
+        "no-physical-staging-or-selector-enablement"
+      ]
+    }
+  ],
+  "updated": "2026-10-02"
+}

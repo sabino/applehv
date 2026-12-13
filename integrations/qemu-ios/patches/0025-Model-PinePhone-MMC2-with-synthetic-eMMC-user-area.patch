@@ -1,0 +1,559 @@
+From 835e39eb78bf280f21619864be2d4af6ba9f4152 Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Thu, 24 Sep 2026 21:31:44 -0300
+Subject: [PATCH] Model PinePhone MMC2 with synthetic eMMC user area
+
+---
+ hw/arm/virt.c      | 130 +++++++++++++++++++++++++++
+ hw/sd/sd.c         | 219 +++++++++++++++++++++++++++++++++++++++++++--
+ include/hw/sd/sd.h |   1 +
+ 3 files changed, 341 insertions(+), 9 deletions(-)
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 81f5ba4..e06d54d 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -2886,12 +2886,14 @@ typedef struct PinephoneContractMachineState {
+     VirtMachineState parent;
+     MemoryRegion sram_a1;
+     MemoryRegion pio;
++    MemoryRegion ccu;
+     MemoryRegion uart_space;
+     MemoryRegion gic_dist_alias;
+     MemoryRegion gic_cpu_alias;
+     MemoryRegion secure_gic_dist_alias;
+     MemoryRegion secure_gic_cpu_alias;
+     AwSdHostState *mmc0;
++    AwSdHostState *mmc2;
+     DeviceState *rtc;
+     QemuConsole *fb_console;
+     MemoryRegionSection fb_section;
+@@ -2900,6 +2902,12 @@ typedef struct PinephoneContractMachineState {
+     bool fb_invalidate;
+     uint32_t pd_cfg2;
+     uint32_t pd_data;
++    uint32_t pc_cfg[3];
++    uint32_t pc_drv[2];
++    uint32_t pc_pull[2];
++    uint32_t ccu_ahb_gate0;
++    uint32_t ccu_ahb_reset0;
++    uint32_t ccu_mmc2_clk;
+ } PinephoneContractMachineState;
+ 
+ static void pinephone_contract_fb_draw(void *opaque, uint8_t *destination,
+@@ -2953,6 +2961,16 @@ static uint64_t pinephone_contract_pio_read(void *opaque, hwaddr offset,
+     PinephoneContractMachineState *s = opaque;
+ 
+     switch (offset) {
++    case 0x48:
++    case 0x4c:
++    case 0x50:
++        return s->pc_cfg[(offset - 0x48) / 4];
++    case 0x5c:
++    case 0x60:
++        return s->pc_drv[(offset - 0x5c) / 4];
++    case 0x64:
++    case 0x68:
++        return s->pc_pull[(offset - 0x64) / 4];
+     case 0x74:
+         return s->pd_cfg2;
+     case 0x7c:
+@@ -2971,6 +2989,19 @@ static void pinephone_contract_pio_write(void *opaque, hwaddr offset,
+     PinephoneContractMachineState *s = opaque;
+ 
+     switch (offset) {
++    case 0x48:
++    case 0x4c:
++    case 0x50:
++        s->pc_cfg[(offset - 0x48) / 4] = value;
++        break;
++    case 0x5c:
++    case 0x60:
++        s->pc_drv[(offset - 0x5c) / 4] = value;
++        break;
++    case 0x64:
++    case 0x68:
++        s->pc_pull[(offset - 0x64) / 4] = value;
++        break;
+     case 0x74:
+         s->pd_cfg2 = value;
+         break;
+@@ -2993,6 +3024,71 @@ static const MemoryRegionOps pinephone_contract_pio_ops = {
+     .impl = { .min_access_size = 4, .max_access_size = 4 },
+ };
+ 
++static void pinephone_contract_mmc2_bus_update(PinephoneContractMachineState *s)
++{
++    /* Only bus visibility is modeled. The MMC2 module-clock value and PC
++     * pin fields are observable state, not an electrical/timing simulator. */
++    bool enabled = (s->ccu_ahb_gate0 & s->ccu_ahb_reset0 & (1u << 10)) != 0;
++
++    if (s->mmc2) {
++        memory_region_set_enabled(sysbus_mmio_get_region(SYS_BUS_DEVICE(s->mmc2), 0),
++                                  enabled);
++    }
++}
++
++static uint64_t pinephone_contract_ccu_read(void *opaque, hwaddr offset,
++                                           unsigned size)
++{
++    PinephoneContractMachineState *s = opaque;
++
++    switch (offset) {
++    case 0x60:
++        return s->ccu_ahb_gate0;
++    case 0x90:
++        return s->ccu_mmc2_clk;
++    case 0x2c0:
++        return s->ccu_ahb_reset0;
++    default:
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "applehv-pinephone-contract: unsupported CCU read +0x%" HWADDR_PRIx "\n",
++                      offset);
++        return 0;
++    }
++}
++
++static void pinephone_contract_ccu_write(void *opaque, hwaddr offset,
++                                         uint64_t value, unsigned size)
++{
++    PinephoneContractMachineState *s = opaque;
++
++    switch (offset) {
++    case 0x60:
++        s->ccu_ahb_gate0 = value;
++        pinephone_contract_mmc2_bus_update(s);
++        break;
++    case 0x90:
++        s->ccu_mmc2_clk = value;
++        break;
++    case 0x2c0:
++        s->ccu_ahb_reset0 = value;
++        pinephone_contract_mmc2_bus_update(s);
++        break;
++    default:
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "applehv-pinephone-contract: unsupported CCU write +0x%" HWADDR_PRIx "\n",
++                      offset);
++        break;
++    }
++}
++
++static const MemoryRegionOps pinephone_contract_ccu_ops = {
++    .read = pinephone_contract_ccu_read,
++    .write = pinephone_contract_ccu_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = { .min_access_size = 4, .max_access_size = 4 },
++    .impl = { .min_access_size = 4, .max_access_size = 4 },
++};
++
+ static bool pinephone_contract_led(Object *obj, bool blue)
+ {
+     PinephoneContractMachineState *s =
+@@ -3042,6 +3138,13 @@ static void pinephone_contract_reset(void *opaque)
+ 
+     s->pd_cfg2 = 0;
+     s->pd_data = 0;
++    memset(s->pc_cfg, 0, sizeof(s->pc_cfg));
++    memset(s->pc_drv, 0, sizeof(s->pc_drv));
++    memset(s->pc_pull, 0, sizeof(s->pc_pull));
++    s->ccu_ahb_gate0 = 0;
++    s->ccu_ahb_reset0 = 0;
++    s->ccu_mmc2_clk = 0;
++    pinephone_contract_mmc2_bus_update(s);
+     s->fb_invalidate = true;
+ }
+ 
+@@ -3054,6 +3157,7 @@ static void pinephone_contract_init(MachineState *machine)
+     SysBusDevice *gic;
+     MemoryRegion *secure_sysmem = NULL;
+     DriveInfo *sd_drive;
++    DriveInfo *emmc_drive;
+ 
+     if (!machine->dtb) {
+         error_report("applehv-pinephone-contract requires -dtb with a reviewed PinePhone FDT");
+@@ -3115,6 +3219,10 @@ static void pinephone_contract_init(MachineState *machine)
+      */
+     memory_region_add_subregion_overlap(get_system_memory(), 0x01c20800,
+                                         &s->pio, 1);
++    memory_region_init_io(&s->ccu, OBJECT(machine), &pinephone_contract_ccu_ops,
++                          s, "a64-pinephone-mmc2-ccu", 0x400);
++    memory_region_add_subregion_overlap(get_system_memory(), 0x01c20000,
++                                        &s->ccu, 1);
+     /* virt uses backend 0 for its UART, and secure=on also uses backend 1
+      * for its secure UART. Keep the existing backend 1 contract when secure
+      * is off; select backend 2 when secure is on. Receive IRQ, clocks and
+@@ -3145,6 +3253,28 @@ static void pinephone_contract_init(MachineState *machine)
+         qdev_realize_and_unref(card,
+             qdev_get_child_bus(DEVICE(s->mmc0), "sd-bus"), &error_fatal);
+     }
++    /* A64 MMC2 is the PinePhone's non-removable eMMC at 0x01c11000,
++     * GIC SPI 62. It has an independent SD bus and IF_SD unit 1 backing
++     * drive; unit 0 remains the removable MMC0/SD card. The existing
++     * sun5i host covers basic registers/PIO but not A64 timing or pin
++     * electrical behavior.
++     */
++    s->mmc2 = AW_SDHOST(qdev_new(TYPE_AW_SDHOST_SUN5I));
++    object_property_set_link(OBJECT(s->mmc2), "dma-memory",
++                             OBJECT(get_system_memory()), &error_fatal);
++    sysbus_realize_and_unref(SYS_BUS_DEVICE(s->mmc2), &error_fatal);
++    sysbus_mmio_map_overlap(SYS_BUS_DEVICE(s->mmc2), 0, 0x01c11000, 1);
++    sysbus_connect_irq(SYS_BUS_DEVICE(s->mmc2), 0,
++                       qdev_get_gpio_in(vms->gic, 62));
++    pinephone_contract_mmc2_bus_update(s);
++    emmc_drive = drive_get(IF_SD, 0, 1);
++    if (emmc_drive) {
++        DeviceState *card = qdev_new(TYPE_APPLEHV_EMMC_CARD);
++        qdev_prop_set_drive_err(card, "drive",
++                                blk_by_legacy_dinfo(emmc_drive), &error_fatal);
++        qdev_realize_and_unref(card,
++            qdev_get_child_bus(DEVICE(s->mmc2), "sd-bus"), &error_fatal);
++    }
+     /* A64 RTC calendar registers live at 0x01f00000. The initial contract
+      * supports dynamic calendar reads only; alarm and writes remain absent.
+      */
+diff --git a/hw/sd/sd.c b/hw/sd/sd.c
+index bb5dbff..246eff4 100644
+--- a/hw/sd/sd.c
++++ b/hw/sd/sd.c
+@@ -100,6 +100,7 @@ struct SDState {
+     uint8_t scr[8];
+     uint8_t cid[16];
+     uint8_t csd[16];
++    uint8_t ext_csd[512];
+     uint16_t rca;
+     uint32_t card_status;
+     uint8_t sd_status[64];
+@@ -109,6 +110,7 @@ struct SDState {
+     uint8_t spec_version;
+     BlockBackend *blk;
+     bool spi;
++    bool emmc;
+ 
+     /* Runtime changeables */
+ 
+@@ -361,6 +363,69 @@ static void sd_set_cid(SDState *sd)
+     sd->cid[15] = (sd_crc7(sd->cid, 15) << 1) | 1;
+ }
+ 
++/* An original, synthetic MMC v4 identity. No physical device bytes are used. */
++static void emmc_set_cid(SDState *sd)
++{
++    static const uint8_t name[6] = { 'Q', 'E', 'M', 'M', 'C', '!' };
++
++    memset(sd->cid, 0, sizeof(sd->cid));
++    sd->cid[0] = 0x51;
++    sd->cid[1] = 'Q';
++    sd->cid[2] = 'M';
++    memcpy(&sd->cid[3], name, sizeof(name));
++    sd->cid[9] = 0x10;
++    sd->cid[10] = 0x41;
++    sd->cid[11] = 0x48;
++    sd->cid[12] = 0x56;
++    sd->cid[13] = 0x01;
++    sd->cid[14] = 0x29; /* Synthetic manufacturing date. */
++    sd->cid[15] = (sd_crc7(sd->cid, 15) << 1) | 1;
++}
++
++static void emmc_set_csd_bits(uint8_t csd[16], unsigned start,
++                              unsigned width, uint32_t value)
++{
++    for (unsigned i = 0; i < width; i++) {
++        unsigned bit = start - i;
++        unsigned index = 127 - bit;
++        unsigned mask = 1u << (7 - (index % 8));
++
++        if (value & (1u << (width - i - 1))) {
++            csd[index / 8] |= mask;
++        }
++    }
++}
++
++static void emmc_set_csd(SDState *sd)
++{
++    memset(sd->csd, 0, sizeof(sd->csd));
++    emmc_set_csd_bits(sd->csd, 127, 2, 3);  /* CSD structure v1.2. */
++    emmc_set_csd_bits(sd->csd, 125, 4, 4);  /* MMC v4. */
++    emmc_set_csd_bits(sd->csd, 119, 8, 0x0e); /* TAAC. */
++    emmc_set_csd_bits(sd->csd, 103, 8, 0x32); /* 25 MHz legacy mode. */
++    emmc_set_csd_bits(sd->csd, 95, 12, 0x5b5); /* Command classes. */
++    emmc_set_csd_bits(sd->csd, 83, 4, 9);   /* 512-byte read block. */
++    emmc_set_csd_bits(sd->csd, 73, 12, 0xfff); /* Capacity in EXT_CSD. */
++    emmc_set_csd_bits(sd->csd, 49, 3, 7);
++    emmc_set_csd_bits(sd->csd, 28, 3, 2);
++    emmc_set_csd_bits(sd->csd, 25, 4, 9);   /* 512-byte write block. */
++    sd->csd[15] = (sd_crc7(sd->csd, 15) << 1) | 1;
++}
++
++static void emmc_set_ext_csd(SDState *sd, uint64_t size)
++{
++    uint32_t sectors = size / 512;
++
++    memset(sd->ext_csd, 0, sizeof(sd->ext_csd));
++    sd->ext_csd[192] = 8;  /* EXT_CSD revision: eMMC 5.1. */
++    sd->ext_csd[196] = 1;  /* Legacy and 26 MHz high-speed support. */
++    sd->ext_csd[212] = sectors;
++    sd->ext_csd[213] = sectors >> 8;
++    sd->ext_csd[214] = sectors >> 16;
++    sd->ext_csd[215] = sectors >> 24;
++    /* PARTITION_CONFIG remains zero: only the user area is implemented. */
++}
++
+ #define HWBLOCK_SHIFT	9			/* 512 bytes */
+ #define SECTOR_SHIFT	5			/* 16 kilobytes */
+ #define WPGROUP_SHIFT	7			/* 2 megs */
+@@ -561,9 +626,19 @@ static void sd_reset(DeviceState *dev)
+     sd->state = sd_idle_state;
+     sd->rca = 0x0000;
+     sd_set_ocr(sd);
++    if (sd->emmc) {
++        /* Voltage window, sector addressing, power-up bit set by CMD1. */
++        sd->ocr = 0x40ff8000u;
++    }
+     sd_set_scr(sd);
+-    sd_set_cid(sd);
+-    sd_set_csd(sd, size);
++    if (sd->emmc) {
++        emmc_set_cid(sd);
++        emmc_set_csd(sd);
++        emmc_set_ext_csd(sd, size);
++    } else {
++        sd_set_cid(sd);
++        sd_set_csd(sd, size);
++    }
+     sd_set_cardstatus(sd);
+     sd_set_sdstatus(sd);
+ 
+@@ -1702,6 +1777,90 @@ static int cmd_valid_while_locked(SDState *sd, const uint8_t cmd)
+     return sd_cmd_class[cmd] == 0 || sd_cmd_class[cmd] == 7;
+ }
+ 
++static sd_rsp_type_t emmc_command(SDState *sd, SDRequest req)
++{
++    uint16_t rca = req.arg >> 16;
++
++    switch (req.cmd) {
++    case 1: /* MMC SEND_OP_COND, not SD ACMD41. */
++        if (sd->state != sd_idle_state && sd->state != sd_ready_state) {
++            return sd_illegal;
++        }
++        if (req.arg & 0x00ff8000u) {
++            sd->ocr = 0xc0ff8000u;
++            sd->state = sd_ready_state;
++        }
++        return sd_r3;
++    case 3: /* Host-assigned RCA; MMC returns R1, unlike SD's R6. */
++        if (sd->state != sd_identification_state || !rca) {
++            return sd_illegal;
++        }
++        sd->rca = rca;
++        sd->state = sd_standby_state;
++        return sd_r1;
++    case 6: { /* MMC SWITCH: bounded, user-area-only EXT_CSD bytes. */
++        unsigned access = (req.arg >> 24) & 3;
++        unsigned index = (req.arg >> 16) & 255;
++        unsigned value = (req.arg >> 8) & 255;
++
++        if (sd->state != sd_transfer_state || access != 3 ||
++            (req.arg & 7) != 0) {
++            break;
++        }
++        switch (index) {
++        case 175: /* ERASE_GROUP_DEF */
++        case 185: /* HS_TIMING: legacy or 26 MHz high speed. */
++            if (value > 1) break;
++            sd->ext_csd[index] = value;
++            return sd_r1b;
++        case 183: /* BUS_WIDTH: one, four or eight bits. */
++            if (value > 2) break;
++            sd->ext_csd[index] = value;
++            return sd_r1b;
++        default:
++            break;
++        }
++        break;
++    }
++    case 8: /* MMC SEND_EXT_CSD, exactly 512 bytes. */
++        if (sd->state != sd_transfer_state || sd->rca == 0) {
++            return sd_illegal;
++        }
++        sd->state = sd_sendingdata_state;
++        sd->data_offset = 0;
++        return sd_r1;
++    case 16:
++        if (req.arg == 512) {
++            return sd_normal_command(sd, req);
++        }
++        sd->card_status |= BLOCK_LEN_ERROR;
++        return sd_r1;
++    case 24:
++    case 25:
++        if (sd->wp_switch) {
++            sd->card_status |= WP_VIOLATION;
++            return sd_r1;
++        }
++        return sd_normal_command(sd, req);
++    case 0:
++    case 2:
++    case 7:
++    case 9:
++    case 10:
++    case 12:
++    case 13:
++    case 17:
++    case 18:
++        return sd_normal_command(sd, req);
++    default:
++        break;
++    }
++    /* Partition selection, erase, boot and RPMB are not modeled. */
++    qemu_log_mask(LOG_UNIMP, "eMMC: CMD%u unsupported\n", req.cmd);
++    sd->card_status |= ILLEGAL_COMMAND;
++    return sd_r1;
++}
++
+ int sd_do_command(SDState *sd, SDRequest *req,
+                   uint8_t *response) {
+     int last_state;
+@@ -1737,7 +1896,9 @@ int sd_do_command(SDState *sd, SDRequest *req,
+     last_state = sd->state;
+     sd_set_mode(sd);
+ 
+-    if (sd->expecting_acmd) {
++    if (sd->emmc) {
++        rtype = emmc_command(sd, *req);
++    } else if (sd->expecting_acmd) {
+         sd->expecting_acmd = false;
+         rtype = sd_app_command(sd, *req);
+     } else {
+@@ -1838,7 +1999,9 @@ void sd_write_byte(SDState *sd, uint8_t value)
+             sd->state = sd_programming_state;
+             BLK_WRITE_BLOCK(sd->data_start, sd->data_offset);
+             sd->blk_written ++;
+-            sd->csd[14] |= 0x40;
++            if (!sd->emmc) {
++                sd->csd[14] |= 0x40;
++            }
+             /* Bzzzzzzztt .... Operation complete.  */
+             sd->state = sd_transfer_state;
+         }
+@@ -1866,7 +2029,9 @@ void sd_write_byte(SDState *sd, uint8_t value)
+             sd->blk_written++;
+             sd->data_start += sd->blk_len;
+             sd->data_offset = 0;
+-            sd->csd[14] |= 0x40;
++            if (!sd->emmc) {
++                sd->csd[14] |= 0x40;
++            }
+ 
+             /* Bzzzzzzztt .... Operation complete.  */
+             if (sd->multi_blk_cnt != 0) {
+@@ -1987,6 +2152,15 @@ uint8_t sd_read_byte(SDState *sd)
+                            sd_acmd_name(sd->current_cmd),
+                            sd->current_cmd, io_len);
+     switch (sd->current_cmd) {
++    case 8: /* MMC SEND_EXT_CSD. SD CMD8 has no data phase. */
++        if (!sd->emmc) {
++            return 0;
++        }
++        ret = sd->ext_csd[sd->data_offset++];
++        if (sd->data_offset == sizeof(sd->ext_csd)) {
++            sd->state = sd_transfer_state;
++        }
++        break;
+     case 6:	/* CMD6:   SWITCH_FUNCTION */
+         ret = sd->data[sd->data_offset ++];
+ 
+@@ -2110,6 +2284,13 @@ static void sd_instance_init(Object *obj)
+     sd->ocr_power_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, sd_ocr_powerup, sd);
+ }
+ 
++static void emmc_instance_init(Object *obj)
++{
++    SDState *sd = SD_CARD(obj);
++
++    sd->emmc = true;
++}
++
+ static void sd_instance_finalize(Object *obj)
+ {
+     SDState *sd = SD_CARD(obj);
+@@ -2122,7 +2303,12 @@ static void sd_realize(DeviceState *dev, Error **errp)
+     SDState *sd = SD_CARD(dev);
+     int ret;
+ 
+-    sd->proto_name = sd->spi ? "SPI" : "SD";
++    sd->proto_name = sd->emmc ? "eMMC" : sd->spi ? "SPI" : "SD";
++
++    if (sd->emmc && sd->spi) {
++        error_setg(errp, "eMMC does not use the SD SPI interface");
++        return;
++    }
+ 
+     switch (sd->spec_version) {
+     case SD_PHY_SPECv1_10_VERS
+@@ -2136,13 +2322,18 @@ static void sd_realize(DeviceState *dev, Error **errp)
+     if (sd->blk) {
+         int64_t blk_size;
+ 
+-        if (!blk_supports_write_perm(sd->blk)) {
++        if (!sd->emmc && !blk_supports_write_perm(sd->blk)) {
+             error_setg(errp, "Cannot use read-only drive as SD card");
+             return;
+         }
+ 
+         blk_size = blk_getlength(sd->blk);
+-        if (blk_size > 0 && !is_power_of_2(blk_size)) {
++        if (sd->emmc && (blk_size <= 0 || (blk_size & 511) ||
++                         (uint64_t)blk_size / 512 > UINT32_MAX)) {
++            error_setg(errp, "eMMC user area must be 512-byte aligned and at most 2^32 sectors");
++            return;
++        }
++        if (!sd->emmc && blk_size > 0 && !is_power_of_2(blk_size)) {
+             int64_t blk_size_aligned = pow2ceil(blk_size);
+             char *blk_size_str;
+ 
+@@ -2163,7 +2354,9 @@ static void sd_realize(DeviceState *dev, Error **errp)
+             return;
+         }
+ 
+-        ret = blk_set_perm(sd->blk, BLK_PERM_CONSISTENT_READ | BLK_PERM_WRITE,
++        ret = blk_set_perm(sd->blk, BLK_PERM_CONSISTENT_READ |
++                           (sd->emmc && !blk_supports_write_perm(sd->blk) ?
++                            0 : BLK_PERM_WRITE),
+                            BLK_PERM_ALL, errp);
+         if (ret < 0) {
+             return;
+@@ -2219,9 +2412,17 @@ static const TypeInfo sd_info = {
+     .instance_finalize = sd_instance_finalize,
+ };
+ 
++static const TypeInfo emmc_info = {
++    .name = TYPE_APPLEHV_EMMC_CARD,
++    .parent = TYPE_SD_CARD,
++    .instance_size = sizeof(SDState),
++    .instance_init = emmc_instance_init,
++};
++
+ static void sd_register_types(void)
+ {
+     type_register_static(&sd_info);
++    type_register_static(&emmc_info);
+ }
+ 
+ type_init(sd_register_types)
+diff --git a/include/hw/sd/sd.h b/include/hw/sd/sd.h
+index 47360ba..7d2806e 100644
+--- a/include/hw/sd/sd.h
++++ b/include/hw/sd/sd.h
+@@ -91,6 +91,7 @@ typedef struct {
+ 
+ 
+ #define TYPE_SD_CARD "sd-card"
++#define TYPE_APPLEHV_EMMC_CARD "applehv-emmc-card"
+ OBJECT_DECLARE_TYPE(SDState, SDCardClass, SD_CARD)
+ 
+ struct SDCardClass {
+-- 
+2.55.0
+

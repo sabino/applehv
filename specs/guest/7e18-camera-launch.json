@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "build": "7E18",
+  "kernel_sha256": "f36a88d611d3b906ae858f377e21853b40b214b2bea99cb2f988e380698e6ce9",
+  "policy": "generated-exact-process-private-cow-camera-adapter",
+  "symbols": {
+    "task_reference": {
+      "address": "0xc0027e25",
+      "state": "thumb",
+      "prefix_bytes": 16,
+      "prefix_sha256": "9175e29ed304f0c06d3575aabea6d8e2db861e2956f344355c7b985670a53046"
+    },
+    "task_deallocate": {
+      "address": "0xc0028a11",
+      "state": "thumb",
+      "prefix_bytes": 16,
+      "prefix_sha256": "1bced3607c53462b5a18b63c4180269793ef9d8283fa852b2b7d4aafa2d45c88"
+    },
+    "task_map_reference": {
+      "address": "0xc002eed3",
+      "state": "thumb",
+      "prefix_bytes": 16,
+      "prefix_sha256": "3ad6934493325f56405b7f8f6afd2830a63d1bedea5b911ffe5a6f0abde1e360"
+    },
+    "map_deallocate": {
+      "address": "0xc0043615",
+      "state": "thumb",
+      "prefix_bytes": 16,
+      "prefix_sha256": "d22ec68a245dd3ec983e55a75966952626b5ccfe7081d39cb1427e1c5fd5d4ca"
+    },
+    "task_suspend": {
+      "address": "0xc00288a7",
+      "state": "thumb",
+      "prefix_bytes": 16,
+      "prefix_sha256": "d2005f23155106b136f0b110f7767d5b2c472c42c441b3fef2ef0c4903f5f194"
+    },
+    "task_resume": {
+      "address": "0xc00287bb",
+      "state": "thumb",
+      "prefix_bytes": 16,
+      "prefix_sha256": "7d8a93e91902beed6fb76361dd74aa22255c4a5debe95efae436838548946ed5"
+    },
+    "copyinmap": {
+      "address": "0xc003fb29",
+      "state": "thumb",
+      "prefix_bytes": 16,
+      "prefix_sha256": "4d51e82305f9134774c1490adbc3c5fea02ad5c8a8e3cd59497500e3c9bf8da8"
+    },
+    "write_user": {
+      "address": "0xc00436c7",
+      "state": "thumb",
+      "prefix_bytes": 16,
+      "prefix_sha256": "7daf7730decb1bcb5b3b00f81f1aa37e7ced028878339ad2b58ccce3cd5b94a6"
+    },
+    "vm_allocate": {
+      "address": "0xc0058175",
+      "state": "thumb",
+      "prefix_bytes": 16,
+      "prefix_sha256": "4537fe0bc5ea3fddc66e4773af103c86a03ab3cd3906be21f62d93fe91501f8e"
+    },
+    "vm_deallocate": {
+      "address": "0xc005810d",
+      "state": "thumb",
+      "prefix_bytes": 16,
+      "prefix_sha256": "2b4f680bcbda8dec415d50db57040f44ccaef8d6d32360cd840f4d3ca66fd45a"
+    },
+    "vm_protect": {
+      "address": "0xc0057ffd",
+      "state": "thumb",
+      "prefix_bytes": 16,
+      "prefix_sha256": "b67432b011f88ab9dd94756f1ed56d7f09395d5de8cffe26ad1c62a457a2b2eb"
+    },
+    "map_switch": {
+      "address": "0xc0041171",
+      "state": "thumb",
+      "prefix_bytes": 16,
+      "prefix_sha256": "7a591f1c73a775aa264a02ff9b32e2f07df66e43de807497ad612eee1c974066"
+    },
+    "kprintf": {
+      "address": "0xc01a880d",
+      "state": "thumb",
+      "prefix_bytes": 16,
+      "prefix_sha256": "0a856a6a710bb25b6a12f67b5827c0a00cf3b552146e2b657d05cc982ebcc38c"
+    },
+    "panic": {
+      "address": "0xc001c13d",
+      "state": "thumb",
+      "prefix_bytes": 16,
+      "prefix_sha256": "c0d5db5a9ecdb9ca1eecbf0e4223c9ce55d972d737641e9e3fc91c984edcb76e"
+    },
+    "shared_map": {
+      "address": "0xc015236b",
+      "state": "thumb",
+      "prefix_bytes": 16,
+      "prefix_sha256": "d0414cb154fc3525553cf42e952e130eebf79f14d98ac6cdd91d5e15ba58f820"
+    },
+    "shared_check": {
+      "address": "0xc01527f1",
+      "state": "thumb",
+      "prefix_bytes": 16,
+      "prefix_sha256": "981dc4e87edaadf4613e127cf89140d6f74c20e8631aafdbccb29d82ccd28e0e"
+    },
+    "vm_region_recurse": {
+      "address": "0xc005782d",
+      "state": "thumb",
+      "prefix_bytes": 16,
+      "prefix_sha256": "7a09a6f68e1afdd7f6f432f750e0c83d37b276237d215aeef57334d9859c169b"
+    },
+    "iomalloc_aligned": {
+      "address": "0xc0174b2d",
+      "state": "thumb",
+      "prefix_bytes": 16,
+      "prefix_sha256": "127dfec0cda2b999fb864da660769cac2a826449de7c50a64ccf95d435483c92"
+    },
+    "iofree_aligned": {
+      "address": "0xc0174d29",
+      "state": "thumb",
+      "prefix_bytes": 16,
+      "prefix_sha256": "35e219f9c72962b54a2b09cc5b2ecf4e3d39851e1b67b558fa3e628f7d2df9f6"
+    },
+    "vm_map_copyin": {
+      "address": "0xc0046469",
+      "state": "thumb",
+      "prefix_bytes": 16,
+      "prefix_sha256": "854fbac24652096ce156b752483de1d600617588d7e2957552fe6e2e0aa0ca63"
+    },
+    "vm_map_copy_overwrite": {
+      "address": "0xc0048839",
+      "state": "thumb",
+      "prefix_bytes": 16,
+      "prefix_sha256": "07e20492aad14640690d9418060d8f11c750f5b44b19443a56930b7fafffbece"
+    },
+    "vm_map_copy_discard": {
+      "address": "0xc0041651",
+      "state": "thumb",
+      "prefix_bytes": 16,
+      "prefix_sha256": "611b77e0b63c37fe03937dd2575223737f647dfc2e1048649c0dc07d1662e5da"
+    },
+    "kernel_map": {
+      "address": "0xc022aed8",
+      "state": "data",
+      "prefix_bytes": 16,
+      "prefix_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+    }
+  },
+  "hooks": {
+    "shared_map": {
+      "address": "0xc021e224",
+      "original": "0xc015236b"
+    },
+    "shared_check": {
+      "address": "0xc021e20c",
+      "original": "0xc01527f1"
+    }
+  },
+  "layout": {
+    "process_name": 332,
+    "pid": 8,
+    "task": 12
+  },
+  "diagnostic_only": true,
+  "status": "diagnostic-text-installer-excluded-from-clean-camera-profile",
+  "notes": [
+    "The owner requires stock Apple userland for the final 7E18 camera. This text installer is diagnostic only; signing checks remain active and cs_invalid_page is checked first on failure."
+  ]
+}

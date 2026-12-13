@@ -1,0 +1,129 @@
+From 6ee3a6831f980624bffc771758e70b5503e641be Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Fri, 25 Sep 2026 00:45:56 -0300
+Subject: [PATCH] Model PinePhone DE PLL and map secure CCU windows
+
+---
+ hw/arm/virt.c | 58 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 58 insertions(+)
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index e243181..2ec9241 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -2895,8 +2895,11 @@ typedef struct PinephoneContractMachineState {
+     MemoryRegion sram_a1;
+     MemoryRegion pio;
+     MemoryRegion ccu;
++    MemoryRegion secure_pio_alias;
++    MemoryRegion secure_ccu_alias;
+     MemoryRegion input_bridge;
+     MemoryRegion uart_space;
++    MemoryRegion secure_uart_alias;
+     MemoryRegion gic_dist_alias;
+     MemoryRegion gic_cpu_alias;
+     MemoryRegion secure_gic_dist_alias;
+@@ -2922,6 +2925,8 @@ typedef struct PinephoneContractMachineState {
+     uint32_t ccu_ahb_gate0;
+     uint32_t ccu_ahb_reset0;
+     uint32_t ccu_mmc2_clk;
++    uint32_t ccu_de_pll;
++    int64_t ccu_de_pll_enable_ns;
+     uint32_t button_mask;
+     uint32_t button_sequence;
+ } PinephoneContractMachineState;
+@@ -3130,6 +3135,17 @@ static uint64_t pinephone_contract_ccu_read(void *opaque, hwaddr offset,
+     PinephoneContractMachineState *s = opaque;
+ 
+     switch (offset) {
++    case 0x48:
++        /* PLL_DE LOCK is read-only.  A64's 24 MHz reference needs time to
++         * settle after enabling a valid PLL configuration.  The exact analog
++         * lock time is outside this model; one virtual millisecond is enough
++         * to preserve the guest's documented lock-polling sequence. */
++        if (s->ccu_de_pll_enable_ns >= 0 &&
++            qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) -
++                s->ccu_de_pll_enable_ns >= 1000000) {
++            return s->ccu_de_pll | (1u << 28);
++        }
++        return s->ccu_de_pll;
+     case 0x60:
+         return s->ccu_ahb_gate0;
+     case 0x90:
+@@ -3150,6 +3166,27 @@ static void pinephone_contract_ccu_write(void *opaque, hwaddr offset,
+     PinephoneContractMachineState *s = opaque;
+ 
+     switch (offset) {
++    case 0x48: {
++        uint32_t n, m;
++        bool valid;
++
++        /* A64 User Manual rev. 1.1, PLL_DE_CTRL_REG at CCU +0x48.
++         * Bit 28 is read-only LOCK; reserved fields do not latch. */
++        s->ccu_de_pll = value & 0x83107f0fu;
++        n = ((s->ccu_de_pll >> 8) & 0x7f) + 1;
++        m = (s->ccu_de_pll & 0xf) + 1;
++        if (s->ccu_de_pll & (1u << 24)) {
++            /* Integer PLL output: 24 MHz * N / M, 192-600 MHz. */
++            valid = n >= 8 * m && n <= 25 * m;
++        } else {
++            /* Fractional 270/297 MHz modes require predivider factor 0. */
++            valid = m == 1;
++        }
++        s->ccu_de_pll_enable_ns =
++            (s->ccu_de_pll & (1u << 31)) && valid ?
++            qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) : -1;
++        break;
++    }
+     case 0x60:
+         s->ccu_ahb_gate0 = value;
+         pinephone_contract_mmc2_bus_update(s);
+@@ -3289,6 +3326,8 @@ static void pinephone_contract_reset(void *opaque)
+     s->ccu_ahb_gate0 = 0;
+     s->ccu_ahb_reset0 = 0;
+     s->ccu_mmc2_clk = 0;
++    s->ccu_de_pll = 0x03006207;
++    s->ccu_de_pll_enable_ns = -1;
+     s->button_mask = 0;
+     s->button_sequence = 0;
+     pinephone_contract_mmc2_bus_update(s);
+@@ -3366,10 +3405,22 @@ static void pinephone_contract_init(MachineState *machine)
+      */
+     memory_region_add_subregion_overlap(get_system_memory(), 0x01c20800,
+                                         &s->pio, 1);
++    if (secure_sysmem) {
++        memory_region_init_alias(&s->secure_pio_alias, OBJECT(machine),
++                                 "a64-secure-pio", &s->pio, 0, 0x400);
++        memory_region_add_subregion_overlap(secure_sysmem, 0x01c20800,
++                                            &s->secure_pio_alias, 1);
++    }
+     memory_region_init_io(&s->ccu, OBJECT(machine), &pinephone_contract_ccu_ops,
+                           s, "a64-pinephone-mmc2-ccu", 0x400);
+     memory_region_add_subregion_overlap(get_system_memory(), 0x01c20000,
+                                         &s->ccu, 1);
++    if (secure_sysmem) {
++        memory_region_init_alias(&s->secure_ccu_alias, OBJECT(machine),
++                                 "a64-secure-ccu", &s->ccu, 0, 0x400);
++        memory_region_add_subregion_overlap(secure_sysmem, 0x01c20000,
++                                            &s->secure_ccu_alias, 1);
++    }
+     memory_region_init_io(&s->input_bridge, OBJECT(machine),
+                           &pinephone_contract_input_ops, s,
+                           "applehv-diagnostic-input", 0x1000);
+@@ -3387,6 +3438,13 @@ static void pinephone_contract_init(MachineState *machine)
+                    serial_hd(vms->secure ? 2 : 1), DEVICE_NATIVE_ENDIAN);
+     memory_region_add_subregion_overlap(get_system_memory(), 0x01c28000,
+                                         &s->uart_space, 1);
++    if (secure_sysmem) {
++        memory_region_init_alias(&s->secure_uart_alias, OBJECT(machine),
++                                 "a64-secure-uart0", &s->uart_space, 0,
++                                 0x1000);
++        memory_region_add_subregion_overlap(secure_sysmem, 0x01c28000,
++                                            &s->secure_uart_alias, 1);
++    }
+     /* PinePhone microSD is A64 MMC0 at 0x01c0f000, SPI 60. Reuse QEMU's
+      * sun5i-family SD host model as an initial register/SD-bus contract;
+      * A64-specific timing and clock/reset integration remain unvalidated.
+-- 
+2.55.0
+

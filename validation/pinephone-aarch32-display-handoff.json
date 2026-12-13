@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-022",
+  "kind": "physical-pinephone-aarch32-display-handoff",
+  "physical_executed": true,
+  "apple_code_executed": false,
+  "emmc_written": false,
+  "initial_physical_run": {
+    "path": "work/pinephone-lcd-physical-015",
+    "image_sha256": "daf09dee5410be9b2f0f8f86489f2ed55e80c9f8cc84889ad11b622b1b338459",
+    "journal_stage_suffix": [
+      73,
+      80,
+      81,
+      82,
+      83
+    ],
+    "cpsr": "0x1d3",
+    "latest_stage": 83,
+    "record_count": 147,
+    "missing_slots": [],
+    "partial_slots": [],
+    "recovery_elapsed_seconds": 16.92902463398059,
+    "recovered_to_fel": true,
+    "sram_restored": true,
+    "camera_note": "Frame035 shows prior NuttX diagnostic, frame059 shows replacement A32 output; tightly spaced white text is overexposed."
+  },
+  "limitations": [
+    "No physical XNU or Apple userspace",
+    "No touch, storage, audio, Wi-Fi or modem validation",
+    "QEMU harness begins with EL1 MMU disabled and does not model panel hardware",
+    "Same-image framebuffer BSS is not yet a lasting XNU scanout reservation"
+  ],
+  "evidence_sha256": {
+    "work/pinephone-lcd-physical-015/report.json": "598b4c3dba1c227837f46856924088bdb9a35bbf1d52699a4b51fb4e4c07d802",
+    "work/pinephone-lcd-physical-015/sram-log.bin": "ad216492c04d9610ba4bd4f712e2957fe1f2df495ba6448f83ed88550d3f7467",
+    "work/pinephone-lcd-physical-015/frame-035.jpg": "ff6d91e72e76fee0ccca456292d1f82a6f089b75fe7af7e175612e22e6c64fc8",
+    "work/pinephone-lcd-physical-015/frame-059.jpg": "c2ffd414534be3fcc33ddb4855d8df78c200520effbbda9d769eb7c421b458c5",
+    "work/a32-display-handoff-qemu-004/report.json": "6cb2761488ce87e97be5e16f70f7b44cd597e0dc2fc27f9d8c9c3b5b9e149e47",
+    "work/pinephone-sram-qtest-001.json": "284b5a176eae344aad846207c687397470f8ba412568333f53e91cb717808267",
+    "work/nuttx-a32-handoff-patch-series-check.json": "61065791a7e5f7cd146d29f797205fb0052be59d2a0a6b0fc5babe2ae18a3d43",
+    "work/pinephone-lcd-physical-016/report.json": "b2148d0aca4e45ea56d4fc026648b3cae44f5211f979895181bdae830bf83b40",
+    "work/pinephone-lcd-physical-016/decoded.json": "93c092f249cde907ba0ecf3738c1ccd74a22c65bc65ac1205f442b4b8cfa8d26",
+    "work/pinephone-lcd-physical-016/sram-log.bin": "ad216492c04d9610ba4bd4f712e2957fe1f2df495ba6448f83ed88550d3f7467",
+    "work/pinephone-lcd-physical-016/frame-059.jpg": "6c49f7d8f1c6f71f2c0170087d80953a6eefa20b4c9bcab3236e6fa35b09c6ee",
+    "work/pinephone-fel-lcd-upload-015/report.json": "9d837970cbb2c2143389ee40c70c6e8d95094a559e2cd20b5e84f35090b26855",
+    "work/a32-display-handoff-qemu-006/report.json": "9b9fad8ab6e7cbf83f875ff3536bec9bbe4c67fd065512470d7676f18f739f40",
+    "work/nuttx-pinephone-lcd-trace-001/a32-handoff-spaced-manifest.json": "45f4ccc8b7f085c05e8c9ea8e90ad99434886af986c553e36497ae4e35d65008",
+    "work/a32-handoff-spaced-tests.log": "fd62387fde6a88a183f6d4624da695b6e334f5ad759801cc2e258fc72b985e32"
+  },
+  "final_physical_run": {
+    "path": "work/pinephone-lcd-physical-016",
+    "image_sha256": "0129fa47bd9c0492b6e81d43bd2f951b511e867a3f94f95e8efcee4074b318e6",
+    "a32_payload_sha256": "4ae3d64626961a9196ded6712cb35ec9f362041172a7672309c0df8710ac359b",
+    "journal_stage_suffix": [
+      73,
+      80,
+      81,
+      82,
+      83
+    ],
+    "cpsr": "0x1d3",
+    "latest_stage": 83,
+    "record_count": 147,
+    "missing_slots": [],
+    "partial_slots": [],
+    "recovery_elapsed_seconds": 16.92828513198765,
+    "recovered_to_fel": true,
+    "sram_restored": true,
+    "camera_frame": "frame-059.jpg",
+    "camera_observation": "Readable AARCH32 DISPLAY HANDOFF / SVC IRQ/FIQ MASKED / FRAME 01 / FRAME 02 on physical LCD."
+  },
+  "verification": {
+    "ctests": 12,
+    "python_tests": 262,
+    "test_log": "work/a32-handoff-spaced-tests.log",
+    "nuttx_patches_apply": 16,
+    "qemu_cpu_cases": [
+      "valid",
+      "bad-hvc",
+      "bad-descriptor"
+    ]
+  }
+}

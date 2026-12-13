@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-020",
+  "source": "platform/native/pinephone-xnu-console",
+  "entry": "ahv_console_tee_entry",
+  "binding_symbol": "ahv_console_tee_bindings",
+  "input": "legacy Thumb r0=unit, r1=line, low byte of r2=character",
+  "dispatch": "serial callback once then video callback once, when present; preserve unsigned input byte and video unit/line",
+  "abi": "preserve r9 and callee-saved registers; align stack to eight bytes for original EABI C",
+  "allocation": false,
+  "firmware_addresses_in_module_source": false,
+  "binding_location": "private checked integration, excluded from public source",
+  "output": "raw UART includes selected video-console character dispatch and existing UART diagnostics",
+  "limits": [
+    "not all syslog files or all print paths",
+    "not an atomic line transport; concurrent characters may interleave",
+    "existing callbacks can expand newline carriage returns",
+    "no GPU, physical panel or touchscreen support"
+  ],
+  "evidence": "validation/pinephone-native-console-capture.json",
+  "physical_validated": false
+}

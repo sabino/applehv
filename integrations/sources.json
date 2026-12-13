@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "name": "qemu-ios",
+      "checkout": "vendor/qemu-ios",
+      "repository": "https://github.com/devos50/qemu-ios.git",
+      "base_commit": "501c85c4f8a3503965e38d5d4f30a02c4bc9171c",
+      "recorded_commit": "64b362b9d8e9e12e4b839f9ff7cf8bd480bb93f5",
+      "expected_tree": "a5fd836eb1e2c78666c2015745ca8c48135e7dfb",
+      "patches": [
+        {
+          "file": "integrations/qemu-ios/patches/0001-fix-correct-iPod-device-pointer-types-for-Linux-buil.patch",
+          "sha256": "7b51db7ae43e9e0a85eb24fda44951798998320fd6943a094f2c2b50025bd80f"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0002-fix-render-iPod-LCD-pixels-opaque-in-SDL.patch",
+          "sha256": "1c09d6e7ac181ec3816e95bcee809074eef79accf7eda30cf6d7628b62acbe36"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0003-arm-make-S5L8900-SYSIC-epoch-selectable-at-startup.patch",
+          "sha256": "a0fe5337642fe61e691f6960efc15972da24042515a67b324c7839760292e338"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0004-Model-CLCD-frame-IRQ-status-mask-and-write-one-to-cl.patch",
+          "sha256": "3c693ea686530da95c0b1ceeb80033b1eba71d9291012eae980e5252528f82cb"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0005-Model-TV-out-completion-interrupts-and-remove-RAM-wo.patch",
+          "sha256": "74098a45120df4f033014964c4d141b1ac9990c6812d212b64ce6b0305426a94"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0006-Trace-MBX-register-writes-for-command-bring-up.patch",
+          "sha256": "2ed87e761709188d42732f053db91a810b06a274a34a9a8eb982ebe283a53748"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0007-Model-MBX-startup-and-render-bounded-BGRA-fills-on-C.patch",
+          "sha256": "5850adb61f896480ddffe1aed8cc82ea7314d1a2f6b0ebae617fa5b2619dd4c9"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0008-Adapt-pinned-S5LBox-CPU-renderer-with-atomic-QEMU-RA.patch",
+          "sha256": "a86b823033f6da286b38ad52a0940381b6a7491652fa1d1e21c978d8a437e8eb"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0009-Model-cable-presence-and-SYSIC-power-gate-transition.patch",
+          "sha256": "1947eae0a533abf0f89c114235cea2ad443a6ce40a80fd65fd53b1fb26ec850e"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0010-Add-bounded-diagnostic-USB-host-reset-and-setup-inje.patch",
+          "sha256": "261f4fb4791a793b15ed7a390e84305119c5b867e4074ffe3eb36473c5d6c6ce"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0011-Reset-USB-core-state-and-route-OTG-to-VIC-19.patch",
+          "sha256": "ca0c5ffff7a2f22b6b725c50afa4ae14e80daf5674be7ed21d96985e69706a15"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0012-Complete-diagnostic-EP0-control-data-and-status-stag.patch",
+          "sha256": "c8d4f2cab130dba752a97b13ef86d05094f6f7efb6a2ab1078143665733e41f7"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0013-Render-legacy-MBX-2D-packets-and-bound-sprite-clip.patch",
+          "sha256": "65b5788261d9229565967037112c5b18024b298fcccbb1390ee15a2b61a4dbb7"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0014-Complete-clipped-and-one-dimensional-MBX-sprite-forms.patch",
+          "sha256": "5b702b54b32d735485dbbe15331186ac77ccfbf970d7e149fd9b996fdf8a6186"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0015-Render-bounded-horizontal-MBX-sprite-resampling.patch",
+          "sha256": "bd3ba47b0ceed5905ea4a5d49a4d160ae204834e8abaa6ab13260a7d00992b4c"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0016-Ignore-idle-zero-bytes-on-multitouch-SPI.patch",
+          "sha256": "1e4732176455813020dd2b1baeb4302e9a877c42676e559682b866ff1d171d91"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0017-Add-PinePhone-UART-and-LED-contract-machine-on-ARM-virt.patch",
+          "sha256": "f130e32f0710db5d3f5d0cb1362326e1c5b07fbab057e57230a6ee474877fe58"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0018-Expose-A64-GICv2-windows-to-PinePhone-contract-guest.patch",
+          "sha256": "0efdb5e6c5d7ee9458b7879d3732655464aa0ea2233b7b3d76f3b929023e7cb1"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0019-Expose-A64-MMC0-SD-host-on-PinePhone-contract-machine.patch",
+          "sha256": "cee7ee1813d251fb557f90bbc4ab364bf46ec847c2de61334c1ecc5fb7f7a558"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0020-Model-read-only-A64-RTC-calendar-in-PinePhone-contract.patch",
+          "sha256": "2c4c42bff22c48ada3d6131b53abd14c43a5a73b53bac4f9faea3bd87176ddb2"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0021-Expose-opt-in-PinePhone-guest-RAM-framebuffer-scanou.patch",
+          "sha256": "ba554bf5fdc8f6fa7a12a92dc7f6242142d6461364aab9bc2ba4d88157d3076a"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0022-Model-PinePhone-SRAM-A1-for-retained-diagnostic-journals.patch",
+          "sha256": "cc463bebae111d1932ecce51ff5da171d091950eb6717d5e1a47161206b76d59"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0023-Route-PinePhone-UART-around-secure-virt-UART.patch",
+          "sha256": "163956895e638bc32124683f3eccfb69b85c68307dec06569f0b29b6762bc248"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0024-Map-PinePhone-GIC-into-secure-memory-view.patch",
+          "sha256": "b650e924c6543661ac653d481b2b08b078eb554cba8fe24b52652b6cf2b599ef"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0025-Model-PinePhone-MMC2-with-synthetic-eMMC-user-area.patch",
+          "sha256": "4dd93be0aa6eb8f91498c5dfd0700c0b583e55242fc44eb4866d1902243702b2"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0026-Add-PinePhone-scanout-profile-and-diagnostic-input.patch",
+          "sha256": "82b3021740c752ed3632824f5634aa7efda80ed443216abf48b98fd64efd459b"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0027-Model-PinePhone-DE-PLL-and-map-secure-CCU-windows.patch",
+          "sha256": "9c544cd2f0c554a3baeda8e47c44f3e073c5bb27ba6cac3b9d787aa0b45e9ad1"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0028-Expose-PinePhone-UART0-status-extension.patch",
+          "sha256": "4fcdd4028702e9d2ef0e102b95ced0b7c9ca655ef57bba9902d4ae65c547993a"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0029-Model-PinePhone-R_PRCM-APB0-gate-and-reset-state.patch",
+          "sha256": "ea9c6d2fc822902bb8ed97e813c7b323379cfd3c9408fbc5e0ab9ebbe1794e99"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0030-Model-PinePhone-R_PIO-PL-backlight-pin-registers.patch",
+          "sha256": "c547de9ceeb7582ebf8231ceaf573e83516b88adf56b3fd7e0e443ff420d506f"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0031-Model-PinePhone-R_PWM-channel-zero-register-state.patch",
+          "sha256": "318dfd26cb0bc303d161cb8d6da64587a1aa789b118347d2e16fa67ff739f68c"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0032-Model-exercised-PinePhone-TCON0-register-slice.patch",
+          "sha256": "1221634d516eb4871368bc9506cdf676770ae864db51d0137d4cd6602f5e5425"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0033-Model-PinePhone-RSB-initialization-and-AXP803-identity.patch",
+          "sha256": "8df24bcec00e18c91617fed54a2148b0af7bf438e8ac8200339015acd981f860"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0034-Model-exercised-AXP803-regulator-register-sequence.patch",
+          "sha256": "7bdf75a52834a8f6de3a807053521a5a28eadaa670d2da6dabb979cfbec5a5f1"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0035-Model-exercised-PinePhone-DSI-register-state.patch",
+          "sha256": "b48f3bb10020366f6dac028fef161008cdd49a32d3abb6c718150dc7d7fea18b"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0036-Model-PinePhone-DSI-PHY-setup-register-state.patch",
+          "sha256": "c7fed47d7ee06507f7eca0918e7fe1069f476c1b85959c589d81f095e998104c"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0037-Reject-unmapped-PinePhone-A64-physical-hole.patch",
+          "sha256": "4d16c0660f02c457cd9054ca4bfab01d28f8058821d955a34f250a00d94f3965"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0038-Model-PinePhone-PH4-input-and-PH11-reset-GPIO.patch",
+          "sha256": "6a5a69883434a48d24e5da5b69d8a2d35fb82bc402f7ef0eb4bfd8f34b7ba95b"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0039-Model-PinePhone-TWI0-empty-bus-address-NACK.patch",
+          "sha256": "6df23a5271eac20c84f200e735da97909d4b14669bf1ac455b2e502c1c579b16"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0040-Model-bounded-PinePhone-DSI-DCS-transmit-completion.patch",
+          "sha256": "709a39b323ef6e2ad3076164d40e7993aae10f87ef1804cbb3aba8a724ee4cf4"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0041-Model-A64-SRAM-A1-and-A2-for-PinePhone-SPL.patch",
+          "sha256": "d9b4a578cca491946a19df11c450a465b0c85d1068b9d43ddf6ea62d0e500fd0"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0042-Model-PinePhone-SRAM-C-ownership-selector.patch",
+          "sha256": "de4e70e3d9bce8fb5d41ca39926d6519342210446ebdd8b16eb97de5fc0240f7"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0043-Model-A64-PLL6-lock-for-PinePhone-SPL.patch",
+          "sha256": "0f6afc8f01a8e3d79cee274111a50d5a4a2cbd89023eb9fec5bb41e976d17531"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0044-Model-bounded-A64-DRAM-handshake-for-PinePhone-SPL.patch",
+          "sha256": "30d5efe688e45672e3f5d10e9a0d22630f0dc8390a78af8c3404e413b69dc99e"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0045-Model-bounded-A64-DRAM-rank-probe-aliases.patch",
+          "sha256": "c29fcacb77c433d1bcc4a9a5eba27b26c22ace7248a921c8abb31904a3284439"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0046-Model-A64-PF_CFG0-SDC0-pin-setup.patch",
+          "sha256": "fd94cc68ba408092cd4e544fd5f97c9248c147f88494ecf59c7bac4d7747c25a"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0047-Align-PinePhone-counter-and-MMC2-timing-with-physica.patch",
+          "sha256": "d6ccb7fef445b2ba8cebabf243b6bfc7891cb9be95777bfc3e7918506f4be240"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0048-pinephone-model-A64-watchdog-whole-system-reset.patch",
+          "sha256": "895cfafc25c7b4e1dc4d112598dfdf81185e7784539329113fe1f556acf212c4"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0049-pinephone-add-opt-in-AXP803-CDP-current-limit-test-state.patch",
+          "sha256": "d448641dc345926d49d0f63a6308bb6a571c1ac513f42cd3308b3aefe660109b"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0050-pinephone-allow-read-only-GPIO-snapshot-of-unused-pins.patch",
+          "sha256": "a20e6a537feaea30e5b751a61d3eba9cd8063188f0d44613bea45eeef29dc48e"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0051-pinephone-model-defined-ANX7688-OFF-control-pins.patch",
+          "sha256": "e537e16dd4bbad207f1623b14db0bdb3aa551c2be01996287284dbb07800e1c3"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0052-pinephone-model-PL9-pull-diagnostic.patch",
+          "sha256": "e4350a892af238e0800af96ae8f4a7132cb7b62b360f550c02fc99e9db29f630"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0053-pinephone-expose-read-only-PB_CFG0-reset-mux.patch",
+          "sha256": "61cf19071753106a2630c52e03ec8b7d55704dd27cfa1dfceec867332c5a988b"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0054-pinephone-model-polled-A64-LRADC.patch",
+          "sha256": "f3557bc4b67fc207acb83334684e4f58abbcf4b898efd9f14b25639981a41839"
+        },
+        {
+          "file": "integrations/qemu-ios/patches/0055-pinephone-read-only-battery-test-fixtures.patch",
+          "sha256": "60ff2760a949acadc0c4bd797f72bf59be89db9591c5237787e0820b2893229e"
+        }
+      ]
+    },
+    {
+      "name": "generate-ipod-touch-1g-nand",
+      "checkout": "vendor/generate-ipod-touch-1g-nand",
+      "repository": "https://github.com/devos50/generate-ipod-touch-1g-nand.git",
+      "base_commit": "7bda431b215f8282d8ec7d6326dc40bbc4f63299",
+      "recorded_commit": "e5cccc915ac2823b3fb8745c7eb4b0c53bf9eafa",
+      "expected_tree": "f6dc2bb131087eacae6d5dd9e1cb1d3f8a13109e",
+      "patches": [
+        {
+          "file": "integrations/generate-ipod-touch-1g-nand/patches/0001-Add-isolated-two-volume-C003-NAND-layout-for-N45AP-4.patch",
+          "sha256": "ee9e7c8b964e4b93ba8a857d1288ef0158649b5f104b451bfd113b36b7480e2d"
+        }
+      ]
+    },
+    {
+      "name": "xpwn",
+      "checkout": "vendor/xpwn-tools",
+      "repository": "https://github.com/planetbeing/xpwn.git",
+      "base_commit": "20c32e5c12d1b22a9d55a59a0ff6267f539b77f4",
+      "recorded_commit": "1d6e718fe8a7487ae32ce4de1822774689bf3961",
+      "expected_tree": "8f60a7948607b9ce2844689b698b28c0ac1b8288",
+      "patches": [
+        {
+          "file": "integrations/xpwn/patches/0001-Expose-HFS-USTAR-import-for-local-filesystem-prepara.patch",
+          "sha256": "4390a9fb3febe69a8535e4a5a5f3cd0cf35f7ff8646b291002fbaa124307824d"
+        }
+      ]
+    },
+    {
+      "name": "qemu-ios-2g",
+      "checkout": "vendor/qemu-ios-2g",
+      "repository": "https://github.com/devos50/qemu-ios.git",
+      "base_commit": "328815631bd1f5ed388c2dc3393ab030fa8725ac",
+      "recorded_commit": "328815631bd1f5ed388c2dc3393ab030fa8725ac",
+      "expected_tree": "1c5cf17a3282c21c9d2b2d8737d6f009c73191af",
+      "patches": []
+    },
+    {
+      "name": "qemu-ios-generate-nand",
+      "checkout": "vendor/qemu-ios-generate-nand",
+      "repository": "https://github.com/devos50/qemu-ios-generate-nand.git",
+      "base_commit": "10f542fe700def613b8fc58a3719f4281802b971",
+      "recorded_commit": "10f542fe700def613b8fc58a3719f4281802b971",
+      "expected_tree": "fcacc13c6e6330d4e88c077b5086d5e06054790c",
+      "patches": []
+    },
+    {
+      "name": "qemu-ios-generate-nor-1g",
+      "checkout": "vendor/qemu-ios-generate-nor-1g",
+      "repository": "https://github.com/devos50/qemu-ios-generate-nor.git",
+      "base_commit": "12c846dcee8ad5c2935370ee48559b82b42249a2",
+      "recorded_commit": "12c846dcee8ad5c2935370ee48559b82b42249a2",
+      "expected_tree": "3985defacc8d562a8b6a8b83fd5e2c3a124cca5b",
+      "patches": []
+    },
+    {
+      "name": "iostoragefamily-1_5_2",
+      "checkout": "vendor/iostoragefamily-1_5_2",
+      "repository": "https://github.com/apple-oss-distributions/IOStorageFamily.git",
+      "base_commit": "e34c48dcd1240b0dd0f6461585893ffda3655af0",
+      "recorded_commit": "e34c48dcd1240b0dd0f6461585893ffda3655af0",
+      "expected_tree": "03130075131ecccf1716d6458fcc76cc3ba9b7d1",
+      "patches": []
+    },
+    {
+      "name": "s5lbox",
+      "checkout": "vendor/s5lbox",
+      "repository": "https://github.com/j0shua-SYSON/S5LBox.git",
+      "base_commit": "6f203ba550b49afadee008c7eb55373a838eed33",
+      "recorded_commit": "6f203ba550b49afadee008c7eb55373a838eed33",
+      "expected_tree": "f1481808761bb1c7558597b9af36d235629b4a6c",
+      "patches": []
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Optional engineering-book renderer; not needed for core builds/tests.
+mistune==3.2.1
+weasyprint==68.0

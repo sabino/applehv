@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "private_stage_report": "work/native-xnu-pmap-clean-continue-010/stage-report.json",
+  "private_qemu_report": "work/native-xnu-pmap-clean-continue-run-010/report.json",
+  "private_physical_observation": "work/native-xnu-pmap-clean-continue-physical-010/observation.json",
+  "diagnostic": {
+    "kernel_sha256": "258db7744770c337071983d262c6cf9e3d484d69e1bb4c54705d652a39ada330",
+    "console_module_sha256": "aa2dd1ed78817351dc3a65828c95c5749be6efc20eedd567d1417a0288d140f6",
+    "stage_report_sha256": "daebcd3738da8c7efeca17d6694e1ef44da62c17aeacff1ae7cffa338fcbf462",
+    "qemu_report_sha256": "3d20a835c4a048dca41d0f8efbf8545c56f10a2a322a42b681462c6536795dc2",
+    "synthetic_line_bytes": 111,
+    "qemu_synthetic_line_complete": true,
+    "qemu_byte_progress_pixels": 7104
+  },
+  "physical_observation": {
+    "camera_frame_22_sha256": "d59c99ee469a6b54b7cde7adda69ac1fbbfc418877912c1156d1b1d4bb1f0453",
+    "observation_sha256": "6ca64787f954be929b782da90fc9db33f999e3dfcfbd06831229946e07613b3e",
+    "complete_synthetic_text_shape_visible": true,
+    "full_111_character_gray_progress_bar_visible": true,
+    "original_darwin_line_invoked": false,
+    "original_userspace_reached": false,
+    "usb_export_first_absent_sample": 12,
+    "usb_export_returned_sample": 44
+  },
+  "restoration": {
+    "selector_after": "D",
+    "original_kernel_sha256": "5b8e93c1df8573fa2029ac7aba7dca17a9a94b983c0e598b9693e9b223a3ab29",
+    "original_console_module_sha256": "30bd43589eda33ffb7702ad9c85d82a8045e6dd02a6189f3b4ed4b4e727a4411",
+    "restoration_record_sha256": "d79f46ed42c222dfcdbd6272e4bd5f330fa4359aeee47a43600fc4597c4e1a23",
+    "all_host_partitions_unmounted": true
+  },
+  "interpretation": "The physical A53 runs the same callback wrapper, C framebuffer renderer and panel scanout through a complete 111-byte synthetic line when driven before original Darwin printing. The earlier partial original line is therefore not a general 111-byte callback or panel capacity limit. Original XNU formatter/caller state remains to be diagnosed."
+}

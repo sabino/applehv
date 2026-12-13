@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-024",
+  "qemu_mmc2_writes_opt_in": true,
+  "physical_phone_executed": false,
+  "source_image_sha256": "6c10463991604c455e4c6de7361670f31aa18d5d43884cf07b1568fc46bb5632",
+  "disposable_image_sha256_after": "21ecf3206caa840d87648568a0d2b2dc606d97324fb2fc412b71b65b19b8b596",
+  "qemu_binary_sha256": "f02eb6fdbb3e9df555d349dec1def6c8eccdf2307622581d7418cac15d5e2f7a",
+  "write_run_report": "work/native-xnu-emmc-write-run-001/report.json",
+  "fresh_process_read_report": "work/native-xnu-emmc-fresh-read-001/report.json",
+  "all_logged_sectors_verification": "work/native-xnu-emmc-write-run-001/write-sector-verification-v2.json",
+  "successful_write_callbacks": 2205,
+  "unique_logged_lbas_verified_against_disposable_image": 2139,
+  "sectors_changed_from_source_image": 55,
+  "all_writes_within_root_data_window": true,
+  "write_failures": 0,
+  "hfs_root_mounted_read_only": true,
+  "hfs_data_mounted": true,
+  "launchd_boot_time_seen": true,
+  "fresh_process_changed_sector_readback": [
+    {
+      "lba": 6744,
+      "role": "root",
+      "source_sha256": "826497537d6382223ad44a234bf6e07b609d505df8aeb61e3ee30fc3f43b0342",
+      "written_and_reread_sha256": "c0b3c7c0abc8c4acaecb7e01b6929b5afbc8988017ff7f4ffe03a12438a52cfa"
+    },
+    {
+      "lba": 763944,
+      "role": "data",
+      "source_sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560",
+      "written_and_reread_sha256": "808d2b8da614bb0e7c5a594f42f1b31057083aae0f0a48a460efef280d7fd08a"
+    }
+  ],
+  "root_remounted_writable": false,
+  "settings_persistence_verified": false,
+  "physical_cache_or_power_loss_durability_verified": false,
+  "physical_emmc_cold_boot_verified": false,
+  "qemu_hidden_same_bytes_host_write_failure_excluded": false,
+  "source_checks": {
+    "ctests": 17,
+    "python_tests": 304,
+    "audit_passed": true,
+    "test_log": "work/native-xnu-emmc-write-tests-001.log",
+    "audit_report": "work/native-xnu-emmc-write-audit-001.json"
+  }
+}

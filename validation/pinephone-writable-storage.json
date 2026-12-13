@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-020",
+  "scope": "partial PinePhone QEMU native AArch32 XNU storage; no physical device execution",
+  "implementation": {
+    "read_command": "CMD17",
+    "write_command": "CMD24",
+    "sector_bytes": 512,
+    "queue_capacity": 128,
+    "queue_lock": "injected legacy IOLock; callbacks outside lock",
+    "default_writes": false,
+    "writable_first_lba": 2048,
+    "writable_last_lba": 706559,
+    "includes_root_metadata": true,
+    "root_lbas": [
+      2048,
+      575463
+    ],
+    "data_lbas": [
+      575488,
+      706559
+    ]
+  },
+  "source_sha256": {
+    "platform/native/pinephone-xnu-storage/nub.c": "fd51d952f1b2313366fbbfa56753f69355d853bda5fb45cbc42a1b189caaf3ad",
+    "platform/native/pinephone-xnu-storage/nub.h": "57c134f772a52b86ee2db5f5a39850513e7d0ec8b4353cb2d50c8df8f668162c",
+    "platform/native/pinephone-xnu-storage/transfer.c": "4e074655ef63282fbc50eb2a9c18c37ac9332ea22eb37c5b481d397af2b4659d",
+    "platform/native/pinephone-xnu-storage/transfer.h": "6b11a2e5fbf077ca4cc338e8dd1700ce4ba6b8c93240b2fa5633bac36638b50b",
+    "scripts/build_pinephone_hfs_card.py": "2ac4d82472c1542cb8e5823ef83b501a85fafee38d54027abae3e083e0ba177d",
+    "scripts/check_pinephone_xnu_write_evidence.py": "f80a89c1e0727f09d2b94f728de3275a55b5db70e080c2c4a84fdd93a8364b90"
+  },
+  "tests": {
+    "make_test": {
+      "passed": true,
+      "ctest": 6,
+      "python_unittest": 184,
+      "private_log": "work/native-mmc-write-tests-002.log",
+      "log_sha256": "be12c246b5c388e2e229237f60d816bf301d29a44308107d5cf4e8b08988486c"
+    },
+    "audit": {
+      "audit": "pass",
+      "source_files": 316,
+      "json_files": 57,
+      "markdown_files": 75,
+      "errors": [],
+      "limitations": "Not a comprehensive secret scan, copyright audit or hardware validation."
+    }
+  },
+  "runs": {
+    "003": {
+      "card_mode": "snapshot",
+      "card_before": "f90c912c77eb37589cbd4c59da108234a2a11a34580e95029150c17e8b0d5c0d",
+      "card_after": "f90c912c77eb37589cbd4c59da108234a2a11a34580e95029150c17e8b0d5c0d",
+      "elapsed_seconds": 90.11692182399565,
+      "stop_reason": "timeout",
+      "exit_code": 0,
+      "inputs_before": {
+        "qemu": "e4003566144420b8d54348a13a164921cd2b198b0ab806f2bc1ab1ccd2d239ce",
+        "image": "4bd7645d7c337fa33da73cd31a86d179790a74e79a2c2ecb7ced8569efc16793",
+        "kernel": "a63f0b41086189952ffbca284a83ab111068abccca1f20b27e45b955d63f64fd",
+        "module": "f851912f1e7ca4164e7af7540ecc33b859d2a4a47c6c28c87593c71dd04d82ec",
+        "bootargs": "f8280c071342bc15a5ac07b0498730476c867c1f3e9b70fa1757c0a6478510b7",
+        "tree": "5b2f12baca7b9c90a0c90006f6dce7e5ff877de4a5d20819720b2ac30ffbce9e",
+        "dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6"
+      },
+      "inputs_after": {
+        "qemu": "e4003566144420b8d54348a13a164921cd2b198b0ab806f2bc1ab1ccd2d239ce",
+        "image": "4bd7645d7c337fa33da73cd31a86d179790a74e79a2c2ecb7ced8569efc16793",
+        "kernel": "a63f0b41086189952ffbca284a83ab111068abccca1f20b27e45b955d63f64fd",
+        "module": "f851912f1e7ca4164e7af7540ecc33b859d2a4a47c6c28c87593c71dd04d82ec",
+        "bootargs": "f8280c071342bc15a5ac07b0498730476c867c1f3e9b70fa1757c0a6478510b7",
+        "tree": "5b2f12baca7b9c90a0c90006f6dce7e5ff877de4a5d20819720b2ac30ffbce9e",
+        "dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6"
+      },
+      "uart_sha256": "363bd9ce090386a5fb4a2801544e0abb222276c00459d1e41578a7e6d9c19b91",
+      "write_records": 2230,
+      "physical_pinephone_executed": false,
+      "private_report_sha256": "e6462440b3061ccb679da045d7526ec1a1c76efc75898e305655f93d869241c4"
+    },
+    "004": {
+      "card_mode": "persistent",
+      "card_before": "f90c912c77eb37589cbd4c59da108234a2a11a34580e95029150c17e8b0d5c0d",
+      "card_after": "2963ed1ef74c51d8ee79415b470d6cfa0a61469ef750ed444a70388b3759f1c5",
+      "elapsed_seconds": 90.08080027598771,
+      "stop_reason": "timeout",
+      "exit_code": 0,
+      "inputs_before": {
+        "qemu": "e4003566144420b8d54348a13a164921cd2b198b0ab806f2bc1ab1ccd2d239ce",
+        "image": "4bd7645d7c337fa33da73cd31a86d179790a74e79a2c2ecb7ced8569efc16793",
+        "kernel": "a63f0b41086189952ffbca284a83ab111068abccca1f20b27e45b955d63f64fd",
+        "module": "f851912f1e7ca4164e7af7540ecc33b859d2a4a47c6c28c87593c71dd04d82ec",
+        "bootargs": "f8280c071342bc15a5ac07b0498730476c867c1f3e9b70fa1757c0a6478510b7",
+        "tree": "5b2f12baca7b9c90a0c90006f6dce7e5ff877de4a5d20819720b2ac30ffbce9e",
+        "dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6"
+      },
+      "inputs_after": {
+        "qemu": "e4003566144420b8d54348a13a164921cd2b198b0ab806f2bc1ab1ccd2d239ce",
+        "image": "4bd7645d7c337fa33da73cd31a86d179790a74e79a2c2ecb7ced8569efc16793",
+        "kernel": "a63f0b41086189952ffbca284a83ab111068abccca1f20b27e45b955d63f64fd",
+        "module": "f851912f1e7ca4164e7af7540ecc33b859d2a4a47c6c28c87593c71dd04d82ec",
+        "bootargs": "f8280c071342bc15a5ac07b0498730476c867c1f3e9b70fa1757c0a6478510b7",
+        "tree": "5b2f12baca7b9c90a0c90006f6dce7e5ff877de4a5d20819720b2ac30ffbce9e",
+        "dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6"
+      },
+      "uart_sha256": "c6403a9b3c150d0397807e465faceb690a5107949a3e929d7520fd954aac5174",
+      "write_records": 2205,
+      "physical_pinephone_executed": false,
+      "private_report_sha256": "b356fe648d144b06b1d2728153d8505e42832ed71354d39896d2364e949b2582",
+      "write_evidence": {
+        "schema_version": 1,
+        "passed": false,
+        "uart_sha256": "c6403a9b3c150d0397807e465faceb690a5107949a3e929d7520fd954aac5174",
+        "uart_bytes": 4099154,
+        "card_bytes": 536870912,
+        "before_sha256": "f90c912c77eb37589cbd4c59da108234a2a11a34580e95029150c17e8b0d5c0d",
+        "before_sha256_after": "f90c912c77eb37589cbd4c59da108234a2a11a34580e95029150c17e8b0d5c0d",
+        "before_preserved": true,
+        "after_sha256": "2963ed1ef74c51d8ee79415b470d6cfa0a61469ef750ed444a70388b3759f1c5",
+        "after_sha256_after": "2963ed1ef74c51d8ee79415b470d6cfa0a61469ef750ed444a70388b3759f1c5",
+        "after_stable": true,
+        "writable_first_lba": 2048,
+        "writable_block_count": 704512,
+        "completed_writes": 2205,
+        "completed_write_sectors": 2205,
+        "completed_reads": 16508,
+        "last_written_lbas": 2139,
+        "last_completed_write_lba": 599063,
+        "changed_sectors": 54,
+        "changes_within_writable_range": true,
+        "changed_sectors_have_completed_writes": true,
+        "after_matches_last_write_fnv": true,
+        "trailing_incomplete_read_allowed": true,
+        "filesystem_mount_verified": false,
+        "fresh_process_readback_verified": false,
+        "power_loss_durability_verified": false,
+        "errors": [
+          "line 151452: malformed transfer marker"
+        ],
+        "suppressed_errors": 0
+      },
+      "changed_root_sectors": 36,
+      "changed_data_sectors": 18,
+      "mounts_and_launchd_boot_time_observed": true,
+      "capture_limit": "timeout interrupted final read descriptor log; strict checker correctly failed malformed marker; no trailing write"
+    },
+    "005": {
+      "card_mode": "persistent",
+      "card_before": "2963ed1ef74c51d8ee79415b470d6cfa0a61469ef750ed444a70388b3759f1c5",
+      "card_after": "678fed28339aac1d7c9322b4b1816f6e42272002d6155534068c8938b22d486e",
+      "elapsed_seconds": 91.136059654993,
+      "stop_reason": "QMP stop at complete log boundary",
+      "exit_code": 0,
+      "inputs_before": {
+        "qemu": "e4003566144420b8d54348a13a164921cd2b198b0ab806f2bc1ab1ccd2d239ce",
+        "image": "4bd7645d7c337fa33da73cd31a86d179790a74e79a2c2ecb7ced8569efc16793",
+        "kernel": "a63f0b41086189952ffbca284a83ab111068abccca1f20b27e45b955d63f64fd",
+        "module": "f851912f1e7ca4164e7af7540ecc33b859d2a4a47c6c28c87593c71dd04d82ec",
+        "bootargs": "f8280c071342bc15a5ac07b0498730476c867c1f3e9b70fa1757c0a6478510b7",
+        "tree": "5b2f12baca7b9c90a0c90006f6dce7e5ff877de4a5d20819720b2ac30ffbce9e",
+        "dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6"
+      },
+      "inputs_after": {
+        "qemu": "e4003566144420b8d54348a13a164921cd2b198b0ab806f2bc1ab1ccd2d239ce",
+        "image": "4bd7645d7c337fa33da73cd31a86d179790a74e79a2c2ecb7ced8569efc16793",
+        "kernel": "a63f0b41086189952ffbca284a83ab111068abccca1f20b27e45b955d63f64fd",
+        "module": "f851912f1e7ca4164e7af7540ecc33b859d2a4a47c6c28c87593c71dd04d82ec",
+        "bootargs": "f8280c071342bc15a5ac07b0498730476c867c1f3e9b70fa1757c0a6478510b7",
+        "tree": "5b2f12baca7b9c90a0c90006f6dce7e5ff877de4a5d20819720b2ac30ffbce9e",
+        "dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6"
+      },
+      "uart_sha256": "c5b239ded8fa2738790e227e6674815c00df2f528e5757a4694b5612abb851ab",
+      "write_records": 697,
+      "physical_pinephone_executed": false,
+      "private_report_sha256": "e1a90c4d8a6bef97b67a9874595a313bb849fad81b7720436adab857bc435cc9",
+      "write_evidence": {
+        "schema_version": 1,
+        "passed": true,
+        "uart_sha256": "c5b239ded8fa2738790e227e6674815c00df2f528e5757a4694b5612abb851ab",
+        "uart_bytes": 5023777,
+        "card_bytes": 536870912,
+        "before_sha256": "2963ed1ef74c51d8ee79415b470d6cfa0a61469ef750ed444a70388b3759f1c5",
+        "before_sha256_after": "2963ed1ef74c51d8ee79415b470d6cfa0a61469ef750ed444a70388b3759f1c5",
+        "before_preserved": true,
+        "after_sha256": "678fed28339aac1d7c9322b4b1816f6e42272002d6155534068c8938b22d486e",
+        "after_sha256_after": "678fed28339aac1d7c9322b4b1816f6e42272002d6155534068c8938b22d486e",
+        "after_stable": true,
+        "writable_first_lba": 2048,
+        "writable_block_count": 704512,
+        "completed_writes": 697,
+        "completed_write_sectors": 697,
+        "completed_reads": 22344,
+        "last_written_lbas": 448,
+        "last_completed_write_lba": 575503,
+        "changed_sectors": 15,
+        "changes_within_writable_range": true,
+        "changed_sectors_have_completed_writes": true,
+        "after_matches_last_write_fnv": true,
+        "trailing_incomplete_read_allowed": true,
+        "filesystem_mount_verified": false,
+        "fresh_process_readback_verified": false,
+        "power_loss_durability_verified": false,
+        "errors": [],
+        "suppressed_errors": 0
+      },
+      "stop_boundary": {
+        "boundary_found": true,
+        "attempts": 19,
+        "state": {
+          "status": "paused",
+          "singlestep": false,
+          "running": false
+        }
+      },
+      "fresh_readback": {
+        "passed": true,
+        "changed_prior_boot_sectors": 54,
+        "read_before_new_write_sectors": 53,
+        "root_sectors": 36,
+        "data_sectors": 17,
+        "unread_lbas": [
+          599056
+        ],
+        "checksum_matches_saved_and_differs_from_pristine": true,
+        "private_report_sha256": "65feb3c5299f415416fa44d1d694bbd86e6ca225bea92ac592989aea684eed3b",
+        "limits": "logged sector checksums in a fresh QEMU process, not full guest memory comparison or power-loss durability"
+      }
+    }
+  },
+  "limits": [
+    "partial QEMU contract machine inherits virt; not complete PinePhone emulation",
+    "no physical storage written",
+    "no filesystem-integrity acceptance; fresh-process sector readback observed for 53 modified sectors",
+    "no application settings persistence, GUI, touch, Wi-Fi or modem acceptance",
+    "private bindings and Apple-derived staged artifacts remain ignored"
+  ]
+}

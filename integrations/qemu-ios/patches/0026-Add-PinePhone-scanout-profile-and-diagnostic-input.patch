@@ -1,0 +1,297 @@
+From c5f7e63d98584d0fdc2f7d37c59fa7dabc28d2bb Mon Sep 17 00:00:00 2001
+From: AppleHV local <local@applehv.invalid>
+Date: Fri, 25 Sep 2026 00:01:36 -0300
+Subject: [PATCH] Add PinePhone scanout profile and diagnostic input bridge
+
+---
+ hw/arm/virt.c | 196 ++++++++++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 183 insertions(+), 13 deletions(-)
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index e06d54d..e243181 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -2882,11 +2882,20 @@ DEFINE_VIRT_MACHINE_AS_LATEST(6, 2)
+ #define PINEPHONE_FB_HEIGHT 480
+ #define PINEPHONE_FB_PITCH (PINEPHONE_FB_WIDTH * 4)
+ #define PINEPHONE_FB_BYTES (PINEPHONE_FB_HEIGHT * PINEPHONE_FB_PITCH)
++#define PINEPHONE_PANEL_FB_BASE 0x47c00000u
++#define PINEPHONE_PANEL_FB_WIDTH 720
++#define PINEPHONE_PANEL_FB_HEIGHT 1440
++#define PINEPHONE_PANEL_FB_PITCH (PINEPHONE_PANEL_FB_WIDTH * 4)
++#define PINEPHONE_PANEL_FB_BYTES (PINEPHONE_PANEL_FB_HEIGHT * PINEPHONE_PANEL_FB_PITCH)
++/* Deliberately outside the A64 map: a QEMU-only host-input bridge. */
++#define PINEPHONE_INPUT_BRIDGE_BASE 0x0b000000u
++#define PINEPHONE_INPUT_BRIDGE_MASK 7u
+ typedef struct PinephoneContractMachineState {
+     VirtMachineState parent;
+     MemoryRegion sram_a1;
+     MemoryRegion pio;
+     MemoryRegion ccu;
++    MemoryRegion input_bridge;
+     MemoryRegion uart_space;
+     MemoryRegion gic_dist_alias;
+     MemoryRegion gic_cpu_alias;
+@@ -2898,8 +2907,13 @@ typedef struct PinephoneContractMachineState {
+     QemuConsole *fb_console;
+     MemoryRegionSection fb_section;
+     bool framebuffer_enabled;
++    bool framebuffer_pinephone;
+     bool initialized;
+     bool fb_invalidate;
++    hwaddr fb_base;
++    uint32_t fb_width;
++    uint32_t fb_height;
++    uint32_t fb_pitch;
+     uint32_t pd_cfg2;
+     uint32_t pd_data;
+     uint32_t pc_cfg[3];
+@@ -2908,8 +2922,82 @@ typedef struct PinephoneContractMachineState {
+     uint32_t ccu_ahb_gate0;
+     uint32_t ccu_ahb_reset0;
+     uint32_t ccu_mmc2_clk;
++    uint32_t button_mask;
++    uint32_t button_sequence;
+ } PinephoneContractMachineState;
+ 
++static void pinephone_contract_set_buttons(PinephoneContractMachineState *s,
++                                           uint32_t mask)
++{
++    if (s->button_mask != mask) {
++        s->button_mask = mask;
++        s->button_sequence++;
++    }
++}
++
++static void pinephone_contract_key_event(void *opaque, int keycode)
++{
++    PinephoneContractMachineState *s = opaque;
++    uint32_t bit;
++    uint32_t mask = s->button_mask;
++
++    /* Match the existing iPod QEMU reference: P is Power, H is Home. */
++    switch (keycode & 0x7f) {
++    case 25:
++        bit = 1u;
++        break;
++    case 35:
++        bit = 2u;
++        break;
++    default:
++        return;
++    }
++    if (keycode & 0x80) {
++        mask &= ~bit;
++    } else {
++        mask |= bit;
++    }
++    pinephone_contract_set_buttons(s, mask);
++}
++
++static uint64_t pinephone_contract_input_read(void *opaque, hwaddr offset,
++                                              unsigned size)
++{
++    PinephoneContractMachineState *s = opaque;
++
++    (void)size;
++    switch (offset) {
++    case 0:
++        return s->button_mask;
++    case 4:
++        return s->button_sequence;
++    default:
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "applehv-pinephone-contract: unsupported diagnostic input read +0x%" HWADDR_PRIx "\n",
++                      offset);
++        return 0;
++    }
++}
++
++static void pinephone_contract_input_write(void *opaque, hwaddr offset,
++                                           uint64_t value, unsigned size)
++{
++    (void)opaque;
++    (void)value;
++    (void)size;
++    qemu_log_mask(LOG_GUEST_ERROR,
++                  "applehv-pinephone-contract: read-only diagnostic input bridge write +0x%" HWADDR_PRIx "\n",
++                  offset);
++}
++
++static const MemoryRegionOps pinephone_contract_input_ops = {
++    .read = pinephone_contract_input_read,
++    .write = pinephone_contract_input_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = { .min_access_size = 4, .max_access_size = 4 },
++    .impl = { .min_access_size = 4, .max_access_size = 4 },
++};
++
+ static void pinephone_contract_fb_draw(void *opaque, uint8_t *destination,
+                                       const uint8_t *source, int pixels,
+                                       int destination_step)
+@@ -2939,12 +3027,12 @@ static void pinephone_contract_fb_update(void *opaque)
+         return;
+     }
+     framebuffer_update_display(surface, &s->fb_section,
+-                               PINEPHONE_FB_WIDTH, PINEPHONE_FB_HEIGHT,
+-                               PINEPHONE_FB_PITCH, surface_stride(surface), 4,
++                               s->fb_width, s->fb_height,
++                               s->fb_pitch, surface_stride(surface), 4,
+                                s->fb_invalidate, pinephone_contract_fb_draw,
+                                s, &first, &last);
+     if (first >= 0) {
+-        dpy_gfx_update(s->fb_console, 0, first, PINEPHONE_FB_WIDTH,
++        dpy_gfx_update(s->fb_console, 0, first, s->fb_width,
+                        last - first + 1);
+     }
+     s->fb_invalidate = false;
+@@ -3132,6 +3220,63 @@ static void pinephone_contract_set_framebuffer(Object *obj, bool value,
+     s->framebuffer_enabled = value;
+ }
+ 
++static bool pinephone_contract_get_framebuffer_pinephone(Object *obj,
++                                                          Error **errp)
++{
++    PinephoneContractMachineState *s =
++        OBJECT_CHECK(PinephoneContractMachineState, obj,
++                     TYPE_APPLEHV_PINEPHONE_CONTRACT);
++    return s->framebuffer_pinephone;
++}
++
++static void pinephone_contract_set_framebuffer_pinephone(Object *obj,
++                                                          bool value,
++                                                          Error **errp)
++{
++    PinephoneContractMachineState *s =
++        OBJECT_CHECK(PinephoneContractMachineState, obj,
++                     TYPE_APPLEHV_PINEPHONE_CONTRACT);
++    if (s->initialized) {
++        error_setg(errp, "applehv-pinephone-contract framebuffer profile is set at machine creation");
++        return;
++    }
++    s->framebuffer_pinephone = value;
++}
++
++static void pinephone_contract_get_button_mask(Object *obj, Visitor *v,
++                                                const char *name, void *opaque,
++                                                Error **errp)
++{
++    PinephoneContractMachineState *s =
++        OBJECT_CHECK(PinephoneContractMachineState, obj,
++                     TYPE_APPLEHV_PINEPHONE_CONTRACT);
++    uint32_t mask = s->button_mask;
++
++    visit_type_uint32(v, name, &mask, errp);
++}
++
++static void pinephone_contract_set_button_mask(Object *obj, Visitor *v,
++                                                const char *name, void *opaque,
++                                                Error **errp)
++{
++    PinephoneContractMachineState *s =
++        OBJECT_CHECK(PinephoneContractMachineState, obj,
++                     TYPE_APPLEHV_PINEPHONE_CONTRACT);
++    uint32_t mask = 0;
++    Error *local_err = NULL;
++
++    visit_type_uint32(v, name, &mask, &local_err);
++    if (local_err) {
++        error_propagate(errp, local_err);
++        return;
++    }
++    if (mask & ~PINEPHONE_INPUT_BRIDGE_MASK) {
++        error_setg(errp, "button-mask accepts only diagnostic bits 0 through 2");
++        return;
++    }
++    pinephone_contract_set_buttons(s, mask);
++}
++
+ static void pinephone_contract_reset(void *opaque)
+ {
+     PinephoneContractMachineState *s = opaque;
+@@ -3144,6 +3289,8 @@ static void pinephone_contract_reset(void *opaque)
+     s->ccu_ahb_gate0 = 0;
+     s->ccu_ahb_reset0 = 0;
+     s->ccu_mmc2_clk = 0;
++    s->button_mask = 0;
++    s->button_sequence = 0;
+     pinephone_contract_mmc2_bus_update(s);
+     s->fb_invalidate = true;
+ }
+@@ -3223,6 +3370,13 @@ static void pinephone_contract_init(MachineState *machine)
+                           s, "a64-pinephone-mmc2-ccu", 0x400);
+     memory_region_add_subregion_overlap(get_system_memory(), 0x01c20000,
+                                         &s->ccu, 1);
++    memory_region_init_io(&s->input_bridge, OBJECT(machine),
++                          &pinephone_contract_input_ops, s,
++                          "applehv-diagnostic-input", 0x1000);
++    memory_region_add_subregion(get_system_memory(),
++                                PINEPHONE_INPUT_BRIDGE_BASE,
++                                &s->input_bridge);
++    qemu_add_kbd_event_handler(pinephone_contract_key_event, s);
+     /* virt uses backend 0 for its UART, and secure=on also uses backend 1
+      * for its secure UART. Keep the existing backend 1 contract when secure
+      * is off; select backend 2 when secure is on. Receive IRQ, clocks and
+@@ -3283,26 +3437,36 @@ static void pinephone_contract_init(MachineState *machine)
+     sysbus_mmio_map_overlap(SYS_BUS_DEVICE(s->rtc), 0, 0x01f00000, 1);
+     if (s->framebuffer_enabled) {
+         hwaddr ram_base = vms->memmap[VIRT_MEM].base;
+-        hwaddr fb_offset = PINEPHONE_FB_BASE - ram_base;
++        hwaddr fb_offset;
++        hwaddr fb_bytes;
+ 
+-        if (PINEPHONE_FB_BASE < ram_base || fb_offset > machine->ram_size ||
+-            machine->ram_size - fb_offset < PINEPHONE_FB_BYTES) {
+-            error_report("applehv-pinephone-contract framebuffer requires RAM through 0x%x",
+-                         PINEPHONE_FB_BASE + PINEPHONE_FB_BYTES);
++        s->fb_base = s->framebuffer_pinephone ?
++            PINEPHONE_PANEL_FB_BASE : PINEPHONE_FB_BASE;
++        s->fb_width = s->framebuffer_pinephone ?
++            PINEPHONE_PANEL_FB_WIDTH : PINEPHONE_FB_WIDTH;
++        s->fb_height = s->framebuffer_pinephone ?
++            PINEPHONE_PANEL_FB_HEIGHT : PINEPHONE_FB_HEIGHT;
++        s->fb_pitch = s->framebuffer_pinephone ?
++            PINEPHONE_PANEL_FB_PITCH : PINEPHONE_FB_PITCH;
++        fb_bytes = (hwaddr)s->fb_height * s->fb_pitch;
++        fb_offset = s->fb_base - ram_base;
++
++        if (s->fb_base < ram_base || fb_offset > machine->ram_size ||
++            machine->ram_size - fb_offset < fb_bytes) {
++            error_report("applehv-pinephone-contract framebuffer requires RAM through 0x%" HWADDR_PRIx,
++                         s->fb_base + fb_bytes);
+             exit(1);
+         }
+         framebuffer_update_memory_section(&s->fb_section, get_system_memory(),
+-                                          PINEPHONE_FB_BASE,
+-                                          PINEPHONE_FB_HEIGHT,
+-                                          PINEPHONE_FB_PITCH);
++                                          s->fb_base, s->fb_height,
++                                          s->fb_pitch);
+         if (!s->fb_section.mr) {
+             error_report("applehv-pinephone-contract framebuffer is not backed by RAM");
+             exit(1);
+         }
+         s->fb_console = graphic_console_init(NULL, 0,
+                                               &pinephone_contract_fb_ops, s);
+-        qemu_console_resize(s->fb_console, PINEPHONE_FB_WIDTH,
+-                            PINEPHONE_FB_HEIGHT);
++        qemu_console_resize(s->fb_console, s->fb_width, s->fb_height);
+         s->fb_invalidate = true;
+     }
+     qemu_register_reset(pinephone_contract_reset, s);
+@@ -3320,6 +3484,12 @@ static void pinephone_contract_instance_init(Object *obj)
+     object_property_add_bool(obj, "framebuffer",
+                              pinephone_contract_get_framebuffer,
+                              pinephone_contract_set_framebuffer);
++    object_property_add_bool(obj, "framebuffer-pinephone",
++                             pinephone_contract_get_framebuffer_pinephone,
++                             pinephone_contract_set_framebuffer_pinephone);
++    object_property_add(obj, "button-mask", "uint32",
++                        pinephone_contract_get_button_mask,
++                        pinephone_contract_set_button_mask, NULL, NULL);
+ }
+ 
+ static void pinephone_contract_instance_finalize(Object *obj)
+-- 
+2.55.0
+

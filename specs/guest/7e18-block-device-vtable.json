@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "build": "7E18",
+  "board_observed": "M68AP",
+  "binary_sha256": "f36a88d611d3b906ae858f377e21853b40b214b2bea99cb2f988e380698e6ce9",
+  "class": "IOBlockStorageDevice",
+  "vtable_address": "0xc03dc8d8",
+  "pure_virtual_handler_thumb": "0xc01633b5",
+  "slot_mapping_basis": "Exact embedded table and constructors; declaration order and adapter behavior compared with public IOStorageFamily-116. This reference is not asserted to be the exact iOS source.",
+  "slot_end_exclusive": "0x3b8",
+  "pure_virtual_offsets": [
+    "0x354",
+    "0x358",
+    "0x35c",
+    "0x360",
+    "0x364",
+    "0x368",
+    "0x36c",
+    "0x370",
+    "0x374",
+    "0x378",
+    "0x37c",
+    "0x380",
+    "0x38c",
+    "0x390",
+    "0x394",
+    "0x398",
+    "0x39c"
+  ],
+  "object_size_bytes": 84,
+  "object_table_bytes": 952,
+  "meta_size_bytes": 24,
+  "meta_table_address": "0xc03dc884",
+  "meta_table_bytes": 72,
+  "common_slots": [
+    {
+      "table": "object",
+      "offset": "0x0",
+      "method": "destructor",
+      "target_thumb": "0xc03d135d"
+    },
+    {
+      "table": "object",
+      "offset": "0x4",
+      "method": "deleting_destructor",
+      "target_thumb": "0xc03d1339"
+    },
+    {
+      "table": "object",
+      "offset": "0x1c",
+      "method": "getMetaClass",
+      "target_thumb": "0xc03d1001"
+    },
+    {
+      "table": "meta",
+      "offset": "0x0",
+      "method": "destructor",
+      "target_thumb": "0xc03d13bd"
+    },
+    {
+      "table": "meta",
+      "offset": "0x4",
+      "method": "deleting_destructor",
+      "target_thumb": "0xc03d11c9"
+    },
+    {
+      "table": "meta",
+      "offset": "0x44",
+      "method": "alloc",
+      "target_thumb": "0xc03d1009"
+    }
+  ],
+  "slots": [
+    {
+      "offset": "0x34c",
+      "method": "doAsyncReadWrite32",
+      "target_thumb": "0xc03d10b9",
+      "kind": "base_default"
+    },
+    {
+      "offset": "0x350",
+      "method": "doSyncReadWrite32",
+      "target_thumb": "0xc03d10b1",
+      "kind": "base_default"
+    },
+    {
+      "offset": "0x354",
+      "method": "doEjectMedia",
+      "target_thumb": "0xc01633b5",
+      "kind": "pure_virtual"
+    },
+    {
+      "offset": "0x358",
+      "method": "doFormatMedia",
+      "target_thumb": "0xc01633b5",
+      "kind": "pure_virtual"
+    },
+    {
+      "offset": "0x35c",
+      "method": "doGetFormatCapacities",
+      "target_thumb": "0xc01633b5",
+      "kind": "pure_virtual"
+    },
+    {
+      "offset": "0x360",
+      "method": "doLockUnlockMedia",
+      "target_thumb": "0xc01633b5",
+      "kind": "pure_virtual"
+    },
+    {
+      "offset": "0x364",
+      "method": "doSynchronizeCache",
+      "target_thumb": "0xc01633b5",
+      "kind": "pure_virtual"
+    },
+    {
+      "offset": "0x368",
+      "method": "getVendorString",
+      "target_thumb": "0xc01633b5",
+      "kind": "pure_virtual"
+    },
+    {
+      "offset": "0x36c",
+      "method": "getProductString",
+      "target_thumb": "0xc01633b5",
+      "kind": "pure_virtual"
+    },
+    {
+      "offset": "0x370",
+      "method": "getRevisionString",
+      "target_thumb": "0xc01633b5",
+      "kind": "pure_virtual"
+    },
+    {
+      "offset": "0x374",
+      "method": "getAdditionalDeviceInfoString",
+      "target_thumb": "0xc01633b5",
+      "kind": "pure_virtual"
+    },
+    {
+      "offset": "0x378",
+      "method": "reportBlockSize",
+      "target_thumb": "0xc01633b5",
+      "kind": "pure_virtual"
+    },
+    {
+      "offset": "0x37c",
+      "method": "reportEjectability",
+      "target_thumb": "0xc01633b5",
+      "kind": "pure_virtual"
+    },
+    {
+      "offset": "0x380",
+      "method": "reportLockability",
+      "target_thumb": "0xc01633b5",
+      "kind": "pure_virtual"
+    },
+    {
+      "offset": "0x384",
+      "method": "reportMaxReadTransfer",
+      "target_thumb": "0xc03d10a1",
+      "kind": "base_default"
+    },
+    {
+      "offset": "0x388",
+      "method": "reportMaxWriteTransfer",
+      "target_thumb": "0xc03d10a9",
+      "kind": "base_default"
+    },
+    {
+      "offset": "0x38c",
+      "method": "reportMaxValidBlock",
+      "target_thumb": "0xc01633b5",
+      "kind": "pure_virtual"
+    },
+    {
+      "offset": "0x390",
+      "method": "reportMediaState",
+      "target_thumb": "0xc01633b5",
+      "kind": "pure_virtual"
+    },
+    {
+      "offset": "0x394",
+      "method": "reportPollRequirements",
+      "target_thumb": "0xc01633b5",
+      "kind": "pure_virtual"
+    },
+    {
+      "offset": "0x398",
+      "method": "reportRemovability",
+      "target_thumb": "0xc01633b5",
+      "kind": "pure_virtual"
+    },
+    {
+      "offset": "0x39c",
+      "method": "reportWriteProtection",
+      "target_thumb": "0xc01633b5",
+      "kind": "pure_virtual"
+    },
+    {
+      "offset": "0x3a0",
+      "method": "doAsyncReadWrite64",
+      "target_thumb": "0xc03d10c1",
+      "kind": "base_adapter"
+    },
+    {
+      "offset": "0x3a4",
+      "method": "getWriteCacheState",
+      "target_thumb": "0xc03d1119",
+      "kind": "base_default"
+    },
+    {
+      "offset": "0x3a8",
+      "method": "setWriteCacheState",
+      "target_thumb": "0xc03d1121",
+      "kind": "base_default"
+    },
+    {
+      "offset": "0x3ac",
+      "method": "doAsyncReadWriteWithAttributes",
+      "target_thumb": "0xc03d1129",
+      "kind": "base_adapter"
+    },
+    {
+      "offset": "0x3b0",
+      "method": "requestIdle",
+      "target_thumb": "0xc03d117d",
+      "kind": "base_default"
+    },
+    {
+      "offset": "0x3b4",
+      "method": "doDiscard",
+      "target_thumb": "0xc03d1185",
+      "kind": "base_default"
+    }
+  ],
+  "reference_sources": [
+    {
+      "url": "https://github.com/apple-oss-distributions/IOStorageFamily/blob/IOStorageFamily-116/IOBlockStorageDevice.h",
+      "sha256": "ec605042850a2aa201b6b477e5c99a530a2bf605e726ce4f06f42f103a8b3afc"
+    },
+    {
+      "url": "https://github.com/apple-oss-distributions/IOStorageFamily/blob/IOStorageFamily-116/IOBlockStorageDevice.cpp",
+      "sha256": "7c4fff434ee0694078d0c934761ce84bba075dda56825af30ba13b32e6075678"
+    }
+  ],
+  "limitations": [
+    "The original method map is static ABI evidence; the linked runtime validation separately demonstrates the shared adapter on 7E18.",
+    "Object/meta geometry, descriptor bindings, completion convention, inherited tail methods and native publication are checked in the read-only QEMU root/launchd run.",
+    "Stage1 captured at most16KiB root reads. Stage2 earlier userspace run retains42 completed64KiB reads; both emitted layouts also pass full-queue rejection/retry/wrap/FIFO synthetic checks. Runtime saturation is not claimed.",
+    "Stage2 has an independent data volume using volatile RAM writes. Its stopped-mounted reconstruction fails fsck8 and does not establish clean shutdown, persistence or physical storage execution."
+  ],
+  "runtime_validation": "validation/pinephone-iphone313-storage-2026-10-02.json",
+  "shared_binding_table": "specs/guest/native-bindings.json",
+  "userspace_runtime_validation": "validation/pinephone-iphone313-userspace-2026-10-02.json"
+}

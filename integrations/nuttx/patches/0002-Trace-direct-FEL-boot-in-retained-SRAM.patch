@@ -1,0 +1,247 @@
+--- a/arch/arm64/src/common/arm64_head.S
++++ b/arch/arm64/src/common/arm64_head.S
+@@ -115,6 +115,28 @@
+     .long   0                    /* reserved */
+ 
+ real_start:
++    /* The caller seeded 4 KiB of retained SRAM with zeroes after SPL. */
++
++    ldr     x16, =0x28000
++    mov     w17, #1
++    str     w17, [x16, #4]       /* Version */
++    mov     w17, #508
++    str     w17, [x16, #8]       /* Record capacity */
++    mov     w17, #1
++    str     w17, [x16, #12]      /* First committed sequence */
++    str     wzr, [x16, #16]      /* Wrap count */
++    str     w17, [x16, #20]      /* Stage 1: real_start */
++    str     wzr, [x16, #24]
++    mov     w17, #32
++    str     w17, [x16, #28]      /* Header bytes */
++    ldr     w17, =0x01000001
++    str     w17, [x16, #32]
++    mov     w17, #1
++    str     w17, [x16, #36]      /* Commit record 0 */
++    dmb     sy
++    ldr     w17, =0x31564841
++    str     w17, [x16]           /* AHV1 magic published last */
++
+     /* Disable all exceptions and interrupts */
+ 
+     msr    DAIFSet, 0xf
+@@ -228,6 +250,15 @@
+ 
+     bl    arm64_data_initialize
+ 
++    ldr     x16, =0x28000
++    ldr     w17, =0x01000002
++    str     w17, [x16, #40]
++    mov     w17, #2
++    str     w17, [x16, #44]
++    dmb     sy
++    str     w17, [x16, #20]
++    str     w17, [x16, #12]      /* Stage 2: data initialized */
++
+     PRINT(primary_boot, "- Ready to Boot Primary CPU\r\n")
+ 
+ cpu_boot:
+@@ -293,6 +324,15 @@
+     isb
+ 
+ jump_to_c_entry:
++    ldr     x16, =0x28000
++    ldr     w17, =0x01000003
++    str     w17, [x16, #48]
++    mov     w17, #3
++    str     w17, [x16, #52]
++    dmb     sy
++    str     w17, [x16, #20]
++    str     w17, [x16, #12]      /* Stage 3: EL1 entered */
++
+     PRINT(jump_to_c_entry, "- Boot to C runtime for OS Initialize\r\n")
+     ret x25
+ 
+--- a/arch/arm64/src/a64/a64_boot.c
++++ b/arch/arm64/src/a64/a64_boot.c
+@@ -45,6 +45,7 @@
+ #include "arm64_internal.h"
+ #include "arm64_mmu.h"
+ #include "a64_boot.h"
++#include "a64_boottrace.h"
+ #include "a64_serial.h"
+ 
+ /****************************************************************************
+@@ -100,9 +101,12 @@
+ 
+ void arm64_chip_boot(void)
+ {
++  a64_boottrace_stage(4);
++
+   /* MAP IO and DRAM, enable MMU. */
+ 
+   arm64_mmu_init(true);
++  a64_boottrace_stage(5);
+ 
+ #if defined(CONFIG_ARM64_PSCI)
+   arm64_psci_init("smc");
+@@ -114,14 +118,19 @@
+    */
+ 
+   a64_board_initialize();
++  a64_boottrace_stage(6);
+ 
+ #ifdef USE_EARLYSERIALINIT
++  a64_boottrace_stage(7);
+   /* Perform early serial initialization if we are going to use the serial
+    * driver.
+    */
+ 
+   arm64_earlyserialinit();
++  a64_boottrace_stage(8);
+ #endif
++
++  a64_boottrace_stage(9);
+ }
+ 
+ #if defined(CONFIG_NET) && !defined(CONFIG_NETDEV_LATEINIT)
+--- a/arch/arm64/src/a64/a64_serial.c
++++ b/arch/arm64/src/a64/a64_serial.c
+@@ -61,6 +61,7 @@
+ #include "a64_serial.h"
+ #include "arm64_arch_timer.h"
+ #include "a64_boot.h"
++#include "a64_boottrace.h"
+ #include "arm64_gic.h"
+ 
+ #ifdef USE_SERIALDRIVER
+@@ -1434,6 +1435,7 @@
+ 
+ void up_putc(int ch)
+ {
++  a64_boottrace_console(ch);
+ #ifdef CONSOLE_DEV
+   struct uart_dev_s *dev = &CONSOLE_DEV;
+ 
+--- /dev/null
++++ b/arch/arm64/src/a64/a64_boottrace.h
+@@ -0,0 +1,62 @@
++/* SPDX-License-Identifier: Apache-2.0 */
++/* Temporary direct-FEL boot diagnostic.  SRAM survives the guarded WDT reset. */
++
++#ifndef __ARCH_ARM64_SRC_A64_A64_BOOTTRACE_H
++#define __ARCH_ARM64_SRC_A64_A64_BOOTTRACE_H
++
++#include <stdint.h>
++
++#define A64_BOOTTRACE_BASE       0x28000u
++#define A64_BOOTTRACE_MAGIC      0x31564841u /* bytes AHV1 */
++#define A64_BOOTTRACE_CAPACITY   508u
++
++static inline void a64_boottrace_event(uint32_t kind, uint32_t payload)
++{
++  volatile uint32_t *j = (volatile uint32_t *)(uintptr_t)A64_BOOTTRACE_BASE;
++  uint32_t seq;
++  uint32_t slot;
++
++  if (j[0] != A64_BOOTTRACE_MAGIC || j[1] != 1 ||
++      j[2] != A64_BOOTTRACE_CAPACITY)
++    {
++      return;
++    }
++
++  seq = j[3];
++  slot = seq % A64_BOOTTRACE_CAPACITY;
++
++  /* A torn record is rejected by the host decoder. */
++
++  j[8 + slot * 2 + 1] = 0;
++  j[8 + slot * 2] = ((kind & 0xffu) << 24) | (payload & 0xffffffu);
++  __asm__ volatile("dmb sy" ::: "memory");
++  j[8 + slot * 2 + 1] = seq + 1;
++  __asm__ volatile("dmb sy" ::: "memory");
++  if (kind == 1)
++    {
++      j[5] = payload;
++    }
++
++  j[3] = seq + 1;
++  if ((seq + 1) % A64_BOOTTRACE_CAPACITY == 0)
++    {
++      j[4] = (seq + 1) / A64_BOOTTRACE_CAPACITY;
++    }
++}
++
++static inline void a64_boottrace_stage(uint32_t stage)
++{
++  a64_boottrace_event(1, stage);
++}
++
++static inline void a64_boottrace_console(int ch)
++{
++  a64_boottrace_event(2, (uint32_t)ch & 0xffu);
++}
++
++static inline void a64_boottrace_status(int value)
++{
++  a64_boottrace_event(3, (uint32_t)value & 0xffffffu);
++}
++
++#endif
+--- a/boards/arm64/a64/pinephone/src/pinephone_boardinit.c
++++ b/boards/arm64/a64/pinephone/src/pinephone_boardinit.c
+@@ -28,6 +28,7 @@
+ #include <stdint.h>
+ #include <nuttx/board.h>
+ #include "pinephone.h"
++#include "a64_boottrace.h"
+ 
+ /****************************************************************************
+  * Public Functions
+@@ -101,6 +102,7 @@
+ #ifdef CONFIG_BOARD_LATE_INITIALIZE
+ void board_late_initialize(void)
+ {
++  a64_boottrace_stage(10);
+   /* Perform board initialization */
+ 
+   pinephone_bringup();
+--- a/boards/arm64/a64/pinephone/src/pinephone_bringup.c
++++ b/boards/arm64/a64/pinephone/src/pinephone_bringup.c
+@@ -30,6 +30,7 @@
+ #include <syslog.h>
+ #include "a64_twi.h"
+ #include "pinephone.h"
++#include "a64_boottrace.h"
+ #include "pinephone_pmic.h"
+ 
+ #ifdef CONFIG_I2C
+@@ -73,6 +74,8 @@
+ {
+   int ret = OK;
+ 
++  a64_boottrace_stage(11);
++
+ #if defined(CONFIG_I2C) && defined(CONFIG_A64_TWI0)
+   const int i2c0_bus = 0;
+   struct i2c_master_s *i2c0 = NULL;
+@@ -110,7 +113,10 @@
+ #ifdef CONFIG_VIDEO_FB
+   /* Initialize and register the framebuffer driver */
+ 
++  a64_boottrace_stage(12);
+   ret = fb_register(0, 0);
++  a64_boottrace_status(ret);
++  a64_boottrace_stage(13);
+   if (ret < 0)
+     {
+       syslog(LOG_ERR, "ERROR: fb_register() failed: %d\n", ret);
+@@ -118,7 +124,9 @@
+ 
+   /* Render the Test Pattern */
+ 
++  a64_boottrace_stage(14);
+   pinephone_display_test_pattern();
++  a64_boottrace_stage(15);
+ #endif
+ 
+ #if defined(CONFIG_I2C) && defined(CONFIG_A64_TWI0)

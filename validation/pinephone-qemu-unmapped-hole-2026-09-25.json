@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "status": "pinned QEMU source patch 37",
+  "machine": "applehv-pinephone-contract",
+  "qemu_local_commit": "9d997e3da6443ece1f9461471ab1484e6d3dc6a0",
+  "qemu_patch_sha256": "4d16c0660f02c457cd9054ca4bfab01d28f8058821d955a34f250a00d94f3965",
+  "qemu_sha256": "cad368140cd9a8b0e6463338206059b7e47cd51a13b021e3d1bf75aeb368d9f8",
+  "dtb_sha256": "48067a76594bf8689d29af8e9ed2dbdab1308b19d8f8d0a190e4216d9171526a",
+  "secure_off_modes_passed": 5,
+  "secure_on_modes_passed": 5,
+  "hole_base": "0x02000000",
+  "hole_size": "0x02000000",
+  "legacy_vic_write_aborts": true,
+  "legacy_edgeic_write_aborts": true,
+  "pflash_outside_hole_accessible": true,
+  "modeled_a64_gic_accessible": true,
+  "edgeic_compatibility_model": false,
+  "panel_output_observed": false,
+  "physical_device_used": false,
+  "private_probe_evidence": "work/qemu-pinephone-unmapped-001/report.json"
+}

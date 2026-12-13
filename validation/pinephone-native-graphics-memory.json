@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-020",
+  "scope": "graphics-memory relocation on partial PinePhone QEMU contract",
+  "apple_executed": true,
+  "physical_pinephone_executed": false,
+  "source_sha256": {
+    "applehv/memory_layout.py": "bf2df2af8c6ef7bedb5e2d895682c963a2ff2409029ab67bcc410ddb5f0a40ea",
+    "tests/test_memory_layout.py": "321c7410591bebc2d6960adb7b147db00d514e8b425665c9946f75bfa8344654"
+  },
+  "fault_mapping_before": {
+    "map": "0xe00997d0",
+    "pmap": "0xc0858d48",
+    "pv": "0xc109c000",
+    "pp": "0x5109c000",
+    "l1pa": "0x5109c0bc",
+    "l1": "0x52e13001",
+    "l2pa": "0x52e1312c",
+    "l2": "0xf400837",
+    "va": "0x2f4b000",
+    "pa": "0xf400000",
+    "shadowpa": "0x52e1378c",
+    "shadow": "0xdb4b837"
+  },
+  "fault_before_run": "work/native-coregraphics-exception-002",
+  "layout_check": "work/native-graphics-memory-001/layout-check.json",
+  "tree_sha256": "482b21ad52e2256b989ebb64ca55456fded02f6377125ac4639ab351670f2925",
+  "qemu_sha256": "8116e007c2fae9b524882ed6f0e7f749500c933fb90813c1baa4688160cef0eb",
+  "run": "work/native-graphics-memory-run-001",
+  "elapsed_seconds": 103.93442046700511,
+  "exit_code": 0,
+  "inputs_unchanged": true,
+  "card_unchanged": true,
+  "uart_sha256": "48b258547c2db179b1a217b75ab1e7f6a0b5da6104ec31a3f6f222f3c0e73631",
+  "screen_sha256": "dc0e9ba85f643ada4d8a0bc7ed0718ead6fc879fe23951a33b4da3d0884e79ba",
+  "trace_has_old_invalid_write": false,
+  "trace_has_dfsr_0x808": false,
+  "result": "original logo and real setup artwork now presented through mapped descriptor reads; later black transition, wake/input and home screen remain unvalidated",
+  "documentation": "docs/62-native-graphics-memory.md",
+  "setup_screen_rendered": true,
+  "home_screen_rendered": false,
+  "frame_capture": {
+    "run": "work/native-display-frame-capture-001",
+    "sequence": 5,
+    "surface": "default native global surface",
+    "observed": "iTunes connection/setup artwork and battery indicator",
+    "image_sha256": "51792d268b41642cb05bfd391a45a42a0dc140729ba15998ed3c2a156dffbff2",
+    "gdb_exit_code": 0,
+    "qemu_exit_code": 0,
+    "inputs_unchanged": true,
+    "elapsed_seconds": 77.34836430399446
+  },
+  "native_springboard_setup_screen_rendered": true,
+  "graphical_boot": {
+    "run": "work/native-graphical-boot-run-001",
+    "elapsed_seconds": 110.46167233001324,
+    "exit_code": 0,
+    "inputs_unchanged": true,
+    "card_unchanged": true,
+    "bootargs_sha256": "8bdb6ae48dd4f76405a523a3b86085ac8089fbe504ec6479db255f8a5436959d",
+    "boot_logo_framebuffer_sha256": "3f4c7dffe1f3e713c9648aaee55c9d4b00d2fdc38dbc803a92e48eb3b887fb31",
+    "uart_sha256": "e130a7ee18157647532d98462d8802257bc5ec8df701d2342faeb252922a74a5",
+    "early_screen_sha256": "c53b6353cc42e7ea1fdcd1fe3ba06c98c706764252cfe9448ec058c30abf99ad",
+    "final_screen_sha256": "fd57e5de91d9694d8590c88c7383220f44ff3ad5d0260fe71e8e1cc9ebf7628c",
+    "observations": [
+      "original Apple logo visible from preloaded RAM framebuffer",
+      "serial output continues after graphics-console claim",
+      "final framebuffer is black; persistent setup display not established"
+    ],
+    "touch_validated": false,
+    "physical_pinephone_executed": false
+  },
+  "separate_default_storage": {
+    "run": "work/native-display-separated-run-001",
+    "elapsed_seconds": 110.06331590600894,
+    "qemu_exit_code": 0,
+    "inputs_unchanged": true,
+    "card_unchanged": true,
+    "uart_sha256": "b890b3a80bf4813a0fdad5a7c49e4f4b6646d4a68cfe8b7c5497d54e75b6c69a",
+    "object_sha256": "12340355b9d14ed7ea11701bba678dab31a414d03967f4f63fb3ff0079f238ce",
+    "final_source_provenance": "work/native-display-separated-001/final-source-provenance.json",
+    "layout_check": "work/native-display-separated-001/layout-check.json",
+    "default_surface_pa": "0x57f00000",
+    "scanout_pa": "0x57e00000",
+    "final_frame": "black",
+    "persistent_graphical_session_validated": false
+  },
+  "mapped_descriptor_copy": {
+    "run": "work/native-display-mapped-capture-001",
+    "elapsed_seconds": 57.77796668000519,
+    "gdb_exit_code": 0,
+    "qemu_exit_code": 0,
+    "inputs_unchanged": true,
+    "logo_sequences": [
+      1,
+      2
+    ],
+    "setup_screen_sequences": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "default_scanout_equal_sequences": [
+      1,
+      2,
+      5,
+      6,
+      7,
+      8
+    ],
+    "setup_scanout_sha256": "27f9ae2d3c9d9fa551830b2dbbfd29b5ca84753397f38608facddc12c5806bd9",
+    "method": "original descriptor kernel mapping, bounded CPU read, mapping released after frame",
+    "later_black_transition_explained": false,
+    "touch_validated": false,
+    "home_screen_validated": false
+  },
+  "later_blank_observation": {
+    "run": "work/native-graphical-visible-002",
+    "timeline": "work/native-graphical-visible-002/timeline.jsonl",
+    "setup_visible_seconds": 56.1927752494812,
+    "black_visible_seconds": 64.72132658958435,
+    "selected_surface_when_black": "null",
+    "default_surface_retains_setup": true,
+    "scanout_word": "0xff000000",
+    "provider_power_fields": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "interpretation": "guest requests solid black after successful UI copies; originating sleep/lock decision not yet traced"
+  },
+  "visible_inspection": {
+    "run": "work/native-graphical-visible-003",
+    "intentionally_paused": true,
+    "sequence": 5,
+    "qmp_status": "debug",
+    "gdb_exit_code": 0,
+    "frame": "actual iTunes setup screen at copy completion",
+    "touch_implemented": false,
+    "serial_log_window": true
+  }
+}

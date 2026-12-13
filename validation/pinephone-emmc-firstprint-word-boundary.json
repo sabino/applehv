@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "milestone": "Complete original XNU first verbose line on physical PinePhone",
+  "method": "Seven private vector/entry diagnostic stages, each with QEMU normal, synthetic data-abort and true Thumb undefined-instruction controls. Only normal variants were staged to eMMC. A sideways USB camera supplied bit-lane candidates; no direct phone RAM dump was obtained.",
+  "camera_decoder": {
+    "frames": "10..20 inclusive",
+    "bit_y": "round(458 - 12.25 * bit)",
+    "bit_x": "round(base_x - 0.03 * y)",
+    "base_x": [
+      632,
+      670
+    ],
+    "neighborhood": "median of per-pixel minimum RGB over dx=-2..2, dy=-1..1",
+    "bright_threshold": 210,
+    "limitations": "Camera perspective and exposure can produce individual bit errors. Values are image-derived candidates."
+  },
+  "staged_image_word_at_offset_e33f8": "0xffff8021",
+  "candidate_fault_pc": "0xc00e33fa",
+  "original_image_bytes_at_fault": "ffff",
+  "records": [
+    {
+      "stage": "009",
+      "detail": "stack_pointer",
+      "build_report_path": "work/native-xnu-firstprint-word-sp-009/build-report.json",
+      "build_report_sha256": "19c0a69343619eebbaf3c9915dd4b1fe516d2c9cc88362741ac15a33f1b25c1a",
+      "qemu_controls": {
+        "normal": {
+          "passed": true,
+          "report_path": "work/native-xnu-firstprint-word-sp-009/normal-qemu/report.json",
+          "report_sha256": "fbc943a8e73a6ecdec4fc9aab10074078991b7eecd2c1d04287736b19b9994cb"
+        },
+        "fault": {
+          "passed": true,
+          "report_path": "work/native-xnu-firstprint-word-sp-009/fault-qemu/report.json",
+          "report_sha256": "57993c2ae231b81f9674b2dc0c01f7f1384bf2367ee9d7a8788c72ee6655a066"
+        },
+        "undef": {
+          "passed": true,
+          "report_path": "work/native-xnu-firstprint-word-sp-009/undef-qemu/report.json",
+          "report_sha256": "65bb03607cf8a016764519ae7153a55ffe34aa9aeb4fd979cba5391016ed407c"
+        }
+      },
+      "physical": {
+        "observation_path": "work/native-xnu-firstprint-word-sp-physical-009/observation.json",
+        "observation_sha256": "f33cf8fba43a5df29667640655144859822181f341424f351b2604ce08602794",
+        "frame_18_path": "work/native-xnu-firstprint-word-sp-physical-009/frame-18.jpg",
+        "frame_18_sha256": "64a9aa4a3e888920684b5a8241b25fa6de8ccd3913189aa72b302344b6e04918",
+        "restoration_path": "work/native-xnu-firstprint-word-sp-physical-009/restoration.json",
+        "restoration_sha256": "c0750503d86a36494dc7f4009d28b8bd53d55e2427b6bc3612ff33a568fa1084",
+        "jumpdrive_return_sample": 33,
+        "camera_candidate_fault_word": [
+          "0xee0f7fba",
+          "0xee0f7fbe"
+        ],
+        "camera_candidate_detail": [
+          "0xc0007f88",
+          "0xc0007f98"
+        ]
+      }
+    },
+    {
+      "stage": "010",
+      "detail": "exception_lr",
+      "build_report_path": "work/native-xnu-firstprint-word-lr-010/build-report.json",
+      "build_report_sha256": "6016dad22503fb69f0b4e0c040aeede2632badb358ce5b26deb88e16c49e68c4",
+      "qemu_controls": {
+        "normal": {
+          "passed": true,
+          "report_path": "work/native-xnu-firstprint-word-lr-010/normal-qemu/report.json",
+          "report_sha256": "fc9275a92f0123d6d3be8cbae5bc2749492ccec36e266dc725622fa1c79bec96"
+        },
+        "fault": {
+          "passed": true,
+          "report_path": "work/native-xnu-firstprint-word-lr-010/fault-qemu/report.json",
+          "report_sha256": "a4434e8a99ff245fa3b178d286d6bfa51ea43218565240b41470ee16472805cf"
+        },
+        "undef": {
+          "passed": true,
+          "report_path": "work/native-xnu-firstprint-word-lr-010/undef-qemu/report.json",
+          "report_sha256": "c1006e73ca92c0c303a852f55cecd377711cf33af2dea9a180c90c058543e32b"
+        }
+      },
+      "physical": {
+        "observation_path": "work/native-xnu-firstprint-word-lr-physical-010/observation.json",
+        "observation_sha256": "aaa42715b650a20bd6c2563a44d3ff1527a4cff0bbaa2d13dec4c38fb430e2aa",
+        "frame_18_path": "work/native-xnu-firstprint-word-lr-physical-010/frame-18.jpg",
+        "frame_18_sha256": "b01566038e60ff408b4a3567eddfb3cf085eb0e3ace6e1374224f70ae46371c2",
+        "restoration_path": "work/native-xnu-firstprint-word-lr-physical-010/restoration.json",
+        "restoration_sha256": "7e4082a48c8720099481fe5d43c091ea1fe00739b42ceee0aeae3e31a209c2ec",
+        "jumpdrive_return_sample": 33,
+        "camera_candidate_fault_word": [
+          "0xee0f7fba"
+        ],
+        "camera_candidate_detail": [
+          "0xc00e33fc"
+        ]
+      }
+    },
+    {
+      "stage": "011",
+      "detail": "translation_entry",
+      "build_report_path": "work/native-xnu-firstprint-word-pte-011/build-report.json",
+      "build_report_sha256": "837be0343cfc9a94bda8ee708574dd01c0ec9ce7429040062fb7bd2aaf7ff29c",
+      "qemu_controls": {
+        "normal": {
+          "passed": true,
+          "report_path": "work/native-xnu-firstprint-word-pte-011/normal-qemu/report.json",
+          "report_sha256": "8c33862d0036105cc522f0eabe4656c89e3ec3424721c44d7179c9be578070cf"
+        },
+        "fault": {
+          "passed": true,
+          "report_path": "work/native-xnu-firstprint-word-pte-011/fault-qemu/report.json",
+          "report_sha256": "1c273b8bf886e29ac28125e010934de1bcad41c89fc300aa6305681afcff9d76"
+        },
+        "undef": {
+          "passed": true,
+          "report_path": "work/native-xnu-firstprint-word-pte-011/undef-qemu/report.json",
+          "report_sha256": "ef51de48f964dddc2abd947187779cb9b36a7499b4a4b8663bae60c438dc7a63"
+        }
+      },
+      "physical": {
+        "observation_path": "work/native-xnu-firstprint-word-pte-physical-011/observation.json",
+        "observation_sha256": "6c202d105b462b6b637456db636bf057f9ae06bd188a02a36d69006a46bac75d",
+        "frame_18_path": "work/native-xnu-firstprint-word-pte-physical-011/frame-18.jpg",
+        "frame_18_sha256": "41c4287f5b6d8f2bc50de6ee750075faac9df435eb241a9b3e6cabf37c6b10e7",
+        "restoration_path": "work/native-xnu-firstprint-word-pte-physical-011/restoration.json",
+        "restoration_sha256": "7d97bb12907ef3d5c6fa6b9809cbd79bfbeb985e759db49e7a1f3160d641b626",
+        "jumpdrive_return_sample": 32,
+        "camera_candidate_fault_word": [
+          "0xee0f7fba"
+        ],
+        "camera_candidate_detail": [
+          "0x500c0c0e",
+          "0x500c0c1e"
+        ]
+      }
+    },
+    {
+      "stage": "012",
+      "detail": "pre_entry_word",
+      "build_report_path": "work/native-xnu-firstprint-preentry-word-012/build-report.json",
+      "build_report_sha256": "28d75e57dbec6396f6f4e5b02b0cbd02578bdbb785de88ab4e09e278e097db97",
+      "qemu_controls": {
+        "normal": {
+          "passed": true,
+          "report_path": "work/native-xnu-firstprint-preentry-word-012/normal-qemu/report.json",
+          "report_sha256": "b752949840f28de39d7cd83220f031f31a4e89f9c17dbf183d4754c77d2e6b89"
+        },
+        "fault": {
+          "passed": true,
+          "report_path": "work/native-xnu-firstprint-preentry-word-012/fault-qemu/report.json",
+          "report_sha256": "d97f5164b8f87fa69127c348839fe5e2473dba6d1451dc33f9c0df45552e638a"
+        },
+        "undef": {
+          "passed": true,
+          "report_path": "work/native-xnu-firstprint-preentry-word-012/undef-qemu/report.json",
+          "report_sha256": "31f422c55055eae2732d8b457ff3ec93d5b360b92ff6b561c6aee927084fcfa6"
+        }
+      },
+      "physical": {
+        "observation_path": "work/native-xnu-firstprint-preentry-word-physical-012/observation.json",
+        "observation_sha256": "9c13866b1aea3e3a312324c1c6f4231a4f8d65dbd2e470bc00f209a7a7588fbc",
+        "frame_18_path": "work/native-xnu-firstprint-preentry-word-physical-012/frame-18.jpg",
+        "frame_18_sha256": "f812a9232267b1c463cd1c034ea830a82970077fc7dd1337cc346ffd427bbeba",
+        "restoration_path": "work/native-xnu-firstprint-preentry-word-physical-012/restoration.json",
+        "restoration_sha256": "ee99bee218a1ad108b04524df9f1fde3741047e9a23dc7936036684b0e62b8d6",
+        "jumpdrive_return_sample": 32,
+        "camera_candidate_fault_word": [
+          "0xee0f7fba"
+        ],
+        "camera_candidate_detail": [
+          "0xffff8061"
+        ]
+      }
+    },
+    {
+      "stage": "013",
+      "detail": "pre_vm_word",
+      "build_report_path": "work/native-xnu-firstprint-prevm-word-013/build-report.json",
+      "build_report_sha256": "d31352520dcf74b4a0add743a913a562ca1915b93acb573069c487a85e332346",
+      "qemu_controls": {
+        "normal": {
+          "passed": true,
+          "report_path": "work/native-xnu-firstprint-prevm-word-013/normal-qemu/report.json",
+          "report_sha256": "979a711a6967ce1bc0188e6284c5637ed8c3cd3f987c90f7c4416c14bc3eac32"
+        },
+        "fault": {
+          "passed": true,
+          "report_path": "work/native-xnu-firstprint-prevm-word-013/fault-qemu/report.json",
+          "report_sha256": "ec1842f92c366f48f908c2582e9e2f48aa8c34b5192ef49b03e593ead68f8f24"
+        },
+        "undef": {
+          "passed": true,
+          "report_path": "work/native-xnu-firstprint-prevm-word-013/undef-qemu/report.json",
+          "report_sha256": "5f47367c601256f4f99fef289f5e979ff13109d6f18b46dd3ec67dcf9e754705"
+        }
+      },
+      "physical": {
+        "observation_path": "work/native-xnu-firstprint-prevm-word-physical-013/observation.json",
+        "observation_sha256": "62160a0602c4572c91b1c0e6dff31b8c440f0906edf408f28522baf9ec64b920",
+        "frame_18_path": "work/native-xnu-firstprint-prevm-word-physical-013/frame-18.jpg",
+        "frame_18_sha256": "bdd5324e15fb6ba63775b14aa57f27b1334efa42b4a2a392ea8b5df1754d4b13",
+        "restoration_path": "work/native-xnu-firstprint-prevm-word-physical-013/restoration.json",
+        "restoration_sha256": "51888c772879193a5f75393100b86e9f0b97a78b470726cf240a470b06c85ff3",
+        "jumpdrive_return_sample": 32,
+        "camera_candidate_fault_word": [
+          "0xee0f7fba"
+        ],
+        "camera_candidate_detail": [
+          "0xffff8061"
+        ]
+      }
+    },
+    {
+      "stage": "014",
+      "detail": "post_pmap_word",
+      "build_report_path": "work/native-xnu-firstprint-postpmap-word-014/build-report.json",
+      "build_report_sha256": "6146b785eaf7d8d018af8a66a952dbb4215694571ca5fadedd9be7f21d3dbbfc",
+      "qemu_controls": {
+        "normal": {
+          "passed": true,
+          "report_path": "work/native-xnu-firstprint-postpmap-word-014/normal-qemu/report.json",
+          "report_sha256": "b7d310101fcd419f4f3124214d2d3b54df013920648cfc699e1b1937fce9964d"
+        },
+        "fault": {
+          "passed": true,
+          "report_path": "work/native-xnu-firstprint-postpmap-word-014/fault-qemu/report.json",
+          "report_sha256": "9ebebe1e8c4006000c6784919c07e39fa5cc0adec88b69b13926ec0e26743bae"
+        },
+        "undef": {
+          "passed": true,
+          "report_path": "work/native-xnu-firstprint-postpmap-word-014/undef-qemu/report.json",
+          "report_sha256": "0fa5889ece0ab58a8d8cb645acf9b5e113e20a363a2571cff27a20dd2b1dd25f"
+        }
+      },
+      "physical": {
+        "observation_path": "work/native-xnu-firstprint-postpmap-word-physical-014/observation.json",
+        "observation_sha256": "073455c19ab359ae46744ee00991c3b252336161d8b519eeb8047ee4585b6a3b",
+        "frame_18_path": "work/native-xnu-firstprint-postpmap-word-physical-014/frame-18.jpg",
+        "frame_18_sha256": "fa501fee743382ecd58e1151d0f2f33c619922f92004e8b51d57324e0d17298e",
+        "restoration_path": "work/native-xnu-firstprint-postpmap-word-physical-014/restoration.json",
+        "restoration_sha256": "ec2516f41a4886ace0bb5a28e63cadcfd630194544542606a5aac010ed5046e2",
+        "jumpdrive_return_sample": 32,
+        "camera_candidate_fault_word": [
+          "0xee0f7fba"
+        ],
+        "camera_candidate_detail": [
+          "0xffff8061"
+        ]
+      }
+    },
+    {
+      "stage": "015",
+      "detail": "post_printf_word",
+      "build_report_path": "work/native-xnu-firstprint-postprintf-word-015/build-report.json",
+      "build_report_sha256": "574a5b40b2dd9215ba4c674ed394376ed437c5125df6d8278667c1c3dea43fc9",
+      "qemu_controls": {
+        "normal": {
+          "passed": true,
+          "report_path": "work/native-xnu-firstprint-postprintf-word-015/normal-qemu/report.json",
+          "report_sha256": "ed2b89dff3cf6ee585774980b4274ea6978857e884f4f3766d2d7d77ffc6701a"
+        },
+        "fault": {
+          "passed": true,
+          "report_path": "work/native-xnu-firstprint-postprintf-word-015/fault-qemu/report.json",
+          "report_sha256": "d36aebdfc43ff4d00db4c86f3cfb7eb7e8eed49e2262ccd19071ad53de92445c"
+        },
+        "undef": {
+          "passed": true,
+          "report_path": "work/native-xnu-firstprint-postprintf-word-015/undef-qemu/report.json",
+          "report_sha256": "ec2c4edfd1949a83af1cd5c7d5468055d261859dc1c4041d2c129ae5a5604e30"
+        }
+      },
+      "physical": {
+        "observation_path": "work/native-xnu-firstprint-postprintf-word-physical-015/observation.json",
+        "observation_sha256": "e2b82016c0931058282db363691768190115fe74d58748e9faa0a952e58e1313",
+        "frame_18_path": "work/native-xnu-firstprint-postprintf-word-physical-015/frame-18.jpg",
+        "frame_18_sha256": "b2aab60c3056cf1e29b71e9b49c6c45fff1a92a7a1cf4e84744327c27c4c987c",
+        "restoration_path": "work/native-xnu-firstprint-postprintf-word-physical-015/restoration.json",
+        "restoration_sha256": "1d8a8bd1ded820945df1a32d929af716a87470c8655867ba52221fba53a30c56",
+        "jumpdrive_return_sample": 32,
+        "camera_candidate_fault_word": [
+          "0xee0f7fba"
+        ],
+        "camera_candidate_detail": [
+          "0xffff8061"
+        ]
+      }
+    }
+  ],
+  "interpretation": {
+    "fault_word_repeated": "0xee0f7fba in stages 010..015 across all 11 analyzed frames each",
+    "first_entry_through_post_printf_candidate": "0xffff8061 in stages 012..015; differs by bit 6 from staged 0xffff8021; do not treat optical result as a verified RAM bit flip",
+    "physical_l1_candidate": "0x500c0c0e or 0x500c0c1e; section points at 0x50000000 physical base, low attribute bit ambiguous",
+    "boundary": "Large word discrepancy is observed after the original _printf_init return and before the terminal undefined-instruction handler. It is not yet established whether memory was overwritten, translated incorrectly, read incoherently, or the diagnostic has a remaining flaw.",
+    "original_verbose_line_complete": false,
+    "physical_userspace_boot_proven": false
+  },
+  "phone_after_tests": {
+    "selector": "D",
+    "usb_jumpdrive_export_present": true,
+    "kernel_sha256": "5b8e93c1df8573fa2029ac7aba7dca17a9a94b983c0e598b9693e9b223a3ab29",
+    "console_sha256": "30bd43589eda33ffb7702ad9c85d82a8045e6dd02a6189f3b4ed4b4e727a4411",
+    "all_exported_host_partitions_unmounted": true
+  },
+  "next_acceptance": "Capture code-word and return/stack state at the next existing early-console boundary, identify the first divergent instruction or mapping, then reproduce its correction in QEMU controls and obtain the full original Darwin line on the phone."
+}

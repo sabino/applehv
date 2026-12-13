@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Current synthetic lab JSONL records",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "schema",
+        "synthetic",
+        "sequence",
+        "operation",
+        "region",
+        "address",
+        "width",
+        "value",
+        "status"
+      ],
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "synthetic": {
+          "const": true
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "operation": {
+          "enum": [
+            "read",
+            "write"
+          ]
+        },
+        "region": {
+          "type": "string"
+        },
+        "address": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "width": {
+          "enum": [
+            1,
+            2,
+            4,
+            8
+          ]
+        },
+        "value": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "result",
+        "apple_firmware_executed"
+      ],
+      "properties": {
+        "result": {
+          "const": "SYNTHETIC_LAB_PASS"
+        },
+        "apple_firmware_executed": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}

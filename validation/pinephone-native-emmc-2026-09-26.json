@@ -1,0 +1,60 @@
+{
+  "date": "2026-09-26",
+  "target": "PinePhone v1.2a physical A64, original 4A102 XNU in AArch32",
+  "boot_route": "eMMC U-Boot bundle selected once by recovery microSD; Jumpdrive restored on the following boot",
+  "storage_mode": "read-only XNU adapter; no physical eMMC writes enabled",
+  "controls": [
+    {
+      "run": "023",
+      "private_evidence": "work/native-xnu-uart-console-fix-20260926-023/physical-result.json",
+      "observation": "Original XNU verbose UART, MMC2 clock-update timeout at stage 5, BSD root wait for disk0s1"
+    },
+    {
+      "run": "024",
+      "private_evidence": "work/native-xnu-emmc-reg-snapshot-20260926-024/physical-result.json",
+      "observation": "MMC2 CMD remained 0x80202000 and NTSR read 0x80000000 through the original late I/O mapping"
+    },
+    {
+      "run": "025",
+      "private_evidence": "work/native-xnu-emmc-device-map-20260926-025/physical-result.json",
+      "observation": "Non-cacheable mapping changed NTSR readback to 0; the old mandatory readback check stopped at stage 3"
+    }
+  ],
+  "successful_mmc2_run": {
+    "run": "026",
+    "private_evidence": "work/native-xnu-emmc-ntsr-physical-20260926-026/physical-result.json",
+    "uart_sha256": "1a34c01899703fb3a49b29600ae8b4d8ed8a7afb1f448e6cb829975994880dc1",
+    "storage_module_sha256": "9ed2a0cb21c600acafaaba48775d4df6c5aa8d1d86ed18e7c5ef8cc15d06fe6b",
+    "observed_card_capacity_sectors": 61071360,
+    "observed_bsd_root": "disk0s1, major 14, minor 1",
+    "last_logged_read_completion_sequence": 472,
+    "gpt_root_and_data_published": true,
+    "hfs_root_mount_observed": false,
+    "launchd_observed": false,
+    "panic_observed": false,
+    "reset_cause": "unknown; the phone subsequently returned to Jumpdrive"
+  },
+  "quiet_timer_control": {
+    "run": "027",
+    "private_evidence": "work/native-xnu-emmc-quiet-timer-20260926-027/physical-result.json",
+    "uart_sha256": "b0c49e25221585ac0966f0da56eda46e39f441b2cc3c52431f612ac1825499db",
+    "continuous_pc_samples": 0,
+    "observed_bsd_root": "disk0s1",
+    "last_logged_read_completion_sequence": 472,
+    "hfs_root_mount_observed": false,
+    "launchd_observed": false,
+    "reset_cause": "unknown; the phone subsequently returned to Jumpdrive"
+  },
+  "source_correction": "A64 MMC2 NTSR bit 31 must not be required to read back after a write",
+  "source_reference": "https://github.com/torvalds/linux/blob/v6.18/drivers/mmc/host/sunxi-mmc.c",
+  "verification": {
+    "make_test": "passed after the NTSR source and test change",
+    "repository_audit": "passed",
+    "physical_module_and_selector_readback": "passed before each one-shot boot"
+  },
+  "limitations": [
+    "The exact-kernel binding and UART captures remain private and are not redistributed.",
+    "Neither a physical HFS mount nor launchd, SpringBoard, touch, Wi-Fi, modem, or persistence is established.",
+    "The reset cause and long-term electrical/power behavior remain unverified."
+  ]
+}

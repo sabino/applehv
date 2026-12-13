@@ -1,0 +1,252 @@
+{
+  "schema": 1,
+  "passed": true,
+  "acceptance_scope": "One physical 7E18 boot: local USB services after one phone-side soft reconnect, with host restart disabled, and protected recovery. A second no-restart boot and daily USB promotion remain pending.",
+  "physical_executed": true,
+  "profile": "iphone313-emmc-usb-reconnect2",
+  "manifest_sha256": "d9aa039f50e92b1a8968e4380a59ed663cb2b44f47e263e082fb9f618e395f24",
+  "modules": {
+    "usb": {
+      "bytes": 128733,
+      "sha256": "161aacb4e1d05de34d6686835300e771f251a373d102eb942ac282d1bc4d1e02",
+      "slot_bytes": 131072,
+      "headroom": 2336
+    },
+    "observer": {
+      "bytes": 125716,
+      "sha256": "1e05b383772de31ce2644ba51daf90b026660c92dffa8b2de9cecbcf1ee41c53",
+      "headroom": 5356
+    }
+  },
+  "attach": {
+    "listener_extra_seconds": 75,
+    "listener_to_first_attach_seconds": 75.010753125,
+    "timed_reconnect_seconds": 75,
+    "first_attach_to_off_seconds": 75.0277045,
+    "off_seconds": 0.250702375,
+    "configured_reconnect_limit": 1,
+    "policy_max_reconnects_per_boot": 2,
+    "reconnects_attempted": 1,
+    "confirmed_attaches": 2,
+    "first_delayed_attach_discovery_passed": false,
+    "phone_reconnect_before_services": true,
+    "automatic_preflight_without_restart": true,
+    "host_restart_attempted": false
+  },
+  "identity": {
+    "synthetic_udid": "eb258025e5eabddb4c43488dfe899b14eb3842de",
+    "usb_strings": {
+      "manufacturer": "PINE64",
+      "product": "PinePhone v1.2a",
+      "serial": "eb258025e5eabddb4c43488dfe899b14eb3842de"
+    },
+    "usb_serial_equals_stock_udid": true,
+    "paired_properties": {
+      "WiFiAddress": "02:50:49:4e:45:01",
+      "BluetoothAddress": "02:50:49:4e:45:02",
+      "SerialNumber": "SYN00001AHV-PINE0001",
+      "ProductType": "iPhone1,1"
+    },
+    "paired_properties_match": true,
+    "unauthenticated_empty_properties": [
+      "WiFiAddress",
+      "BluetoothAddress",
+      "SerialNumber",
+      "ProductType"
+    ],
+    "stable_identity_prior_accepted_boots": 3,
+    "current_reconnect_profile_physical_boots": 1,
+    "second_no_restart_boot_pending": true
+  },
+  "services": {
+    "usbmux_listed": true,
+    "pairing_validated": true,
+    "paired_ideviceinfo_passed": true,
+    "syslog_received": true,
+    "syslog_bytes": 20831,
+    "afc_read_passed": true,
+    "ifuse": {
+      "attempted": true,
+      "read_only": true,
+      "photo_read": true,
+      "unmounted": true,
+      "child_reaped": true,
+      "fstype": "fuse.ifuse",
+      "options": "ro,nosuid,nodev,noexec,relatime,user_id=1000,group_id=1000",
+      "photo": {
+        "dcim": [
+          ".MISC",
+          "100APPLE"
+        ],
+        "bytes": 183524,
+        "sha256": "2158a70777c288e5267f8fa47d2864af17f9e65183e0ee50193dfb646b4ac498"
+      },
+      "unmount_rc": 0,
+      "child_exit": 0
+    },
+    "backup2": {
+      "attempted": true,
+      "command_success": false,
+      "service": "com.apple.mobilebackup2",
+      "error": "Invalid configuration",
+      "stock_service_available": "com.apple.mobilebackup",
+      "bounded_seconds": 20,
+      "host_allocated_bytes": 0,
+      "complete_backup_claimed": false
+    },
+    "all_children_reaped": true
+  },
+  "background_receive": {
+    "records_retained": 96,
+    "calls_observed": 1026,
+    "records_omitted": 930,
+    "contention": 0,
+    "freeze_complete": true,
+    "periodic_samples": 44,
+    "worker_user_state_samples": 9,
+    "first_encrypted_receive_records": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "first_encrypted_receive_returned_bytes": 4660,
+    "first_encrypted_host_transfer_bytes": [
+      110,
+      73,
+      4585
+    ],
+    "first_encrypted_tls_record_body_lengths": [
+      32,
+      32,
+      32,
+      4544
+    ],
+    "host_urbs_status_zero_and_full": true,
+    "host_lengths_match_receive_return_counts": true,
+    "copied_user_bytes_tls_decrypt_or_dispatch_proven": false
+  },
+  "capture": {
+    "whole_capture_passed": false,
+    "original_runner_passed": false,
+    "original_failed_runner_preserved": true,
+    "metadata_complete": true,
+    "whole_capture_limits": {
+      "bulk_observed_epoch_count": 2,
+      "bulk_capture_counts": {
+        "admitted_bulk_events": 3440,
+        "bulk_completion_identity_missing": 6,
+        "non_mux_bulk_events_discarded": 46,
+        "unknown_bulk_events_discarded": 1522
+      },
+      "unknown_ownership_events": 10,
+      "dropped_sum": 0,
+      "payload_truncated_bytes": null
+    },
+    "bounded_device_trace_truncation_observed": true,
+    "own_log_periodic_bootstrap_sections_complete": true
+  },
+  "recovery": {
+    "automatic_jumpdrive_recovery": true,
+    "seconds": 508.828,
+    "uart_reader_released": true,
+    "protected_region_count": 12,
+    "protected_regions_byte_identical": true,
+    "staged_file_tree_verified": true,
+    "staged_file_count": 869,
+    "fat_fsck_exit": 0,
+    "root_fsck_exit": 0,
+    "data_fsck_exit": 0,
+    "root_unmounted_clean": true,
+    "data_unmounted_clean": true,
+    "automount_resumed": true,
+    "jumpdrive_visible_final": true,
+    "phone_sd_present": false,
+    "device_writes": false,
+    "bootloader_written": false,
+    "physical_os_writes": false
+  },
+  "safety": {
+    "early_watchdog_seconds": 16,
+    "timer_pet_lease_seconds": 600,
+    "active_seconds": 420,
+    "independent_final_dump_watchdog_seconds": 16,
+    "rtc_trial_record": "0x5aab54a5",
+    "rtc_recovery_record": "0x5ab946a5",
+    "writes_volatile_only": true,
+    "volatile_data_bytes": 33554432,
+    "apple_userland_text_changes": 0,
+    "cpu_clock_unchanged": true,
+    "partition_bootloader_sd_changes": false
+  },
+  "checks": {
+    "c_tests_passed": 66,
+    "python_tests_passed": 808,
+    "strict_114_qemu_boot_reboot_passed": true,
+    "router_dry_run_publish_restore_passed": true,
+    "accepted_input_rebuilt_identically": true,
+    "repository_audit_passed": true,
+    "git_diff_check_passed": true
+  },
+  "final_state": {
+    "work_paused_after_current_trial": true,
+    "phone": "read-only eMMC Jumpdrive",
+    "free_bytes": 145831444480,
+    "df": "Filesystem      Size  Used Avail Use% Mounted on\n-               893G  756G  136G  85% <private-volume>",
+    "networking_audio_not_started": true
+  },
+  "records": [
+    {
+      "path": "work/usb-mux-handshake-20261007-001/reconnect-usb2/build-receipt.json",
+      "sha256": "1c5dd1e6beed9365f14bbeb6cc72b7739ebbfd1e49b110ec02135b734508e2c6"
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/receive-observer3/receipt.json",
+      "sha256": "80d393f532324715cc004f26d477895b530af0c811b3ae8c29aa0c44d89620b0"
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/reconnect-usb2/profile-build-receipt1.json",
+      "sha256": "f7f8365fbcbca56443fe391b7bd059c21f5bd379d50c4eeff5a9a49740c2fd05"
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/reconnect-usb2/usb-reconnect2-router1.json",
+      "sha256": "51423f113b31bb9e5c2c118eb4d6657d35eef013f164d213884642c9cd046d2f"
+    },
+    {
+      "path": "work/emmc-boot-20261006-001/stage-usb-reconnect2/report.json",
+      "sha256": "cd7c16c34bb0886ce135e3fe0108fe25f52d625ba142875f8c5a800dd8652d0b"
+    },
+    {
+      "path": "work/emmc-boot-20261006-001/usb-reconnect-run2/report.json",
+      "sha256": "b1cef5ef31424c1d38f11f341e5296906301cd46b3095b92f0d5ab767d8dfcae"
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/reconnect2-host-probe1/report.json",
+      "sha256": "6842796e4447183dcbeba7dfb8785f7334295b7ebcaf03313d08e5376ede6325"
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/reconnect-usb2/physical-analysis1.json",
+      "sha256": "e5ff078caa333a9b4855aab0e0028e29eaf6bcca1175df705edd908eb4f1a4c8"
+    },
+    {
+      "path": "work/emmc-boot-20261006-001/recovery-usb-reconnect2/report.json",
+      "sha256": "f69dad266899b56ba03c73ae7d4efe42fb690c78a5418d5f959daac7ac9b3c68"
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/reconnect-make1.log",
+      "sha256": "3403ff429e1f18a7203bd5c65c042b184b0b63241658f3fd24becbd9ae06e049"
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/receive-syscall114-regression1/run1/report.json",
+      "sha256": "b768811fa2fc27180d454b127a9613c284670ec735d2876530e2b0e5451cce5a"
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/reconnect-usb2/final-host-state1.json",
+      "sha256": "eb588692fd345c0b900d86a6eb044e33ba2dc0a2cd4960184a135a2a308a141f"
+    }
+  ]
+}

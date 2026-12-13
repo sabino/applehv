@@ -1,0 +1,117 @@
+--- a/boards/arm64/a64/pinephone/src/pinephone_display.c
++++ b/boards/arm64/a64/pinephone/src/pinephone_display.c
+@@ -80,6 +80,19 @@
+ #define PANEL_WIDTH  PINEPHONE_LCD_PANEL_WIDTH   /* 720 pixels */
+ #define PANEL_HEIGHT PINEPHONE_LCD_PANEL_HEIGHT  /* 1440 pixels */
+ 
++/* This scanout allocation is outside NuttX's 48 MiB image/heap region.
++ * The existing 128 MiB identity map covers it.  A later kernel can keep
++ * displaying these pixels only if its own memory map reserves the range.
++ */
++
++#define FB0_PHYSICAL_ADDRESS UINT32_C(0x47c00000)
++#define FB0_BYTES (PANEL_WIDTH * PANEL_HEIGHT * sizeof(uint32_t))
++#define FB0_RESERVED_BYTES UINT32_C(0x003f5000)
++
++_Static_assert(FB0_BYTES <= FB0_RESERVED_BYTES, "scanout allocation too small");
++_Static_assert(FB0_PHYSICAL_ADDRESS + FB0_RESERVED_BYTES <= 0x48000000u,
++               "scanout exceeds the NuttX DRAM identity map");
++
+ /* Framebuffer 1 Width and Height (pixels) */
+ 
+ #define FB1_WIDTH    600
+@@ -142,7 +155,8 @@
+  * Fullscreen 720 x 1440 (4 bytes per XRGB 8888 pixel)
+  */
+ 
+-static uint32_t g_pinephone_fb0[PANEL_WIDTH * PANEL_HEIGHT];
++static uint32_t *const g_pinephone_fb0 =
++  (uint32_t *)(uintptr_t)FB0_PHYSICAL_ADDRESS;
+ 
+ /* Frame Buffer 1: (First Overlay UI Channel)
+  * Square 600 x 600 (4 bytes per ARGB 8888 pixel)
+@@ -175,8 +189,8 @@
+ 
+ static struct fb_planeinfo_s g_pinephone_plane =
+ {
+-  .fbmem        = &g_pinephone_fb0,
+-  .fblen        = sizeof(g_pinephone_fb0),
++  .fbmem        = (void *)(uintptr_t)FB0_PHYSICAL_ADDRESS,
++  .fblen        = FB0_BYTES,
+   .stride       = PANEL_WIDTH * 4,  /* Length of a line (4-byte pixel) */
+   .display      = 0,                /* Display number (Unused) */
+   .bpp          = 32,               /* Bits per pixel (XRGB 8888) */
+@@ -393,7 +407,7 @@
+   if (stage < 2)
+     {
+       stage++;
+-      memset(g_pinephone_fb0, 0, sizeof(g_pinephone_fb0));
++      memset(g_pinephone_fb0, 0, FB0_BYTES);
+       memset(g_pinephone_fb1, 0, sizeof(g_pinephone_fb1));
+       memset(g_pinephone_fb2, 0, sizeof(g_pinephone_fb2));
+     }
+@@ -497,7 +511,7 @@
+ {
+   int i;
+   uint8_t *fb = (uint8_t *)g_pinephone_fb0;
+-  const size_t fbsize = sizeof(g_pinephone_fb0);
++  const size_t fbsize = FB0_BYTES;
+ 
+   DEBUGASSERT(vtable != NULL && vtable == &g_pinephone_vtable &&
+               area != NULL);
+@@ -667,7 +681,7 @@
+ static void display_clean_buffers(void)
+ {
+   up_clean_dcache((uintptr_t)g_pinephone_fb0,
+-                  (uintptr_t)g_pinephone_fb0 + sizeof(g_pinephone_fb0));
++                  (uintptr_t)g_pinephone_fb0 + FB0_BYTES);
+   up_clean_dcache((uintptr_t)g_pinephone_fb1,
+                   (uintptr_t)g_pinephone_fb1 + sizeof(g_pinephone_fb1));
+   up_clean_dcache((uintptr_t)g_pinephone_fb2,
+@@ -708,6 +722,14 @@
+     }
+ 
+   initialized = true;
++
++  /* The former image-BSS base buffer was zeroed by C startup.  The fixed
++   * scanout RAM has no such initialization, so publish black before DE may
++   * fetch it.  The two overlay arrays remain zeroed image BSS.
++   */
++  memset(g_pinephone_fb0, 0, FB0_BYTES);
++  up_clean_dcache((uintptr_t)g_pinephone_fb0,
++                  (uintptr_t)g_pinephone_fb0 + FB0_BYTES);
+ 
+   /* Turn on Display Backlight */
+ 
+@@ -943,12 +965,12 @@
+   int i;
+   int x;
+   int y;
+-  const int fb0_len = sizeof(g_pinephone_fb0) / sizeof(g_pinephone_fb0[0]);
++  const int fb0_len = FB0_BYTES / sizeof(g_pinephone_fb0[0]);
+   const int fb1_len = sizeof(g_pinephone_fb1) / sizeof(g_pinephone_fb1[0]);
+ 
+   /* Zero the Framebuffers */
+ 
+-  memset(g_pinephone_fb0, 0, sizeof(g_pinephone_fb0));
++  memset(g_pinephone_fb0, 0, FB0_BYTES);
+   memset(g_pinephone_fb1, 0, sizeof(g_pinephone_fb1));
+   memset(g_pinephone_fb2, 0, sizeof(g_pinephone_fb2));
+ 
+@@ -1082,7 +1104,7 @@
+       memset(g_pinephone_fb2, 0, sizeof(g_pinephone_fb2));
+       if (!ahv_fbcon_init(&console, g_pinephone_fb0, PANEL_WIDTH,
+                          PANEL_HEIGHT, PANEL_WIDTH * 4,
+-                         sizeof(g_pinephone_fb0), 4,
++                         FB0_BYTES, 4,
+                          0xffe8f4fa, 0xff091424))
+         {
+           a64_boottrace_status(-EINVAL);
+@@ -1133,5 +1155,5 @@
+ 
+ uint32_t pinephone_display_base_buffer_bytes(void)
+ {
+-  return sizeof(g_pinephone_fb0);
+-}
++  return FB0_BYTES;
++}

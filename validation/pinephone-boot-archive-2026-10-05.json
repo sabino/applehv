@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-05",
+  "evidence_kind": "physical-PinePhone-Jumpdrive-verified-archive",
+  "passed": true,
+  "boot_archive": {
+    "passed": true,
+    "partition_tables_changed": false,
+    "root_or_data_writes": false,
+    "live_profiles_unchanged": true,
+    "free_before": 3999744,
+    "free_after": 53014528,
+    "reclaimed": 49014784,
+    "results": [
+      {
+        "kind": "m68",
+        "result": {
+          "archive": "./work/usb-device-7e18-20261005-001/boot-archive-002/m68-rollbacks",
+          "archived_count": 27,
+          "retained": [
+            "m68ap-app-rollback-20261001-014",
+            "m68ap-stock-rollback-20261001-001"
+          ]
+        },
+        "archive_manifest_sha256": "7e33d4ea49dad85eb1c72f32cfa401230e22939dc5b94e76f37f8b3cc39ae944",
+        "bytes_archived": 48755604
+      },
+      {
+        "kind": "313",
+        "result": {
+          "archive": "./work/usb-device-7e18-20261005-001/boot-archive-002/313-rollbacks",
+          "archived_count": 1,
+          "retained": [
+            "rollback-normal-swp-relink-20261003-001",
+            "rollback-normal-swio-20261003-001"
+          ]
+        },
+        "archive_manifest_sha256": "94a1efa1c5c5040e62ea1bae10089c0186c74c1c65b9ac413bff38c248dd71e4",
+        "bytes_archived": 79168
+      }
+    ]
+  },
+  "protected": {
+    "passed": true,
+    "device_writes": false,
+    "device_open_mode": "O_RDONLY",
+    "partition_tables_unchanged": true,
+    "protected_regions_unchanged": true,
+    "all_14_intervals_read": true,
+    "regions": {
+      "n45_root": {
+        "device": "/dev/mmcblk2",
+        "first_sector": 2048,
+        "sectors": 573416,
+        "sha256": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+        "matched_before": true,
+        "allowed_archive_change": false
+      },
+      "n45_data": {
+        "device": "/dev/mmcblk2",
+        "first_sector": 575488,
+        "sectors": 1048576,
+        "sha256": "2e8660cc0e9d6117db7ae29454cbf7b05ddf04bd85283e0776a8a0efc8891f45",
+        "matched_before": true,
+        "allowed_archive_change": false
+      },
+      "physical_gpt_primary": {
+        "device": "/dev/mmcblk2",
+        "first_sector": 0,
+        "sectors": 34,
+        "sha256": "5645540a4a99ba391d85717f7b2f4202943dda4f0b6438daba301e90c38367a8",
+        "matched_before": true,
+        "allowed_archive_change": false
+      },
+      "physical_gpt_backup": {
+        "device": "/dev/mmcblk2",
+        "first_sector": 61071327,
+        "sectors": 33,
+        "sha256": "23d1d3601e730a7203d2658106473e3840d4063b2b14dcfa99fb829b2d65d36c",
+        "matched_before": true,
+        "allowed_archive_change": false
+      },
+      "m68_root": {
+        "device": "/dev/mmcblk2",
+        "first_sector": 4196352,
+        "sectors": 545968,
+        "sha256": "14fbd2206049e6d48a17791a92c1ddda0ff82a71638f0b9bfdb4107dcc576b90",
+        "matched_before": true,
+        "allowed_archive_change": false
+      },
+      "m68_data": {
+        "device": "/dev/mmcblk2",
+        "first_sector": 4743168,
+        "sectors": 1048576,
+        "sha256": "79e39d8a0589b29d803cbc1a590c4f2198cc9f739e620b88a030f4d28df6d791",
+        "matched_before": true,
+        "allowed_archive_change": false
+      },
+      "sd_boot_partition": {
+        "device": "/dev/mmcblk0",
+        "first_sector": 2048,
+        "sectors": 100352,
+        "sha256": "24ae955b9dbd64f2a9402dfaa5c2ba9fe0e45d817c2a20d0ec1f11403ca9810e",
+        "matched_before": true,
+        "allowed_archive_change": false
+      },
+      "ahvboot": {
+        "device": "/dev/mmcblk2",
+        "first_sector": 1624064,
+        "sectors": 262144,
+        "sha256": "c75d09cbfac2a3478d15823d9c0e2bfa66a79d4bacd22da3ca5ca6c3d43b09ad",
+        "matched_before": false,
+        "allowed_archive_change": true
+      },
+      "m68_gpt_primary": {
+        "device": "/dev/mmcblk2",
+        "first_sector": 4194304,
+        "sectors": 34,
+        "sha256": "a80e517d7bab6a4dc7a31e7dfdc4cbbaeaabc80f621a258ae489b51d525ef67a",
+        "matched_before": true,
+        "allowed_archive_change": false
+      },
+      "m68_gpt_backup": {
+        "device": "/dev/mmcblk2",
+        "first_sector": 6291423,
+        "sectors": 33,
+        "sha256": "128750904c5a72b8f335110f511fb71631dd38df91532443211177463ea3679b",
+        "matched_before": true,
+        "allowed_archive_change": false
+      },
+      "emmc_boot_prefix": {
+        "device": "/dev/mmcblk2",
+        "first_sector": 0,
+        "sectors": 2048,
+        "sha256": "2e6424801655708d6031596a37efebbaacf412a219e569f1bde005b372bcd0dc",
+        "matched_before": true,
+        "allowed_archive_change": false
+      },
+      "sd_boot_prefix": {
+        "device": "/dev/mmcblk0",
+        "first_sector": 0,
+        "sectors": 2048,
+        "sha256": "19dd2057b4c0e60626f6851a76a7b5be833d0587d74a19f35a074d1c29c0cec1",
+        "matched_before": true,
+        "allowed_archive_change": false
+      },
+      "m68_full_window": {
+        "device": "/dev/mmcblk2",
+        "first_sector": 4194304,
+        "sectors": 2097152,
+        "sha256": "5f4823f87f9caac370ca2cff692988db9c6f0ab9e8bb41b42b12a2b9c4f7efe5",
+        "matched_before": true,
+        "allowed_archive_change": false
+      },
+      "proposed_313_window": {
+        "device": "/dev/mmcblk2",
+        "first_sector": 6291456,
+        "sectors": 2097152,
+        "sha256": "629b6f97555ddb68e80fc2b1f78de4c685b570ce884e98cfc6146c14d7595e42",
+        "matched_before": true,
+        "allowed_archive_change": false
+      }
+    }
+  },
+  "automount_restored": true,
+  "private_evidence": {
+    "work/usb-device-7e18-20261005-001/boot-archive-002/archive-report.json": "8464fbf8892c103f919caf38975cf7fec8d7fff181c508b80963ce91ac3cb8ad",
+    "work/usb-device-7e18-20261005-001/boot-archive-002/verification2/protected-after.json": "ba8428661755fcbfaadd19e87d8dcf88e127037cbd9359f83e97548d927e4ce8",
+    "work/usb-device-7e18-20261005-001/boot-archive-002/verification2/automount-verified.json": "8557d37c7e24637aeeedaa0e820cd6e334b95346abe2a67c7d9e9307484c8726",
+    "work/usb-device-7e18-20261005-001/boot-archive-002/m68-rollbacks/archive-manifest.json": "7e33d4ea49dad85eb1c72f32cfa401230e22939dc5b94e76f37f8b3cc39ae944",
+    "work/usb-device-7e18-20261005-001/boot-archive-002/313-rollbacks/archive-manifest.json": "94a1efa1c5c5040e62ea1bae10089c0186c74c1c65b9ac413bff38c248dd71e4"
+  },
+  "partition_layout_proposed_only": true,
+  "partition_changes_authorized": false,
+  "limitations": [
+    "Archive acceptance does not establish restart or selector flicker fixes.",
+    "The 1 GiB AHVBOOT migration requires owner review and approval; no GPT mutation occurred."
+  ]
+}

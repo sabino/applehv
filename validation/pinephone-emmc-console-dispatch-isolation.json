@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "private_stage_report": "work/native-xnu-pmap-clean-continue-012/stage-report.json",
+  "private_qemu_report": "work/native-xnu-pmap-clean-continue-run-012/report.json",
+  "private_physical_observation": "work/native-xnu-pmap-clean-continue-physical-012/observation.json",
+  "diagnostic": {
+    "kernel_sha256": "b8abaa59639ea39ec9f14345f6eaf74c5d79cf0083ddc7ec9a7ff59a72e68877",
+    "console_module_sha256": "7d3ff50202d3604279dc64ed098cfd16fcea953b8c3fe9a1e32f8a3e4316b85b",
+    "stage_report_sha256": "9107198ff766123c17ed9723b5170be0bb3fecbc50e09f5e5bfee44c5599d547",
+    "qemu_report_sha256": "3074f06143260db94793bb78af9ae2ae49cee1a6376d03ab943b0ca31964e99e",
+    "qemu_original_darwin_line_bytes": 111,
+    "qemu_original_darwin_line_complete": true,
+    "qemu_conslog_putc_seen": true,
+    "qemu_log_putc_seen": false
+  },
+  "physical_observation": {
+    "camera_frame_18_sha256": "b7b86bc2127bee8e7a22cc147d1f252f685a3addaf5c987a339ca12b3b4e60bb",
+    "observation_sha256": "3355152a0aa61bdf2dbbd6531a427810919e535755c4c3aac599eac700ffdccc",
+    "partial_original_line_progress_visible": true,
+    "complete_original_darwin_line_visible": false,
+    "first_usb_export_absent_sample": 1,
+    "usb_export_returned_sample": 32
+  },
+  "restoration": {
+    "selector_after": "D",
+    "original_kernel_sha256": "5b8e93c1df8573fa2029ac7aba7dca17a9a94b983c0e598b9693e9b223a3ab29",
+    "original_console_module_sha256": "30bd43589eda33ffb7702ad9c85d82a8045e6dd02a6189f3b4ed4b4e727a4411",
+    "all_host_partitions_unmounted": true
+  },
+  "interpretation": "Direct callback dispatch together with the prior log-sink skip leaves the physical first-line stop. The original formatter/caller context or an asynchronous physical event remains the frontier. The two diagnostic bypasses are not production fixes."
+}

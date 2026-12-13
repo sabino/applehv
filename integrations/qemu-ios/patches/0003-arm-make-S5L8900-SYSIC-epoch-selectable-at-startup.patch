@@ -1,0 +1,109 @@
+From 001ca3d4c27f37f191285110ff62df21d25a1a56 Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Wed, 23 Sep 2026 18:02:32 -0300
+Subject: [PATCH 03/11] arm: make S5L8900 SYSIC epoch selectable at startup
+
+
+diff --git a/hw/arm/ipod_touch.c b/hw/arm/ipod_touch.c
+index be8813f..615b198 100644
+--- a/hw/arm/ipod_touch.c
++++ b/hw/arm/ipod_touch.c
+@@ -1,5 +1,6 @@
+ #include "qemu/osdep.h"
+ #include "qapi/error.h"
++#include "qapi/visitor.h"
+ #include "qemu-common.h"
+ #include "hw/arm/boot.h"
+ #include "exec/address-spaces.h"
+@@ -275,8 +276,33 @@ static void ipod_touch_set_nand_path(Object *obj, const char *value, Error **err
+     g_strlcpy(nms->nand_path, value, sizeof(nms->nand_path));
+ }
+ 
++static void ipod_touch_get_sysic_epoch(Object *obj, Visitor *v,
++                                     const char *name, void *opaque, Error **errp)
++{
++    IPodTouchMachineState *nms = IPOD_TOUCH_MACHINE(obj);
++    visit_type_uint8(v, name, &nms->sysic_epoch, errp);
++}
++
++static void ipod_touch_set_sysic_epoch(Object *obj, Visitor *v,
++                                     const char *name, void *opaque, Error **errp)
++{
++    IPodTouchMachineState *nms = IPOD_TOUCH_MACHINE(obj);
++    if (nms->sysic) {
++        error_setg(errp, "sysic-epoch must be selected before machine initialization");
++        return;
++    }
++    visit_type_uint8(v, name, &nms->sysic_epoch, errp);
++}
++
+ static void ipod_touch_instance_init(Object *obj)
+ {
++	IPodTouchMachineState *nms = IPOD_TOUCH_MACHINE(obj);
++    nms->sysic_epoch = 2;
++    object_property_add(obj, "sysic-epoch", "uint8",
++                        ipod_touch_get_sysic_epoch, ipod_touch_set_sysic_epoch,
++                        NULL, NULL);
++    object_property_set_description(obj, "sysic-epoch",
++                                    "SYSIC POWER_ID epoch (default 2; M68AP 4A102 expects 3)");
+ 	object_property_add_str(obj, "bootrom", ipod_touch_get_bootrom_path, ipod_touch_set_bootrom_path);
+     object_property_set_description(obj, "bootrom", "Path to the S5L8900 bootrom binary");
+ 
+@@ -398,6 +424,7 @@ static void ipod_touch_machine_init(MachineState *machine)
+     // init sysic
+     dev = qdev_new("ipodtouch.sysic");
+     IPodTouchSYSICState *sysic_state = IPOD_TOUCH_SYSIC(dev);
++    sysic_state->epoch = nms->sysic_epoch;
+     nms->sysic = (IPodTouchSYSICState *) g_malloc0(sizeof(struct IPodTouchSYSICState));
+     memory_region_add_subregion(sysmem, SYSIC_MEM_BASE, &sysic_state->iomem);
+     busdev = SYS_BUS_DEVICE(dev);
+diff --git a/hw/arm/ipod_touch_sysic.c b/hw/arm/ipod_touch_sysic.c
+index 34ec9ab..47f641d 100644
+--- a/hw/arm/ipod_touch_sysic.c
++++ b/hw/arm/ipod_touch_sysic.c
+@@ -8,8 +8,7 @@ static uint64_t ipod_touch_sysic_read(void *opaque, hwaddr addr, unsigned size)
+ 
+     switch (addr) {
+         case POWER_ID:
+-            //return (3 << 24); //for older iboots
+-            return (2 << 0x18);
++            return (uint32_t)s->epoch << 24;
+         case POWER_SETSTATE:
+         case POWER_STATE:
+             return s->power_state;
+diff --git a/include/hw/arm/ipod_touch.h b/include/hw/arm/ipod_touch.h
+index 21e0969..c42d08e 100644
+--- a/include/hw/arm/ipod_touch.h
++++ b/include/hw/arm/ipod_touch.h
+@@ -167,9 +167,10 @@ typedef struct {
+ 	uint32_t kbootargs_pa;
+ 	uint32_t uart_mmio_pa;
+ 	ARMCPU *cpu;
++	uint8_t sysic_epoch;
+ 	char bootrom_path[1024];
+ 	char iboot_path[1024];
+ 	char nand_path[1024];
+ } IPodTouchMachineState;
+ 
+-#endif
+\ No newline at end of file
++#endif
+diff --git a/include/hw/arm/ipod_touch_sysic.h b/include/hw/arm/ipod_touch_sysic.h
+index 8e6ae77..2de7796 100644
+--- a/include/hw/arm/ipod_touch_sysic.h
++++ b/include/hw/arm/ipod_touch_sysic.h
+@@ -31,6 +31,7 @@ typedef struct IPodTouchSYSICState {
+     MemoryRegion iomem;
+     qemu_irq gpio_irqs[GPIO_NUMINTGROUPS];
+     uint32_t power_state;
++    uint8_t epoch;
+ 
+     // GPIO
+     uint32_t gpio_int_level[GPIO_NUMINTGROUPS];
+@@ -39,4 +40,4 @@ typedef struct IPodTouchSYSICState {
+     uint32_t gpio_int_type[GPIO_NUMINTGROUPS];
+ } IPodTouchSYSICState;
+ 
+-#endif
+\ No newline at end of file
++#endif

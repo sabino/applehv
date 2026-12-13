@@ -1,0 +1,37 @@
+--- a/arch/arm64/src/a64/a64_boot.c
++++ b/arch/arm64/src/a64/a64_boot.c
+@@ -99,6 +99,34 @@
+         (volatile uint32_t *)(uintptr_t)0x01c202f0;
+       uint32_t security;
+ 
++      /* Direct FEL entry has no resident secure GIC setup. Assign only
++       * this CPU's virtual/physical timer PPIs to Group1 Non-secure.
++       * The original helper preserves other group assignments and permits
++       * NS priority-mask access; it does not enable interrupts.
++       */
++
++      extern void ahv_el3_ns_timer_prepare(void);
++      volatile uint32_t *timer_group =
++        (volatile uint32_t *)(uintptr_t)0x01c81080;
++      volatile uint32_t *priority_mask =
++        (volatile uint32_t *)(uintptr_t)0x01c82004;
++      uint32_t value;
++
++      a64_boottrace_stage(96);
++      value = *timer_group;
++      a64_boottrace_status((int)(value & 0xffff));
++      a64_boottrace_status((int)(value >> 16));
++      value = *priority_mask;
++      a64_boottrace_status((int)(value & 0xffff));
++      a64_boottrace_status((int)(value >> 16));
++      ahv_el3_ns_timer_prepare();
++      value = *timer_group;
++      a64_boottrace_status((int)(value & 0xffff));
++      a64_boottrace_status((int)(value >> 16));
++      value = *priority_mask;
++      a64_boottrace_status((int)(value & 0xffff));
++      a64_boottrace_status((int)(value >> 16));
++
+       write_sysreg(24000000ull, cntfrq_el0);
+       UP_ISB();
+ 

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-026",
+  "scope": "original generic bounded memory transaction; synthetic VM fixtures only",
+  "max_words": 8,
+  "word_bytes": 4,
+  "page_bytes": 4096,
+  "caller_contract": [
+    "retain one task/map",
+    "suspend every task thread until resume",
+    "supply broader image identity guard",
+    "establish private COW mappings in protect(copy=1)",
+    "implement effective instruction-cache synchronization"
+  ],
+  "guards": [
+    "aligned strictly increasing unique sites",
+    "expected and replacement differ",
+    "all original or all replacement; reject mixed bytes",
+    "mapping permissions checked before ALREADY",
+    "write and restored permission readback"
+  ],
+  "failure_policy": "Unverifiable rollback or resume returns UNSAFE with suspended receipt; caller must preserve suspension. Tests cover one-shot forward failures and selected persistent/lying callback failures, not every combined failure.",
+  "host_test": "activation-patch-transaction",
+  "cross_build": "scripts/build_pinephone_activation_patch.py",
+  "physical_cpu_probe": {
+    "builder": "scripts/build_transaction_linux_probe.py",
+    "architecture": "AArch64 Linux userspace",
+    "callbacks": "synthetic arrays only",
+    "negative_control": "intentional assertion failure",
+    "native_xnu_vm_exercised": false
+  },
+  "evidence": "validation/pinephone-transaction-contract-2026-10-01.json"
+}

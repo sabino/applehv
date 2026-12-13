@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-17",
+  "host": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "python": "3.13.5"
+  },
+  "results": {
+    "gcc_ctest": {
+      "command": [
+        "ctest",
+        "--test-dir",
+        "build",
+        "--output-on-failure"
+      ],
+      "returncode": 0,
+      "log": "validation/gcc-ctest.txt"
+    },
+    "clang_ctest": {
+      "command": [
+        "ctest",
+        "--test-dir",
+        "build-clang",
+        "--output-on-failure"
+      ],
+      "returncode": 0,
+      "log": "validation/clang-ctest.txt"
+    },
+    "asan_ubsan_ctest": {
+      "command": [
+        "ctest",
+        "--test-dir",
+        "build-asan",
+        "--output-on-failure"
+      ],
+      "returncode": 0,
+      "log": "validation/sanitizers.txt"
+    },
+    "python_unittest": {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "log": "validation/python-unittest.txt"
+    },
+    "c_assertions": {
+      "command": [
+        "./build/applehv-core-tests"
+      ],
+      "returncode": 0,
+      "log": "validation/c-assertions.txt"
+    },
+    "host_probe": {
+      "command": [
+        "./build/applehv-host-probe"
+      ],
+      "returncode": 0,
+      "log": "validation/host-probe.txt"
+    },
+    "cross_compile_probe": {
+      "command": [
+        "python3",
+        "scripts/build_el2_probe.py"
+      ],
+      "returncode": 0,
+      "log": "validation/aarch64-cross-build.txt"
+    },
+    "elf_header": {
+      "command": [
+        "readelf",
+        "-h",
+        "build/el2-probe/probe.elf"
+      ],
+      "returncode": 0,
+      "log": "validation/aarch64-elf-header.txt"
+    },
+    "trace_comparison": {
+      "command": [
+        "python3",
+        "-m",
+        "applehv",
+        "compare-traces",
+        "validation/synthetic-trace-a.jsonl",
+        "validation/synthetic-trace-b.jsonl"
+      ],
+      "returncode": 0,
+      "log": "validation/trace-comparison.txt"
+    },
+    "run_el2_probe_syntax": {
+      "command": [
+        "sh",
+        "-n",
+        "scripts/run_el2_probe.sh"
+      ],
+      "returncode": 0,
+      "log": "validation/run_el2_probe-syntax.txt"
+    },
+    "bootstrap_qemu_syntax": {
+      "command": [
+        "sh",
+        "-n",
+        "scripts/bootstrap_qemu.sh"
+      ],
+      "returncode": 0,
+      "log": "validation/bootstrap_qemu-syntax.txt"
+    }
+  },
+  "not_run": [
+    "external QEMU-iOS build",
+    "QEMU-virt probe execution",
+    "Apple firmware boot",
+    "KVM guest execution",
+    "physical PinePhone boot",
+    "Android application",
+    "hosted GitHub Actions"
+  ],
+  "apple_firmware_included": false,
+  "apple_guest_executed": false,
+  "hardware_virtualization_demonstrated": false,
+  "aarch64_probe_sha256": "ed9285c9211bbff9cc6fda05b8a62335590224cf96133e6196fe749ee8a7e0cf"
+}

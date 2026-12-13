@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-24",
+  "issue": "AHV-020",
+  "machine": "applehv-pinephone-contract",
+  "complete_pinephone_emulation": false,
+  "apple_code_executed": false,
+  "physical_pinephone_executed": false,
+  "aarch32_run": {
+    "passed": true,
+    "stage1_mmu_enabled": true,
+    "cache_enabled": false,
+    "qemu_sha256": "13cd54468828691f912f0b4fe628db2099f2e8f79ac34bc00ddc7853bd0b736d",
+    "dtb_sha256": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+    "image_sha256": "ca0d52a70185f8730be0a3b84006e3b11378d36a135bbd742880384831aa56fa",
+    "image_size": 1578520,
+    "image_header_valid": true,
+    "source_sha256": {
+      "platform/baremetal/pinephone-a32-irq-probe/a32.S": "1b63573ed88dc9da9f2a90ecdc0595f533faeb678d078979e409253014e073e6",
+      "platform/baremetal/pinephone-a32-irq-probe/a32.ld": "e69682794c2a462f457d2d70813cf931b158b15cde1cd1cc5a47dcf156ddaef1",
+      "platform/baremetal/pinephone-a32-irq-probe/link.ld": "7581f2c6a9c9c286f7a4e2e93297edaa66e6bc07422adddaf7fc8aa4db35f204",
+      "platform/baremetal/pinephone-a32-irq-probe/probe.c": "ac0399e7a824913ea760d76f45755661154b7046437584243cb9c3fe52ff513f",
+      "platform/baremetal/pinephone-a32-irq-probe/start.S": "080670e84a52b4d151316040571e57514bd0a6b2c29ab8cf9236f51d67e33b35",
+      "platform/baremetal/pinephone-a32-irq-probe/timebase.S": "197bfac925bb4ee554a1fa93292462858aaf6afea34fff8392d03d3b28dc2322"
+    },
+    "counter_frequency_hz_in_qemu": 62500000,
+    "counter_start": "0x00000000:0x00026329",
+    "counter_end": "0x00000000:0x00026ed9",
+    "counter_irq": "0x00000000:0x00163306",
+    "irq_id": 30,
+    "timebase_marker": "A32_TIMEBASE_PASS",
+    "timer_marker": "A32_TIMER_IRQ_PASS",
+    "stopped_by_runner": true,
+    "private_evidence": "work/pinephone-a32-irq-probe-006/report.json"
+  },
+  "xnu_timebase_callbacks_integrated": false,
+  "physical_counter_frequency_measured": false,
+  "emmc_written": false
+}

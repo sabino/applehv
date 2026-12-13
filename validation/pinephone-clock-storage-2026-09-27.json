@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-024",
+  "date": "2026-09-27",
+  "physical_pinephone_executed": true,
+  "clock": {
+    "prior_hz": 62500000,
+    "corrected_hz": 24000000,
+    "prior_uart_interval_seconds": 3.014805055,
+    "corrected_uart_interval_seconds": 1.010080943,
+    "host_arrival_timing_not_cpu_stopwatch": true,
+    "tree_changed_byte_offsets": [
+      3288,
+      3289,
+      3290,
+      3291
+    ],
+    "private_report": "work/native-xnu-timebase-corrected-20260927-042/report.json",
+    "report_sha256": "2d839fefd63ed4362b90898f63ffeec79ea666d02040e43d389d6e61a3690a10",
+    "uart_sha256": "c5fa065fceda9905008f80c7f753e4cfeb0b8f159864fb1c5421397e3176a852"
+  },
+  "disposable_sector": {
+    "lba": 2097152,
+    "outside_partitions": true,
+    "reboot_readback_matched": true,
+    "original_restored": true,
+    "private_report": "work/native-xnu-emmc-disposable-write-20260927-038/restoration.json",
+    "report_sha256": "a9de61c6b07f56ad3247238410b3045f80013c4d603b472f486a3d85c99241b0"
+  },
+  "filesystem_boot": {
+    "private_directory": "work/native-xnu-data-writes-20260927-043",
+    "uart_sha256": "2e7469d115cf70c1f33b6eb2e273aa6e5140aba44463737a64f5a635dab533d1",
+    "observation_seconds": 600.0119356790092,
+    "root_mount": "read-only",
+    "data_mount": "read-write",
+    "launchd_boot_time": true,
+    "host_observed_seconds": {
+      "bounded write opt-in": 6.121,
+      "BSD root:": 7.626,
+      "request failed": 215.069,
+      "/dev/disk0s1 on /": 233.46,
+      "/dev/disk0s2 on /private/var": 234.867,
+      "BOOT_TIME": 441.442
+    },
+    "transport_failure_count": 0,
+    "sync_failure_messages": 0,
+    "panic_observed": false,
+    "root_write_rejections": 138,
+    "unique_rejected_root_lbas": 135,
+    "rejected_lba_min": 2048,
+    "rejected_lba_max": 575462,
+    "submit_return_pc": "0xc045597f",
+    "writable_first_lba": 575488,
+    "writable_lba_count": 1048576,
+    "storage_sha256": "091f255d9be96b5425f5a34482380f8d02ba468d705b53e647032f0e5db9f2e9"
+  },
+  "recovery_backups": {
+    "data": {
+      "start_lba": 575488,
+      "sector_count": 1048576,
+      "bytes": 536870912,
+      "sha256": "10451b30ecb1d4ab4c04dd5cd36d3e37a211f28f1ac3ccee73b50e8d8def1bd7",
+      "recovery_device_hash_matches": true,
+      "backup_file_rehash_matches": true
+    },
+    "root": {
+      "start_lba": 2048,
+      "sector_count": 573416,
+      "bytes": 293588992,
+      "sha256": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+      "recovery_device_hash_matches": true,
+      "backup_file_rehash_matches": true
+    }
+  },
+  "qemu_comparison": {
+    "private_report": "work/native-xnu-data-writes-20260927-043/qemu-baseline-comparison.json",
+    "sha256": "8a9d9dfe54f103307b1a0a1ba4a9619d2e2703bcda857b03820ff6dfac27f1d4",
+    "btserver_missing_directories_seen_in_successful_reference": true,
+    "mach_init_directory_warning_seen_in_successful_reference": true,
+    "data_only_qemu_also_rejected_root_writes_and_reached_boot_time": true
+  },
+  "host_validation": {
+    "ctests_passed": 24,
+    "python_tests_passed": 382,
+    "make_test_log": "work/pinephone-takeover-20260927-001/make-test-progress.log"
+  },
+  "not_established": [
+    "guest-created known-file readback in an independent guest boot",
+    "explicit successful guest sync/cache barrier",
+    "clean guest reboot",
+    "physical graphical session or input",
+    "fault-safe and atomic SWP backend",
+    "validated thermal shutdown"
+  ],
+  "next_candidate": {
+    "private_directory": "work/native-xnu-root-data-writes-20260927-044",
+    "root_media_writes_enabled": true,
+    "root_filesystem_mount_still_read_only": true,
+    "physical_executed": false,
+    "staged_on_phone": false
+  },
+  "overnight": {
+    "private_directory": "work/pinephone-overnight-uart-20260927-001",
+    "capture_hours": 8,
+    "phone_state_changed": false,
+    "thermal_monitoring": false
+  }
+}

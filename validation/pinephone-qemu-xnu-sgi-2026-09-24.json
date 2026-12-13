@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-24",
+  "issue": "AHV-020",
+  "machine": "applehv-pinephone-contract",
+  "complete_pinephone_emulation": false,
+  "native_iphone_os_boot": false,
+  "iphone_os_userspace_executed": false,
+  "physical_pinephone_executed": false,
+  "emmc_written": false,
+  "source_build": {
+    "passed": true,
+    "adapter_sha256": "33df1e529743dd794708cfd5bc58d514fb4ad8e62397092e6d208f7fb692ec65",
+    "source_sha256": {
+      "platform/native/pinephone-xnu-a53-timer/timer.c": "f117b36b9b035505653924ccec551ef13bac01c2abe3dc5125d34b40e6607f47",
+      "platform/native/pinephone-xnu-a53-timer/timebase.S": "bacf4d4f3b684a00ce1446e1091cf21872e5679349b3c7ebcfae5bb24722b0b9"
+    },
+    "simd_instruction_found": false,
+    "unresolved_symbols": [
+      "xnu_cpu_signal_handler",
+      "xnu_decrementer_entry"
+    ],
+    "private_evidence": "work/pinephone-xnu-a53-timer-build-004/report.json"
+  },
+  "private_diagnostic": {
+    "firmware_staged_memory_modified": true,
+    "firmware_patch_tracked": false,
+    "original_apple_kernel_input_sha256": "82e538d71c8d867566f26678f08e8ecf27b74eab8e6a9e2ec30608ebbbcf2b5f",
+    "negative_group1_ack_result": 1022,
+    "negative_guest_register_evidence": "work/native-xnu-sgi-probe-003/monitor.txt",
+    "negative_uart_bytes": 239,
+    "corrected_stage_sha256": "ba894fab59fba1c4ac2a0b2f46bd3bd886490d4252ce25005a1e00dc24292277",
+    "corrected_shim_sha256": "142e4e333f9370edf2a8e382ee8d82450fad550214451e1746862a0598faeaad",
+    "corrected_uart_bytes": 11162,
+    "corrected_uart_sha256": "d519a9553acbe4aa95a88486670be1ff0efabf36cc7197c6cc2302c60bdb39c3",
+    "corrected_fiq_exceptions": 1539,
+    "corrected_irq_exceptions": 7,
+    "xnu_fiq_handler_translated": true,
+    "xnu_irq_handler_translated": true,
+    "xnu_decrementer_translated": true,
+    "rtclock_intr_translated": true,
+    "undefined_exceptions": 0,
+    "data_abort_exceptions": 0,
+    "last_observed_driver": "AppleS5L8900XPowerController",
+    "power_poll_unimplemented_pflash_commands": 5,
+    "private_evidence": [
+      "work/native-xnu-sgi-001/report.json",
+      "work/native-xnu-sgi-004/report.json"
+    ]
+  },
+  "native_power_storage_display_touch_wifi_modem_implemented": false,
+  "test_image_produced": false
+}

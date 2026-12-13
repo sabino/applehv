@@ -1,0 +1,358 @@
+{
+  "version": 1,
+  "kind": "owner-feedback-software-and-isolated-physical-followup",
+  "date": "2026-10-06",
+  "software_checks_passed": true,
+  "hardware_os_acceptance": false,
+  "accepted_primary_profiles_changed": false,
+  "legacy_os_regions_written": false,
+  "gpt_written": false,
+  "apple_userland_text_words_modified": 0,
+  "signature_checks_modified": false,
+  "cpu_clock_changed": false,
+  "runtime_watchdog_enabled": false,
+  "records": {
+    "preparation5.json": {
+      "path": "work/owner-feedback-20261005-001/preparation5.json",
+      "sha256": "bfb3f04e5e1b50f47c78b9a867c2c98bf5a1272233126c60688229a05c4501c2"
+    },
+    "boot-layout5.json": {
+      "path": "work/owner-feedback-20261005-001/boot-layout5.json",
+      "sha256": "10892147d6e9064ff400a54f33b4480d77f37584bbeb1c568b311e7fd61a913e"
+    },
+    "ram-qemu1/report.json": {
+      "path": "work/owner-feedback-20261005-001/ram-qemu1/report.json",
+      "sha256": "ff2f02fd6be46907a6412833e087a01a3092c78a671938f95336007a06384b5f"
+    },
+    "ram-qemu4/report.json": {
+      "path": "work/owner-feedback-20261005-001/ram-qemu4/report.json",
+      "sha256": "d3db02f18b58048ac5648fe2ae608168108194efac98e03e0016416ecccca148"
+    },
+    "physical1/capture1/report.json": {
+      "path": "work/owner-feedback-20261005-001/physical1/capture1/report.json",
+      "sha256": "c450e3dd5edfadf5b3ddde9a5a650101d505dae6723fd96c69a3b5307bf8accf"
+    },
+    "live-profile-readback.json": {
+      "path": "work/owner-feedback-20261005-001/live-profile-readback.json",
+      "sha256": "0280bb8343cd5bd40d2a493a89a87c9f1efa32e3900ff549b7000f4bd8f9e380"
+    },
+    "camera-source-provenance.json": {
+      "path": "work/owner-feedback-20261005-001/camera-source-provenance.json",
+      "sha256": "3cd7caac7cc2bc731775f632414ace8b6983adffb34fbe5ebe3bec75dfa0da2b"
+    },
+    "camera-extra-header-provenance.json": {
+      "path": "work/owner-feedback-20261005-001/camera-extra-header-provenance.json",
+      "sha256": "6c915144e43e252e662c6549b19e1e580bf70a33bb914873f320d037813e592b"
+    },
+    "camera-manual-fresh2/report.json": {
+      "path": "work/owner-feedback-20261005-001/camera-manual-fresh2/report.json",
+      "sha256": "57f1c744886d4aaa99fc590520dc4f47ed28d537d66d7537c89e281fdb2077b0"
+    },
+    "m68-halt2/report.json": {
+      "path": "work/owner-feedback-20261005-001/m68-halt2/report.json",
+      "sha256": "ae00e1bdb8f850b15b4b2339e7d06a18a81ad4bb1b6b053ebcbb1ba444ef1db3"
+    },
+    "n45-halt1/report.json": {
+      "path": "work/owner-feedback-20261005-001/n45-halt1/report.json",
+      "sha256": "fdb96c247f85a178170dd62c65ccef172bf25757211465271e62a0cc56418834"
+    },
+    "legacy-normal-qemu-scoped.json": {
+      "path": "work/owner-feedback-20261005-001/legacy-normal-qemu-scoped.json",
+      "sha256": "4176829098e86fec9c175442f3110dc7bc8d9d9e370559a1b9b44300949ed164"
+    },
+    "legacy-halt-qemu-scoped.json": {
+      "path": "work/owner-feedback-20261005-001/legacy-halt-qemu-scoped.json",
+      "sha256": "f7c659b49017fa437bfcbd57730bd30f7fa8d47d31b6440f64e3439782f32cb7"
+    },
+    "legacy-halt-qemu-route-limit.json": {
+      "path": "work/owner-feedback-20261005-001/legacy-halt-qemu-route-limit.json",
+      "sha256": "d7e68201004a692d7c9ffd13cf4ade54489eef4ffa850227cb5ec5cddfde2c4c"
+    },
+    "legacy-candidates-ready1.json": {
+      "path": "work/owner-feedback-20261005-001/legacy-candidates-ready1.json",
+      "sha256": "f2a91e195a66531d61cf02c89f293ae8b619dff27f09630760f3b546c0c21c1a"
+    },
+    "legacy-arm-tests-002.log": {
+      "path": "work/owner-feedback-20261005-001/legacy-arm-tests-002.log",
+      "sha256": "37b4b01667d6ad5f037dc8754c8005ef8ad4c074650b7d4bb30f2027278d42bf"
+    },
+    "selector-build1/inputs.json": {
+      "path": "work/owner-feedback-20261005-001/selector-build1/inputs.json",
+      "sha256": "5a9f677b5b2ddfb7b3a66ff7c22dd1061fb51bfa67e275664c0d7e04b8b80311"
+    },
+    "selector-build1/image-validation.json": {
+      "path": "work/owner-feedback-20261005-001/selector-build1/image-validation.json",
+      "sha256": "9c623487e9e1374caf6b526cf1132b3af9f39a5635ff894261c5ca315e18a403"
+    },
+    "selector-bundle1/report.json": {
+      "path": "work/owner-feedback-20261005-001/selector-bundle1/report.json",
+      "sha256": "3fa8a49cc76cb974ab2dc3a72b63dcd3aa9a139b9e1de8307f6ab964694d880a"
+    },
+    "make-test-004.log": {
+      "path": "work/owner-feedback-20261005-001/make-test-004.log",
+      "sha256": "3147a18b2201501713e254e7e151af852377bc5e4d3afb8f1114f488f9e690d8"
+    },
+    "m68-halt4/report.json": {
+      "path": "work/owner-feedback-20261005-001/m68-halt4/report.json",
+      "sha256": "9a6bba2f160f3e627eb23318214bbb5706b7aa46e520f8085cd249bbb561423b"
+    },
+    "n45-halt2/report.json": {
+      "path": "work/owner-feedback-20261005-001/n45-halt2/report.json",
+      "sha256": "82c1797237d1239cf136f820a836669de6a62c8ccd81fd60448c119d38f5840d"
+    },
+    "legacy-normal-qemu-scoped2.json": {
+      "path": "work/owner-feedback-20261005-001/legacy-normal-qemu-scoped2.json",
+      "sha256": "efad25be29181bc7d2fab1afd40526174db09fce505e119bfd6361236824cf86"
+    },
+    "legacy-halt-qemu-scoped2.json": {
+      "path": "work/owner-feedback-20261005-001/legacy-halt-qemu-scoped2.json",
+      "sha256": "55c576d9c2d40d70fc09c3339b4df790b3a8a8e9a4bc3aa5c38fa5220bbba284"
+    },
+    "legacy-halt-qemu-scoped3.json": {
+      "path": "work/owner-feedback-20261005-001/legacy-halt-qemu-scoped3.json",
+      "sha256": "7d093d376cd247d6828255c7b51f4a49657b9bc56e5dae4ca802ee109aadce94"
+    },
+    "legacy-candidates-ready2.json": {
+      "path": "work/owner-feedback-20261005-001/legacy-candidates-ready2.json",
+      "sha256": "dc6ba15deb615282432f3be041b410360f09ed3aab21f85b133dfa5a5d4a6e96"
+    },
+    "legacy-arm-tests-005.log": {
+      "path": "work/owner-feedback-20261005-001/legacy-arm-tests-005.log",
+      "sha256": "6d1124a5a82071a646bff540a41238ff5181a4b9e45a3f251978aeea073f5e0c"
+    },
+    "make-test-005.log": {
+      "path": "work/owner-feedback-20261005-001/make-test-005.log",
+      "sha256": "1177c4db9059ad0a9a12d6ebd216b13e97404388d73a741a9a43b88b0c19c322"
+    },
+    "reset-wait-capture1/report.json": {
+      "path": "work/owner-feedback-20261005-001/reset-wait-capture1/report.json",
+      "sha256": "81bc3e4f15e6ff1ef5be509d18bbbe48940ce25b20146ac609f440effae677b1"
+    },
+    "host-pause-state.json": {
+      "path": "work/owner-feedback-20261005-001/host-pause-state.json",
+      "sha256": "55bd2de69b7fe884bbf4f009bac99413dc9773e8821e11fb27db1a40621d95d4"
+    }
+  },
+  "selector": {
+    "installed": true,
+    "physical_backend_executed": true,
+    "owner_visual_acceptance": false,
+    "title": "PinePhone iOS",
+    "title_width": 539,
+    "left_margin": 90,
+    "right_margin": 91,
+    "extra_de2_channels_disabled": [
+      2,
+      3
+    ],
+    "image_sha256": "ea8caeec93b83650c50f9282c96284001ea0f98bae8fa6a9c22a424515bbb0c2",
+    "fit_sha256": "5d61279a30dcb46284db6b68fc31da6f32b56b1dec56dc299bb16630588108f0",
+    "protected_recovery_after_install_pending": false
+  },
+  "ram": {
+    "first_physical_trial_passed": false,
+    "first_failure": "Original CPU glue compares translation-table address against old 0x50840000 frontier; QEMU cold_failure reproduces pre-UART stall",
+    "corrected_policy_guard_offset": "0x4658",
+    "first_free": "0x50900000",
+    "input_bytes": 27304,
+    "input_slot_bytes": 65536,
+    "camera_bytes": 31884,
+    "camera_slot_bytes": 65536,
+    "usb_slot_bytes": 131072,
+    "corrected_profile_staged": true,
+    "qemu_smoke": {
+      "scope": "7E18 relocated input/camera and enlarged allocator in QEMU; physical initializer and reset not exercised",
+      "physical_executed": false,
+      "profile_manifest_sha256": "13fce8bce9320f332022bbaa8d05fcad438011622a632b3a62a9265ee239c682",
+      "uart_sha256": "2d084d5b12b8e1f5f86f59f81f3a9d7b84f98d1ec56857eb4b3ec4adeb077e98",
+      "uart_bytes": 32977,
+      "root": true,
+      "aes": true,
+      "boot_time": false,
+      "registry_missing": false,
+      "panic": false,
+      "qemu_exit": 0
+    },
+    "physical_initializer_executed_in_corrected_smoke": false,
+    "boot_time_seen": false,
+    "corrected_physical_trial_owner_accepted": true,
+    "protected_recovery_passed": true,
+    "physical_receipt": "validation/pinephone-ram-hand-acceptance-2026-10-06.json",
+    "ordinary_restart_pending": true,
+    "production_installed": false
+  },
+  "battery": {
+    "original_uart_rejection": "not registry member at registerService()",
+    "stock_consumer": "UIKit IOPMPowerSource service-plane match and interest notification",
+    "fix": "7E18 attach before start/registerService; detach/release on failure",
+    "qemu_registry_publication": true,
+    "qemu_percent": 37,
+    "qemu_charging": true,
+    "physical_new_ui_accepted": false,
+    "legacy_sequence_unchanged": true
+  },
+  "manual_camera": {
+    "cause": "Persisted profile29 module22 contains diagnostic UI replay timer",
+    "accepted_original_fresh_source_rebuild_identical": true,
+    "new_module_bytes": 30328,
+    "new_module_sha256": "8cd20bd5afc618e09cfa827c56b98c8265992e903ee54079073bdd0b0c83eebc",
+    "kernel_and_timer_identical_before_independent_halt_change": true,
+    "ui_replay_linked": false,
+    "installed": false,
+    "qemu_regression_passed": true
+  },
+  "legacy_halt": {
+    "profiles": [
+      "m68ap",
+      "n45ap"
+    ],
+    "payload_bytes": {
+      "m68ap": 900,
+      "n45ap": 724
+    },
+    "slot": "0xc06d7c00..0xc06d8000",
+    "stock_shutdown_required": true,
+    "authoritative_drain_before_irq_mask": true,
+    "pmic_unrelated_bits_preserved": true,
+    "other_operations_forwarded": true,
+    "installed": false,
+    "physical_poweroff_accepted": false,
+    "qemu_stock_route_passed": true,
+    "qemu_result": {
+      "error": -3,
+      "drained": 1,
+      "requested": 0
+    },
+    "qemu_pmic_request_succeeded": false,
+    "explicit_unicorn_tests": 8,
+    "staging_previews": [
+      {
+        "profile": "m68ap",
+        "passed": true,
+        "file_count": 5,
+        "manifest_sha256": "7c09f99f98905365cb4b24ca9e24fe37a86e5134551a44941dc1779a2b36e4eb",
+        "live_snapshot_verified": true,
+        "device_accessed": false
+      },
+      {
+        "profile": "n45ap",
+        "passed": true,
+        "file_count": 2,
+        "manifest_sha256": "e8c80670117e73a09e2a6a4e90d2280b846a0de4b7a9d3e086a838526240ab95",
+        "live_snapshot_verified": true,
+        "device_accessed": false
+      }
+    ],
+    "pre_bsd_camera_cleanup_guard": true,
+    "stock_bsd_entry_stack_guard": true,
+    "failed_or_foreign_cleanup_blocks_shutdown": true,
+    "poweroff_grace_failure_report": true,
+    "manual_direct_bsd_qemu_passed": true,
+    "manual_direct_bsd_qemu_cleanup_lines": 1
+  },
+  "animation": {
+    "matched_physical_profile_measured": false,
+    "aligned_pixel_copy_shared": true,
+    "present_geometry": "320x480 -> centered 640x960 on 720x1440",
+    "source_bytes_per_frame": 614400,
+    "pixel_output_bytes_per_frame": 2457600,
+    "next_measurement": "First inspect 7E18 graphics WIMG definitions, pool translations and aliases; then composition/source-read/scanout expansion and UART occupancy",
+    "candidate": "Exact-build graphics cache policy only after attribute/alias checks; DE2 scanout scaling after measured attribution",
+    "speed_implementation_paused": true,
+    "descriptor_mapping_cache_shared": true,
+    "m68_graphics_wimg_hook_present": true,
+    "7e18_pmap_entry_matches_stock": true,
+    "graphics_memory_attributes_measured": false,
+    "graphics_cache_comparison": {
+      "path": "work/owner-feedback-20261005-001/graphics-cache-compare.json",
+      "sha256": "6648a00db4783f1c84ca2143d17c9583ae36e653e24d362649441379cb39ba67"
+    }
+  },
+  "checks": {
+    "ctest_passed": 64,
+    "python_tests": 654,
+    "python_optional_class_skipped": 1,
+    "make_test_exit": 0,
+    "explicit_unicorn_halt_tests_passed": 8,
+    "unicorn_halt_tests_skipped": 0,
+    "make_test_log": {
+      "path": "work/owner-feedback-20261005-001/make-test-005.log",
+      "sha256": "1177c4db9059ad0a9a12d6ebd216b13e97404388d73a741a9a43b88b0c19c322"
+    },
+    "sandbox_attempt_log": {
+      "path": "work/owner-feedback-20261005-001/make-test-003.log",
+      "sha256": "7e49df639a56613bf2a46b247f92cd9be98525939a3189f743f72e3fb70c3b21"
+    },
+    "sandbox_attempt_note": "QEMU sockets, synthetic Git commit and LSan were restricted; repeat outside sandbox passes",
+    "audit_pending": false,
+    "audit": {
+      "path": "work/owner-feedback-20261005-001/audit-003.json",
+      "sha256": "fe007b64513c0a6ae5a791c91eccf4d9873783c655d78a36ca0ac6f563c3390f",
+      "result": {
+        "audit": "pass",
+        "source_files": 1248,
+        "json_files": 224,
+        "markdown_files": 169,
+        "errors": [],
+        "limitations": "Not a comprehensive secret scan, copyright audit or hardware validation."
+      }
+    },
+    "final_documentation_audit": {
+      "path": "work/owner-feedback-20261005-001/audit-final-006.json",
+      "sha256": "fe007b64513c0a6ae5a791c91eccf4d9873783c655d78a36ca0ac6f563c3390f",
+      "passed": true
+    },
+    "final_focused_tests": {
+      "path": "work/owner-feedback-20261005-001/focused-final-006.log",
+      "sha256": "334d2473b3ee74f1c543230f602f865255bc8032945952cacd224f2f13918429",
+      "tests_passed": 3
+    }
+  },
+  "recovery": {
+    "last_complete_baseline": {
+      "path": "work/selector-panel-20261005-001/physical2/recovery/recovery-completed.json",
+      "sha256": "d351b5030307cea9441ce588a61e0772f3e6fa074ddd2d1b98443d38cd491fde"
+    },
+    "original_7e18_rollback_sha256": "6cdcddd2b5cf25d23568824fec94eefd907c47a5eeef92749e5f5f2bb9596624",
+    "failed_run_uart_release_acknowledged": true,
+    "failed_run_uart_ssh_exit": 0,
+    "automount_resumed": true,
+    "physical_reset_required": true,
+    "post_failed_trial_readback_pending": true,
+    "passive_wait_uart_released": true,
+    "passive_wait_uart_cleanup": {
+      "stdin_eof_sent": true,
+      "remote_closed_acknowledged": true,
+      "stdout_eof_observed": true,
+      "ssh_exit_code": 0,
+      "uart_reader_released": true,
+      "forced_local_termination": false,
+      "errors": []
+    },
+    "host_automount_processes": [
+      {
+        "pid": 1632,
+        "name": "udiskie",
+        "state": "S (sleeping)"
+      },
+      {
+        "pid": 250303,
+        "name": "gvfs-udisks2-vo",
+        "state": "S (sleeping)"
+      },
+      {
+        "pid": 250629,
+        "name": "gvfs-mtp-volume",
+        "state": "S (sleeping)"
+      }
+    ]
+  },
+  "pending": [
+    "Physical reset to Jumpdrive and full protected recovery",
+    "Corrected reserved-RAM normal boot with battery/input and Camera regression",
+    "Legacy manual Camera and final halt physical acceptance using isolated/COW trials",
+    "New selector styling owner visual acceptance",
+    "USB controller integration and real laptop enumeration",
+    "Parent finite sensor-trial integration and physical orientation/rotation acceptance"
+  ]
+}

@@ -1,0 +1,135 @@
+From cea3c8aa38d3fe4e96373c0a2576d24ca50994cd Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Wed, 23 Sep 2026 23:19:14 -0300
+Subject: [PATCH 11/11] Reset USB core state and route OTG to VIC 19
+
+
+diff --git a/hw/arm/ipod_touch.c b/hw/arm/ipod_touch.c
+index 39104a7..f3501ee 100644
+--- a/hw/arm/ipod_touch.c
++++ b/hw/arm/ipod_touch.c
+@@ -16,6 +16,7 @@
+ #include "hw/dma/pl080.h"
+ #include <openssl/aes.h>
+ #include "hw/arm/ipod_touch_mbx.h"
++#include "trace.h"
+ 
+ static void allocate_ram(MemoryRegion *top, const char *name, uint32_t addr, uint32_t size)
+ {
+@@ -72,6 +73,7 @@ USB PHYS
+ static uint64_t s5l8900_usb_phys_read(void *opaque, hwaddr addr, unsigned size)
+ {
+     s5l8900_usb_phys_s *s = opaque;
++    trace_ipod_touch_usb_phy_read(addr, size);
+ 
+     switch(addr)
+     {
+@@ -98,6 +100,7 @@ static uint64_t s5l8900_usb_phys_read(void *opaque, hwaddr addr, unsigned size)
+ static void s5l8900_usb_phys_write(void *opaque, hwaddr addr, uint64_t val, unsigned size)
+ {
+     s5l8900_usb_phys_s *s = opaque;
++    trace_ipod_touch_usb_phy_write(addr, val, size);
+ 
+     switch(addr)
+     {
+@@ -571,7 +574,8 @@ static void ipod_touch_machine_init(MachineState *machine)
+     memory_region_add_subregion(sysmem, NAND_ECC_MEM_BASE, &nand_ecc_state->iomem);
+ 
+     // init USB OTG
+-    dev = ipod_touch_init_usb_otg(nms->irq[0][13], s5l8900_usb_hwcfg);
++    dev = ipod_touch_init_usb_otg(s5l8900_get_irq(nms, S5L8900_USB_IRQ),
++                                  s5l8900_usb_hwcfg);
+     synopsys_usb_state *usb_otg = S5L8900USBOTG(dev);
+     nms->usb_otg = usb_otg;
+     usb_otg->cable_connected = nms->usb_cable;
+diff --git a/hw/arm/ipod_touch_usb_otg.c b/hw/arm/ipod_touch_usb_otg.c
+index 7de41f0..5c86104 100644
+--- a/hw/arm/ipod_touch_usb_otg.c
++++ b/hw/arm/ipod_touch_usb_otg.c
+@@ -437,27 +437,9 @@ static void synopsys_usb_write(void *opaque, hwaddr _addr, uint64_t _val, unsign
+ 	case GRSTCTL:
+ 		if(_val & GRSTCTL_CORESOFTRESET)
+ 		{
+-			state->grstctl = GRSTCTL_CORESOFTRESET;
+-
+-			// Do reset stuff
+-			// if(state->server_host)
+-			// {
+-			// 	tcp_usb_cleanup(&state->tcp_state);
+-			// 	tcp_usb_init(&state->tcp_state, synopsys_usb_tcp_callback, NULL, state);
+-
+-			// 	printf("Connecting to USB server at %s:%d...\n",
+-			// 			state->server_host, state->server_port);
+-
+-			// 	int ret = tcp_usb_connect(&state->tcp_state, state->server_host, state->server_port);
+-			// 	if(ret < 0)
+-			// 		hw_error("Failed to connect to USB server (%d).\n", ret);
+-
+-			// 	printf("Connected to USB server.\n");
+-			// }
+-
+-			state->grstctl &= ~GRSTCTL_CORESOFTRESET;
+-			state->grstctl |= GRSTCTL_AHBIDLE;
+-			synopsys_usb_update_irq(state);
++			/* The guest uses this to reinitialize the link after PHY setup.
++			 * A core reset is not a host bus reset. */
++			device_cold_reset(DEVICE(state));
+ 		}
+ 		else if(_val == 0)
+ 			state->grstctl = _val;
+@@ -576,7 +558,8 @@ static void s5l8900_usb_otg_reset(DeviceState *d)
+ 			state->ghwcfg3,
+ 			state->ghwcfg4);
+ 
+-	state->pcgcctl = 3;
++	state->pcgcctl = 0;
++	state->grstctl = GRSTCTL_AHBIDLE;
+ 
+ 	state->gahbcfg = 0;
+ 	state->gusbcfg = 0;
+@@ -611,17 +594,12 @@ static void s5l8900_usb_otg_reset(DeviceState *d)
+ 	for(i = 0; i < USB_NUM_ENDPOINTS; i++)
+ 	{
+ 		synopsys_usb_ep_state *in = &state->in_eps[i];
+-		in->control = 0;
+-		in->dma_address = 0;
+-		in->fifo = 0;
+-		in->tx_size = 0;
++		memset(in, 0, sizeof(*in));
+ 
+ 		synopsys_usb_ep_state *out = &state->out_eps[i];
+-		out->control = 0;
+-		out->dma_address = 0;
+-		out->fifo = 0;
+-		out->tx_size = 0;
++		memset(out, 0, sizeof(*out));
+ 	}
++	memset(state->fifos, 0, sizeof(state->fifos));
+ 
+ 	synopsys_usb_update_irq(state);
+ }
+diff --git a/hw/arm/trace-events b/hw/arm/trace-events
+index 9886f36..54a04b7 100644
+--- a/hw/arm/trace-events
++++ b/hw/arm/trace-events
+@@ -11,6 +11,8 @@ ipod_touch_usb_write(uint64_t offset, uint64_t value, unsigned size) "offset=0x%
+ ipod_touch_usb_endpoint(bool in, unsigned endpoint, uint32_t control, uint32_t transfer_size, uint64_t dma_address) "in=%d ep=%u control=0x%x transfer=0x%x dma=0x%" PRIx64
+ ipod_touch_usb_host_setup(uint64_t dma_address, unsigned type, unsigned request, unsigned value) "dma=0x%" PRIx64 " type=0x%x request=0x%x value=0x%x"
+ ipod_touch_usb_host_reset(uint32_t clock, uint32_t control) "clock=0x%x control=0x%x"
++ipod_touch_usb_phy_read(uint64_t offset, unsigned size) "offset=0x%" PRIx64 " size=%u"
++ipod_touch_usb_phy_write(uint64_t offset, uint64_t value, unsigned size) "offset=0x%" PRIx64 " value=0x%" PRIx64 " size=%u"
+ 
+ # virt-acpi-build.c
+ virt_acpi_setup(void) "No fw cfg or ACPI disabled. Bailing out."
+diff --git a/include/hw/arm/ipod_touch.h b/include/hw/arm/ipod_touch.h
+index 18e2274..1247400 100644
+--- a/include/hw/arm/ipod_touch.h
++++ b/include/hw/arm/ipod_touch.h
+@@ -44,6 +44,7 @@
+ #define S5L8900_SPI2_IRQ 0xB
+ 
+ #define S5L8900_LCD_IRQ 0xD
++#define S5L8900_USB_IRQ 0x13
+ 
+ #define S5L8900_DMAC0_IRQ 0x10
+ #define S5L8900_DMAC1_IRQ 0x11

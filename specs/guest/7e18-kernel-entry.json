@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "target": "iPhone1,1-3.1.3-7E18",
+  "kernel_sha256": "f36a88d611d3b906ae858f377e21853b40b214b2bea99cb2f988e380698e6ce9",
+  "status": "adapted-kernel-reaches-headless-springboard-startup-on-partial-pinephone-qemu",
+  "kernel_executed": true,
+  "root_mounted": true,
+  "userspace_executed": true,
+  "physical_pinephone_executed": false,
+  "stock_iboot_handoff_captured": false,
+  "entry_contract": {
+    "virtual_pc": "0xc0069040",
+    "physical_pc": "0x50069040",
+    "virtual_base": "0xc0000000",
+    "physical_base": "0x50000000",
+    "bootargs_revision": 1,
+    "bootargs_version": 6,
+    "initial_translation_table_bytes": 36864,
+    "staged_kernel_bytes": 8196096,
+    "device_tree_physical": "0x507d4000",
+    "bootargs_physical": "0x507e0000",
+    "unmodified_entry_table_physical": "0x507e4000",
+    "memory_span_bytes": 121634816,
+    "source": "LC_UNIXTHREAD, ARM entry accesses and pe_identify_machine version check; derived from the captured 4A102 N45 handoff, not a live 7E18 iBoot capture",
+    "complete_loader_contract": false
+  },
+  "trace_checkpoints": {
+    "arm_init": "0xc02096ec",
+    "arm_vm_init": "0xc0062d60",
+    "ppmr_read": "0xc0209938"
+  },
+  "private_adapted_run": {
+    "module_physical": "0x50800000",
+    "module_reserved_bytes": 65536,
+    "initial_table_physical": "0x50810000",
+    "sources_reused_unchanged": [
+      "platform/native/pinephone-xnu-a53-timer/timer-ns.c",
+      "platform/native/pinephone-xnu-a53-timer/timebase.S",
+      "platform/native/pinephone-xnu-a53-timer/timebase-ns.S",
+      "platform/native/pinephone-xnu-a64-rtc/rtc.c",
+      "platform/native/pinephone-xnu-a64-rtc/adapter.c"
+    ],
+    "uart_backend": "platform/native/pinephone-xnu-console/early_uart.c",
+    "timebase_hz": 24000000,
+    "gic_interrupt_id": 30,
+    "root_device_wait": "disk0s1",
+    "storage_attached": false,
+    "network_attached": false,
+    "elapsed_seconds": 15.023,
+    "undefined_instructions": 0,
+    "data_aborts": 0,
+    "interrupts_and_completed_clock_callbacks_at_last_sample": 1711,
+    "last_sample_seconds": 14.015,
+    "tree_limit": "Minimal archived M68 tree retains the Samsung parent; no complete PinePhone tree or peripheral compatibility is claimed.",
+    "ppmr_limit": "The private diagnostic omits the unsupported ARM1176 PPMR read. Reset and full A53 cache/MMU compatibility remain unvalidated.",
+    "scope": "Historical entry-only checkpoint. The later stage_1_storage_run adds isolated read-only media and launchd exec."
+  },
+  "remaining": [
+    "Integrate the verified shared SWP/A53 helpers into the isolated physical candidate, retaining exact-build guards and legacy regression; original helper probes do not establish hardware behavior.",
+    "Replace diagnostic PPMR omission with justified A53 handling and validate reset/recovery/protected storage before physical installation.",
+    "Use isolated 3.1.3 storage and the existing Jumpdrive staging/rollback flow; preserve accepted M68/N45 profiles and photos.",
+    "Rebind inspected compositing, framebuffer, touch and power contracts for visible SpringBoard and slide-to-unlock, then implement the physical selector backend."
+  ],
+  "evidence": [
+    "docs/104-iphone-3.1.3-qemu-entry.md",
+    "validation/iphone-3.1.3-qemu-2026-10-02.json",
+    "docs/105-iphone313-native-storage.md",
+    "validation/pinephone-iphone313-storage-2026-10-02.json"
+  ],
+  "storage_abi": "specs/guest/7e18-block-device-vtable.json",
+  "stage_1_storage_run": {
+    "validation": "validation/pinephone-iphone313-storage-2026-10-02.json",
+    "storage_attached": true,
+    "root_mounted_readonly": true,
+    "launchd_exec": true,
+    "first_user_pc": "0x2fe01028",
+    "first_user_seconds": 2.516,
+    "elapsed_seconds": 2.888,
+    "security_implementation_or_policy_changed": false,
+    "logical_arm_io_retained": true,
+    "unsupported_s5l8900x_compatibility_and_uart_removed": true,
+    "bootargs_top_of_kernel_data": "0x50830000",
+    "observed_kernel_translation_table": "0x50834000",
+    "physical_executed": false
+  },
+  "stage_2_userspace_run": {
+    "environment": "partial-pinephone-qemu-contract",
+    "validation": "validation/pinephone-iphone313-userspace-2026-10-02.json",
+    "springboard_main_executed": true,
+    "uikit_startup_executed": true,
+    "quartzcore_thread_observed": true,
+    "exit": "preserved missing-window-server-display assertion",
+    "sustained_session": false,
+    "physical_executed": false,
+    "private_cpu_lifecycle_integration_complete": false
+  }
+}

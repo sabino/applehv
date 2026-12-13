@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "private_stage_report": "work/native-xnu-pmap-clean-continue-007/stage-report.json",
+  "private_qemu_report": "work/native-xnu-pmap-clean-continue-run-007/report.json",
+  "private_physical_observation": "work/native-xnu-pmap-clean-continue-physical-007/observation.json",
+  "diagnostic": {
+    "kernel_sha256": "258db7744770c337071983d262c6cf9e3d484d69e1bb4c54705d652a39ada330",
+    "console_module_sha256": "18c9748e3d6021edfff7d026f8307db2eb363965cf57b28c8356c0937ef1702e",
+    "stage_report_sha256": "789dd9c1418c8393228900cedbae52e025959b2d357242819b5e060e5dc118ec",
+    "qemu_report_sha256": "b81ea548c20db6ea38773d9b5330be704afc92cfdd91004359abe6bb986eaf65",
+    "qemu_original_console_line_bytes": 111,
+    "qemu_callback_returns_before_newline": 110,
+    "qemu_full_width_return_checkpoints": [32, 64, 96]
+  },
+  "physical_observation": {
+    "camera_frame_29_sha256": "936773fe8f89d975afc2dfacf80a4cd0ec4a0856c350abd62eb35f1136f63700",
+    "observation_sha256": "f1821610d202ef02e3860ff3c039f6620daf198ace202fd53a364735aea4195f",
+    "outer_return_markers_visible": true,
+    "original_serial_callback_entry_marker_visible": true,
+    "gray_byte_progress_bar_visible": true,
+    "return_32_full_width_band_visible": false,
+    "return_64_full_width_band_visible": false,
+    "return_96_full_width_band_visible": false,
+    "complete_111_byte_line_visible": false,
+    "usb_export_first_absent_sample": 11,
+    "usb_export_returned_sample": 42
+  },
+  "restoration": {
+    "selector_after": "D",
+    "original_kernel_sha256": "5b8e93c1df8573fa2029ac7aba7dca17a9a94b983c0e598b9693e9b223a3ab29",
+    "original_console_module_sha256": "30bd43589eda33ffb7702ad9c85d82a8045e6dd02a6189f3b4ed4b4e727a4411",
+    "restoration_record_sha256": "d79f46ed42c222dfcdbd6272e4bd5f330fa4359aeee47a43600fc4597c4e1a23",
+    "all_host_partitions_unmounted": true
+  },
+  "interpretation": "No full-width return checkpoint appeared on the physical panel although QEMU reached all three. The camera cannot distinguish fewer than 32 callback returns from later return-band writes not becoming visible to scanout. The partial gray band is not an exact byte readback."
+}

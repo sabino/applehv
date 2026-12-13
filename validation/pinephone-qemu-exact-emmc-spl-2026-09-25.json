@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "kind": "bounded-qemu-post-rom-entry-of-exact-emmc-spl",
+  "qemu": {
+    "machine": "applehv-pinephone-contract,virtualization=off,secure=on,gic-version=2",
+    "vendor_commit": "21c24665359b535b7e1d3d4281faf06eee9f1de4",
+    "binary_sha256": "1a8703672997fba7fb6cb1e02ee7c6ca0ca22fe3e116fb6083c9ec5cc26e9e59"
+  },
+  "inputs": {
+    "emmc_image": "work/pinephone-emmc-image-002/pinephone-standalone.img",
+    "emmc_bytes": 31268536320,
+    "source_spl_offset_in_emmc": "0x20000",
+    "source_spl_sha256": "a1bf45474a1c5545af42eddb5b5d5cb0671eb5a43de050793b4f20b3a16f0b87",
+    "source_spl_matches_image": true,
+    "dtb_sha256": "25d0a68b7eb5b53b9295c936a93b769483f8d86e79f229800c197b4367b7ec73",
+    "emmc_attached_as": "if=sd,index=1,format=raw,snapshot=on,cache=writethrough",
+    "emmc_first_mib_sha256_before_after": "2e6424801655708d6031596a37efebbaacf412a219e569f1bde005b372bcd0dc"
+  },
+  "post_rom_handoff": {
+    "boot_rom_executed": false,
+    "spl_injected_at": "0x10000",
+    "cpu_entry": "0x10060",
+    "boot_media_field_offset": "0x28",
+    "boot_media_field_written_in_ram_copy": "0x12",
+    "changed_source_bytes": 1,
+    "changed_source_byte_only_at": "0x28",
+    "injected_spl_sha256": "1a406eab95389f0d06bfc56a97e642e1e0fb31afe1e2686b362f1753c297798a",
+    "emmc_image_modified": false
+  },
+  "observation": {
+    "duration_seconds": 8,
+    "runner_stopped_qemu": true,
+    "cpu_pc_at_stop": "0x200",
+    "uart_bytes": 0,
+    "qemu_log": [
+      "unsupported CPUX PLL value 0x80001031",
+      "unsupported PIO read +0xb4"
+    ],
+    "uboot_proper_reached": false,
+    "mmc2_sector_read_proven": false,
+    "xnu_reached": false
+  },
+  "limits": "The SRAM handoff models one BootROM-populated media byte but does not execute the A64 BootROM. The log and vector PC identify the PIO read as the next visible frontier; this bounded run alone does not prove the exact exception ELR/FAR or any MMC2 transfer. The eMMC integrity check samples the first MiB plus file size/mtime, not the whole 31 GB image.",
+  "evidence": [
+    {
+      "path": "work/qemu-emmc-original-spl-001/run-002/report.json",
+      "sha256": "aa39f608267cd15a3efaa540e6f8f75084a3df45a0051c3024233ef55d731619"
+    },
+    {
+      "path": "work/qemu-emmc-original-spl-001/run-002/qemu.log",
+      "sha256": "649552e5cad414a9901026658de99c9bede3f731cc9cae0a55c5ab6dcac79479"
+    },
+    {
+      "path": "work/qemu-emmc-original-spl-001/run-002/cpu-registers.txt",
+      "sha256": "abfb595a03b86a413ba27a6393cdeccc48b3fe2469f6aed8b96389f14f64fb1f"
+    },
+    {
+      "path": "work/qemu-emmc-original-spl-001/run-002/handoff-byte-compare.json",
+      "sha256": "65007f9d7ff9a2f0d8c9cc9e90ea7e5b871c7c206c584f0c715177267b69b00d"
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-07",
+  "classification": "owner-supervised physical PinePhone acceptance of installed 7E18 daily production profile",
+  "passed": true,
+  "physical_pinephone_executed": true,
+  "owner_hand_test": true,
+  "profile": {
+    "path": "work/emmc-boot-20261006-001/iphone313-emmc-daily-production1/manifest.json",
+    "sha256": "e289c8d9e2b5213fc291750f5490ec0585ea6d1ad8ef38fa592336beb9c0d07a",
+    "bytes": 28998
+  },
+  "profile_name": "iphone313-emmc-daily-production1",
+  "production_boot_runtime_watchdogs_enabled": false,
+  "normal_daily_writes": true,
+  "apple_userland_text_changes": 0,
+  "accepted_checks": [
+    "battery_level_and_charging_icon",
+    "slide_to_unlock_and_touch",
+    "power_sleep_wake",
+    "live_upright_camera_preview",
+    "shutter",
+    "thumbnail",
+    "new_photo_in_Photos",
+    "power_slider_complete_poweroff_stays_off_30_seconds",
+    "same_new_photo_reopened_after_clean_power_cycle"
+  ],
+  "owner_answers": [
+    "All pass",
+    "All work",
+    "Fully off and stays off",
+    "Same photo is still there",
+    "Jumpdrive is running"
+  ],
+  "uart": {
+    "continuous_through_all_hand_tests_and_owner_jumpdrive_return": true,
+    "capture": {
+      "path": "work/usb-ep0-host-evidence-20261007-001/owner-313-daily1/uart-live.raw",
+      "sha256": "d66867461a0c5244031b8447cffb20b7deb6afb1fb950e210ae73a0a99465595",
+      "bytes": 182312
+    },
+    "timeline": {
+      "path": "work/usb-ep0-host-evidence-20261007-001/owner-313-daily1/timeline.jsonl",
+      "sha256": "2e2cb8c5d0775a07fa1e3d26fb96cd28f79a2d4730df3d883958bfdd2302f8f0",
+      "bytes": 111084
+    },
+    "report": {
+      "path": "work/usb-ep0-host-evidence-20261007-001/owner-313-daily1/report.json",
+      "sha256": "f2156970418422dec789efb322b12f85c26f699ff9dcbaca1ebffef28ecc6191",
+      "bytes": 2040
+    },
+    "owner_record": {
+      "path": "work/usb-ep0-host-evidence-20261007-001/owner-313-daily1/owner-checks.json",
+      "sha256": "a1bf835fde8ec6a8593756069a51ddd9e2a1673a5fdc0b9afd361fa373cd9366",
+      "bytes": 1186
+    },
+    "normal_reader_closure": {
+      "stdin_eof_sent": true,
+      "remote_closed_acknowledged": true,
+      "stdout_eof_observed": true,
+      "ssh_exit_code": 0,
+      "uart_reader_released": true,
+      "forced_local_termination": false,
+      "errors": []
+    },
+    "daily_boots": 2,
+    "successful_storage_drains": 2,
+    "poweroff_requests": 2,
+    "panic_observed": false,
+    "cs_invalid_page_observed": false
+  },
+  "recovery": {
+    "report": {
+      "path": "work/emmc-boot-20261006-001/recovery-owner3131/report.json",
+      "sha256": "4c41be3b9e08c6dc824e5d98f38d3465f3a658fe182e7435fcc16dc01d12da31",
+      "bytes": 26211
+    },
+    "recipe": {
+      "path": "work/usb-ep0-host-evidence-20261007-001/recover_owner3131.py",
+      "sha256": "f3fc19c16a80feb3cfa13edef2a8f4a7b628df095eab171fe106ce48d9c430f5",
+      "bytes": 14655
+    },
+    "all_12_available_intervals_read": true,
+    "m68_n45_unchanged": true,
+    "root_gpts_padding_unchanged": true,
+    "only_permitted_guest_delta": "7E18 private data, inclusive physical sectors 7141376..8189951",
+    "preboot_full_window_sha256": "102fa845204385c8fd11029ad2e05d416947fba7f8990de229c52423acf305e9",
+    "postboot_full_window_sha256": "b63d8f4ca59f84ee8a099e1feae6e611769d2341be44ca55ae664b33a2e75f08",
+    "verified_immutable_intervals": [
+      {
+        "offset": 0,
+        "length": 435159040,
+        "sha256": "5acd00ebcb36e257f961e59dc4e5c14de97b05f4bd53bb1dd11aa70b25a644ec",
+        "matched_baseline": true
+      },
+      {
+        "offset": 972029952,
+        "length": 101711872,
+        "sha256": "6fc3c751d942a4cb4b1fb28bf6efca332710a8b4d53b033d1afe16e5f16a4f19",
+        "matched_baseline": true
+      }
+    ],
+    "fresh_hfs_checks": {
+      "root": {
+        "path": "work/emmc-boot-20261006-001/recovery-owner3131/root-after.hfsx",
+        "sha256": "cd86af7b7531c025ddb410f14481427415cdf54691616c9fa8f3f1cdce247636",
+        "first_sector": 6293504,
+        "bytes": 433274880,
+        "attributes": "0x100",
+        "unmounted_clean_bit": true,
+        "fsck_exit": 0,
+        "fresh_post_run_copy": true
+      },
+      "data": {
+        "path": "work/emmc-boot-20261006-001/recovery-owner3131/data-after.hfsx",
+        "sha256": "770dc7004969d47e7de833975231d33fe291087efa18897269d2d68869e5d3e9",
+        "first_sector": 7141376,
+        "bytes": 536870912,
+        "attributes": "0x80000100",
+        "unmounted_clean_bit": true,
+        "fsck_exit": 0,
+        "fresh_post_run_copy": true
+      }
+    },
+    "boot_files_verified": 593,
+    "reserved_entries_ignored": true,
+    "retained_hardware_bootloader_readonly_check": {
+      "path": "work/usb-ep0-host-evidence-20261007-001/recovery-boot-hardware-readonly.log",
+      "sha256": "e31529899822738351dfa41168ad0a850e4e3c359d59e980e5dcae554eb7113f",
+      "bytes": 195
+    },
+    "sd_present": false,
+    "automount_resumed": true
+  },
+  "photo_evidence": {
+    "baseline_manifest": {
+      "path": "work/usb-ep0-host-evidence-20261007-001/photo-baseline1/manifest1/report.json",
+      "sha256": "fcfc695a09e050a18b9135f740651b3ee458b922a19d769929632c61512a379c",
+      "bytes": 11143
+    },
+    "fresh_manifest": {
+      "path": "work/usb-ep0-host-evidence-20261007-001/photo-owner3131/manifest1/report.json",
+      "sha256": "696afeeaa0b96e629f7a1f98bbdefd231607f2d5bfdb26c0d87491e2b9155f40",
+      "bytes": 14427
+    },
+    "comparison": {
+      "path": "work/usb-ep0-host-evidence-20261007-001/photo-owner3131/photo-comparison.json",
+      "sha256": "8e9e3a3e191c85a5b50d9be405a113ab7a2882282059a8ea1d72d1295e67bd0f",
+      "bytes": 4016
+    },
+    "receipt": {
+      "path": "work/usb-ep0-host-evidence-20261007-001/photo-owner3131/receipt.json",
+      "sha256": "2194f81538265a0841426e84fea331f53a49317c7716656c7c7d154c90185c43",
+      "bytes": 3123
+    },
+    "all_eight_baseline_originals_unchanged": true,
+    "new_decoded_artifacts": [
+      {
+        "guest_path": "/mobile/Media/DCIM/100APPLE/IMG_0009.PNG",
+        "relative_file": "files/mobile/Media/DCIM/100APPLE/IMG_0009.PNG",
+        "bytes": 46721,
+        "sha256": "fc9cf76b14f86a8c9617d932d376f602a9fe7aa5423933e77dc347234318753b",
+        "decoded": true,
+        "format": "PNG",
+        "width": 320,
+        "height": 480,
+        "EXIF_orientation": null
+      },
+      {
+        "guest_path": "/mobile/Media/DCIM/100APPLE/IMG_0010.JPG",
+        "relative_file": "files/mobile/Media/DCIM/100APPLE/IMG_0010.JPG",
+        "bytes": 222611,
+        "sha256": "d44ad954c95051fe66444321eaa014f89a6e158a38ac5f9f769ee8000ab689cb",
+        "decoded": true,
+        "format": "JPEG",
+        "width": 1600,
+        "height": 1200,
+        "EXIF_orientation": 6
+      },
+      {
+        "guest_path": "/mobile/Media/DCIM/100APPLE/IMG_0011.JPG",
+        "relative_file": "files/mobile/Media/DCIM/100APPLE/IMG_0011.JPG",
+        "bytes": 205331,
+        "sha256": "1c11bca853232408d9dc771104673d07d997e446e12522c2ed7dda5ddf8439f7",
+        "decoded": true,
+        "format": "JPEG",
+        "width": 1600,
+        "height": 1200,
+        "EXIF_orientation": 6
+      }
+    ]
+  },
+  "not_accepted": [
+    "ordinary stock native restart (the persistence test used complete Power-slider halt then cold power-on)",
+    "remaining iPhone/iPod 1.1.4 daily hand checks",
+    "native USB enumeration or pairing",
+    "stock rotation"
+  ],
+  "next": "owner requested USB trace first; remaining 1.1.4 hand checks retained in OWNER-TODO",
+  "repository_checks": {
+    "make_test_passed": true,
+    "ctests": 65,
+    "python_tests": 757,
+    "skips": 0,
+    "log": "work/usb-ep0-host-evidence-20261007-001/make-test-host2.log",
+    "log_sha256": "3433793386babbaf9cff8d81aa0d5afc25ff1afe6f1a676d37e2e6ccf7bce816",
+    "environment": {
+      "PYTHONPATH": "work/emmc-boot-20261006-001/handoff-testdeps2",
+      "ASAN_OPTIONS": "detect_leaks=0",
+      "GIT_CONFIG_COUNT": "1",
+      "GIT_CONFIG_KEY_0": "commit.gpgsign",
+      "GIT_CONFIG_VALUE_0": "false"
+    },
+    "audit": {
+      "audit": "pass",
+      "source_files": 1436,
+      "json_files": 255,
+      "markdown_files": 214,
+      "errors": [],
+      "limitations": "Not a comprehensive secret scan, copyright audit or hardware validation."
+    }
+  }
+}

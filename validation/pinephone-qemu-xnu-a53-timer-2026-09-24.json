@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-24",
+  "issue": "AHV-020",
+  "machine": "applehv-pinephone-contract",
+  "complete_pinephone_emulation": false,
+  "native_iphone_os_boot": false,
+  "iphone_os_userspace_executed": false,
+  "physical_pinephone_executed": false,
+  "emmc_written": false,
+  "source_build": {
+    "passed": true,
+    "adapter_sha256": "5ddfd2fb76307e25ed61d8a3c0dc524bb2e3db03df41c5b8809eb52a0cad81f2",
+    "source_sha256": {
+      "platform/native/pinephone-xnu-a53-timer/timer.c": "ada7576648c26abd72169d8d9609bc3bc1a886c1698b9df4c658fe20714e90a5",
+      "platform/native/pinephone-xnu-a53-timer/timebase.S": "47634885b4b36b62b32723d90535135b0a0aff20b0834c1c8bb7daa5fd020518"
+    },
+    "simd_instruction_found": false,
+    "unresolved_symbols": [
+      "xnu_decrementer_entry"
+    ],
+    "private_evidence": "work/pinephone-xnu-a53-timer-build-001/report.json"
+  },
+  "private_diagnostic": {
+    "firmware_staged_memory_modified": true,
+    "firmware_patch_tracked": false,
+    "original_apple_kernel_input_sha256": "82e538d71c8d867566f26678f08e8ecf27b74eab8e6a9e2ec30608ebbbcf2b5f",
+    "first_run_undefined_simd_instruction": true,
+    "first_run_uart_bytes": 1054,
+    "corrected_stage_sha256": "b464abb57cfe7b516981324d2816bd6d16ad8f939c938a5238f77a0f7ebfc37d",
+    "corrected_shim_sha256": "42bdeaff0fb93b165ce21f7fb9af4d4c133d33eaeb0a207c5256e754a776a3be",
+    "corrected_run_uart_bytes": 10739,
+    "corrected_run_uart_sha256": "086b14aaf0ff9d635a32464eeb723148ce7cf8567463f13eb68a92d1c035b2c8",
+    "corrected_run_fiq_count": 1,
+    "xnu_fiq_handler_translated": true,
+    "xnu_decrementer_translated": true,
+    "rtclock_intr_translated": false,
+    "xnu_iokit_driver_startup_visible": true,
+    "long_run_seconds": 22,
+    "long_run_uart_bytes": 10739,
+    "long_run_fiq_count": 1,
+    "long_run_rtclock_intr_translated": false,
+    "last_observed_driver": "AppleS5L8900XPowerController",
+    "last_trace_activity": "Samsung power register polling mapped to QEMU pflash",
+    "private_evidence": [
+      "work/native-xnu-timer-001/report.json",
+      "work/native-xnu-timer-002/report.json",
+      "work/native-xnu-timer-run-003/report.json"
+    ]
+  },
+  "native_gpio_storage_display_touch_wifi_modem_implemented": false,
+  "test_image_produced": false
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "private_stage_report": "work/native-xnu-after-panic-002/stage-report.json",
+  "private_qemu_report": "work/native-xnu-after-panic-run-002/report.json",
+  "private_physical_observation": "work/native-xnu-after-panic-physical-001/observation.json",
+  "diagnostic": {
+    "kernel_sha256": "93012ebf8116e60a0b8fcf14bbadc7205f15d1178a0b7864affa9806851ad8a1",
+    "console_module_sha256": "a1fba7948cf94c214d79edbc7cd65bfdd8502312633ce426394f3cec2b55e76d",
+    "purple_after_printf_init_rows": [96, 111],
+    "yellow_after_panic_init_rows": [176, 191],
+    "original_panic_init_called": true,
+    "terminal_before_pe_init_kprintf": true,
+    "qemu_both_markers": true,
+    "qemu_report_sha256": "8d88a75e6e990c4ccbef0a48c436ef0f3f5b97c7b93c8786359408f30d24dfb7",
+    "stage_report_sha256": "2cc41b3f16b3e25504266097584bc3a79c5ef260f98bec3daa1046f4b782fdc6"
+  },
+  "physical_observation": {
+    "camera_loader_frame_16_sha256": "fb9431cb4e49980634b8cacb917179c3debe691a2bd53e91294e64e3d6228810",
+    "camera_two_markers_frame_18_sha256": "841a4c821206ced9929c0973df0965aa5e7391a1b74f75321b65ff01dc794fde",
+    "camera_two_markers_frame_25_sha256": "356c681bdb7e726ab1a0d0dae6f849ab5c20e7421bb95f6e0ef0a9c3ec382675",
+    "two_markers_first_sample_utc": "2026-09-25T04:43:41Z",
+    "two_markers_last_sample_utc": "2026-09-25T04:43:48Z",
+    "separate_yellow_stripe_observed": true,
+    "original_panic_init_return_supported": true,
+    "pe_init_kprintf_executed_in_diagnostic": false,
+    "original_console_text_observed": false,
+    "usb_export_absent_from_sample": 9,
+    "usb_export_returned_at_sample": 40,
+    "selector_marker_after": "D",
+    "observation_sha256": "0b9935bf5e014230204945d83e0f65e1441adba45011b2c08ca9a769303279f6"
+  },
+  "restoration": {
+    "kernel_sha256": "5b8e93c1df8573fa2029ac7aba7dca17a9a94b983c0e598b9693e9b223a3ab29",
+    "console_module_sha256": "30bd43589eda33ffb7702ad9c85d82a8045e6dd02a6189f3b4ed4b4e727a4411",
+    "all_host_partitions_unmounted": true,
+    "jumpdrive_returned": true
+  },
+  "interpretation": "Purple and yellow bands appear at their distinct expected positions; the yellow band is written only after original panic_init returns. The terminal probe stops before early console initialization."
+}

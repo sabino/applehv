@@ -1,0 +1,208 @@
+{
+  "date": "2026-10-07",
+  "issue": "AHV-036",
+  "scope": "physical bounded RAM-COW trial: listener ordering and local USB services; not production promotion or complete driver lifecycle acceptance",
+  "passed": true,
+  "profile": "iphone313-emmc-usb-lockdown-connect1",
+  "manifest_sha256": "c39ecdbd00c68433d2af03131af43849be4eace820c079e048d1210146f6a1b1",
+  "software_validation": "validation/pinephone-usb-listener-gate-2026-10-07.json",
+  "boots": [
+    {
+      "number": 1,
+      "linux_enumeration_seconds": 124.101,
+      "gate_events": [
+        {
+          "event": "held",
+          "listener": 0,
+          "timeout": 0,
+          "connected": 0,
+          "uncertain": 0
+        },
+        {
+          "event": "listener",
+          "listener": 1,
+          "timeout": 0,
+          "connected": 0,
+          "uncertain": 0
+        },
+        {
+          "event": "attach",
+          "listener": 1,
+          "timeout": 0,
+          "connected": 1,
+          "uncertain": 0
+        }
+      ],
+      "listener_before_first_attach": true,
+      "fallback_timeout_used": false,
+      "host_restart_used": true,
+      "host_restart_after_positive_listener": true,
+      "usbmux_listed": true,
+      "local_pair_and_validate": true,
+      "paired_ideviceinfo": true,
+      "idevicesyslog": true,
+      "syslog_bytes": 19975,
+      "afc_camera_roll_photo": {
+        "passed": true,
+        "afc_file": "/DCIM/100APPLE/IMG_0001.JPG",
+        "bytes": 183524,
+        "sha256": "2158a70777c288e5267f8fa47d2864af17f9e65183e0ee50193dfb646b4ac498",
+        "accepted_manifest": "work/usb-ep0-host-evidence-20261007-001/photo-owner3131/manifest1/report.json",
+        "accepted_manifest_sha256": "696afeeaa0b96e629f7a1f98bbdefd231607f2d5bfdb26c0d87491e2b9155f40"
+      },
+      "automatic_jumpdrive_seconds": 388.802,
+      "recovery": {
+        "passed": true,
+        "protected_intervals": 12,
+        "boot_files": 812,
+        "fat_fsck_exit": 0,
+        "root_data_fsck_exit": 0,
+        "protected_regions_byte_identical": true,
+        "automount_resumed": true
+      }
+    },
+    {
+      "number": 2,
+      "linux_enumeration_seconds": 124.814,
+      "gate_events": [
+        {
+          "event": "held",
+          "listener": 0,
+          "timeout": 0,
+          "connected": 0,
+          "uncertain": 0
+        },
+        {
+          "event": "listener",
+          "listener": 1,
+          "timeout": 0,
+          "connected": 0,
+          "uncertain": 0
+        },
+        {
+          "event": "attach",
+          "listener": 1,
+          "timeout": 0,
+          "connected": 1,
+          "uncertain": 0
+        }
+      ],
+      "listener_before_first_attach": true,
+      "fallback_timeout_used": false,
+      "normal_host_discovery_wait_seconds": 35,
+      "initial_preflight_error": -7,
+      "initial_preflight_error_name": "LOCKDOWN_E_RECEIVE_TIMEOUT",
+      "host_restart_used": true,
+      "host_restart_after_positive_listener": true,
+      "usbmux_listed": true,
+      "local_pair_and_validate": true,
+      "paired_ideviceinfo": true,
+      "idevicesyslog": true,
+      "syslog_bytes": 18837,
+      "afc_camera_roll_photo": {
+        "afc_file": "/DCIM/100APPLE/IMG_0001.JPG",
+        "bytes": 183524,
+        "sha256": "2158a70777c288e5267f8fa47d2864af17f9e65183e0ee50193dfb646b4ac498",
+        "matches_accepted_owner_readback": true
+      },
+      "automatic_jumpdrive_seconds": 388.788,
+      "recovery": {
+        "passed": true,
+        "protected_intervals": 12,
+        "boot_files": 812,
+        "fat_fsck_exit": 0,
+        "root_data_fsck_exit": 0,
+        "protected_regions_byte_identical": true,
+        "automount_resumed": true,
+        "fat_byte_identical_to_first_boot": true
+      },
+      "original_runner_passed": false,
+      "whole_usbmon_capture_complete": false,
+      "capture_limits": {
+        "dropped": 0,
+        "truncated_events": 347,
+        "missing_in_data_events": 180,
+        "unknown_ownership_events": 3,
+        "bulk_completion_identity_missing": 3
+      }
+    }
+  ],
+  "identity": {
+    "usb_strings": {
+      "manufacturer": "PINE64",
+      "product": "PinePhone v1.2a",
+      "serial": "eb258025e5eabddb4c43488dfe899b14eb3842de"
+    },
+    "actual_stock_udid": "eb258025e5eabddb4c43488dfe899b14eb3842de",
+    "usb_serial_matches_actual_stock_udid": true,
+    "stable_across_two_boots": true,
+    "paired_values": {
+      "WiFiAddress": "02:50:49:4e:45:01",
+      "BluetoothAddress": "02:50:49:4e:45:02",
+      "SerialNumber": "SYN00001AHV-PINE0001",
+      "ProductType": "iPhone1,1"
+    },
+    "synthetic": true,
+    "carrier_or_imei_published": false
+  },
+  "apple_userland_text_changes": 0,
+  "physical_os_writes": false,
+  "cpu_clock_changed": false,
+  "partition_or_bootloader_writes": false,
+  "original_runner_passed": false,
+  "original_runner_preserved": true,
+  "whole_usbmon_capture_complete": false,
+  "capture_limits": {
+    "dropped": 0,
+    "truncated_events": 456,
+    "missing_in_data_events": 236,
+    "unknown_ownership_events": 3,
+    "bulk_completion_identity_missing": 3
+  },
+  "limits": [
+    "Both physical boots used one authorized post-listener host usbmuxd restart. Listener-before-attach is accepted; automatic initial host preflight without that fallback remains open.",
+    "Initial probe incorrectly required restricted unpaired GetValue keys. Stock log says GetProhibited; paired values match. Original failed probe retained.",
+    "First AFC call read a poster image. A separate bounded call retrieved the actual Camera Roll JPEG with its accepted hash.",
+    "USB cleanup returned BUSY (-2); dependencies remained alive until reset. Clean driver unload and ten replug cycles remain unaccepted.",
+    "RAM-COW trial pairing records are temporary; production USB and pairing persistence are not promoted.",
+    "Whole usbmon completeness is false because capped payloads and cutoff ownership are incomplete; CLI service acceptance does not change that result.",
+    "Stock 7E18 lacks screenshotr; idevicescreenshot and USB networking are separate gates.",
+    "Historical N45 root clean bit is false and byte-identical to its accepted baseline; no legacy filesystem repair was performed."
+  ],
+  "evidence_sha256": {
+    "work/emmc-boot-20261006-001/usb-lockdown-connect-run1/report.json": "8fbe5d415bb336f9f784e4445789acf5bab8a4069d493c79058725cf975520b4",
+    "work/emmc-boot-20261006-001/usb-lockdown-connect-run1/uart-live.raw": "5a4dee12343336a3ef4539e91f7a89d745d6f58d1e6a000d901c1b6a801b4cd8",
+    "work/emmc-boot-20261006-001/usb-lockdown-connect-run1/usbmon.jsonl": "167a61e632b141b0fc70da6eccc7ff430c4e4a4bca3387eb707a6d1d2d8ccec1",
+    "work/emmc-boot-20261006-001/recovery-usb-lockdown-connect1/report.json": "d7de7dac5356bea8e18586fb1f796d34aff6e9faa70e81075c2fb0b72d854467",
+    "work/usb-mux-handshake-20261007-001/lockdown-connect1-host-probe1/report.json": "8a48e830648ca7a15f4e78428f89411f85cbfe15ec98e4821eb46007a5759000",
+    "work/usb-mux-handshake-20261007-001/lockdown-connect1-host-probe2/report.json": "7a0431377d7e9bcde16e45429f4c6252b25f7f3315c2797ffbf696c6a1769cd2",
+    "work/usb-mux-handshake-20261007-001/lockdown-connect1-afc-camera-photo/report.json": "af22659383c3cc621ba2058ac2b1afade89ff96fdffd0d856ab79d24572100f7",
+    "work/usb-mux-handshake-20261007-001/lockdown-connect1-afc-camera-photo/accepted-photo-match.json": "e9b6c4e60859ba0659751684dca23b1e3007e8608d3c03c1ea9011c6d6a729c1",
+    "work/usb-mux-handshake-20261007-001/lockdown-connect1-ownlog1/report.json": "32bd693de3cf6a8ac0be1eca1284efae992492041a2fd883e3f8e15a1ebb6ef7",
+    "work/usb-mux-handshake-20261007-001/lockdown-connect1-diagnostic-parse1/receipt.json": "27a89ffb696914349ba526d7fae7520f24582d981ae9978044d8dfbde4a80348",
+    "work/emmc-boot-20261006-001/usb-lockdown-connect-run2/report.json": "2dadc0f7cdb6784fb8280eaff55b1596238a3961ae552c4438d4231a0c43c418",
+    "work/emmc-boot-20261006-001/usb-lockdown-connect-run2/uart-live.raw": "0648086135da3fd96cc2415babd9dbec555659f2a3d838c801d0e13ca5e212a5",
+    "work/emmc-boot-20261006-001/usb-lockdown-connect-run2/usbmon.jsonl": "33bfed163cb25534bffe8849da822e54afb410ca9911afa06d7825fb0425472b",
+    "work/emmc-boot-20261006-001/recovery-usb-lockdown-connect2/report.json": "7198df05753ae1b098575ed8ba1127f9aefaa41b7c733217d60790616b83ff31",
+    "work/usb-mux-handshake-20261007-001/lockdown-connect2-host-probe1/report.json": "0b09edf17807ac101b7486571d85b2a4b7403dc584b89f86f5c3b90b7dbb41d2",
+    "work/usb-mux-handshake-20261007-001/lockdown-connect-two-boot-identity1.json": "35d01a489b09b91937da919af9969a14200386771298a045214370464cdbf2e7",
+    "work/usb-mux-handshake-20261007-001/lockdown-connect2-first-preflight-fault1.json": "2e53f90985358a760f31add90966248d4ed13fb0a515378dc265ff573dbdeea4",
+    "work/usb-mux-handshake-20261007-001/lockdown-connect2-ownlog1/report.json": "5f0e0e6e1ddefd2c8578e2dc4a1c18341deab02841e8143dff3416bd5cb814bb",
+    "work/usb-mux-handshake-20261007-001/lockdown-connect2-diagnostic-parse1/receipt.json": "5f386a6d3cda399ff15cef01e00a12da8c203361311038eb237f3cc83abb6286",
+    "work/usb-mux-handshake-20261007-001/lockdown-connect2-lsusb-verbose1.txt": "e85e4b5c8cfd658f561f1bbe536b06bf2e2161eb74794ed5dfffa366c43d84af",
+    "work/usb-mux-handshake-20261007-001/lockdown-connect2-kernel-usb1.txt": "3f96b5ddf1bd6e08cfe495e26ccf100d5fdb16e72ea0880d64a8ad0c4c54bb30",
+    "work/usb-mux-handshake-20261007-001/lockdown-services-audit1.json": "fcc540ac2c7cc767b0bcf21ee1a3997d1c4c05fcb2c1945e2f532280d4a59aee",
+    "work/usb-mux-handshake-20261007-001/lockdown-services-audit2.json": "fcc540ac2c7cc767b0bcf21ee1a3997d1c4c05fcb2c1945e2f532280d4a59aee"
+  },
+  "host_fallback_still_required_in_both_observed_boots": true,
+  "production_profile_unchanged": true,
+  "second_boot_initial_fault": {
+    "operation": "stock usbmuxd preflight ValidatePair receive timeout",
+    "error": -7,
+    "error_name": "LOCKDOWN_E_RECEIVE_TIMEOUT",
+    "device_log": "connection #7 from usbmuxd was terminated after no further message was received",
+    "transport_root_cause_identified": false
+  },
+  "software_sources_match_tested_build": true,
+  "frozen_source_count": 44
+}

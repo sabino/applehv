@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "backlog_issue": "AHV-024",
+  "issue_complete": false,
+  "physical_mmu_enable_confirmed": true,
+  "physical_virtual_arm_init_entry_confirmed": true,
+  "physical_console_confirmed": false,
+  "physical_mapping_cleanup_confirmed": true,
+  "physical_os_boot_confirmed": false,
+  "physical": {
+    "path": "work/pinephone-lcd-physical-023",
+    "report_sha256": "94cabd40e51a543ea5e33838c2e797b38ea447fca095e5c0ef3759965623fa17",
+    "journal_sha256": "0d28d62000b2f125f58f4f1f227055dc011908c21b6b8212cf9c332854c3d4f9",
+    "mmu_check_sha256": "47c3d46f9d14c99ab2f7ab2f7922dd5315ce5536d19e073079b7fd06c67704d8",
+    "events": 162,
+    "stages_after_handoff": [
+      100,
+      110,
+      111,
+      113,
+      112
+    ],
+    "pre_mmu_registers": {
+      "sctlr": 13633544,
+      "ttbr0": 1349255168,
+      "ttbr1": 1349255168,
+      "ttbcr": 2,
+      "dacr": 1
+    },
+    "virtual_entry_registers": {
+      "sctlr": 13645837
+    },
+    "console_bytes": 0,
+    "recovered": true,
+    "sram_restored": true,
+    "recovery_seconds": 16.909501096990425,
+    "camera": "Phone visible before upload completion; inspected run frame060 is Vimzo standby placeholder",
+    "storage_sectors_written": false
+  },
+  "qemu": {
+    "path": "work/native-xnu-mmutrace-run-003",
+    "report_sha256": "1afa683bfa02bfdb37de5738ad098e38d8b78ea6de06a26dbeb9a20257d64935",
+    "passed": true,
+    "stages": [
+      100,
+      110,
+      111,
+      113,
+      112,
+      101,
+      105,
+      106,
+      102
+    ],
+    "irq_count": 2,
+    "irq_returns": 2,
+    "fiq_count": 0,
+    "scanout_nonzero_bytes": 20319,
+    "physical_execution": false
+  },
+  "diagnostic_changes": [
+    "Temporary 4 KiB SRAM identity mapping, privileged RW and execute-never; null remains unmapped",
+    "DSB after table installation; register capture before MMU and at virtual entry",
+    "Temporary mapping cleared through high aliases with descriptor clean, DSB/TLBI/DSB/ISB before original arm_init continuation"
+  ],
+  "unintegrated_helper": {
+    "path": "platform/native/pinephone-xnu-a53-cache/cache_a32.c",
+    "aarch32_cross_build_passed": true,
+    "physical_executed": false
+  },
+  "next_gate": "Place internal arm_vm_init checkpoints and capture a fault or failed register/descriptor condition; cache replacement alone did not cross the physical frontier.",
+  "verification": {
+    "ctest_passed": 15,
+    "python_passed": 293,
+    "make_test_log": "work/a53-cache-build-001/make-test-enabled-final.log",
+    "audit": "pass",
+    "audit_report": "work/arm-init-audit-001.json"
+  },
+  "follow_up_runs": [
+    {
+      "path": "work/pinephone-lcd-physical-024",
+      "report_sha256": "424ee29683e4d93417f80a7b5068034b6c98686dfa0ab7822191d100e33b97eb",
+      "journal_sha256": "63940b78414aef0843ae1339933cfcfb48c55cde4af26d512e24fa2fe11079c4",
+      "events": 168,
+      "stages_after_handoff": [
+        100,
+        110,
+        111,
+        113,
+        112,
+        114,
+        115
+      ],
+      "recovered": true,
+      "sram_restored": true,
+      "recovery_seconds": 16.91260835400317,
+      "console_bytes": 0,
+      "low_journal_unmapped_confirmed": true,
+      "early_globals_checkpoint_confirmed": true,
+      "cpu_bootstrap_checkpoint_confirmed": false,
+      "platform_init_checkpoint_confirmed": false,
+      "vm_init_return_checkpoint_confirmed": false,
+      "camera": "84 identical dark-screen frames"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-025",
+      "report_sha256": "89d9145215a06581d782e719fc4a4fd8410109cbc3359edbda21f129ff4e5095",
+      "journal_sha256": "a659c4e772b76d197d4c396f315e397ea329db7cc0cf0174f7d3676828e581af",
+      "events": 169,
+      "stages_after_handoff": [
+        100,
+        110,
+        111,
+        113,
+        112,
+        114,
+        115,
+        116
+      ],
+      "recovered": true,
+      "sram_restored": true,
+      "recovery_seconds": 16.912048272963148,
+      "console_bytes": 0,
+      "low_journal_unmapped_confirmed": true,
+      "early_globals_checkpoint_confirmed": true,
+      "cpu_bootstrap_checkpoint_confirmed": true,
+      "platform_init_checkpoint_confirmed": false,
+      "vm_init_return_checkpoint_confirmed": false,
+      "camera": "84 identical dark-screen frames"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-026",
+      "report_sha256": "dae74464ed49d50cc91ff2c94f99aea336366ac2b977689e0a8b0a0a7c8424ff",
+      "journal_sha256": "cf5794d88d049e28c72482c6fac1ef26cb17796cb6a42c904ae814c09754f99b",
+      "events": 170,
+      "stages_after_handoff": [
+        100,
+        110,
+        111,
+        113,
+        112,
+        114,
+        115,
+        116,
+        117
+      ],
+      "recovered": true,
+      "sram_restored": true,
+      "recovery_seconds": 16.920564080006443,
+      "console_bytes": 0,
+      "low_journal_unmapped_confirmed": true,
+      "early_globals_checkpoint_confirmed": true,
+      "cpu_bootstrap_checkpoint_confirmed": true,
+      "platform_init_checkpoint_confirmed": true,
+      "vm_init_return_checkpoint_confirmed": false,
+      "camera": "live frames; diagnostic panel text visible"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-027",
+      "report_sha256": "36d14a6e0013112694e38851dc2139b4d8a38f4dea07691b4724e8b337610e34",
+      "journal_sha256": "cf5794d88d049e28c72482c6fac1ef26cb17796cb6a42c904ae814c09754f99b",
+      "events": 170,
+      "stages_after_handoff": [
+        100,
+        110,
+        111,
+        113,
+        112,
+        114,
+        115,
+        116,
+        117
+      ],
+      "recovered": true,
+      "sram_restored": true,
+      "recovery_seconds": 16.93777716101613,
+      "console_bytes": 0,
+      "low_journal_unmapped_confirmed": true,
+      "early_globals_checkpoint_confirmed": true,
+      "cpu_bootstrap_checkpoint_confirmed": true,
+      "platform_init_checkpoint_confirmed": true,
+      "vm_init_return_checkpoint_confirmed": false,
+      "camera": "live frames; diagnostic panel text visible"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-028",
+      "report_sha256": "37966711803a5bf5a63c14ece5b33f5eef215647efaa869140070986e83b5239",
+      "journal_sha256": "cf5794d88d049e28c72482c6fac1ef26cb17796cb6a42c904ae814c09754f99b",
+      "events": 170,
+      "stages_after_handoff": [
+        100,
+        110,
+        111,
+        113,
+        112,
+        114,
+        115,
+        116,
+        117
+      ],
+      "recovered": true,
+      "sram_restored": true,
+      "recovery_seconds": 16.924830403004307,
+      "console_bytes": 0,
+      "low_journal_unmapped_confirmed": true,
+      "early_globals_checkpoint_confirmed": true,
+      "cpu_bootstrap_checkpoint_confirmed": true,
+      "platform_init_checkpoint_confirmed": true,
+      "vm_init_return_checkpoint_confirmed": false,
+      "camera": "live frames; diagnostic panel text visible"
+    }
+  ],
+  "physical_thread_bootstrap_return_confirmed": true,
+  "physical_cpu_bootstrap_return_confirmed": true,
+  "physical_platform_identification_return_confirmed": true,
+  "physical_virtual_memory_init_return_confirmed": false,
+  "limits_after_follow_up": [
+    "Temporary high journal alias is retained only for bounded pre-VM stops; run027 removes it before arm_vm_init and reacquires only on return",
+    "Run027 records pre-arm_vm_init checkpoint117 but no return118; absence also includes the cleanup/reacquisition code, so it does not identify the exact fault instruction",
+    "No physical kernel console or OS boot result"
+  ],
+  "cache_helper": {
+    "source": "platform/native/pinephone-xnu-a53-cache/cache_enabled_a32.S",
+    "source_sha256": "5a69348b4722f6ae952117d95158b8d4bed0def8357240b380ff50ba1a67c20e",
+    "qemu_abi_report": "work/a53-cache-qemu-002/report.json",
+    "qemu_abi_passed": true,
+    "private_kernel_qemu_report": "work/native-xnu-arm-init-cache-run-001/report.json",
+    "private_kernel_qemu_passed": true,
+    "physical_candidate_run": 28,
+    "physical_routine_execution_confirmed": false,
+    "physical_frontier_changed": false,
+    "initial_entry_cache_loop_changed": false
+  },
+  "initial_run_limitations": [
+    "New trace changes table/barrier behavior; it does not establish where the previous uninstrumented run stopped",
+    "Stage112 precedes cleanup and original arm_init body; those remain unverified physically",
+    "No physical XNU console, userspace, touch, storage or application result"
+  ]
+}

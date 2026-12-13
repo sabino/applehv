@@ -1,0 +1,5 @@
+$ python3 scripts/build_el2_probe.py
+/mnt/data/applehv/build/el2-probe/probe.elf
+Cross-build only. No QEMU, PinePhone or Apple guest executed.
+
+Exit code: 0

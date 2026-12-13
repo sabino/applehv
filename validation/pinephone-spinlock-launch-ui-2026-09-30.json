@@ -1,0 +1,733 @@
+{
+  "date": "2026-09-30",
+  "status": "physical-paired-ui-timing-complete-startup-diagnosis-pending",
+  "public_sources_sha256": {
+    "platform/native/pinephone-xnu-compat/spinlock_launch.c": "a374deab968022ee4f429b4399fab57f6ad894bc94fdc71fe967e8e69b775935",
+    "platform/native/pinephone-xnu-compat/spinlock_launch.h": "e9dce2ae4d04463a24e16b5698693440e724416ec92789b46d96b8ab534c1fb6",
+    "platform/native/pinephone-xnu-display/perf.h": "f090f3cb6e855b5ca3309f63d3d16536e04ca72132d87569061eed35ba50e8e7",
+    "platform/native/pinephone-xnu-input/ui_replay.c": "a168e704b8a7d1704983a3da5ae0c7dedca0ac7786220f3d0223b5273eba8b33",
+    "platform/native/pinephone-xnu-input/ui_replay.h": "eb04d699af81ae73f897462adba77dbcce63c05660b6945c17872b9941196b28",
+    "platform/native/pinephone-xnu-input/native_buttons.c": "a7ab91dc5dc70122045529cdcb3d3fa5d6f7d64ccc5e52d6a6d71060811920a6",
+    "scripts/check_spinlock_ui_ab.py": "e600536b66bcb1f7282f662e08b7815c196b2201dd7478d5876caf6d050ae64a",
+    "scripts/build_pinephone_spinlock.py": "da08b48342d2ee35ab37795b8865844ae0d5750a42b1acc30ed02e95cb6b014b"
+  },
+  "source_checks": {
+    "ctests": 34,
+    "python_tests": 456,
+    "make_test": "pass",
+    "repository_audit": "pass"
+  },
+  "integration": {
+    "original_operation_once": true,
+    "stock_result_and_retval_preserved": true,
+    "periodic_pid_scan": false,
+    "delayed_startup_enable": false,
+    "guarded_private_cow_and_verified_rollback": true,
+    "exact_build_bindings": "private ignored work/; not distributed"
+  },
+  "qemu_controls": {
+    "qemu8-launch-final-seed": {
+      "markers": {
+        "armed": 0.6,
+        "installed": 2.6,
+        "client": 23.45,
+        "token_sent": 35.08,
+        "reboot": 40.49
+      },
+      "exit_code": 0,
+      "gdb_exit_code": 0,
+      "data_clean": true,
+      "data_fsck_exit": 0,
+      "data_sha256": "58f41da9d534de85e4853dc25c31379059f005c38dd0c32a5584032241f10f84",
+      "root_sha256": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+      "source_sha256": "b330e1412e21c21c5e47125b18d9dba90aece054e254686ba7e35cd751700b78",
+      "source_stat_unchanged": true,
+      "pass": true
+    },
+    "qemu9-production-launch": {
+      "markers": {
+        "armed": 0.8,
+        "installed": 2.8,
+        "client": 26.26,
+        "token_sent": 35.08,
+        "reboot": 40.9
+      },
+      "exit_code": 0,
+      "gdb_exit_code": 0,
+      "data_clean": true,
+      "data_fsck_exit": 0,
+      "data_sha256": "94502de69996dc2522f8ccfac75406d001d577b5a863499d55b93cc0d8931aa8",
+      "root_sha256": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+      "source_sha256": "b330e1412e21c21c5e47125b18d9dba90aece054e254686ba7e35cd751700b78",
+      "source_stat_unchanged": true,
+      "pass": true
+    }
+  },
+  "physical_production": {
+    "private_run": "work/spinlock-launch-ab-20260930-001/phone-launch-manual1",
+    "uart_sha256": "ca67a5905ebdb6b8f795c676f2d05d6e6f496ca9d67bf42f2b71b518bff05e2f",
+    "markers_seconds": {
+      "watchdog_arm": 6.5,
+      "battery": 6.5,
+      "battery_service": 6.5,
+      "z2_ack": 18.5,
+      "z2_device_info": 18.5,
+      "z2_table3": 18.5,
+      "memread": 18.5,
+      "raw_bootload": 18.5,
+      "gt_config": 18.5,
+      "z2_source": 18.5,
+      "short_ack": 18.5,
+      "touch_gate": 18.5,
+      "spinlock_enabled": 18.5,
+      "spinlock_installed": 18.5,
+      "client": 36.0,
+      "brightness": 53.1,
+      "client_gate": 54.6,
+      "queue_enqueue": 59.6,
+      "dispatch": 59.6,
+      "touch_frame": 59.6,
+      "touch_down": 59.6,
+      "atn_signal": 59.6,
+      "frame_length": 59.6,
+      "frame_read": 59.6,
+      "encoded": 59.6,
+      "blank": 65.1,
+      "screenshot_chord": 141.2,
+      "reboot_started": 392.9,
+      "mach_reboot": 394.4,
+      "jumpdrive": 410.0
+    },
+    "installations": 35,
+    "reported_install_failures": 0,
+    "heartbeat_rows_with_former_hot_lock_top_pc": 0,
+    "panic_count": 0,
+    "queue_full": 0,
+    "request_failed": 0,
+    "replay_enabled": false,
+    "extra_benchmark_instrumentation": false,
+    "user_feedback": "All work; feels faster after a wait, but initially slower than normal.",
+    "boot_sha256": {
+      "kernel_sha256": "583447d2873e41d35dfb4c748e530328350d932460b3e22faca9fffe2fc9656b",
+      "timer_sha256": "7bc6c80bdbcf8258f356890015a988bae65f37de817db0b3bc7c3f5b1272515d",
+      "initializer_sha256": "e1a1ffd6cfb8a1676a6c295afaff5208ff1f55dbfc1316cb64bb26ab387dd1bc"
+    },
+    "display_sha256": "61e49a29d716fa1b03e24f6e1772110ac3099682c6270c66f186ef9b6f13bfbe",
+    "post_run_integrity": {
+      "data_sha256": "01af4363f7dfb2d009dac12dc7419ca769645054c351fc9d810bd349f88c0e16",
+      "root_sha256": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+      "data_attributes": "0x80000100",
+      "data_clean_bit": true,
+      "data_fsck_exit": 0,
+      "bytes": 536870912,
+      "screenshot_count": 12
+    }
+  },
+  "physical_off_replay": {
+    "private_run": "work/spinlock-launch-ab-20260930-001/phone-replay-off1",
+    "events": 203,
+    "sequence": "three unlocks, three Settings opens, eight Settings list drags, three Photos opens; screenshots outside phase windows",
+    "screen_checks": [
+      "Home",
+      "Settings",
+      "Settings list",
+      "offline Photos grid"
+    ],
+    "clock_hz": 24000000,
+    "uart_sha256": "7f7721e1d0d40fc8219c8c483be9e3ca4781a28a9e582cb8aab44b5711f9e26c",
+    "clock_source": "generic_counter",
+    "damaged_uart_rows": {
+      "gap": 12,
+      "late": 0,
+      "swp": 0,
+      "phase": 0
+    },
+    "phases": {
+      "unlock": {
+        "duration_seconds": 25.39675866666667,
+        "gap": {
+          "samples": 157,
+          "buckets": 40,
+          "excluded_boundary_buckets": 2,
+          "sum_ms": 20551.633041666664,
+          "mean_ms": 130.90212128450108,
+          "max_ms": 6676.775125
+        },
+        "late": {
+          "samples": 660,
+          "buckets": 11,
+          "excluded_boundary_buckets": 2,
+          "sum_ms": 11055.766958333334,
+          "mean_ms": 16.75116205808081,
+          "max_ms": 1097.9041249999998
+        },
+        "swp": {
+          "samples": 15,
+          "buckets": 15,
+          "excluded_boundary_buckets": 2,
+          "mean_per_second": 4716.7474259649625,
+          "observed_seconds": 23.991320666666667,
+          "traps": 113161,
+          "max_interval_seconds": 3.5923576250000053,
+          "peak_per_second": 16338.320424707075
+        }
+      },
+      "settings": {
+        "duration_seconds": 18.254795958333332,
+        "gap": {
+          "samples": 160,
+          "buckets": 40,
+          "excluded_boundary_buckets": 1,
+          "sum_ms": 13762.681791666668,
+          "mean_ms": 86.01676119791667,
+          "max_ms": 3474.3103333333333
+        },
+        "late": {
+          "samples": 900,
+          "buckets": 15,
+          "excluded_boundary_buckets": 2,
+          "sum_ms": 2449.8770833333333,
+          "mean_ms": 2.722085648148148,
+          "max_ms": 72.48508333333334
+        },
+        "swp": {
+          "samples": 17,
+          "buckets": 17,
+          "excluded_boundary_buckets": 2,
+          "mean_per_second": 9012.96194997629,
+          "observed_seconds": 18.050004083333334,
+          "traps": 162684,
+          "max_interval_seconds": 1.205672916666657,
+          "peak_per_second": 42429.46826818622
+        }
+      },
+      "scrolling": {
+        "duration_seconds": 20.894723166666665,
+        "gap": {
+          "samples": 288,
+          "buckets": 72,
+          "excluded_boundary_buckets": 1,
+          "sum_ms": 17256.841875,
+          "mean_ms": 59.91958984375,
+          "max_ms": 713.2579999999999
+        },
+        "late": {
+          "samples": 960,
+          "buckets": 16,
+          "excluded_boundary_buckets": 2,
+          "sum_ms": 3129.5744583333335,
+          "mean_ms": 3.2599733940972224,
+          "max_ms": 77.95579166666667
+        },
+        "swp": {
+          "samples": 17,
+          "buckets": 17,
+          "excluded_boundary_buckets": 2,
+          "mean_per_second": 6948.180229732083,
+          "observed_seconds": 19.086004624999987,
+          "traps": 132613,
+          "max_interval_seconds": 1.231436208333335,
+          "peak_per_second": 11147.940230911707
+        }
+      },
+      "photos": {
+        "duration_seconds": 18.049578583333357,
+        "gap": {
+          "samples": 128,
+          "buckets": 32,
+          "excluded_boundary_buckets": 2,
+          "sum_ms": 13256.438916666668,
+          "mean_ms": 103.56592903645834,
+          "max_ms": 4173.980833333333
+        },
+        "late": {
+          "samples": 840,
+          "buckets": 14,
+          "excluded_boundary_buckets": 2,
+          "sum_ms": 2247.523375,
+          "mean_ms": 2.6756230654761906,
+          "max_ms": 60.191250000000004
+        },
+        "swp": {
+          "samples": 16,
+          "buckets": 16,
+          "excluded_boundary_buckets": 2,
+          "mean_per_second": 6997.863857169276,
+          "observed_seconds": 16.971750583333346,
+          "traps": 118766,
+          "max_interval_seconds": 1.271061000000003,
+          "peak_per_second": 36179.12231791208
+        }
+      }
+    },
+    "post_run_integrity": {
+      "data_sha256": "0a19b5330432a4239df0e6ef55e66d5ea7461d1b0393148646a0c77707788e04",
+      "root_sha256": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+      "data_attributes": "0x80000100",
+      "data_clean_bit": true,
+      "data_fsck_exit": 0,
+      "bytes": 536870912,
+      "screenshot_count": 11
+    }
+  },
+  "benchmark_bundles": {
+    "off_display_sha256": "f4e7a15d98bb39d298c44cf544443d35f5ed6f3b063bffab2133ddab2b359295",
+    "on_display_sha256": "7ee115301eb65fd6cec64bcc08eff71c7a497295755320f8ed47b1ab3ee4a9ad",
+    "display_difference_bytes": 1,
+    "module_matches_production": true,
+    "production_module_sha256": "728176890996dac36cf87d3b6285d1cc6333fb1084f0932bf67e43f1961d8730"
+  },
+  "remaining": [
+    "One OFF/ON pair sharply reduces traps but does not establish consistent UI timing improvement.",
+    "User-reported cold-start slowdown remains unresolved.",
+    "Frame gaps include intentional pauses and do not measure app-open latency or animation FPS.",
+    "UART interleaving damages 12 OFF and 8 ON gap rows; phase-crossing buckets are excluded.",
+    "Order/cache controls, forced live contention and SMP acceptance remain pending.",
+    "Heartbeat top-PC absence does not prove zero hot-lock traps at every instant.",
+    "QEMU fresh-seed reset and SPI2 touch-tree abort remain open; QEMU controls do not establish physical replay."
+  ],
+  "rollback": "AHVBOOT/native/rollback-spinlock-launch-manual-20260930",
+  "distributed_apple_firmware_or_derived_bytes": false,
+  "physical_on_replay": {
+    "private_run": "work/spinlock-launch-ab-20260930-001/phone-replay-on1",
+    "events": 203,
+    "clock_hz": 24000000,
+    "uart_sha256": "c9beec81d7e34f50b2dde1dbb8911c44151c271c1faceec51d8830427cc22187",
+    "clock_source": "generic_counter",
+    "damaged_uart_rows": {
+      "gap": 8,
+      "late": 0,
+      "swp": 0,
+      "phase": 0
+    },
+    "phases": {
+      "unlock": {
+        "duration_seconds": 26.28756145833333,
+        "gap": {
+          "samples": 172,
+          "buckets": 44,
+          "excluded_boundary_buckets": 2,
+          "sum_ms": 21173.649375,
+          "mean_ms": 123.10261264534884,
+          "max_ms": 6208.525791666666
+        },
+        "late": {
+          "samples": 780,
+          "buckets": 13,
+          "excluded_boundary_buckets": 2,
+          "sum_ms": 10893.314375,
+          "mean_ms": 13.96578766025641,
+          "max_ms": 845.9411249999999
+        },
+        "swp": {
+          "samples": 16,
+          "buckets": 16,
+          "excluded_boundary_buckets": 2,
+          "mean_per_second": 4.436766686206341,
+          "observed_seconds": 23.665882708333328,
+          "traps": 105,
+          "max_interval_seconds": 3.332261333333335,
+          "peak_per_second": 16.342836171839426
+        }
+      },
+      "settings": {
+        "duration_seconds": 18.10342670833333,
+        "gap": {
+          "samples": 160,
+          "buckets": 40,
+          "excluded_boundary_buckets": 2,
+          "sum_ms": 13510.291791666667,
+          "mean_ms": 84.43932369791666,
+          "max_ms": 2860.4685833333333
+        },
+        "late": {
+          "samples": 900,
+          "buckets": 15,
+          "excluded_boundary_buckets": 2,
+          "sum_ms": 2433.923625,
+          "mean_ms": 2.7043595833333334,
+          "max_ms": 65.99416666666667
+        },
+        "swp": {
+          "samples": 16,
+          "buckets": 16,
+          "excluded_boundary_buckets": 2,
+          "mean_per_second": 12.79922409303045,
+          "observed_seconds": 17.03228245833334,
+          "traps": 218,
+          "max_interval_seconds": 1.225446291666671,
+          "peak_per_second": 94.34125509449865
+        }
+      },
+      "scrolling": {
+        "duration_seconds": 21.221177999999995,
+        "gap": {
+          "samples": 304,
+          "buckets": 76,
+          "excluded_boundary_buckets": 1,
+          "sum_ms": 18244.242708333335,
+          "mean_ms": 60.01395627741229,
+          "max_ms": 748.7589583333332
+        },
+        "late": {
+          "samples": 960,
+          "buckets": 16,
+          "excluded_boundary_buckets": 2,
+          "sum_ms": 3232.282666666667,
+          "mean_ms": 3.3669611111111113,
+          "max_ms": 76.633625
+        },
+        "swp": {
+          "samples": 18,
+          "buckets": 18,
+          "excluded_boundary_buckets": 2,
+          "mean_per_second": 104.29420365393635,
+          "observed_seconds": 20.269582833333345,
+          "traps": 2114,
+          "max_interval_seconds": 1.2668961250000024,
+          "peak_per_second": 201.70685084245414
+        }
+      },
+      "photos": {
+        "duration_seconds": 18.076792333333344,
+        "gap": {
+          "samples": 120,
+          "buckets": 30,
+          "excluded_boundary_buckets": 2,
+          "sum_ms": 13085.862958333333,
+          "mean_ms": 109.04885798611112,
+          "max_ms": 4415.567125
+        },
+        "late": {
+          "samples": 900,
+          "buckets": 15,
+          "excluded_boundary_buckets": 2,
+          "sum_ms": 2390.551875,
+          "mean_ms": 2.65616875,
+          "max_ms": 68.119875
+        },
+        "swp": {
+          "samples": 16,
+          "buckets": 16,
+          "excluded_boundary_buckets": 2,
+          "mean_per_second": 5.986291553737054,
+          "observed_seconds": 17.038929541666676,
+          "traps": 102,
+          "max_interval_seconds": 1.2200807916666747,
+          "peak_per_second": 27.71233785034865
+        }
+      }
+    },
+    "markers_seconds": {
+      "watchdog_arm": 6.0,
+      "battery": 6.0,
+      "battery_service": 6.0,
+      "z2_ack": 12.5,
+      "z2_device_info": 12.5,
+      "z2_table3": 12.5,
+      "memread": 12.5,
+      "raw_bootload": 12.5,
+      "gt_config": 12.5,
+      "z2_source": 12.5,
+      "short_ack": 12.5,
+      "spinlock_enabled": 12.5,
+      "spinlock_installed": 12.5,
+      "touch_gate": 16.5,
+      "client": 35.1,
+      "brightness": 53.1,
+      "client_gate": 54.6,
+      "blank": 65.6,
+      "replay_started": 71.1,
+      "queue_enqueue": 73.1,
+      "dispatch": 73.1,
+      "touch_frame": 73.1,
+      "touch_down": 73.1,
+      "atn_signal": 73.1,
+      "frame_length": 73.1,
+      "frame_read": 73.1,
+      "encoded": 73.1,
+      "screenshot_chord": 98.2,
+      "replay_complete": 165.4,
+      "reboot_started": 172.7,
+      "mach_reboot": 174.7,
+      "jumpdrive": 190.3
+    },
+    "installations": 36,
+    "reported_install_failures": 0,
+    "panic_count": 0,
+    "queue_full": 0,
+    "request_failed": 0,
+    "post_run_integrity": {
+      "data_sha256": "2e8660cc0e9d6117db7ae29454cbf7b05ddf04bd85283e0776a8a0efc8891f45",
+      "root_sha256": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+      "data_attributes": "0x80000100",
+      "data_clean_bit": true,
+      "data_fsck_exit": 0,
+      "bytes": 536870912,
+      "screenshot_count": 16
+    },
+    "screen_checks": [
+      "Home",
+      "Settings",
+      "Settings list",
+      "offline Photos grid"
+    ],
+    "boot_sha256": {
+      "kernel_sha256": "2e785fa61c86786b782a2423190d14b5f080cdfd9bd4ab914c5a4e172fda5a90",
+      "timer_sha256": "8fb90cf48215c6cd476769a671c43ec5c999b63e1ad578c36a1e9f9d9d378e11",
+      "initializer_sha256": "e1a1ffd6cfb8a1676a6c295afaff5208ff1f55dbfc1316cb64bb26ab387dd1bc"
+    }
+  },
+  "paired_comparison": {
+    "differences": {
+      "unlock": {
+        "gap": {
+          "sum_ms": {
+            "on_minus_off": 622.0163333333367,
+            "percent": 3.0266029569146813
+          },
+          "mean_ms": {
+            "on_minus_off": -7.799508639152236,
+            "percent": -5.958275207932562
+          },
+          "max_ms": {
+            "on_minus_off": -468.2493333333341,
+            "percent": -7.013106246158529
+          }
+        },
+        "late": {
+          "sum_ms": {
+            "on_minus_off": -162.45258333333368,
+            "percent": -1.4693922542468596
+          },
+          "mean_ms": {
+            "on_minus_off": -2.7853743978243983,
+            "percent": -16.627947292055033
+          },
+          "max_ms": {
+            "on_minus_off": -251.96299999999985,
+            "percent": -22.94945380590495
+          }
+        },
+        "swp": {
+          "mean_per_second": {
+            "on_minus_off": -4712.310659278756,
+            "percent": -99.90593588578048
+          },
+          "peak_per_second": {
+            "on_minus_off": -16321.977588535236,
+            "percent": -99.89997236100766
+          }
+        }
+      },
+      "settings": {
+        "gap": {
+          "sum_ms": {
+            "on_minus_off": -252.39000000000124,
+            "percent": -1.8338722337736812
+          },
+          "mean_ms": {
+            "on_minus_off": -1.577437500000002,
+            "percent": -1.8338722337736701
+          },
+          "max_ms": {
+            "on_minus_off": -613.84175,
+            "percent": -17.668017278441162
+          }
+        },
+        "late": {
+          "sum_ms": {
+            "on_minus_off": -15.953458333333401,
+            "percent": -0.6511942350849287
+          },
+          "mean_ms": {
+            "on_minus_off": -0.017726064814814535,
+            "percent": -0.6511942350849176
+          },
+          "max_ms": {
+            "on_minus_off": -6.490916666666664,
+            "percent": -8.954830936480029
+          }
+        },
+        "swp": {
+          "mean_per_second": {
+            "on_minus_off": -9000.16272588326,
+            "percent": -99.85799092280575
+          },
+          "peak_per_second": {
+            "on_minus_off": -42335.12701309172,
+            "percent": -99.77765157343431
+          }
+        }
+      },
+      "scrolling": {
+        "gap": {
+          "sum_ms": {
+            "on_minus_off": 987.4008333333368,
+            "percent": 5.721793364542482
+          },
+          "mean_ms": {
+            "on_minus_off": 0.09436643366228736,
+            "percent": 0.15748845061918093
+          },
+          "max_ms": {
+            "on_minus_off": 35.5009583333333,
+            "percent": 4.977295499431245
+          }
+        },
+        "late": {
+          "sum_ms": {
+            "on_minus_off": 102.70820833333346,
+            "percent": 3.281858594539755
+          },
+          "mean_ms": {
+            "on_minus_off": 0.10698771701388887,
+            "percent": 3.281858594539755
+          },
+          "max_ms": {
+            "on_minus_off": -1.322166666666675,
+            "percent": -1.6960467444422367
+          }
+        },
+        "swp": {
+          "mean_per_second": {
+            "on_minus_off": -6843.886026078147,
+            "percent": -98.49897095058576
+          },
+          "peak_per_second": {
+            "on_minus_off": -10946.233380069252,
+            "percent": -98.19063569893254
+          }
+        }
+      },
+      "photos": {
+        "gap": {
+          "sum_ms": {
+            "on_minus_off": -170.5759583333347,
+            "percent": -1.286740424073296
+          },
+          "mean_ms": {
+            "on_minus_off": 5.4829289496527736,
+            "percent": 5.294143547655161
+          },
+          "max_ms": {
+            "on_minus_off": 241.5862916666665,
+            "percent": 5.78791090120403
+          }
+        },
+        "late": {
+          "sum_ms": {
+            "on_minus_off": 143.0284999999999,
+            "percent": 6.363827028050362
+          },
+          "mean_ms": {
+            "on_minus_off": -0.019454315476190587,
+            "percent": -0.7270947738196587
+          },
+          "max_ms": {
+            "on_minus_off": 7.92862499999999,
+            "percent": 13.17238801320788
+          }
+        },
+        "swp": {
+          "mean_per_second": {
+            "on_minus_off": -6991.877565615539,
+            "percent": -99.91445544417667
+          },
+          "peak_per_second": {
+            "on_minus_off": -36151.40998006173,
+            "percent": -99.92340240427383
+          }
+        }
+      }
+    },
+    "mean_swp_reduction_percent_by_phase": {
+      "unlock": 99.90593588578048,
+      "settings": 99.85799092280575,
+      "scrolling": 98.49897095058576,
+      "photos": 99.91445544417667
+    },
+    "consistent_mean_frame_gap_improvement_established": false,
+    "matched_app_open_latency_or_fps_speedup_established": false
+  },
+  "pre_action_startup_20_seconds": {
+    "off": {
+      "duration_seconds": 20.0,
+      "gap": {
+        "samples": 49,
+        "buckets": 13,
+        "excluded_boundary_buckets": 2,
+        "sum_ms": 6902.382375,
+        "mean_ms": 140.86494642857141,
+        "max_ms": 1667.8391666666669
+      },
+      "late": {
+        "samples": 240,
+        "buckets": 4,
+        "excluded_boundary_buckets": 2,
+        "sum_ms": 11101.535916666666,
+        "mean_ms": 46.25639965277777,
+        "max_ms": 1288.7645416666667
+      },
+      "swp": {
+        "samples": 8,
+        "buckets": 8,
+        "excluded_boundary_buckets": 2,
+        "mean_per_second": 7430.591687836929,
+        "observed_seconds": 17.28529912500001,
+        "traps": 128440,
+        "max_interval_seconds": 3.254162291666667,
+        "peak_per_second": 38638.333554889985
+      }
+    },
+    "on": {
+      "duration_seconds": 20.0,
+      "gap": {
+        "samples": 60,
+        "buckets": 15,
+        "excluded_boundary_buckets": 2,
+        "sum_ms": 6282.489,
+        "mean_ms": 104.70815,
+        "max_ms": 334.5009166666666
+      },
+      "late": {
+        "samples": 240,
+        "buckets": 4,
+        "excluded_boundary_buckets": 2,
+        "sum_ms": 11003.838208333333,
+        "mean_ms": 45.84932586805555,
+        "max_ms": 107.61041666666667
+      },
+      "swp": {
+        "samples": 9,
+        "buckets": 9,
+        "excluded_boundary_buckets": 2,
+        "mean_per_second": 6.824320634615624,
+        "observed_seconds": 19.04951525,
+        "traps": 130,
+        "max_interval_seconds": 2.4546419166666666,
+        "peak_per_second": 34.23074834684892
+      }
+    }
+  },
+  "production_restore": {
+    "private_manifest": "work/spinlock-launch-ab-20260930-001/stage-manifest-restore-launch-manual.json",
+    "phone_state": "Jumpdrive recovery",
+    "selected_native_bundle": "ordinary physical input; launch enabled; no automatic replay or extra benchmark instrumentation",
+    "file_sha256": {
+      "kernel.bin": "583447d2873e41d35dfb4c748e530328350d932460b3e22faca9fffe2fc9656b",
+      "timer.bin": "7bc6c80bdbcf8258f356890015a988bae65f37de817db0b3bc7c3f5b1272515d",
+      "display.bin": "61e49a29d716fa1b03e24f6e1772110ac3099682c6270c66f186ef9b6f13bfbe",
+      "native.guarded.scr": "92766c22b04cb83e4ba85e47269bcf1ca0931e6d58632dfacdd594a0f036a26e"
+    },
+    "live_hashes_verified": true,
+    "rollback_archive": {
+      "archive": "work/spinlock-launch-ab-20260930-001/archive-after-replay-on1",
+      "archived_count": 2,
+      "retained": [
+        "rollback-spinlock-replay-on-20260930",
+        "rollback-spinlock-launch-manual-20260930"
+      ]
+    }
+  }
+}

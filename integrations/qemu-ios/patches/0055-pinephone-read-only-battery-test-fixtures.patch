@@ -1,0 +1,113 @@
+From 64b362b9d8e9e12e4b839f9ff7cf8bd480bb93f5 Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Wed, 30 Sep 2026 12:52:42 -0300
+Subject: [PATCH] pinephone: add explicit read-only battery test fixtures
+
+---
+ hw/arm/virt.c | 62 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 2f8bcde..786c248 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -3064,6 +3064,7 @@ typedef struct PinephoneContractMachineState {
+     uint8_t axp803_gpio0_voltage;
+     bool pmic_test_cdp;
+     uint8_t axp803_vbus_limit;
++    uint32_t battery_test_state;
+     uint32_t ccu_de_pll;
+     int64_t ccu_de_pll_enable_ns;
+     uint32_t button_mask;
+@@ -4135,6 +4136,9 @@ static uint64_t pinephone_contract_ccu_read(void *opaque, hwaddr offset,
+ {
+     PinephoneContractMachineState *s = opaque;
+ 
++    if (offset == 0x74 && s->battery_test_state) {
++        return 0; /* Explicit synthetic fixture: THS module clock disabled. */
++    }
+     switch (offset) {
+     case 0x00:
+         return s->ccu_cpux_pll;
+@@ -5194,6 +5198,31 @@ static void pinephone_contract_rsb_reset(PinephoneContractMachineState *s)
+ static bool pinephone_contract_axp803_read(PinephoneContractMachineState *s,
+                                           uint32_t reg, uint32_t *value)
+ {
++    /* Explicit synthetic samples only. Default state 0 preserves NACKs for
++     * unmodeled analog/gauge registers; no physical accuracy is implied. */
++    if (s->battery_test_state) {
++        bool powered = s->battery_test_state == 1 || s->battery_test_state == 5;
++        switch (reg) {
++        case 0x00: *value = powered ? (s->battery_test_state == 1 ? 0x3c : 0x38) : 0x08; return true;
++        case 0x01: *value = powered ? 0x70 : 0x30; return true;
++        case 0xb9:
++            *value = s->battery_test_state == 4 ? 37 :
++                     0x80 | (s->battery_test_state == 3 ? 2 :
++                     s->battery_test_state == 5 ? 100 :
++                     s->battery_test_state == 1 ? 37 : 36);
++            return true;
++        case 0x82: *value = 0xc0; return true;
++        case 0x30: *value = 0x01; return true;
++        case 0x35: *value = 0x18; return true;
++        case 0x78: *value = 0xd6; return true;
++        case 0x79: *value = 8; return true;
++        case 0x7a: *value = s->battery_test_state == 1 ? 6 : 0; return true;
++        case 0x7b: *value = s->battery_test_state == 1 ? 4 : 0; return true;
++        case 0x7c: *value = powered ? 0 : 12; return true;
++        case 0x7d: *value = powered ? 0 : 8; return true;
++        default: break;
++        }
++    }
+     switch (reg) {
+     case 0x00:
+         if (!s->pmic_test_cdp) {
+@@ -5642,6 +5671,36 @@ static void pinephone_contract_set_button_mask(Object *obj, Visitor *v,
+     pinephone_contract_set_buttons(s, mask);
+ }
+ 
++static void pinephone_contract_get_battery_test_state(Object *obj, Visitor *v,
++                                                     const char *name, void *opaque,
++                                                     Error **errp)
++{
++    PinephoneContractMachineState *s = OBJECT_CHECK(PinephoneContractMachineState,
++                                                   obj, TYPE_APPLEHV_PINEPHONE_CONTRACT);
++    uint32_t state = s->battery_test_state;
++    visit_type_uint32(v, name, &state, errp);
++}
++
++static void pinephone_contract_set_battery_test_state(Object *obj, Visitor *v,
++                                                     const char *name, void *opaque,
++                                                     Error **errp)
++{
++    PinephoneContractMachineState *s = OBJECT_CHECK(PinephoneContractMachineState,
++                                                   obj, TYPE_APPLEHV_PINEPHONE_CONTRACT);
++    uint32_t state = 0;
++    Error *local_err = NULL;
++    visit_type_uint32(v, name, &state, &local_err);
++    if (local_err) {
++        error_propagate(errp, local_err);
++        return;
++    }
++    if (state > 5) {
++        error_setg(errp, "battery-test-state accepts 0 through 5 only");
++        return;
++    }
++    s->battery_test_state = state;
++}
++
+ static void pinephone_contract_reset(void *opaque)
+ {
+     PinephoneContractMachineState *s = opaque;
+@@ -6184,6 +6243,9 @@ static void pinephone_contract_instance_init(Object *obj)
+     object_property_add_bool(obj, "pmic-test-cdp",
+                              pinephone_contract_get_pmic_test_cdp,
+                              pinephone_contract_set_pmic_test_cdp);
++    object_property_add(obj, "battery-test-state", "uint32",
++                        pinephone_contract_get_battery_test_state,
++                        pinephone_contract_set_battery_test_state, NULL, NULL);
+     object_property_add(obj, "button-mask", "uint32",
+                         pinephone_contract_get_button_mask,
+                         pinephone_contract_set_button_mask, NULL, NULL);
+-- 
+2.55.0
+

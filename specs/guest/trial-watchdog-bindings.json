@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "scope": "explicit isolated trial profiles only",
+  "initializer": {
+    "base": 1074266112,
+    "entry_branch_offset": 4,
+    "original_resume": 1074266176,
+    "slot": [
+      247532,
+      248288
+    ],
+    "accepted_images": [
+      {
+        "bytes": 5998368,
+        "sha256": "e1a1ffd6cfb8a1676a6c295afaff5208ff1f55dbfc1316cb64bb26ab387dd1bc"
+      },
+      {
+        "bytes": 5998368,
+        "sha256": "6b12672940bf3ba24191579bf86472a9ae4f0dd633a62f4e88e42a15eaf169cd"
+      },
+      {
+        "bytes": 5998368,
+        "sha256": "e2b03b4f005a5255d971620a32f2d41a089c8c18e5d88dc6520350af7ca79fd6"
+      }
+    ]
+  },
+  "watchdog": {
+    "physical_page": 29494272,
+    "timeout_seconds": 16,
+    "mode_owned_mask": 241,
+    "mode_value": 177,
+    "config_owned_mask": 3,
+    "config_value": 1,
+    "reload_key": 5295
+  },
+  "profiles": {
+    "m68ap": {
+      "build": "4A102",
+      "module_name": "timer.bin",
+      "module_base": 3228368896,
+      "module_guard_bytes": 65536,
+      "module_guard_sha256": "ec32d446207adbc191b1ddd781113f717dd22d4ae49a7928d93022eb381d5072",
+      "slot": [
+        28928,
+        30720
+      ],
+      "timer_init_offset": 0,
+      "irq_signal_offset": 1184,
+      "ns_timer_init": 3228369697,
+      "ns_timer_prefix32_sha256": "fd3dd1164f86ec8505eb28b85b446afee0e204cc0945080242390b861aed917a",
+      "original_signal": 3228402360,
+      "reboot_status": 3228405704,
+      "serial_select": 0,
+      "init_before_sha256": "a9f89b0ec6edcbe6dbb4c94fcc05a7171fbcaa94b4582808b901a5359ca67ffd",
+      "signal_before_sha256": "af184c82fe1ecba6c8d9734de1b081da38a5af40eb99d96bb23a5a5f778e2237",
+      "kernel_symbols": {
+        "io_map": {
+          "address": 3221622239,
+          "prefix32_sha256": "11fc832f842b30ebf4262b620e01153c7b361e3c485eee060e83a11446588b6f"
+        },
+        "map_device": {
+          "address": 3221591401,
+          "prefix32_sha256": "910f86e4d43c5b4aa0d7854ca79f9ed5c98bc9542d8c5e27103458c54b348844"
+        },
+        "timebase": {
+          "address": 3221624008,
+          "prefix32_sha256": "1e9b993d1b6a153da02cb0a1b3e084899f7d349bec58b4664add2aa80b8761ac"
+        },
+        "print": {
+          "address": 3221357319,
+          "prefix32_sha256": "8ddffaa98427a33e605c0405e0fbc239395649e5f612835715e9ca1d5af6bfa9"
+        }
+      },
+      "ns_timer_branch_offset": 4
+    },
+    "n45ap": {
+      "build": "4A102",
+      "module_name": "timer.bin",
+      "module_base": 3228368896,
+      "module_guard_bytes": 65536,
+      "module_guard_sha256": "e0172ad1ae470d50603caf473081438cde06106bf7af12aa9dccef99f7547044",
+      "slot": [
+        28928,
+        30720
+      ],
+      "timer_init_offset": 0,
+      "irq_signal_offset": 1184,
+      "ns_timer_init": 3228369697,
+      "ns_timer_prefix32_sha256": "fd3dd1164f86ec8505eb28b85b446afee0e204cc0945080242390b861aed917a",
+      "original_signal": 3228402360,
+      "reboot_status": 3228405704,
+      "serial_select": 0,
+      "init_before_sha256": "a9f89b0ec6edcbe6dbb4c94fcc05a7171fbcaa94b4582808b901a5359ca67ffd",
+      "signal_before_sha256": "af184c82fe1ecba6c8d9734de1b081da38a5af40eb99d96bb23a5a5f778e2237",
+      "kernel_symbols": {
+        "io_map": {
+          "address": 3221622239,
+          "prefix32_sha256": "11fc832f842b30ebf4262b620e01153c7b361e3c485eee060e83a11446588b6f"
+        },
+        "map_device": {
+          "address": 3221591401,
+          "prefix32_sha256": "910f86e4d43c5b4aa0d7854ca79f9ed5c98bc9542d8c5e27103458c54b348844"
+        },
+        "timebase": {
+          "address": 3221624008,
+          "prefix32_sha256": "1e9b993d1b6a153da02cb0a1b3e084899f7d349bec58b4664add2aa80b8761ac"
+        },
+        "print": {
+          "address": 3221357319,
+          "prefix32_sha256": "8ddffaa98427a33e605c0405e0fbc239395649e5f612835715e9ca1d5af6bfa9"
+        }
+      },
+      "ns_timer_branch_offset": 4
+    },
+    "iphone313": {
+      "build": "7E18",
+      "module_name": "module.bin",
+      "module_base": 3229614080,
+      "module_guard_bytes": 36864,
+      "module_guard_sha256": "3c816ca660088e80113b20581bc3a0b584201c711ca3c3c5e1d6eee7f9d9988e",
+      "slot": [
+        4096,
+        8192
+      ],
+      "timer_init_offset": 134,
+      "irq_signal_offset": 980,
+      "ns_timer_init": 3229614413,
+      "ns_timer_prefix32_sha256": "a6465e68451306d592b0acfc0443a869d28d3ea8ffd2a8f987128fcf8c5e7346",
+      "original_signal": 3221627888,
+      "reboot_status": 3229647096,
+      "serial_select": 3221614617,
+      "init_before_sha256": "4e683a73cfe98ae5c756f7949d8ae9b7daa08aefed5d454395c46af7330a7ff9",
+      "signal_before_sha256": "71041c7bfc907eaaba737b8e8fa512070b216461d69d584c5c1b0ae7c7a4c193",
+      "kernel_symbols": {
+        "io_map": {
+          "address": 3221657149,
+          "prefix32_sha256": "caf371aeb6617e7db362161bf7598c9aaa8ea1867b38761cc0d30b7e2d870731"
+        },
+        "map_device": {
+          "address": 3221622245,
+          "prefix32_sha256": "76fdacb8b2983eaa784b08dece8b3e11e85b8fa45a1c67b94012d94232cd948b"
+        },
+        "timebase": {
+          "address": 3221659348,
+          "prefix32_sha256": "1e9b993d1b6a153da02cb0a1b3e084899f7d349bec58b4664add2aa80b8761ac"
+        },
+        "serial_select": {
+          "address": 3221614617,
+          "prefix32_sha256": "f0f07f68d7d5fe27c1dc2ace359ff844ff8c2e393de4fdd9201403502bcba1cb"
+        },
+        "cpu_signal": {
+          "address": 3221627888,
+          "prefix32_sha256": "866272f0adb644c6a78fae10623fd754a017a18522a03a80da7ab843207340f4"
+        },
+        "print": {
+          "address": 3221366805,
+          "prefix32_sha256": "0d6a97ed1935be3bc05281c1e10a0d7e9505aa8673462f298787472c21714cc8"
+        }
+      }
+    }
+  }
+}

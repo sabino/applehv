@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-07",
+  "issue": "AHV-036",
+  "classification": "software-only exact-build gated USB timer",
+  "physical_executed": false,
+  "hardware_cadence_measured": false,
+  "pairing_proven": false,
+  "original_kernel_sha256": "f36a88d611d3b906ae858f377e21853b40b214b2bea99cb2f988e380698e6ce9",
+  "guard_count": 19,
+  "all_guards_verified_against_immutable_kernel": true,
+  "requested_interval_ms": 1,
+  "measured_interval_report_implemented": true,
+  "creator_owner_loop_references_retained_until_reboot": true,
+  "cancellation_is_not_join": true,
+  "request_timeouts_implemented": false,
+  "private_ARM_receipt": "work/usb-device-unattended-20261007-001/abi/native-timer-arm1/receipt.json",
+  "private_ARM_receipt_sha256": "bec68b2e7df507f64f271c7f64e3d86a2b42c0600db51645a2075e44e06787a8",
+  "undefined_imports": [],
+  "private_ARM_closure_bytes": 49170,
+  "focused_UBSan_scenarios": 46,
+  "checks": {
+    "ctests": 65,
+    "python_tests": 729,
+    "skips": 0,
+    "log": "work/usb-device-unattended-20261007-001/make-test-timer1.log",
+    "log_sha256": "7b565a6f7a03fe0c390bdf9727176bec5b266dbb09d882337539ee0e984b3429"
+  },
+  "source_sha256": {
+    "platform/native/pinephone-xnu-usb/native_timer.c": "116129bce0b4a327fdf4b4e7788b14dec030d6031527dfcc4160c4c619bb53b4",
+    "platform/native/pinephone-xnu-usb/native_timer.h": "c156df742ac04e3d430e8e0de25948fd35c64ef3632a4d4dfac8c05be68f7361",
+    "tests/test_usb_native_timer.py": "0320396a58933403dca84007711114436acb3949e29eb8a76aa19149f0c574f5",
+    "tests/usb_native_timer_test.c": "583f8272af9e524048630da363665280bd3193b735e18e76e4e5e8236497a79f",
+    "applehv/usb_build.py": "3bb84a2c34fb75b69dc03f01f21bb575d0cbb82d3d76e8807a577fa035bcf1c3"
+  },
+  "next_acceptance": "Actual phone callbacks with measured cadence and genuine PIO transactions; no 1kHz or pairing claim from scheduling alone."
+}

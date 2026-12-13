@@ -1,0 +1,67 @@
+From b719d9c98b9d5a77683bb484fe9625d69cb99386 Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Fri, 25 Sep 2026 09:40:26 -0300
+Subject: [PATCH] Model A64 SRAM A1 and A2 for PinePhone SPL
+
+---
+ hw/arm/virt.c | 35 +++++++++++++++++++++++++++++++++--
+ 1 file changed, 33 insertions(+), 2 deletions(-)
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index d474619..9dba0ba 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -2896,6 +2896,9 @@ DEFINE_VIRT_MACHINE_AS_LATEST(6, 2)
+ typedef struct PinephoneContractMachineState {
+     VirtMachineState parent;
+     MemoryRegion sram_a1;
++    MemoryRegion secure_sram_a1_alias;
++    MemoryRegion sram_a2;
++    MemoryRegion secure_sram_a2_alias;
+     MemoryRegion unmapped_hole;
+     MemoryRegion secure_unmapped_hole_alias;
+     MemoryRegion pio;
+@@ -4917,13 +4920,41 @@ static void pinephone_contract_init(MachineState *machine)
+                                             &s->secure_unmapped_hole_alias, 1);
+     }
+     /* A64 SRAM A1: 32 KiB at 0x00010000 (A64 User Manual, memory map).
+-     * Real RAM is needed for the retained FEL diagnostic journal.  Override
+-     * virt's low pflash window; no BootROM or reset-retention model is implied.
++     * Real RAM is needed for the retained FEL diagnostic journal and SPL
++     * entry. Override virt's low pflash window; no BootROM or reset-retention
++     * model is implied.
+      */
+     memory_region_init_ram(&s->sram_a1, NULL, "a64-sram-a1",
+                            0x8000, &error_fatal);
+     memory_region_add_subregion_overlap(get_system_memory(), 0x00010000,
+                                         &s->sram_a1, 1);
++    if (secure_sysmem) {
++        /* Secure pflash is mapped directly above the system-memory fallback.
++         * Expose this same SRAM A1 backing in the secure view so EL3 can fetch
++         * the SPL entry at 0x10060. Do not create a second SRAM store.
++         */
++        memory_region_init_alias(&s->secure_sram_a1_alias,
++                                 OBJECT(machine), "a64-secure-sram-a1",
++                                 &s->sram_a1, 0, 0x8000);
++        memory_region_add_subregion_overlap(secure_sysmem, 0x00010000,
++                                            &s->secure_sram_a1_alias, 1);
++    }
++    /* A64 SRAM A2: 64 KiB at 0x00044000. U-Boot SPL uses 0x00054000 as a
++     * descending-stack top, so the first stack writes land below this
++     * exclusive end. Keep A2 separate from A1, SRAM C, and the ARISC vector
++     * range; those adjacent addresses do not all have the same memory role.
++     */
++    memory_region_init_ram(&s->sram_a2, NULL, "a64-sram-a2",
++                           0x10000, &error_fatal);
++    memory_region_add_subregion_overlap(get_system_memory(), 0x00044000,
++                                        &s->sram_a2, 1);
++    if (secure_sysmem) {
++        memory_region_init_alias(&s->secure_sram_a2_alias,
++                                 OBJECT(machine), "a64-secure-sram-a2",
++                                 &s->sram_a2, 0, 0x10000);
++        memory_region_add_subregion_overlap(secure_sysmem, 0x00044000,
++                                            &s->secure_sram_a2_alias, 1);
++    }
+     /* The PinePhone DTB's GIC-400 distributor and CPU interface ranges.
+      * QEMU's GICv2 supplies their register behavior and timer PPI wiring;
+      * the generic virt placements remain present for its own devices.

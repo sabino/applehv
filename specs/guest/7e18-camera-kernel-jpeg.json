@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "build": "7E18",
+  "kernel_sha256": "f36a88d611d3b906ae858f377e21853b40b214b2bea99cb2f988e380698e6ce9",
+  "policy": "stock-userland-kernel-jpeg-iosurface",
+  "status": "host-tested-candidate-physical-acceptance-pending",
+  "apple_userland_words_modified": 0,
+  "driver": "AppleJPEGDriver",
+  "user_client": "AppleJPEGDriverUserClient",
+  "open_type": 0,
+  "symbols": {
+    "provider_vtable": {
+      "address": "0xc0677a7c",
+      "state": "data",
+      "prefix_bytes": 16,
+      "prefix_sha256": "592f81d4448da13b4d97c4866e1745987d2cae0a6e44bee0775f4933c419d787"
+    },
+    "client_vtable": {
+      "address": "0xc0677e9c",
+      "state": "data",
+      "prefix_bytes": 16,
+      "prefix_sha256": "0da417ef93348967014aa725f651810654e7d5cf15b8c1dc951800239024e699"
+    },
+    "get_loop": {
+      "address": "0xc0674028",
+      "state": "arm",
+      "prefix_bytes": 16,
+      "prefix_sha256": "464ebe9b7f530629e5fd6bcd2f4550cb99ebedac71e1b998eccec1bdd510b614"
+    },
+    "new_client": {
+      "address": "0xc06752d0",
+      "state": "arm",
+      "prefix_bytes": 16,
+      "prefix_sha256": "1bd5d4f0a2d902dd513732ac5c2bd1788f425a182b044fed2cc0c352ae2dd1c8"
+    },
+    "close_client": {
+      "address": "0xc0675280",
+      "state": "arm",
+      "prefix_bytes": 16,
+      "prefix_sha256": "88ca3014d534a9ea4fce20cc68f5e5a091ec33cabeba47fb0e9de2fc42b724ee"
+    },
+    "init": {
+      "address": "0xc0675508",
+      "state": "arm",
+      "prefix_bytes": 16,
+      "prefix_sha256": "ce90ec8d18a999e9f4a3c77adfbe2988f143bfc98b0f889ba7ecdb3239e0d695"
+    },
+    "set_name": {
+      "address": "0xc0178f79",
+      "state": "thumb",
+      "prefix_bytes": 16,
+      "prefix_sha256": "55ff53a5367967e4a344c2fe4916fef7181f332c6e1021f23df6fb8641721bff"
+    }
+  },
+  "layout": {
+    "loop_offset": 84,
+    "root_offset": 108,
+    "client_offset": 124,
+    "semaphore_offset": 132,
+    "object_bytes": 136,
+    "request_bytes": 40,
+    "output_length_word": 6
+  },
+  "hooks": {
+    "decode_init": {
+      "address": "0xc0677de4",
+      "original": {
+        "address": "0xc06744cc",
+        "state": "arm",
+        "prefix_bytes": 16,
+        "prefix_sha256": "dcfde44264d47fcb3e62b296bc3c25d6a33cf14b98dbfe0d7a47f3cb44a93374"
+      }
+    },
+    "decode": {
+      "address": "0xc0677dfc",
+      "original": {
+        "address": "0xc0675800",
+        "state": "arm",
+        "prefix_bytes": 16,
+        "prefix_sha256": "6edd82faf8fb577ea397ae7809e5bc25e43e6bd0c76ff67ca320a565ed695ec3"
+      }
+    },
+    "encode_init": {
+      "address": "0xc0677e14",
+      "original": {
+        "address": "0xc0674ecc",
+        "state": "arm",
+        "prefix_bytes": 16,
+        "prefix_sha256": "a0e4e45a8fc57b28592d8b4af6fcc760100ef226dab0dd90438c99d50474bc7e"
+      }
+    },
+    "encode": {
+      "address": "0xc0677e2c",
+      "original": {
+        "address": "0xc06749e0",
+        "state": "arm",
+        "prefix_bytes": 16,
+        "prefix_sha256": "2b67591a22ad4593b381d64a17a1ddf38f9485a578ee11ea0c8005f7c38caff8"
+      }
+    }
+  },
+  "method_table": {
+    "address": "0xc0677de0",
+    "bytes": 96,
+    "sha256": "e4cd5035b528adcffc984f955d276cd1ec9970442ca349fb9203cce1f57639b7"
+  },
+  "surface_contract": {
+    "preview": [
+      400,
+      304,
+      "YUYV-video-range"
+    ],
+    "still": [
+      1600,
+      1200,
+      "YUYV-video-range"
+    ],
+    "actual_capture": [
+      640,
+      480,
+      "UYVY-full-range"
+    ],
+    "still_resampled": true,
+    "compressed_output": {
+      "pixel_format": "JPEG",
+      "width": 512,
+      "height": 600,
+      "stride": 2048,
+      "allocation_bytes": 1228800
+    }
+  },
+  "notes": [
+    "Only exact-build kernel method-table data words are replaced; no Apple userland text or signature checks are changed.",
+    "Selectors 0/1 (controller decode) return unsupported. Selector 2 validates software readiness. Selector 3 returns a genuine compressed JPEG and byte count.",
+    "Request word 6 is ignored on input. Word 9 is a stock controller hint; the software encoder uses fixed quantization and does not claim controller retry behavior.",
+    "The original user client handles task identity and IPC. IOSurface lookup remains task-bound. All mapping, pin and preparation ownership ends before reply.",
+    "Integer DCT and original canonical Huffman tables implement ITU-T T.81 baseline 4:2:2 JPEG; no allocation or floating point.",
+    "Normal sensor acquisition remains VGA. A stock-sized still is resampled; image quality and encoding latency require physical measurement."
+  ]
+}

@@ -1,0 +1,132 @@
+From 365e9d511fd9ff27a651c0d40e12158615b2765b Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Fri, 25 Sep 2026 01:18:11 -0300
+Subject: [PATCH] Model PinePhone R_PWM channel-zero register state
+
+---
+ hw/arm/virt.c | 77 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 77 insertions(+)
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 784972b..5b16673 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -2897,10 +2897,12 @@ typedef struct PinephoneContractMachineState {
+     MemoryRegion ccu;
+     MemoryRegion prcm;
+     MemoryRegion r_pio;
++    MemoryRegion r_pwm;
+     MemoryRegion secure_pio_alias;
+     MemoryRegion secure_ccu_alias;
+     MemoryRegion secure_prcm_alias;
+     MemoryRegion secure_r_pio_alias;
++    MemoryRegion secure_r_pwm_alias;
+     MemoryRegion input_bridge;
+     MemoryRegion uart_space;
+     MemoryRegion secure_uart_alias;
+@@ -2938,6 +2940,8 @@ typedef struct PinephoneContractMachineState {
+     uint32_t r_pio_data;
+     uint32_t r_pio_drive0;
+     uint32_t r_pio_pull0;
++    uint32_t r_pwm_ctrl;
++    uint32_t r_pwm_period;
+     uint32_t ccu_de_pll;
+     int64_t ccu_de_pll_enable_ns;
+     uint32_t button_mask;
+@@ -3375,6 +3379,66 @@ static const MemoryRegionOps pinephone_contract_r_pio_ops = {
+     .impl = { .min_access_size = 4, .max_access_size = 4 },
+ };
+ 
++/* The A64 manual locates R_PWM here but leaves its register layout
++ * undocumented.  The board's LCD initializer uses the two words with the
++ * same layout as the documented main PWM channel 0: control +0 and period
++ * +4.  This is register state only, not a waveform or panel model. */
++static MemTxResult pinephone_contract_r_pwm_read(void *opaque, hwaddr offset,
++                                                uint64_t *data, unsigned size,
++                                                MemTxAttrs attrs)
++{
++    PinephoneContractMachineState *s = opaque;
++
++    (void)size;
++    (void)attrs;
++    switch (offset) {
++    case 0x00:
++        *data = s->r_pwm_ctrl;
++        return MEMTX_OK;
++    case 0x04:
++        *data = s->r_pwm_period;
++        return MEMTX_OK;
++    default:
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "applehv-pinephone-contract: unsupported R_PWM read +0x%" HWADDR_PRIx "\n",
++                      offset);
++        return MEMTX_ERROR;
++    }
++}
++
++static MemTxResult pinephone_contract_r_pwm_write(void *opaque, hwaddr offset,
++                                                 uint64_t value, unsigned size,
++                                                 MemTxAttrs attrs)
++{
++    PinephoneContractMachineState *s = opaque;
++
++    (void)size;
++    (void)attrs;
++    switch (offset) {
++    case 0x00:
++        /* Main PWM control bits 9:0 are R/W; READY at bit 28 is R/O.
++         * R_PWM follows this layout in the board initializer. */
++        s->r_pwm_ctrl = value & 0x3ffu;
++        return MEMTX_OK;
++    case 0x04:
++        s->r_pwm_period = value;
++        return MEMTX_OK;
++    default:
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "applehv-pinephone-contract: unsupported R_PWM write +0x%" HWADDR_PRIx "\n",
++                      offset);
++        return MEMTX_ERROR;
++    }
++}
++
++static const MemoryRegionOps pinephone_contract_r_pwm_ops = {
++    .read_with_attrs = pinephone_contract_r_pwm_read,
++    .write_with_attrs = pinephone_contract_r_pwm_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = { .min_access_size = 4, .max_access_size = 4 },
++    .impl = { .min_access_size = 4, .max_access_size = 4 },
++};
++
+ static uint64_t pinephone_contract_uart_usr_read(void *opaque, hwaddr offset,
+                                                  unsigned size)
+ {
+@@ -3526,6 +3590,8 @@ static void pinephone_contract_reset(void *opaque)
+     s->r_pio_data = 0;
+     s->r_pio_drive0 = 0x01555555;
+     s->r_pio_pull0 = 0x00000005;
++    s->r_pwm_ctrl = 0;
++    s->r_pwm_period = 0;
+     s->ccu_de_pll = 0x03006207;
+     s->ccu_de_pll_enable_ns = -1;
+     s->button_mask = 0;
+@@ -3643,6 +3709,17 @@ static void pinephone_contract_init(MachineState *machine)
+         memory_region_add_subregion_overlap(secure_sysmem, 0x01f02c00,
+                                             &s->secure_r_pio_alias, 1);
+     }
++    memory_region_init_io(&s->r_pwm, OBJECT(machine),
++                          &pinephone_contract_r_pwm_ops, s,
++                          "a64-pinephone-r-pwm-channel0", 0x400);
++    memory_region_add_subregion_overlap(get_system_memory(), 0x01f03800,
++                                        &s->r_pwm, 1);
++    if (secure_sysmem) {
++        memory_region_init_alias(&s->secure_r_pwm_alias, OBJECT(machine),
++                                 "a64-secure-r-pwm", &s->r_pwm, 0, 0x400);
++        memory_region_add_subregion_overlap(secure_sysmem, 0x01f03800,
++                                            &s->secure_r_pwm_alias, 1);
++    }
+     memory_region_init_io(&s->input_bridge, OBJECT(machine),
+                           &pinephone_contract_input_ops, s,
+                           "applehv-diagnostic-input", 0x1000);
+-- 
+2.55.0
+

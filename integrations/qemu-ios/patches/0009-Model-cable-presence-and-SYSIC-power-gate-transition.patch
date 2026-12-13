@@ -1,0 +1,259 @@
+From 374e9c25b4cd4c889e8ff0c3f932d2d4eaaa56ff Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Wed, 23 Sep 2026 22:33:05 -0300
+Subject: [PATCH 09/11] Model cable presence and SYSIC power gate transitions
+
+
+diff --git a/hw/arm/ipod_touch.c b/hw/arm/ipod_touch.c
+index 064ffe0..e6280c3 100644
+--- a/hw/arm/ipod_touch.c
++++ b/hw/arm/ipod_touch.c
+@@ -247,6 +247,24 @@ static void ipod_touch_set_sysic_epoch(Object *obj, Visitor *v,
+     visit_type_uint8(v, name, &nms->sysic_epoch, errp);
+ }
+ 
++static void ipod_touch_get_usb_cable(Object *obj, Visitor *v,
++                                     const char *name, void *opaque, Error **errp)
++{
++    IPodTouchMachineState *nms = IPOD_TOUCH_MACHINE(obj);
++    visit_type_bool(v, name, &nms->usb_cable, errp);
++}
++
++static void ipod_touch_set_usb_cable(Object *obj, Visitor *v,
++                                     const char *name, void *opaque, Error **errp)
++{
++    IPodTouchMachineState *nms = IPOD_TOUCH_MACHINE(obj);
++    if (nms->i2c1_state) {
++        error_setg(errp, "usb-cable must be selected before machine initialization");
++        return;
++    }
++    visit_type_bool(v, name, &nms->usb_cable, errp);
++}
++
+ static void ipod_touch_instance_init(Object *obj)
+ {
+ 	IPodTouchMachineState *nms = IPOD_TOUCH_MACHINE(obj);
+@@ -256,6 +274,11 @@ static void ipod_touch_instance_init(Object *obj)
+                         NULL, NULL);
+     object_property_set_description(obj, "sysic-epoch",
+                                     "SYSIC POWER_ID epoch (default 2; M68AP 4A102 expects 3)");
++    object_property_add(obj, "usb-cable", "bool",
++                        ipod_touch_get_usb_cable, ipod_touch_set_usb_cable,
++                        NULL, NULL);
++    object_property_set_description(obj, "usb-cable",
++                                    "Report USB VBUS at PMU MBCS1 (diagnostic; no host transport)");
+ 	object_property_add_str(obj, "bootrom", ipod_touch_get_bootrom_path, ipod_touch_set_bootrom_path);
+     object_property_set_description(obj, "bootrom", "Path to the S5L8900 bootrom binary");
+ 
+@@ -498,6 +521,7 @@ static void ipod_touch_machine_init(MachineState *machine)
+     dev = ipod_touch_init_usb_otg(nms->irq[0][13], s5l8900_usb_hwcfg);
+     synopsys_usb_state *usb_otg = S5L8900USBOTG(dev);
+     nms->usb_otg = usb_otg;
++    usb_otg->cable_connected = nms->usb_cable;
+     memory_region_add_subregion(sysmem, USBOTG_MEM_BASE, &nms->usb_otg->iomem);
+ 
+     // init USB PHYS
+@@ -578,6 +602,7 @@ static void ipod_touch_machine_init(MachineState *machine)
+ 
+     // init the PMU
+     I2CSlave *pmu = i2c_slave_create_simple(i2c_state->bus, "pcf50633", 0x73);
++    PCF50633(pmu)->usb_present = nms->usb_cable;
+ 
+     // init the ADM
+     dev = qdev_new("ipodtouch.adm");
+diff --git a/hw/arm/ipod_touch_pcf50633_pmu.c b/hw/arm/ipod_touch_pcf50633_pmu.c
+index cd7701a..99152ee 100644
+--- a/hw/arm/ipod_touch_pcf50633_pmu.c
++++ b/hw/arm/ipod_touch_pcf50633_pmu.c
+@@ -27,7 +27,7 @@ static uint8_t pcf50633_recv(I2CSlave *i2c)
+ 
+     switch(s->cmd) {
+         case PMU_MBCS1:
+-            res = 0; // battery power source
++            res = s->usb_present ? PMU_MBCS1_USBPRES : 0;
+             break;
+         case PMU_ADCC1:
+             res = 0; // battery charge voltage
+@@ -101,4 +101,4 @@ static void pcf50633_register_types(void)
+     type_register_static(&pcf50633_info);
+ }
+ 
+-type_init(pcf50633_register_types)
+\ No newline at end of file
++type_init(pcf50633_register_types)
+diff --git a/hw/arm/ipod_touch_sysic.c b/hw/arm/ipod_touch_sysic.c
+index 47f641d..865dac6 100644
+--- a/hw/arm/ipod_touch_sysic.c
++++ b/hw/arm/ipod_touch_sysic.c
+@@ -49,11 +49,12 @@ static void ipod_touch_sysic_write(void *opaque, hwaddr addr, uint64_t val, unsi
+ 
+     switch (addr) {
+         case POWER_ONCTRL:
+-            if((val & 0x20) != 0 || (val & 0x4) != 0 || (val & POWER_ID_ADM) != 0) { break; } // make sure that we do not record the 'on' state of some devices so it appears like they are turned on immediately.
+-            s->power_state = val;
++            /* A one ungates the selected domain; STATE reports gated domains. */
++            s->power_state &= ~((uint32_t)val & POWER_DOMAIN_MASK);
+             break;
+         case POWER_OFFCTRL:
+-            s->power_state = val;
++            /* A one gates the selected domain. Unrelated domains retain state. */
++            s->power_state |= (uint32_t)val & POWER_DOMAIN_MASK;
+             break;
+         case GPIO_INTLEVEL ... (GPIO_INTLEVEL + GPIO_NUMINTGROUPS * 4):
+         {
+diff --git a/hw/arm/ipod_touch_usb_otg.c b/hw/arm/ipod_touch_usb_otg.c
+index 0de5a7b..8648de1 100644
+--- a/hw/arm/ipod_touch_usb_otg.c
++++ b/hw/arm/ipod_touch_usb_otg.c
+@@ -22,6 +22,7 @@
+ #include "qapi/error.h"
+ #include "hw/hw.h"
+ #include "hw/arm/ipod_touch_usb_otg.h"
++#include "trace.h"
+ 
+ static inline size_t synopsys_usb_tx_fifo_start(synopsys_usb_state *_state, uint32_t _fifo)
+ {
+@@ -94,6 +95,8 @@ static void synopsys_usb_update_in_ep(synopsys_usb_state *_state, uint8_t _ep)
+ {
+ 	synopsys_usb_ep_state *eps = &_state->in_eps[_ep];
+ 	synopsys_usb_update_ep(_state, eps);
++	trace_ipod_touch_usb_endpoint(true, _ep, eps->control,
++	                             eps->tx_size, eps->dma_address);
+ 
+ 	if(eps->control & USB_EPCON_ENABLE)
+ 		;//printf("USB: IN transfer queued on %d.\n", _ep);
+@@ -103,6 +106,8 @@ static void synopsys_usb_update_out_ep(synopsys_usb_state *_state, uint8_t _ep)
+ {
+ 	synopsys_usb_ep_state *eps = &_state->out_eps[_ep];
+ 	synopsys_usb_update_ep(_state, eps);
++	trace_ipod_touch_usb_endpoint(false, _ep, eps->control,
++	                             eps->tx_size, eps->dma_address);
+ 
+ 	if(eps->control & USB_EPCON_ENABLE)
+ 		;//printf("USB: OUT transfer queued on %d.\n", _ep);
+@@ -177,6 +182,7 @@ static uint32_t synopsys_usb_out_ep_read(synopsys_usb_state *_state, int _ep, hw
+ static uint64_t synopsys_usb_read(void *opaque, hwaddr _addr, unsigned size)
+ {
+ 	synopsys_usb_state *state = (synopsys_usb_state *)opaque;
++	trace_ipod_touch_usb_read(_addr, size);
+ 	
+ 	//printf("USB: Read 0x%08x.\n", _addr);
+ 
+@@ -186,7 +192,8 @@ static uint64_t synopsys_usb_read(void *opaque, hwaddr _addr, unsigned size)
+ 		return state->pcgcctl;
+ 
+ 	case GOTGCTL:
+-		return state->gotgctl;
++		return state->gotgctl |
++		       (state->cable_connected ? GOTGCTL_BSESSIONVALID : 0);
+ 
+ 	case GOTGINT:
+ 		return state->gotgint;
+@@ -355,6 +362,7 @@ static void synopsys_usb_out_ep_write(synopsys_usb_state *_state, int _ep, hwadd
+ static void synopsys_usb_write(void *opaque, hwaddr _addr, uint64_t _val, unsigned size)
+ {
+ 	synopsys_usb_state *state = (synopsys_usb_state *)opaque;
++	trace_ipod_touch_usb_write(_addr, _val, size);
+ 	
+ 	//printf("USB: Write 0x%08x to 0x%08x.\n", _val, _addr);
+ 
+@@ -366,7 +374,8 @@ static void synopsys_usb_write(void *opaque, hwaddr _addr, uint64_t _val, unsign
+ 		return;
+ 
+ 	case GOTGCTL:
+-		state->gotgctl = _val;
++		/* B-session validity is driven by the emulated cable, not software. */
++		state->gotgctl = _val & ~GOTGCTL_BSESSIONVALID;
+ 		break;
+ 
+ 	case GOTGINT:
+@@ -614,4 +623,4 @@ static void s5l8900_usb_otg_register_types(void)
+     type_register_static(&s5l8900_usb_otg_info);
+ }
+ 
+-type_init(s5l8900_usb_otg_register_types)
+\ No newline at end of file
++type_init(s5l8900_usb_otg_register_types)
+diff --git a/hw/arm/trace-events b/hw/arm/trace-events
+index 333bf94..a2b56c6 100644
+--- a/hw/arm/trace-events
++++ b/hw/arm/trace-events
+@@ -6,6 +6,9 @@ ipod_touch_mbx_pool(uint32_t first, uint32_t last, uint32_t count) "first=%u las
+ ipod_touch_mbx_fill(uint32_t target, uint32_t left, uint32_t top, uint32_t right, uint32_t bottom, uint32_t color) "target=0x%x rect=%u,%u-%u,%u color=0x%x"
+ ipod_touch_mbx_reject(uint32_t start, unsigned words) "unsupported 2D packet offset=0x%x words=%u"
+ ipod_touch_mbx_render(bool accepted, uint64_t pixels) "accepted=%d pixels=%" PRIu64
++ipod_touch_usb_read(uint64_t offset, unsigned size) "offset=0x%" PRIx64 " size=%u"
++ipod_touch_usb_write(uint64_t offset, uint64_t value, unsigned size) "offset=0x%" PRIx64 " value=0x%" PRIx64 " size=%u"
++ipod_touch_usb_endpoint(bool in, unsigned endpoint, uint32_t control, uint32_t transfer_size, uint64_t dma_address) "in=%d ep=%u control=0x%x transfer=0x%x dma=0x%" PRIx64
+ 
+ # virt-acpi-build.c
+ virt_acpi_setup(void) "No fw cfg or ACPI disabled. Bailing out."
+diff --git a/include/hw/arm/ipod_touch.h b/include/hw/arm/ipod_touch.h
+index 766c166..18e2274 100644
+--- a/include/hw/arm/ipod_touch.h
++++ b/include/hw/arm/ipod_touch.h
+@@ -167,6 +167,7 @@ typedef struct {
+ 	uint32_t uart_mmio_pa;
+ 	ARMCPU *cpu;
+ 	uint8_t sysic_epoch;
++	bool usb_cable;
+ 	char bootrom_path[1024];
+ 	char iboot_path[1024];
+ 	char nand_path[1024];
+diff --git a/include/hw/arm/ipod_touch_pcf50633_pmu.h b/include/hw/arm/ipod_touch_pcf50633_pmu.h
+index af090c5..dd2224b 100644
+--- a/include/hw/arm/ipod_touch_pcf50633_pmu.h
++++ b/include/hw/arm/ipod_touch_pcf50633_pmu.h
+@@ -13,6 +13,7 @@
+ OBJECT_DECLARE_SIMPLE_TYPE(Pcf50633State, PCF50633)
+ 
+ #define PMU_MBCS1 0x4B
++#define PMU_MBCS1_USBPRES 0x01
+ #define PMU_ADCC1 0x57
+ 
+ // RTC registers
+@@ -27,6 +28,7 @@ OBJECT_DECLARE_SIMPLE_TYPE(Pcf50633State, PCF50633)
+ typedef struct Pcf50633State {
+ 	I2CSlave i2c;
+ 	uint32_t cmd;
++	bool usb_present;
+ } Pcf50633State;
+ 
+-#endif
+\ No newline at end of file
++#endif
+diff --git a/include/hw/arm/ipod_touch_sysic.h b/include/hw/arm/ipod_touch_sysic.h
+index 2de7796..0e75532 100644
+--- a/include/hw/arm/ipod_touch_sysic.h
++++ b/include/hw/arm/ipod_touch_sysic.h
+@@ -14,9 +14,8 @@ OBJECT_DECLARE_SIMPLE_TYPE(IPodTouchSYSICState, IPOD_TOUCH_SYSIC)
+ #define POWER_ONCTRL 0xC
+ #define POWER_OFFCTRL 0x10
+ #define POWER_SETSTATE 0x8
+-#define POWER_STATE 0x14 // seems to be toggled by writing a 1 to the right device ID - cleared to 0 when the device has started.
+-
+-#define POWER_ID_ADM 0x10
++#define POWER_STATE 0x14 // bit set means that power domain is gated off
++#define POWER_DOMAIN_MASK 0x3fff // fourteen S5L8900 power domains
+ 
+ // the GPIO IC is part of the system controller
+ #define GPIO_INTLEVEL 0x80
+diff --git a/include/hw/arm/ipod_touch_usb_otg.h b/include/hw/arm/ipod_touch_usb_otg.h
+index 10cdc75..9b37f31 100644
+--- a/include/hw/arm/ipod_touch_usb_otg.h
++++ b/include/hw/arm/ipod_touch_usb_otg.h
+@@ -224,6 +224,7 @@ typedef struct synopsys_usb_state
+ 	char *server_host;
+ 	uint32_t server_port;
+ 	//tcp_usb_state_t tcp_state;
++	bool cable_connected;
+ 
+ 	uint32_t pcgcctl;
+ 
+@@ -264,4 +265,4 @@ typedef struct synopsys_usb_state
+ 
+ DeviceState *ipod_touch_init_usb_otg(qemu_irq _irq, uint32_t _hwcfg[4]);
+ 
+-#endif
+\ No newline at end of file
++#endif

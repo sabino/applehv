@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-055",
+  "environment": "static preserved physical boot-prefix inspection, original source and synthetic staging tests; eMMC cold boot pending",
+  "device_writes": false,
+  "bootloader_replacement_proposed": false,
+  "bootloader": {
+    "prefix_sha256": "2e6424801655708d6031596a37efebbaacf412a219e569f1bde005b372bcd0dc",
+    "spl_offset": 131072,
+    "spl_bytes": 32768,
+    "spl_sha256": "a1bf45474a1c5545af42eddb5b5d5cb0671eb5a43de050793b4f20b3a16f0b87",
+    "spl_checksum_valid": true,
+    "spl_board": "sun50i-a64-pinephone",
+    "u_boot_version": "U-Boot 2020.07 (Sep 01 2020 - 15:23:26 +0200)",
+    "provenance": "factory/postmarketOS origin not established by this inspection",
+    "compiled_command_strings": {
+      "fatload": [
+        "0x78e69"
+      ],
+      "source": [
+        "0x7856e"
+      ],
+      "crc32": [
+        "0x73eff"
+      ],
+      "itest": [
+        "0x7978c"
+      ],
+      "booti": [
+        "0x7862e"
+      ],
+      "bootm": [
+        "0x7845b"
+      ],
+      "unzip": [
+        "0x7ad29"
+      ]
+    }
+  },
+  "default_environment_scans_bootable_partitions": true,
+  "ahvboot_gpt_bootable_attribute": 4,
+  "gpt_changes_proposed": false,
+  "selector_fit_sha256": "5d61279a30dcb46284db6b68fc31da6f32b56b1dec56dc299bb16630588108f0",
+  "selector_fit_byte_identical": true,
+  "emmc_router_bytes": 6774,
+  "emmc_router_sha256": "07e36e38d7ca83c9ad2f5bef400a6659412b0bb2824b5b2d181c6067600384ae",
+  "expected_prior_ahvboot_router_sha256": "e81a7d7feb09b23bf782df7d6d7662cb009104c0d9fee42dab97bdfc112147c1",
+  "jumpdrive_payloads": {
+    "Image.gz": {
+      "bytes": 8914341,
+      "sha256": "5edfd8b7e7e489c1a474c4fa798cc90135d6d191871b9a4868c2831644a4a89f",
+      "address": 1141374976,
+      "uncompressed_bytes": 19261448,
+      "path": "/jumpdrive/Image.gz"
+    },
+    "initramfs.gz": {
+      "bytes": 1073833,
+      "sha256": "ba23894a9528c62afd0c137d74aca9a452ded603ac98ef802ee5e32c63336aa1",
+      "address": 1340080128,
+      "uncompressed_bytes": 1886720,
+      "path": "/jumpdrive/initramfs.gz"
+    },
+    "sun50i-a64-pinephone-1.2.dtb": {
+      "bytes": 35950,
+      "sha256": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+      "address": 1335885824,
+      "path": "/jumpdrive/sun50i-a64-pinephone-1.2.dtb"
+    }
+  },
+  "trial_profile": {
+    "path": "/profiles/early-stall-proof1/native.guarded.scr",
+    "bytes": 1873,
+    "sha256": "2c6bed25aee76fe3b76fe484c3a12a72fa4b52979a2db438ac2ac6a21d33f420",
+    "rtc_record": "0x5aab54a5",
+    "explicit_trial": true,
+    "physical_writes_enabled": false
+  },
+  "microsd_files_changed": false,
+  "legacy_sd_router_byte_identical": true,
+  "ahvonce_used": false,
+  "ahvonce_removed": false,
+  "offline_dry_run_passed": true,
+  "planned_writes": [
+    "AHVBOOT:/jumpdrive/Image.gz",
+    "AHVBOOT:/jumpdrive/initramfs.gz",
+    "AHVBOOT:/jumpdrive/sun50i-a64-pinephone-1.2.dtb",
+    "AHVBOOT:/selector/applehv-selector.itb",
+    "AHVBOOT:/selector/report.json",
+    "AHVBOOT:/boot.scr"
+  ],
+  "focused_synthetic_tests_passed": 30,
+  "full_suite": {
+    "make_test_exit": 0,
+    "ctests": 64,
+    "python_tests": 676,
+    "optional_skips": 3,
+    "host_context_log": "work/emmc-boot-20261006-001/make-test-2.log",
+    "sandbox_attempt_retained": "work/emmc-boot-20261006-001/make-test-1.log"
+  },
+  "hardware_acceptance": {
+    "emmc_bootloader_cold_boot": false,
+    "sd_removed_all_four_menu_routes": false,
+    "emmc_jumpdrive_usb_and_recovery": false,
+    "rtc_trial_automatic_emmc_recovery": false,
+    "sd_override_after_install": false
+  },
+  "receipts": {
+    "inspection": {
+      "path": "work/emmc-boot-20261006-001/bootloader-inspection.json",
+      "sha256": "d227b038dfd703a2a62ea26b9acb983147aa9046800353091f7c7e61cdfdd6de"
+    },
+    "candidate": {
+      "path": "work/emmc-boot-20261006-001/candidate2/report.json",
+      "sha256": "bf93ec4ae878d7798a55fe0989d7aa8b34a706133bfeefa52ac31f77ddc19ad4"
+    },
+    "pre_staging_protected_recovery": {
+      "path": "work/ahvboot-growth-20261006-001/recovery313-2/report.json",
+      "sha256": "30eeae466861cadb0e50c90180ef84e4c47f31c83408655ee8431d3bab66c5a0"
+    }
+  },
+  "limitations": [
+    "Command strings and upstream distro/GPT logic do not prove the preserved eMMC loader boots or that its runtime commands work.",
+    "Unmodified Jumpdrive has a hard-coded eMMC node and optional removable SD LUN; SD-absent hardware behavior remains an acceptance gate.",
+    "Current primary profile files are preserved; queued accepted profile production promotion remains separate.",
+    "RTC-only recovery is synthetic so far; retain AHVONCE and the complete existing recovery SD."
+  ],
+  "live_staging_dry_run": {
+    "passed": true,
+    "device_writes": false,
+    "receipt_path": "work/emmc-boot-20261006-001/live-dry-run.json",
+    "sha256": "33aebfbf08e5bdcaa8ee52052fcad6312220cf4d0e7ec0301a75cc28dd274898"
+  },
+  "repository_audit": "pass"
+}

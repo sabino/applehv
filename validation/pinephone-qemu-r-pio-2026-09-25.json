@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "machine": "applehv-pinephone-contract",
+  "qemu_local_commit": "69664e6835d9fe74d6f17528e3a6c297446488fb",
+  "qemu_sha256": "8d2ab606257b91b84d062ba13dfe70838e35f7b94e2ac88c38e2eebd046c6230",
+  "dtb_sha256": "48067a76594bf8689d29af8e9ed2dbdab1308b19d8f8d0a190e4216d9171526a",
+  "probe_sha256": "6200844d03cb81e492ff8fe69b26439e3531e1e3306ff64c5fe7ed6cb658f9e7",
+  "negative_probe_sha256": "ba6b46900fc7a363f3511c55939e651b7e6cc28f7e90a2092cc64360c3384dcb",
+  "secure_off_passed": true,
+  "secure_on_passed": true,
+  "observed_words_hex": ["0x00077777", "0x00077777", "0x01555555", "0x00000005", "0x00077277", "0x00000000", "0x00000400", "0x50494f4c"],
+  "unsupported_read_faults": true,
+  "complete_r_pio_emulation": false,
+  "full_nuttx_reached_up_fbinitialize": true,
+  "full_nuttx_next_abort_far": "0x01f03800",
+  "full_nuttx_next_abort_elr": "0x400bccf4",
+  "full_nuttx_next_register": "R_PWM control, during backlight setup",
+  "fb_register_completed": false,
+  "physical_device_used": false,
+  "private_evidence": "work/qemu-a64-display-review-001/r-pio-evidence-001/report.json"
+}

@@ -1,0 +1,141 @@
+{
+  "date": "2026-09-30",
+  "scope": "Bounded native AArch32 spinlock replacement on owned original PinePhone, N45AP 4A102",
+  "source_uart": "work/spinlock-atomic-20260930-001/phone-spinlock-run19/uart-live.raw",
+  "source_uart_sha256": "dbc6fa04720425d090812ac2f26d9868c7dcbf24075a2b93b799e649ef116cff",
+  "physical_run": {
+    "utc": "2026-09-30T22:01:39.712237+00:00",
+    "elapsed_seconds": 293.6,
+    "markers": {
+      "watchdog_arm": 4.0,
+      "battery": 4.0,
+      "battery_service": 4.0,
+      "z2_ack": 6.0,
+      "memread": 6.0,
+      "raw_bootload": 6.0,
+      "z2_source": 6.0,
+      "short_ack": 6.0,
+      "z2_device_info": 6.5,
+      "z2_table3": 6.5,
+      "gt_config": 8.5,
+      "touch_gate": 14.5,
+      "client": 32.5,
+      "brightness": 50.6,
+      "client_gate": 53.6,
+      "blank": 81.1,
+      "spinlock_enabled": 106.2,
+      "spinlock_installed": 106.2,
+      "queue_enqueue": 147.8,
+      "dispatch": 147.8,
+      "touch_frame": 147.8,
+      "touch_down": 147.8,
+      "atn_signal": 147.8,
+      "frame_length": 147.8,
+      "frame_read": 147.8,
+      "encoded": 147.8,
+      "screenshot_chord": 228.9,
+      "reboot_started": 272.1,
+      "mach_reboot": 275.6,
+      "jumpdrive": 289.6
+    },
+    "token_sent_seconds": [
+      270.0
+    ],
+    "uart_bytes": 221229,
+    "queue_full": 0,
+    "request_failed": 0,
+    "panic_count": 0
+  },
+  "installed_processes": 16,
+  "idle_trap_samples": {
+    "selection": "last 20 heartbeat samples before enabling, versus first 20 after the initial 14 installations and before the first touch frame; both are blank-screen idle, not matched UI workloads",
+    "before": {
+      "count": 20,
+      "median_per_sec": 964.0,
+      "range": [
+        99,
+        11308
+      ],
+      "all_top_pc_original_spin_lock": true
+    },
+    "after": {
+      "count": 20,
+      "median_per_sec": 1.0,
+      "range": [
+        0,
+        340
+      ],
+      "any_top_pc_original_spin_lock": true
+    },
+    "percent_median_reduction": 99.89626556016597
+  },
+  "touch_frames": 482,
+  "user_feedback": "Works; it does have some difference, but not sure by how much",
+  "limitations": [
+    "No matched app/input latency or frame-rate speedup measured.",
+    "Newly execed apps can emit original SWP traps until their next process scan.",
+    "Generic SWP fallback retained; SMP contention and full app coverage unvalidated."
+  ],
+  "pmic_configuration_writes": false,
+  "cpu_clock_changes": false,
+  "qemu_report": {
+    "elapsed_seconds": 83.81,
+    "markers": {
+      "armed": 0.8,
+      "client": 26.86,
+      "installed": 33.87,
+      "token_sent": 65.15,
+      "reboot": 69.97
+    },
+    "exit_code": 0,
+    "gdb_exit_code": 0,
+    "data_clean": true,
+    "data_attributes": "0x80000100",
+    "source_sha256": "b330e1412e21c21c5e47125b18d9dba90aece054e254686ba7e35cd751700b78",
+    "source_stat_unchanged": true,
+    "seed_sha256": "7f55683734dcf590950ea8aeb5b974e6b5e99f7ffee7b6ff81632cb5c0d18e1d",
+    "pass": true
+  },
+  "qemu_integrity": {
+    "root_sha256_before": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+    "root_sha256_after": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+    "root_unchanged": true,
+    "data_sha256": "ec22251a773587ab54792cde96c476f2da045fb1c3b67e38a9c57a537d9436a8",
+    "data_fsck_exit": 0
+  },
+  "tests": {
+    "ctest_passed": 31,
+    "python_passed": 451,
+    "audit": "pass",
+    "log": "work/spinlock-atomic-20260930-001/make-test-final-evidence.log"
+  },
+  "physical_integrity": {
+    "time_utc": "2026-09-30T22:06:13.187386+00:00",
+    "source": "Jumpdrive UART with HFS partitions unmounted",
+    "data_sha256": "234e34fa7548d42dc192684baae773b77ca6e06d4bf4c09d72bc7ad09c8a66a6",
+    "root_sha256": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+    "data_attributes": "0x80000100",
+    "data_clean_bit": true,
+    "data_fsck_exit": 0,
+    "bytes": 536870912,
+    "screenshot_count": 7
+  },
+  "production_hashes": {
+    "kernel.bin": "8e72d4647c55f8075db1248815ca41ee440ee510d25e077629ab2e49d0a72fed",
+    "timer.bin": "8d8135dbb2dee868698b62cdb9a7d39c2991cb6d244bc6d96749e9cb398a8e8f",
+    "display.bin": "70e2df9caeca7d5b1e7e4bdc1070a7f23b9990c9d431e88c508df41d834305a6",
+    "native.guarded.scr": "84068cd265a959647ece7798a4f60c485288e257c972b675147c5647f9affd66"
+  },
+  "generic_swp_retained": true,
+  "new_exec_scan_limit": "16 PIDs per polling pass, cycling 1..512; an exec can still trap until its next pass.",
+  "auto_lock_persisted": {
+    "SBAutoLockTime": -1,
+    "SBAutoDimTime": -1
+  },
+  "rollbacks": {
+    "current": "rollback-spinlock-speed-20260930",
+    "previous": "rollback-touch-fingers-20260930",
+    "archived_old_folders": 1,
+    "archive": "work/spinlock-atomic-20260930-001/archive-after-spinlock19"
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-024",
+  "issue_complete": false,
+  "kind": "bounded-nonsecure-xnu-entry",
+  "physical_kernel_handoff_attempted": true,
+  "physical_kernel_execution_confirmed": true,
+  "physical_xnu_console_confirmed": false,
+  "storage_sectors_written": false,
+  "qemu": [
+    {
+      "path": "work/native-xnu-ns-journal-handoff-run-001",
+      "report_sha256": "7304d6b0aaff8e19a391813f7fc7aa5c1b1d2d2861dab723ae6bb8e0096f69cf",
+      "passed": true,
+      "stages": [
+        100,
+        101,
+        102
+      ],
+      "console_bytes": 268,
+      "timer_state": [
+        3223126528,
+        3762253824,
+        3762249728,
+        4,
+        4,
+        30,
+        0,
+        1
+      ],
+      "irq_count": 4,
+      "fiq_count": 0,
+      "scanout_sha256": "2723b7baec1eb0dd6b88cae9c72e095e2b227837174277e3989cb6a5b2643c7a",
+      "inputs_unchanged": true
+    },
+    {
+      "path": "work/native-xnu-ns-journal-handoff-run-002",
+      "report_sha256": "6c220b88ed2d99ab3d28b5903caeea107b3d413b14654b3628428296a9e1a9e3",
+      "passed": true,
+      "stages": [
+        100,
+        101,
+        105,
+        106,
+        102
+      ],
+      "console_bytes": 268,
+      "timer_state": [
+        3223126528,
+        3762253824,
+        3762249728,
+        3,
+        3,
+        30,
+        0,
+        1
+      ],
+      "irq_count": 3,
+      "fiq_count": 0,
+      "scanout_sha256": "2723b7baec1eb0dd6b88cae9c72e095e2b227837174277e3989cb6a5b2643c7a",
+      "inputs_unchanged": true
+    },
+    {
+      "path": "work/native-xnu-earlytrace-run-001",
+      "report_sha256": "cc1dafc489b314f01602270676c890a81581cf42ac7e5385a757a9f3d36bb0a6",
+      "passed": true,
+      "stages": [
+        100,
+        110,
+        111,
+        101,
+        105,
+        106,
+        102
+      ],
+      "console_bytes": 268,
+      "irq_count": 4,
+      "fiq_count": 0,
+      "scanout_sha256": "2723b7baec1eb0dd6b88cae9c72e095e2b227837174277e3989cb6a5b2643c7a",
+      "inputs_unchanged": true
+    }
+  ],
+  "physical": [
+    {
+      "path": "work/pinephone-lcd-physical-019",
+      "report_sha256": "3a9aadb481010d47fc3c653ae388588f06bce701cce655129acfd0045c7f64ed",
+      "journal_sha256": "80750fce20d08f664c184fe90dcc3d757826abdc1090d3701808b09497832fff",
+      "initializer_sha256": "269c798dd91769378ba0df169d04de390a711c4c5060fd93ecf300818e17317a",
+      "latest_stage": 100,
+      "events": 153,
+      "console_bytes": 0,
+      "missing_slots": 0,
+      "partial_slots": 0,
+      "recovered": true,
+      "sram_restored": true,
+      "recovery_seconds": 16.90670701500494,
+      "camera": "standby placeholder"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-020",
+      "report_sha256": "5bf2e06ae9daaed9bd9ced1b44ececeda07eccad3a568e174dabf6f495759ae6",
+      "journal_sha256": "80750fce20d08f664c184fe90dcc3d757826abdc1090d3701808b09497832fff",
+      "initializer_sha256": "269c798dd91769378ba0df169d04de390a711c4c5060fd93ecf300818e17317a",
+      "latest_stage": 100,
+      "events": 153,
+      "console_bytes": 0,
+      "missing_slots": 0,
+      "partial_slots": 0,
+      "recovered": true,
+      "sram_restored": true,
+      "recovery_seconds": 16.91197679200559,
+      "camera": "initializer and A32 entry text; frame060"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-021",
+      "report_sha256": "249879bef4285250324eec983f28edcd5a7f4a897fc3565c1149f23268258e7a",
+      "journal_sha256": "87b3d6c9f385b60689446df1f5815b5ad3ee89f34a3fd5d234fa3e4b2669c118",
+      "initializer_sha256": "3edcbafbe8260ef6da429b7f1418d2378161e6e3b86842a643d719df2d4e0b70",
+      "latest_stage": 100,
+      "events": 146,
+      "console_bytes": 0,
+      "missing_slots": 0,
+      "partial_slots": 0,
+      "recovered": true,
+      "sram_restored": true,
+      "recovery_seconds": 17.027872828999534,
+      "camera": "A32 entry text visible by frame040",
+      "initializer_text_frames": 1
+    },
+    {
+      "path": "work/pinephone-lcd-physical-022",
+      "report_sha256": "235976ee768a93a322799b34a4b22ffe04d327e2daf0d59860223ddde6da45b4",
+      "journal_sha256": "b74004ae3515d8a97e63874534dbbf77ab4cbf1a07ffc82553ec89cc77ae402c",
+      "initializer_sha256": "3edcbafbe8260ef6da429b7f1418d2378161e6e3b86842a643d719df2d4e0b70",
+      "latest_stage": 111,
+      "events": 148,
+      "new_entry_stages": [
+        110,
+        111
+      ],
+      "console_bytes": 0,
+      "missing_slots": 0,
+      "partial_slots": 0,
+      "recovered": true,
+      "sram_restored": true,
+      "recovery_seconds": 17.03312720399117,
+      "initializer_text_frames": 1
+    }
+  ],
+  "limits": [
+    "Stage100 is recorded before the branch; it does not prove the first kernel instruction.",
+    "QEMU is a partial hardware contract; its fixed capture interval is not measured console latency.",
+    "Later IRQ registration still uses the earlier callback and requires conversion.",
+    "No physical filesystem, userspace, touch, applications, Wi-Fi, audio or modem result."
+  ],
+  "verification": {
+    "ctest_passed": 14,
+    "python_passed": 286,
+    "make_test_log": "work/ns-kernel-source-tests-004.log",
+    "audit": "pass",
+    "nuttx_patch19_reapplied_exactly": true,
+    "nuttx_frame_bounds_compile_checked": true
+  },
+  "next_gate": "Locate progress after checkpoint111: TLB/I-cache invalidation, DACR/SCTLR/MMU enable and virtual arm_init entry, preserving bounded recovery.",
+  "physical_kernel_execution_scope": "Early entry assembly through initial table construction and cache loop; pre-TLBI checkpoint111. No physical console or MMU-completion proof."
+}

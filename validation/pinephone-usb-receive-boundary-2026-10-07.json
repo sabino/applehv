@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "passed": true,
+  "acceptance_scope": "Physical source-byte/descriptor-copy return evidence and protected recovery; not automatic preflight or destination-byte verification",
+  "physical_executed": true,
+  "profile": "iphone313-emmc-usb-receive-evidence1",
+  "manifest_sha256": "f9ef179958d1e3b6434636629736faa3e02b40530173a450bcd3859f1138772f",
+  "module_bytes": 127533,
+  "module_sha256": "4d2c27bd028a63debdced915488bb1b2bef9ab0904d3b9a7aa4cc9332c47d1e4",
+  "native_tests": 66,
+  "python_tests": 803,
+  "strict_114_qemu_boot_reboot_pass": true,
+  "nonempty_records": 47,
+  "all_nonempty_source_checksum_matches": true,
+  "source_bytes": 15798,
+  "prepared": 51,
+  "completed": 51,
+  "record_overflow": 0,
+  "active_overflow": 0,
+  "unmatched": 0,
+  "cancelled_zero_byte_completions": 4,
+  "first_encrypted_request": {
+    "ordinal": 45,
+    "endpoint": 2,
+    "requested": 32768,
+    "actual": 4696,
+    "source": 4696,
+    "fnv32": 2624020140,
+    "writes": 74,
+    "flags": 0,
+    "status": 0,
+    "synchronize": 0,
+    "complete": 0,
+    "matching_host_out_indices": [
+      44
+    ],
+    "source_counts_and_copy_results_valid": true
+  },
+  "fnv_scope": "Fault-localization source checksum, not cryptographic byte identity or descriptor/BSD consumption proof",
+  "listener_before_first_attach": true,
+  "host_restart_attempted": false,
+  "automatic_preflight_without_restart": false,
+  "automatic_jumpdrive_recovery": true,
+  "uart_reader_released": true,
+  "independent_dump_recovery_armed": true,
+  "usbmon_metadata_complete": true,
+  "whole_capture_passed": false,
+  "whole_capture_limits": {
+    "unknown_ownership_events": 3,
+    "bulk_capture_counts": {
+      "admitted_bulk_events": 162,
+      "bulk_completion_identity_missing": 3,
+      "non_mux_bulk_events_discarded": 46,
+      "unknown_bulk_events_discarded": 1514
+    }
+  },
+  "protected_regions_byte_identical": true,
+  "protected_region_count": 12,
+  "boot_file_count": 831,
+  "fat_sha256": "419ec6bc6bccf10a2b4635f6d6701e96544edabe4eb5f60986fb05feaf0bcfb7",
+  "automount_resumed": true,
+  "original_recovery_reference_error": "First recovery used the prior router bundle; all protected hashes matched but strict boot-file comparison failed. Correct exact-bundle rerun passes; original failure retained.",
+  "apple_userland_text_changes": 0,
+  "physical_guest_writes": false,
+  "records": [
+    {
+      "path": "work/usb-mux-handshake-20261007-001/receive-evidence-usb1/build-receipt.json",
+      "sha256": "9e997f6028ecdbee1f36fec53dcd7e664449183d27d381263c28bdd424c3b5c9"
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/receive-evidence-usb1/profile-build-receipt1.json",
+      "sha256": "28672e81106011e368c3cf5d0b00143c755f95139bb3de654a187729ecd1415f"
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/receive-evidence-usb1/usb-receive-evidence1-router1.json",
+      "sha256": "8ad09f85c4c633bd9598c05218e50ed6b7cb1974cce1ce68ddc003d5b5711091"
+    },
+    {
+      "path": "work/emmc-boot-20261006-001/stage-usb-receive-evidence1/report.json",
+      "sha256": "add620e45626d0b6d050567d6f9d093b8fb76a3ae089f2261f620e1913925a9d"
+    },
+    {
+      "path": "work/emmc-boot-20261006-001/usb-receive-evidence-run1/report.json",
+      "sha256": "8d0343a9cb0354e773fc6633253ffb165cb34ffa3a52d5c7e35e6b20329e3924"
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/receive-evidence1-host-probe1/report.json",
+      "sha256": "9b9e17dcb2a41ccc6d598a37f9f4d394711e63a3071a07044d66d51265bb3f26"
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/receive-evidence1-analysis.json",
+      "sha256": "ca8d164f8d31eec4e77202e368444de06e006bdbf0133ab908ad8136b338b85c"
+    },
+    {
+      "path": "work/emmc-boot-20261006-001/recovery-usb-receive-evidence1/report.json",
+      "sha256": "6733f94c1c3e5b926e228c775309d184c07d4432d7f8af40bb7e7dff12f4cbcb"
+    },
+    {
+      "path": "work/emmc-boot-20261006-001/recovery-usb-receive-evidence2/report.json",
+      "sha256": "44795b6f0a20781983eed14b95183782816003c4700c090434bc627138f85fbb"
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/receive-evidence-make3.log",
+      "sha256": "719906af80bb5d1074e55cf66952dd44c9c2ef94217ecfdfb75f4542814a081c"
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/receive-evidence114-regression2/run1/report.json",
+      "sha256": "9db6168f1226283c8ae865a9156dc326ee5c3f2b26d407586ebbf00a13f3ee3d"
+    }
+  ]
+}

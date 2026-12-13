@@ -1,0 +1,320 @@
+From 5a13e9b99616624a07456468d24b0a3fe7164823 Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Fri, 25 Sep 2026 08:43:38 -0300
+Subject: [PATCH] Model PinePhone PH4 input and PH11 reset GPIO
+
+---
+ hw/arm/virt.c | 222 +++++++++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 203 insertions(+), 19 deletions(-)
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 700b527..8f2a148 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -2939,6 +2939,18 @@ typedef struct PinephoneContractMachineState {
+     uint32_t fb_pitch;
+     uint32_t pd_cfg2;
+     uint32_t pd_data;
++    uint32_t pd_drive1;
++    uint32_t pd_pull1;
++    uint32_t pb_cfg1;
++    uint32_t pb_data;
++    uint32_t pb_drive0;
++    uint32_t pb_pull0;
++    uint32_t ph_cfg0;
++    uint32_t ph_cfg1;
++    uint32_t ph_data_latch;
++    uint32_t ph_drive0;
++    uint32_t ph_pull0;
++    bool ph4_input_high;
+     uint32_t pc_cfg[3];
+     uint32_t pc_drv[2];
+     uint32_t pc_pull[2];
+@@ -3148,72 +3160,213 @@ static const GraphicHwOps pinephone_contract_fb_ops = {
+     .gfx_update = pinephone_contract_fb_update,
+ };
+ 
+-static uint64_t pinephone_contract_pio_read(void *opaque, hwaddr offset,
+-                                           unsigned size)
++static MemTxResult pinephone_contract_pio_read(void *opaque, hwaddr offset,
++                                               uint64_t *data, unsigned size,
++                                               MemTxAttrs attrs)
+ {
+     PinephoneContractMachineState *s = opaque;
+ 
+     (void)size;
++    (void)attrs;
+ 
++    /* A64 PIO bank stride is 0x24. Only UART0 PB8/9, existing MMC PC,
++     * LEDs and panel reset PD18-20/23, and input/backlight/reset PH4/10/11
++     * have board consumers here. Other register words fail closed.
++     */
+     switch (offset) {
++    case 0x28:
++        *data = s->pb_cfg1;
++        return MEMTX_OK;
++    case 0x34:
++        *data = s->pb_data;
++        return MEMTX_OK;
++    case 0x38:
++        *data = s->pb_drive0;
++        return MEMTX_OK;
++    case 0x40:
++        *data = s->pb_pull0;
++        return MEMTX_OK;
+     case 0x48:
+     case 0x4c:
+     case 0x50:
+-        return s->pc_cfg[(offset - 0x48) / 4];
++        *data = s->pc_cfg[(offset - 0x48) / 4];
++        return MEMTX_OK;
+     case 0x5c:
+     case 0x60:
+-        return s->pc_drv[(offset - 0x5c) / 4];
++        *data = s->pc_drv[(offset - 0x5c) / 4];
++        return MEMTX_OK;
+     case 0x64:
+     case 0x68:
+-        return s->pc_pull[(offset - 0x64) / 4];
++        *data = s->pc_pull[(offset - 0x64) / 4];
++        return MEMTX_OK;
+     case 0x74:
+-        return s->pd_cfg2;
++        *data = s->pd_cfg2;
++        return MEMTX_OK;
+     case 0x7c:
+-        return s->pd_data;
++        *data = s->pd_data;
++        return MEMTX_OK;
++    case 0x84:
++        *data = s->pd_drive1;
++        return MEMTX_OK;
++    case 0x8c:
++        *data = s->pd_pull1;
++        return MEMTX_OK;
++    case 0xfc:
++        *data = s->ph_cfg0;
++        return MEMTX_OK;
++    case 0x100:
++        *data = s->ph_cfg1;
++        return MEMTX_OK;
++    case 0x10c:
++        /* PH4 is an external pad while configured as GPIO input. A write to
++         * PH_DATA cannot synthesize the Goodix interrupt line. PH10/PH11
++         * are output latches, set before their pin mux changes to output.
++         */
++        *data = s->ph_data_latch;
++        if (((s->ph_cfg0 >> 16) & 7) == 0 && s->ph4_input_high) {
++            *data |= 1u << 4;
++        }
++        return MEMTX_OK;
++    case 0x110:
++        *data = s->ph_drive0;
++        return MEMTX_OK;
++    case 0x118:
++        *data = s->ph_pull0;
++        return MEMTX_OK;
+     default:
+         qemu_log_mask(LOG_GUEST_ERROR,
+                       "applehv-pinephone-contract: unsupported PIO read +0x%" HWADDR_PRIx "\n",
+                       offset);
+-        return 0;
++        return MEMTX_ERROR;
+     }
+ }
+ 
+-static void pinephone_contract_pio_write(void *opaque, hwaddr offset,
+-                                         uint64_t value, unsigned size)
++static MemTxResult pinephone_contract_pio_write(void *opaque, hwaddr offset,
++                                                uint64_t value, unsigned size,
++                                                MemTxAttrs attrs)
+ {
+     PinephoneContractMachineState *s = opaque;
+ 
++    (void)size;
++    (void)attrs;
++
+     switch (offset) {
++    case 0x28:
++        if (((value ^ s->pb_cfg1) & ~0xffu) == 0 &&
++            ((value & 0xfu) == 4 || (value & 0xfu) == 7) &&
++            (((value >> 4) & 0xfu) == 4 ||
++             ((value >> 4) & 0xfu) == 7)) {
++            s->pb_cfg1 = value;
++            return MEMTX_OK;
++        }
++        break;
++    case 0x34:
++        if (((value ^ s->pb_data) & ~0x300u) == 0) {
++            s->pb_data = value;
++            return MEMTX_OK;
++        }
++        break;
++    case 0x38:
++        if (((value ^ s->pb_drive0) & ~0xf0000u) == 0) {
++            s->pb_drive0 = value;
++            return MEMTX_OK;
++        }
++        break;
++    case 0x40:
++        if (((value ^ s->pb_pull0) & ~0xf0000u) == 0 &&
++            (((value >> 16) & 3u) != 3u) &&
++            (((value >> 18) & 3u) != 3u)) {
++            s->pb_pull0 = value;
++            return MEMTX_OK;
++        }
++        break;
+     case 0x48:
+     case 0x4c:
+     case 0x50:
+         s->pc_cfg[(offset - 0x48) / 4] = value;
+-        break;
++        return MEMTX_OK;
+     case 0x5c:
+     case 0x60:
+         s->pc_drv[(offset - 0x5c) / 4] = value;
+-        break;
++        return MEMTX_OK;
+     case 0x64:
+     case 0x68:
+         s->pc_pull[(offset - 0x64) / 4] = value;
+-        break;
++        return MEMTX_OK;
+     case 0x74:
+         s->pd_cfg2 = value;
+-        break;
++        return MEMTX_OK;
+     case 0x7c:
+         s->pd_data = value;
++        return MEMTX_OK;
++    case 0x84:
++        if (((value ^ s->pd_drive1) & ~0xc3f0u) == 0) {
++            s->pd_drive1 = value;
++            return MEMTX_OK;
++        }
++        break;
++    case 0x8c:
++        if (((value ^ s->pd_pull1) & ~0xc3f0u) == 0 &&
++            (((value >> 4) & 3u) != 3u) &&
++            (((value >> 6) & 3u) != 3u) &&
++            (((value >> 8) & 3u) != 3u) &&
++            (((value >> 14) & 3u) != 3u)) {
++            s->pd_pull1 = value;
++            return MEMTX_OK;
++        }
++        break;
++    case 0xfc:
++        if (((value ^ s->ph_cfg0) & ~(0xfu << 16)) == 0 &&
++            (((value >> 16) & 0xf) == 0 ||
++             ((value >> 16) & 0xf) == 7)) {
++            s->ph_cfg0 = value;
++            return MEMTX_OK;
++        }
++        break;
++    case 0x100:
++        if (((value ^ s->ph_cfg1) & ~0xff00u) == 0 &&
++            (((value >> 8) & 0xf) == 1 ||
++             ((value >> 8) & 0xf) == 7) &&
++            (((value >> 12) & 0xf) == 1 ||
++             ((value >> 12) & 0xf) == 7)) {
++            s->ph_cfg1 = value;
++            return MEMTX_OK;
++        }
++        break;
++    case 0x10c:
++        if (((value ^ s->ph_data_latch) &
++             ~((1u << 4) | (1u << 10) | (1u << 11))) == 0) {
++            s->ph_data_latch = (s->ph_data_latch & ~((1u << 10) |
++                                                   (1u << 11))) |
++                               (value & ((1u << 10) | (1u << 11)));
++            return MEMTX_OK;
++        }
++        break;
++    case 0x110:
++        if (((value ^ s->ph_drive0) & ~(3u << 20)) == 0) {
++            s->ph_drive0 = value;
++            return MEMTX_OK;
++        }
++        break;
++    case 0x118:
++        if (((value ^ s->ph_pull0) & ~(3u << 20)) == 0 &&
++            (((value >> 20) & 3u) != 3u)) {
++            s->ph_pull0 = value;
++            return MEMTX_OK;
++        }
+         break;
+     default:
+-        qemu_log_mask(LOG_GUEST_ERROR,
+-                      "applehv-pinephone-contract: unsupported PIO write +0x%" HWADDR_PRIx "\n",
+-                      offset);
+         break;
+     }
++    qemu_log_mask(LOG_GUEST_ERROR,
++                  "applehv-pinephone-contract: unsupported PIO write +0x%" HWADDR_PRIx " value 0x%" PRIx64 "\n",
++                  offset, value);
++    return MEMTX_ERROR;
+ }
+ 
+ static const MemoryRegionOps pinephone_contract_pio_ops = {
+-    .read = pinephone_contract_pio_read,
+-    .write = pinephone_contract_pio_write,
++    .read_with_attrs = pinephone_contract_pio_read,
++    .write_with_attrs = pinephone_contract_pio_write,
+     .endianness = DEVICE_LITTLE_ENDIAN,
+     .valid = { .min_access_size = 4, .max_access_size = 4 },
+     .impl = { .min_access_size = 4, .max_access_size = 4 },
+@@ -4168,6 +4321,23 @@ static bool pinephone_contract_get_blue(Object *obj, Error **errp)
+     return pinephone_contract_led(obj, true);
+ }
+ 
++static bool pinephone_contract_get_ph4_input_high(Object *obj, Error **errp)
++{
++    PinephoneContractMachineState *s =
++        OBJECT_CHECK(PinephoneContractMachineState, obj,
++                     TYPE_APPLEHV_PINEPHONE_CONTRACT);
++    return s->ph4_input_high;
++}
++
++static void pinephone_contract_set_ph4_input_high(Object *obj, bool value,
++                                                   Error **errp)
++{
++    PinephoneContractMachineState *s =
++        OBJECT_CHECK(PinephoneContractMachineState, obj,
++                     TYPE_APPLEHV_PINEPHONE_CONTRACT);
++    s->ph4_input_high = value;
++}
++
+ static bool pinephone_contract_get_green(Object *obj, Error **errp)
+ {
+     return pinephone_contract_led(obj, false);
+@@ -4257,6 +4427,17 @@ static void pinephone_contract_reset(void *opaque)
+ 
+     s->pd_cfg2 = 0;
+     s->pd_data = 0;
++    s->pd_drive1 = 0x00015555;
++    s->pd_pull1 = 0;
++    s->pb_cfg1 = 0x00000077;
++    s->pb_data = 0;
++    s->pb_drive0 = 0x00055555;
++    s->pb_pull0 = 0;
++    s->ph_cfg0 = 0x77777777;
++    s->ph_cfg1 = 0x00007777;
++    s->ph_data_latch = 0;
++    s->ph_drive0 = 0x00555555;
++    s->ph_pull0 = 0;
+     memset(s->pc_cfg, 0, sizeof(s->pc_cfg));
+     memset(s->pc_drv, 0, sizeof(s->pc_drv));
+     memset(s->pc_pull, 0, sizeof(s->pc_pull));
+@@ -4608,6 +4789,9 @@ static void pinephone_contract_instance_init(Object *obj)
+     VIRT_MACHINE(obj)->gic_version = VIRT_GIC_VERSION_2;
+     object_property_add_bool(obj, "blue-led", pinephone_contract_get_blue,
+                              NULL);
++    object_property_add_bool(obj, "ph4-input-high",
++                             pinephone_contract_get_ph4_input_high,
++                             pinephone_contract_set_ph4_input_high);
+     object_property_add_bool(obj, "green-led", pinephone_contract_get_green,
+                              NULL);
+     object_property_add_bool(obj, "framebuffer",
+-- 
+2.55.0
+

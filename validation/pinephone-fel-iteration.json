@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "kind": "physical-pinephone-fel-sram-iteration",
+  "board": "PinePhone v1.2a (user identification); A64 confirmed by FEL",
+  "probe_sha256": "869ae00a1aefda07eb870d7e45eb3b36308ddf5c33f7033ba9744aba77a9bf52",
+  "load_address": "0x10000",
+  "probe_bytes": 112,
+  "runs": 5,
+  "full_sram_readback_matched": true,
+  "fel_version_after_each_execute": true,
+  "reboots_between_runs": 0,
+  "storage_writes_between_runs": 0,
+  "gpio_word_readback": {
+    "PD_CFG2": "0x77711177",
+    "PD_DATA": "0x00080000"
+  },
+  "user_observation": "blue then red on third run",
+  "sd_entry": {
+    "staged": true,
+    "device_at_write": "/dev/mmcblk0",
+    "device_type": "SD",
+    "offset": 8192,
+    "length": 8192,
+    "original_sha256": "359d287003624b53487a55d90a844a6bd9f76fc8a14c216f3690937203f904c3",
+    "stub_sha256": "7b258cddd38804f5d3c7f5fe13f4bf77387795822e5e651bca01239ab2ca829d",
+    "readback_matched": true,
+    "partition_start_sector": 2048,
+    "emmc_written": false,
+    "rebooted": true,
+    "fel_usb": "1f3a:efe8",
+    "fel_return_tests_passed": 3,
+    "led_register_post_return": "32-bit readl: PD_CFG2=0x77711177 PD_DATA=0x00080000; expected mode and final red bits match",
+    "user_observation": "blue then red confirmed after third run"
+  },
+  "limitations": [
+    "No DRAM initialization or test",
+    "No display, touch, XNU or application execution in this probe",
+    "No preemptive recovery from arbitrary hung code",
+    "Jumpdrive restoration bytes preserved; restoration from FEL not yet performed"
+  ],
+  "private_evidence": [
+    "work/pinephone-fel-physical-001/report.json",
+    "work/pinephone-fel-physical-002/report.json",
+    "work/pinephone-fel-physical-003/report.json",
+    "work/pinephone-fel-physical-004/report.json",
+    "work/pinephone-fel-physical-005/report.json"
+  ],
+  "camera_confirmation": {
+    "run": "work/pinephone-fel-physical-004/report.json",
+    "capture_device": "Integrated_Webcam_HD /dev/video0",
+    "capture": "7 seconds, four JPEG frames per second, no audio",
+    "blue_frame": "work/pinephone-camera/fel-transition-08.jpg",
+    "red_frame": "work/pinephone-camera/fel-transition-16.jpg",
+    "visually_inspected": true,
+    "observed": "blue LED during run, red LED after return; screen remains dark in FEL"
+  },
+  "vimzo_confirmation": {
+    "device": "Vimzo /dev/video10",
+    "run": "work/pinephone-fel-physical-005/report.json",
+    "blue_frame": "work/pinephone-camera/vimzo-transition-08.jpg",
+    "red_frame": "work/pinephone-camera/vimzo-transition-16.jpg",
+    "visually_inspected": true,
+    "camera_preference": "Use Vimzo for subsequent physical observations, as requested by user"
+  }
+}

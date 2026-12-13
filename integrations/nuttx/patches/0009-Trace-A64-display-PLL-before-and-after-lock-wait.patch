@@ -1,0 +1,43 @@
+--- a/arch/arm64/src/a64/a64_de.c
++++ b/arch/arm64/src/a64/a64_de.c
+@@ -51,6 +51,7 @@
+ #include <nuttx/arch.h>
+ #include "hardware/a64_memorymap.h"
+ #include "arm64_arch.h"
++#include "a64_boottrace.h"
+ #include "a64_de.h"
+ 
+ /****************************************************************************
+@@ -380,6 +381,15 @@
+ 
+   gerr("PLL Timeout");
+   return ERROR;
++}
++
++static void de_trace_pll(uint32_t stage)
++{
++  uint32_t value = getreg32(PLL_DE_CTRL_REG);
++
++  a64_boottrace_stage(stage);
++  a64_boottrace_status((int)(value & 0xffff));
++  a64_boottrace_status((int)(value >> 16));
+ }
+ 
+ /****************************************************************************
+@@ -433,13 +443,16 @@
+    * (Slighltly below 297 MHz due to truncation)
+    */
+ 
++  de_trace_pll(49); /* Register state left by the direct-FEL SPL path. */
+   pll = PLL_ENABLE | PLL_MODE_SEL | PLL_FACTOR_N(23) | PLL_PRE_DIV_M(1);
+   putreg32(pll, PLL_DE_CTRL_REG);
++  de_trace_pll(50); /* Immediate programmed/readback state. */
+ 
+   /* Wait for Display Engine PLL to be stable *******************************/
+ 
+   ginfo("Wait for Display Engine PLL to be stable\n");
+   ret = a64_wait_pll();
++  de_trace_pll(51); /* Stable lock bit or final state at bounded timeout. */
+   if (ret < 0)
+     {
+       return ret;

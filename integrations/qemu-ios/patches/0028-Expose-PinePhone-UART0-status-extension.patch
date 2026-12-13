@@ -1,0 +1,87 @@
+From 30d90bd4fe97d17a8eaed94c10003dd00864c075 Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Fri, 25 Sep 2026 00:52:35 -0300
+Subject: [PATCH] Expose PinePhone UART0 status extension
+
+---
+ hw/arm/virt.c | 44 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 2ec9241..29cbdc1 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -2900,6 +2900,8 @@ typedef struct PinephoneContractMachineState {
+     MemoryRegion input_bridge;
+     MemoryRegion uart_space;
+     MemoryRegion secure_uart_alias;
++    MemoryRegion uart_usr;
++    MemoryRegion secure_uart_usr_alias;
+     MemoryRegion gic_dist_alias;
+     MemoryRegion gic_cpu_alias;
+     MemoryRegion secure_gic_dist_alias;
+@@ -3214,6 +3216,38 @@ static const MemoryRegionOps pinephone_contract_ccu_ops = {
+     .impl = { .min_access_size = 4, .max_access_size = 4 },
+ };
+ 
++static uint64_t pinephone_contract_uart_usr_read(void *opaque, hwaddr offset,
++                                                 unsigned size)
++{
++    (void)opaque;
++    (void)offset;
++    (void)size;
++    /* The inherited 16550-compatible UART transmits synchronously in this
++     * contract machine.  Its unimplemented A64 UART_USR extension therefore
++     * has an empty TX FIFO, room for another byte and no BUSY condition.
++     * UART RX, modem and interrupt behavior are not provided by this alias. */
++    return 0x6;
++}
++
++static void pinephone_contract_uart_usr_write(void *opaque, hwaddr offset,
++                                              uint64_t value, unsigned size)
++{
++    (void)opaque;
++    (void)offset;
++    (void)value;
++    (void)size;
++    qemu_log_mask(LOG_GUEST_ERROR,
++                  "applehv-pinephone-contract: read-only UART_USR write\n");
++}
++
++static const MemoryRegionOps pinephone_contract_uart_usr_ops = {
++    .read = pinephone_contract_uart_usr_read,
++    .write = pinephone_contract_uart_usr_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = { .min_access_size = 4, .max_access_size = 4 },
++    .impl = { .min_access_size = 4, .max_access_size = 4 },
++};
++
+ static bool pinephone_contract_led(Object *obj, bool blue)
+ {
+     PinephoneContractMachineState *s =
+@@ -3438,12 +3472,22 @@ static void pinephone_contract_init(MachineState *machine)
+                    serial_hd(vms->secure ? 2 : 1), DEVICE_NATIVE_ENDIAN);
+     memory_region_add_subregion_overlap(get_system_memory(), 0x01c28000,
+                                         &s->uart_space, 1);
++    memory_region_init_io(&s->uart_usr, OBJECT(machine),
++                          &pinephone_contract_uart_usr_ops, s,
++                          "a64-uart0-status", 4);
++    memory_region_add_subregion_overlap(get_system_memory(), 0x01c2807c,
++                                        &s->uart_usr, 2);
+     if (secure_sysmem) {
+         memory_region_init_alias(&s->secure_uart_alias, OBJECT(machine),
+                                  "a64-secure-uart0", &s->uart_space, 0,
+                                  0x1000);
+         memory_region_add_subregion_overlap(secure_sysmem, 0x01c28000,
+                                             &s->secure_uart_alias, 1);
++        memory_region_init_alias(&s->secure_uart_usr_alias, OBJECT(machine),
++                                 "a64-secure-uart0-status", &s->uart_usr,
++                                 0, 4);
++        memory_region_add_subregion_overlap(secure_sysmem, 0x01c2807c,
++                                            &s->secure_uart_usr_alias, 2);
+     }
+     /* PinePhone microSD is A64 MMC0 at 0x01c0f000, SPI 60. Reuse QEMU's
+      * sun5i-family SD host model as an initial register/SD-bus contract;
+-- 
+2.55.0
+

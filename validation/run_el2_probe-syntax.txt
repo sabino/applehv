@@ -1,0 +1,3 @@
+$ sh -n scripts/run_el2_probe.sh
+
+Exit code: 0

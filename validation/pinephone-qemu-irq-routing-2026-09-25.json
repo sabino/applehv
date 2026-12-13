@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "kind": "private-direct-pinephone-qemu-xnu-irq-routing-control",
+  "mechanism": "The nonsecure timer callback was installed, then the original ml_install_interrupt_handler path overwrote CPU+0xa4 with the legacy SGI1-only callback. An isolated private kernel binding selects the source-built combined callback instead.",
+  "run": {
+    "seconds": 12.13,
+    "no_card_attached": true,
+    "first_line_receipt_bytes": 111,
+    "first_line_fnv1a32": "0x4c29150f",
+    "virtual_commpage_readable": true,
+    "active_irq_callback": "0xc06d0438",
+    "nonsecure_timer_ready": true,
+    "timer_irq_count": 51,
+    "timer_clock_return_count": 51,
+    "last_interrupt_id": 30,
+    "next_frontier": {
+      "driver": "AppleS5L8900XEdgeIC",
+      "virtual_abort_address": "0xef6a9000",
+      "physical_mmio_address": "0x02a02000"
+    },
+    "sgi1_delivery_observed": false,
+    "root_mount_or_launchd_observed": false,
+    "physical_phone_used": false
+  },
+  "source_change": "platform/native/pinephone-xnu-a53-timer/timebase-ns.S routes PPI30 and SGI1 with one GIC IAR read and full-IAR EOIs; a cross-built ABI test checks both paths. The private kernel binding is ignored and not distributed.",
+  "next_test": "Trace the EdgeIC register contract, then test a grounded A64 interrupt-source adaptation; separately exercise SGI1 and verify its Group1 route.",
+  "evidence": [
+    {
+      "path": "work/native-xnu-irq-routing-fix-033/report.md",
+      "sha256": "53befc80a3dbcd268d7894f2ce3ca5edf7ea3fa44e2808dddd10762cab7f142b"
+    },
+    {
+      "path": "work/native-xnu-combined-irq-034/report.md",
+      "sha256": "ffcadc9fa7a7d292f0677d19373cc717e93c9cb46ec27158c8c76b81ed12f901"
+    },
+    {
+      "path": "work/native-xnu-combined-irq-034/combined-qemu-1/report.json",
+      "sha256": "cb37f1f14bec8d7f8a1de73239f32bc66caef84c3bd441e95f0c5f16ec9c1ce3"
+    },
+    {
+      "path": "work/native-xnu-combined-irq-034/combined-qemu-1/ns-state.txt",
+      "sha256": "cd928052f0a8a7ccd7412f9834295b00a8722879eb6632a3fbd2a7c5fff88978"
+    },
+    {
+      "path": "work/native-xnu-combined-irq-034/combined-qemu-1/cpu-irq.txt",
+      "sha256": "aa8862f2e65d82d540ffaca3456482ea06d6a73ca9712167a13c1eb7b7b7fdb0"
+    },
+    {
+      "path": "work/native-xnu-combined-irq-034/combined-qemu-1/uart0.txt",
+      "sha256": "c9fde4b003777eafa0430a6baec12169358654de95ccf4323ae08a5cd29326cd"
+    },
+    {
+      "path": "work/native-xnu-combined-irq-034/combined-qemu-1/command.json",
+      "sha256": "44b5b4b07cd44ad824674165e70cacf6e04bb9883ff276278fc0996a1dfc3d60"
+    },
+    {
+      "path": "work/native-xnu-combined-irq-034/combined-qemu-1/qemu.log",
+      "sha256": "a4b3009b3cb6752d23d6638f0b5d02968a05050d0bbf0f40db01d63fb25eed38"
+    }
+  ]
+}

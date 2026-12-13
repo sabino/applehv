@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "kind": "private-4a102-a64-gic-provider-runtime",
+  "execution": "bounded-direct-aarch32-qemu-handoff",
+  "duration_seconds": 6,
+  "original_kernel_sha256": "eefaf867988cdae261f14690651d409990418034e69e64248a65de706fafb41a",
+  "qemu_binary_sha256": "3303f7a409a97635d44e0cdf9c095b3efbb56cad521027ce15b125d4e7e68949",
+  "gic_node_phandle": "0x00440000",
+  "apple_arm_io_child_nubs_seen": 37,
+  "matching_gic_nubs": 1,
+  "gicd_physical": "0x01c81000",
+  "gicc_physical": "0x01c82000",
+  "gicd_typer_read": "0x408",
+  "advertised_interrupt_ids": 288,
+  "named_controller_published": true,
+  "peripheral_interrupt_delivered": false,
+  "legacy_edgeic_replaced": false,
+  "later_first_observed_abort": "legacy EdgeIC MMIO access",
+  "module_first_attempt_collided_with_reserved_initial_tables_at": "0x506e0000",
+  "successful_private_module_address": "0x506d8000",
+  "successful_private_module_address_is_durable_bundle_layout": false,
+  "physical_phone_accessed": false,
+  "private_evidence": {
+    "path": "work/native-xnu-gic-runtime-041/report.md",
+    "sha256": "43a8d00529fb524b7dbb760ea9bbf5f2ca89bea2b83aaea7106ad25a187be727"
+  }
+}

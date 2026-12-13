@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-020",
+  "scope": "private native A64 IRQ registration integration in partial PinePhone QEMU",
+  "source_sha256": {
+    "applehv/device_tree.py": "ed8fbb04817828e4a3252d93893cf690e911b61b096608ae2edd02c3a22c9757",
+    "scripts/check_apple_tree_dependencies.py": "2d7328af04a0e244b1b9992cf79894a3b1ae369069da60ccf6c8983d7a7b58f0",
+    "scripts/build_pinephone_xnu_a53_timer.py": "612d122822bc6543695eeef5ef5dd56835967eabf2c1a415b4f459b51ba3bd2b",
+    "platform/native/pinephone-xnu-a53-timer/irq-registration.c": "068b945c4f65453f7c12a7e96ad331b8f541f84415ec13f713634326e24c036f",
+    "platform/native/pinephone-xnu-a53-timer/irq-registration.h": "9f597f8cee043468d17910603ad9a68e0346e9d3412775a027541682b5817c25",
+    "tests/test_device_tree.py": "ba9e0581f6fea38496e418957a863141b6b9018b3171860f59fb9bfb86732d38",
+    "tests/test_apple_tree_dependencies.py": "416043adb9ae31cb82b7b42e46a4e6f8ebe4d59144addb702e8a452c2a6ede87",
+    "tests/test_pinephone_xnu_irq_registration.py": "88a836099fb822ed39c2256b08394c0e98e1e53b36020441e347d29fdc86e8b6"
+  },
+  "artifacts": {
+    "work/xnu-irq-registration-build-001/report.json": "4a5a5b2488369f4bf9bd95f0049fddbe68bb06a4cee5ae48b851571a195a299e",
+    "work/xnu-irq-registration-build-002/report.json": "32d4a2476df44d13d2a65d6a9cf325604ae3397f6ca5fc70178cf7b60c7a12f3",
+    "work/native-xnu-cpu-idle-001/report.json": "a7a2b19061ea4f1b05a95f0e419552530e64d2585f2ed5256568675214d118ec",
+    "work/native-xnu-cpu-idle-run-001/report.json": "5ec5048324828d8378526d5e89fac2ef2c12a80339dcbda62ac3afc51017d10b",
+    "work/native-xnu-irq-registration-005/stage-report.json": "0becbd8350949c1e05332c85e033b72379ae0426a0bad601fcbe6a5557708c30",
+    "work/native-xnu-irq-registration-005/disassembly.txt": "af55a603bfaf73524357a197992f4758ab9e3aa6e76671dcd9b4b52828d81191",
+    "work/native-xnu-irq-registration-005/dependencies-before.json": "edb9ca10a96833e37268830cdd35147326ee1ad9c9499d1c66e97a53ad234ac4",
+    "work/native-xnu-irq-registration-005/dependencies-after.json": "25a8604e641fccbc3abf5485bb689e7461f05e26e0590a8efb33ac30a80d09d2",
+    "work/native-xnu-irq-registration-run-005/report.json": "6362f01f43cf938ec31ec82ca0725cd760224582276960737b34fc652dcbb26a",
+    "work/native-xnu-irq-registration-run-005/checked.json": "2aacb581a3b85dd46957f6f71d996b10217aa76a78652c3eda4aca83544137e4",
+    "work/native-xnu-irq-registration-run-005/uart0.txt": "f472524c13d8b80c46d7243aff3784f0742c40b354189e99fc423e3dbff7a552",
+    "work/native-xnu-irq-registration-run-005/qemu.log": "95a2eda8ae67ed6d7d510d6b227614a6aefb9de7d620c683e451e2e3210fe512",
+    "work/native-xnu-irq-registration-debug-005/gdb.txt": "05a146baa58d429e01094a45c37ed924d33c99b232538141c147407a0d971f20",
+    "work/native-xnu-irq-registration-debug-006/gdb.txt": "fed1f8b53d6b2f854eb0e25d99b4f123fbd3a290e3712e83d8cb74639a410089",
+    "work/irq-registration-tests.log": "2ed9992fa0c05c6fa58f4bd30aea02fe22741e789e7d0d03128153580b61973b",
+    "work/native-xnu-cpu-irq-debug-001/gdb.txt": "15bbd3f5854ad03f7ac87ff2ef6790b5f23f0be719cf9692e4ca767de06c3fb4",
+    "work/native-xnu-cpu-irq-debug-002/gdb.txt": "edbeb59e43c55ee2d65e781d17ffeddc028165f27ceac8c3c9b3c053a1a246dd",
+    "work/native-xnu-cpu-irq-debug-003/gdb.txt": "b3cc1bd0fa59c3b2d570deec849be102b5634e5c168d1d2f8bb8d97df913e3e1",
+    "work/native-xnu-cpu-irq-debug-004/gdb.txt": "387391a89796c8b4ad51a93fc409603be904b7efa7b2b75ff59df37e3953929d",
+    "work/native-xnu-cpu-irq-debug-005/gdb.txt": "cf8b12c55f363abf43dd5db9bff27ff61f89f1c184005e642ae4c67203eafada",
+    "work/native-xnu-irq-registration-run-001/report.json": "e9cf0fa9c7cddd4b2d281b1af575dddb7d0749108c8b2798f2ac859ac63ab4ca",
+    "work/native-xnu-irq-registration-run-002/report.json": "29052ada345b734581c2aa18512e5f20523361835078a402475172a78d18b30d",
+    "work/native-xnu-irq-registration-run-003/report.json": "42be42f478af951ff7ed08b4861cff290c408a817dde8db3bcbe960b57021e4b"
+  },
+  "inputs": {
+    "qemu": "e4003566144420b8d54348a13a164921cd2b198b0ab806f2bc1ab1ccd2d239ce",
+    "image": "cb9af748a0f79477d5605139f62dfe009a57bad67a79476c700e531c92813e3e",
+    "kernel": "39c3ed1b0ac5ab6a88d4083430e28a75c5fdbbc9f163914b9acb17d0f1524dc9",
+    "bootargs": "8862f87b4e255ee998ab622b4d947d882b6b81ee5b44bec0d75c588da3772735",
+    "tree": "0351f00fe31d4369dd58ae0bf55a0522abee343ea759de582e24a8ea826b3493",
+    "dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+    "card": "94486d1e904a9182b3416752cb394934abd9b5b5bac6cecf687f475d9826d6b2"
+  },
+  "inputs_preserved": true,
+  "run": {
+    "elapsed_seconds": 20.127709673019126,
+    "exception_counts": {
+      "6 [FIQ]": 2376,
+      "5 [IRQ]": 543,
+      "4 [Data Abort]": 103,
+      "1 [Undefined Instruction]": 0
+    },
+    "stop_reason": "timeout"
+  },
+  "observations": {
+    "registration_status": 0,
+    "native_handler_installed": true,
+    "legacy_request_retained": true,
+    "cpu_start_completed": true,
+    "vic_publication_returned": true,
+    "aes_event_source_nonnull": true,
+    "completed_sector_reads": 80,
+    "vfs_mountroot_return": 0,
+    "root_vnode_installed": false,
+    "aes_next_dependency": "function-disable_keys on removed Samsung power provider",
+    "secure_root_handshake_complete": false
+  },
+  "controls": {
+    "idle_only_change_irq_exceptions": 39055,
+    "idle_only_change_elapsed_seconds": 2.830897,
+    "missing_tree_references_before": 3,
+    "missing_tree_references_after": 2,
+    "tree_hardware_support_assessed": false,
+    "failed_staging_cases": [
+      "Thumb hook linker alignment",
+      "ARM function incorrectly called in Thumb state",
+      "untyped absolute symbol did not create interworking"
+    ]
+  },
+  "tests": {
+    "python": 162,
+    "ctest": 6,
+    "passed": true
+  },
+  "limits": {
+    "native_peripheral_irq_dispatch": false,
+    "native_aes": false,
+    "native_power_management": false,
+    "userspace_boot": false,
+    "physical_pinephone_executed": false,
+    "physical_storage_written": false,
+    "data_aborts_unresolved": true
+  }
+}

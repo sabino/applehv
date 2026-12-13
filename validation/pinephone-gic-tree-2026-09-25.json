@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "kind": "private-apple-tree-a64-gic-structural-staging",
+  "source_tree_sha256": "482b21ad52e2256b989ebb64ca55456fded02f6377125ac4639ab351670f2925",
+  "derived_tree_sha256": "e784f0c023a14b36c3dd86f82cae32772064c0a058cd7186172f2663a68d5ecd",
+  "derived_bootargs_sha256": "87897f4dd62666b3735b51c19a835c069822c28215f2163d9e4e44da80b77e88",
+  "source_bytes_preserved_except_parent_child_count_and_appended_node": true,
+  "new_node": "/device-tree/arm-io/gic",
+  "gic_phandle": "0x00440000",
+  "gicd_physical": "0x01c81000",
+  "gicc_physical": "0x01c82000",
+  "new_missing_phandles": 0,
+  "preexisting_missing_target": "arm-io/function-power_gate",
+  "duplicate_phandles": 0,
+  "provider_executed": false,
+  "interrupts_delivered": false,
+  "phone_used": false,
+  "private_evidence": {
+    "path": "work/native-xnu-gic-tree-038/report.json",
+    "sha256": "be8dda92b76e01e2ddaf5c286665cfaa823f02bb1d50bd9ce8e035ed423d6675"
+  }
+}

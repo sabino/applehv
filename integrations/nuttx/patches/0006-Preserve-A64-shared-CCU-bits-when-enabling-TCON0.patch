@@ -1,0 +1,20 @@
+--- a/arch/arm64/src/a64/a64_tcon0.c
++++ b/arch/arm64/src/a64/a64_tcon0.c
+@@ -289,7 +289,7 @@
+    * Set TCON0_GATING (Bit 3) to 1 (Pass Clock for TCON0)
+    */
+ 
+-  putreg32(TCON0_GATING, BUS_CLK_GATING_REG1);
++  modreg32(TCON0_GATING, TCON0_GATING, BUS_CLK_GATING_REG1);
+ 
+   /* Deassert TCON0 Reset ***************************************************/
+ 
+@@ -299,7 +299,7 @@
+    * Set TCON0_RST (Bit 3) to 1 (Deassert TCON0 Reset)
+    */
+ 
+-  putreg32(TCON0_RST, BUS_SOFT_RST_REG1);
++  modreg32(TCON0_RST, TCON0_RST, BUS_SOFT_RST_REG1);
+ 
+   /* Disable TCON0 and Interrupts *******************************************/
+ 

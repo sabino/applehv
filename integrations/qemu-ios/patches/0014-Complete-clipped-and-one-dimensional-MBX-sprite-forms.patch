@@ -1,0 +1,194 @@
+From e75d84fe4b04b3d3722686ff1f103806bc96a7e4 Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Thu, 24 Sep 2026 02:39:39 -0300
+Subject: [PATCH] Complete clipped and one-dimensional MBX sprite forms
+
+
+diff --git a/hw/arm/s5lbox-mbx/mbx.c b/hw/arm/s5lbox-mbx/mbx.c
+index c178f16..8ef20f8 100644
+--- a/hw/arm/s5lbox-mbx/mbx.c
++++ b/hw/arm/s5lbox-mbx/mbx.c
+@@ -173,6 +173,7 @@ static uint32_t mbx_ring_val[MBX_RING];
+ static uint8_t  mbx_ring_wr[MBX_RING];
+ static uint64_t mbx_ring_n;
+ static int      mbx_trace_state;   /* 0 unknown, 1 on, -1 off */
++static int      mbx_reject_trace_state;
+ static int      mbx_fifo_trace_state;
+ static uint64_t mbx_2d_candidates;
+ static uint64_t mbx_2d_completed;
+@@ -202,6 +203,14 @@ static bool mbx_trace_enabled(void) {
+     return mbx_trace_state == 1;
+ }
+ 
++static bool mbx_reject_trace_enabled(void) {
++    if (mbx_reject_trace_state == 0) {
++        const char *e = getenv("S5LBOX_MBX_REJECT_TRACE");
++        mbx_reject_trace_state = (e && *e && *e != '0') ? 1 : -1;
++    }
++    return mbx_reject_trace_state == 1;
++}
++
+ static bool mbx_fifo_trace_enabled(void) {
+     if (mbx_fifo_trace_state == 0) {
+         const char *e = getenv("S5LBOX_MBX_FIFO_TRACE");
+@@ -1395,7 +1404,7 @@ static bool mbx_bilinear_axis(float origin, float span,
+                               uint32_t pixel, uint32_t dimension,
+                               struct mbx_bilinear_axis *axis) {
+     if (!axis || !dimension || dimension > 512u || span <= 0.0f ||
+-        texel_origin < 0.0f || texel_span <= 0.0f)
++        texel_origin < 0.0f || texel_span < 0.0f)
+         return false;
+ 
+     float step = texel_span / span;
+@@ -3008,8 +3017,20 @@ static bool mbx_execute_textured_sprite(s5l_mbx_t *m,
+         normalized_u1 * (float)header_texture_width;
+     float v_texel_end =
+         normalized_v1 * (float)header_texture_height;
+-    if (u_texel_start >= u_texel_end ||
+-        v_texel_start >= v_texel_end ||
++    /* A filtered sprite may repeat one source column over its entire X
++     * extent. The equal U endpoints must name an exact half-texel centre;
++     * the conservative source envelope still contains one texel. This
++     * applies to both compact direct copies and perspective sprites. */
++    bool constant_u_column =
++        (direct_sampler || modulated_sampler || scaled_sampler) &&
++        half_texel_layout && u_texel_start == u_texel_end &&
++        u_texel_start == (float)(uint32_t)u_texel_start + 0.5f;
++    bool constant_v_row =
++        (direct_sampler || modulated_sampler || scaled_sampler) &&
++        half_texel_layout && v_texel_start == v_texel_end &&
++        v_texel_start == (float)(uint32_t)v_texel_start + 0.5f;
++    if ((!constant_u_column && u_texel_start >= u_texel_end) ||
++        (!constant_v_row && v_texel_start >= v_texel_end) ||
+         u_texel_end > 512.0f || v_texel_end > 512.0f ||
+         u_texel_end > (float)header_texture_width ||
+         v_texel_end > (float)header_texture_height) {
+@@ -3132,14 +3153,13 @@ static bool mbx_execute_textured_sprite(s5l_mbx_t *m,
+                 scale_x > 0.0f && scale_y > 0.0f &&
+                 scale_x <= 1.0f + epsilon && scale_y <= 1.0f + epsilon &&
+                 scale_difference <= 0.00001f;
+-            /* Safari's keyboard/address transition contributes a direct-
+-             * filtered row operation with a wide source rectangle. It keeps
+-             * the conservative source height exactly 1:1 while reducing only
+-             * X. Treat that one-dimensional resample as its own family: this
+-             * does not admit vertical minification, mixed two-axis scaling,
+-             * or an unchecked generic textured quad. */
+-            bool direct_horizontal_minification =
+-                direct_sampler && half_texel_layout && source_width > 2u &&
++            /* One-dimensional filtered resampling can reduce a wide source
++             * rectangle in X while keeping its height exactly 1:1. Both
++             * direct and modulated sampler packets use this geometry; no
++             * vertical or mixed-axis scaling is admitted by this family. */
++            bool horizontal_minification =
++                (direct_sampler || modulated_sampler) &&
++                half_texel_layout && source_width > 2u &&
+                 scale_x > 0.0f && scale_x <= 1.0f + epsilon &&
+                 scale_y >= 1.0f - epsilon && scale_y <= 1.0f + epsilon;
+             /* The compact blit producer used while unlocking back into
+@@ -3191,7 +3211,7 @@ static bool mbx_execute_textured_sprite(s5l_mbx_t *m,
+                 scale_difference <= 0.00001f;
+             if (source_width > MBX_3D_WIDTH || source_height > 480u ||
+                 (!direct_magnification && !direct_uniform_minification &&
+-                 !direct_horizontal_minification &&
++                 !horizontal_minification &&
+                  !compact_full_extent_uniform_minification &&
+                  !filtered_narrow_strip_resample &&
+                  !modulated_uniform_scale &&
+@@ -3216,10 +3236,6 @@ static bool mbx_execute_textured_sprite(s5l_mbx_t *m,
+                     "filtered transform is outside its measured sampler scale family";
+                 return false;
+             }
+-        } else if (scaled_sampler) {
+-            if (why) *why =
+-                "alternate filtered state lacks its measured minification";
+-            return false;
+         }
+     }
+     bool filtered_sampling = half_texel_layout ||
+@@ -3381,7 +3397,14 @@ static bool mbx_execute_textured_sprite(s5l_mbx_t *m,
+     uint32_t clip_right = (guard_right + 7u) & ~7u;
+     uint32_t clip_top = guard_top & ~15u;
+     uint32_t clip_bottom = (guard_bottom + 15u) & ~15u;
+-    if (clip_left >= clip_right || clip_top >= clip_bottom ||
++    /* The Settings return transition can place a validated sprite at
++     * x=319.995 with a clipped boundary of 319..320. It covers no pixel
++     * centre and the producer submits the exact empty 320..320 X clip.
++     * There are no tiles to read, but AppleMBX still waits for completion.
++     * Only allow this when the validated raster and guard also collapse. */
++    bool empty_clip = clip_left == clip_right || clip_top == clip_bottom;
++    if (clip_left > clip_right || clip_top > clip_bottom ||
++        (empty_clip && (!zero_coverage || !collapsed_guard)) ||
+         clip_right > MBX_3D_WIDTH || clip_bottom > 480u) {
+         if (why) {
+             *why = "sprite aligned clip rectangle is empty or out of bounds";
+@@ -3392,20 +3415,19 @@ static bool mbx_execute_textured_sprite(s5l_mbx_t *m,
+     uint32_t expected_yclip = (clip_bottom << 16) | clip_top;
+     if (m->reg[S5L_MBX_FBXCLIP / 4u] != expected_xclip ||
+         m->reg[S5L_MBX_FBYCLIP / 4u] != expected_yclip) {
+-        /* The N45AP 4A102 modulated perspective producer also uses a
+-         * half-pixel guard. At a fractional top edge just above .5 it aligns
+-         * to the following 16-row tile, while the later captured producer's
+-         * 0.4685 bias aligns to the preceding tile. Admit the second exact
+-         * register/geometry relationship, with all other sprite, boundary,
+-         * tile, source and GART checks still required below. */
++        /* Filtered half-texel sprites can align their conservative clip
++         * with a half-pixel guard. That may choose a different tile from
++         * the older 0.4685/0.5315 guard at fractional edges. Require the
++         * complete alternate register/geometry relationship and retain
++         * all tile, source, target and GART checks below. */
+         uint32_t half_left = (uint32_t)(producer_x0 + 0.5f) & ~7u;
+         uint32_t half_top = (uint32_t)(producer_y0 + 0.5f) & ~15u;
+         uint32_t half_right =
+             ((uint32_t)(producer_x1 + 0.5f) + 7u) & ~7u;
+         uint32_t half_bottom =
+             ((uint32_t)(producer_y1 + 0.5f) + 15u) & ~15u;
+-        if (!perspective_copy || !modulated_sampler ||
+-            !half_texel_layout || half_left >= half_right ||
++        if (empty_clip || !half_texel_layout ||
++            half_left >= half_right ||
+             half_top >= half_bottom || half_right > MBX_3D_WIDTH ||
+             half_bottom > 480u ||
+             m->reg[S5L_MBX_FBXCLIP / 4u] !=
+@@ -3422,18 +3444,18 @@ static bool mbx_execute_textured_sprite(s5l_mbx_t *m,
+     }
+ 
+     uint32_t tile_x0 = clip_left / 8u;
+-    uint32_t tile_x1 = clip_right / 8u - 1u;
++    uint32_t tile_x1 = empty_clip ? tile_x0 : clip_right / 8u - 1u;
+     uint32_t tile_y0 = clip_top / 16u;
+-    uint32_t tile_y1 = clip_bottom / 16u - 1u;
+-    uint32_t tile_count = (tile_x1 - tile_x0 + 1u) *
+-                          (tile_y1 - tile_y0 + 1u);
+-    if (!tile_count || tile_count > 40u * 30u ||
++    uint32_t tile_y1 = empty_clip ? tile_y0 : clip_bottom / 16u - 1u;
++    uint32_t tile_count = empty_clip ? 0u :
++        (tile_x1 - tile_x0 + 1u) * (tile_y1 - tile_y0 + 1u);
++    if ((!empty_clip && !tile_count) || tile_count > 40u * 30u ||
+         (uint64_t)region + (uint64_t)tile_count * 8u > UINT32_MAX) {
+         if (why) *why = "sprite tile rectangle is invalid";
+         return false;
+     }
+     uint32_t tile_index = 0u;
+-    for (uint32_t y = tile_y0; y <= tile_y1; y++) {
++    for (uint32_t y = tile_y0; !empty_clip && y <= tile_y1; y++) {
+         for (uint32_t x = tile_x0; x <= tile_x1; x++) {
+             uint32_t code, pointer;
+             if (!mbx_gart_u32(m, bus, region + tile_index * 8u,
+@@ -4856,6 +4878,8 @@ bool s5l_mbx_process_3d(s5l_mbx_t *m, const arm_bus_t *bus,
+                         s5l_mbx_telemetry_t *telemetry) {
+     if (!m || written_off != S5L_MBX_STARTRENDER || value != 1u) return false;
+ 
++    mbx_trace_enabled();
++
+     mbx_counter_add(&mbx_3d_candidates, 1u);
+     if (telemetry) mbx_counter_add(&telemetry->candidates_3d, 1u);
+     const char *tiled_why = "unknown tiled rejection";
+@@ -4891,7 +4915,7 @@ bool s5l_mbx_process_3d(s5l_mbx_t *m, const arm_bus_t *bus,
+                 m, bus, tiled_why, status_why, sprite_why, solid_why,
+                 telemetry);
+         }
+-        if (mbx_trace_state == 1) {
++        if (mbx_trace_state == 1 || mbx_reject_trace_enabled()) {
+             fprintf(stderr,
+                     "MBX3D reject STARTRENDER: tiled=%s; status=%s; "
+                     "sprite=%s; solid=%s; ta=%s\n",

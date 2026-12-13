@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Future AppleHV run evidence, distinct from input manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "result_class",
+    "machine",
+    "build_id",
+    "source_commit",
+    "guest_executed",
+    "hardware_executed",
+    "boot_entry",
+    "modifications",
+    "artifacts",
+    "milestones"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "result_class": {
+      "enum": [
+        "synthetic-local",
+        "upstream-reported",
+        "local-firmware",
+        "physical-hardware",
+        "not-run"
+      ]
+    },
+    "machine": {
+      "type": "string"
+    },
+    "build_id": {
+      "type": "string"
+    },
+    "source_commit": {
+      "type": "string"
+    },
+    "guest_executed": {
+      "type": "boolean"
+    },
+    "hardware_executed": {
+      "type": "boolean"
+    },
+    "boot_entry": {
+      "enum": [
+        "none",
+        "rom",
+        "llb",
+        "iboot",
+        "kernel"
+      ]
+    },
+    "modifications": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "milestones": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": true
+}

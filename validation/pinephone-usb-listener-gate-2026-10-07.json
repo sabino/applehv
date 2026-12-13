@@ -1,0 +1,66 @@
+{
+  "date": "2026-10-07",
+  "issue": "AHV-036",
+  "scope": "software tests, original native build and verified AHVBOOT staging; physical USB acceptance recorded separately",
+  "passed": true,
+  "profile": "iphone313-emmc-usb-lockdown-connect1",
+  "manifest_sha256": "c39ecdbd00c68433d2af03131af43849be4eace820c079e048d1210146f6a1b1",
+  "ctests": 65,
+  "python_suite": 801,
+  "additional_integration_tests": 2,
+  "skips": 0,
+  "focused_invocation_note": "six focused tests passed; periodic module import required tests on PYTHONPATH and then passed separately; original failed invocation retained",
+  "fresh_114_qemu_passed": true,
+  "default_objects_byte_identical": true,
+  "listener_gate": {
+    "observer": "last completed valid copied census of exact lockdownd LISTEN62078, healthy lo0",
+    "fallback_seconds": 180,
+    "recycle_gap_ms": 20,
+    "physical_cable_unchanged": true,
+    "error_preserved": true,
+    "runtime_pet_seconds": 600,
+    "usb_active_seconds": 300,
+    "dump_recovery_seconds": 16
+  },
+  "strings": {
+    "manufacturer": "PINE64",
+    "product": "PinePhone v1.2a",
+    "vid": "05ac",
+    "pid": "1290"
+  },
+  "protected_os_writes": false,
+  "apple_userland_text_changes": 0,
+  "source_sha256": {
+    "platform/native/pinephone-xnu-usb/snapshot_periodic.c": "36a9cb69b5a9ba9b86fcfb56f3f2b8e130f7fc297026a382fcb36733de872010",
+    "platform/native/pinephone-xnu-usb/snapshot_periodic.h": "e34a25755627ecb53713db38b8cad3368b97d088f690ae20c31f08e5fee5bc15",
+    "platform/native/pinephone-xnu-usb/native_controller.c": "6044bb6c8ea1b0145bbc52aef10ba6edb498adfae612eedf68246bfccc003292",
+    "platform/native/pinephone-xnu-usb/native_publication.c": "47aeb07f16f1ad852cd710f617054da89964f527bc4ff8d5c27c92bb677b178c",
+    "platform/native/pinephone-xnu-usb/native_publication.h": "d17425261cf117b6f12e5c1baa58826ef1598b50663db842e9f4f8ee123edb2f",
+    "platform/native/pinephone-xnu-usb/native_transport.c": "54b8b4372d60c46480e19ee4c8216519d348383baef60485b01d37e5889dabd5",
+    "platform/native/pinephone-xnu-usb/native_transport_trial.c": "e5d451d36ed20e101d1d8e79ed09da85d3c9017993185a0ede8fa5d20958884a",
+    "platform/native/pinephone-xnu-usb/lockdown_connect_gate.c": "39bb8e4a187475c5a38f789c287c1cfce6fcaaaf31bb4b4da7c2cf35234f8e29",
+    "platform/native/pinephone-xnu-usb/lockdown_connect_gate.h": "6a0a7d9c78c701db7af3f2fe41473765d1627497dd424d73d045de4dd3e53e27"
+  },
+  "evidence_sha256": {
+    "work/usb-mux-handshake-20261007-001/lockdown-connect-make1.log": "5d851ad393dae7e5d162e830a169be3984beb68e25c588fafcb6f82fdb438a1e",
+    "work/usb-mux-handshake-20261007-001/lockdown-connect-audit2.json": "c60584e7a31e1deef6965ef14f3ac63b5ffa71e7a85cc3eb15654ce11933c876",
+    "work/usb-mux-handshake-20261007-001/lockdown-connect-focused-final.log": "5dace397810ac2170965cdc18b71491d0c30b03578a586119299c13b7d1cef7f",
+    "work/usb-mux-handshake-20261007-001/lockdown-connect-listener-final.log": "1be5f24f457db61afb60611791a1e12363d472f500c26e1d443e60c2a964aa31",
+    "work/usb-mux-handshake-20261007-001/connect-host-probe-fixtures1.json": "1e826c8c30db267225e0b6b2d2e6a5887e399e4cfbffc96acb7ef10a930a86b9",
+    "work/usb-mux-handshake-20261007-001/lockdown-connect114-regression1/run1/report.json": "d317eedb8a611eb9a5c1ccfba25ddcbc143398d912c1f747db85ba7a64fb5bd6",
+    "work/usb-mux-handshake-20261007-001/lockdown-connect-usb2/build-receipt.json": "993f6affea632b41dd64d52554bc1b70098eda539f24ce234cde513dac3f67fa",
+    "work/usb-mux-handshake-20261007-001/lockdown-connect-usb2/profile-build-receipt1.json": "8831b3636d08e5fd34194bf8aef4d0a8656ca1412d07c796afbf87150f4fbe5d",
+    "work/usb-mux-handshake-20261007-001/lockdown-connect-usb2/usb-lockdown-connect1-router1.json": "dd99df254b566edb43dd2f0dcf9fa7aea9aa98856a37accad198a1d3738c9a1a",
+    "work/usb-mux-handshake-20261007-001/lockdown-observer2/receipt.json": "ee8892875800057400dd5fa35ba96d5812d7784fb40c2d98466d1790df0fd9e8",
+    "work/usb-lockdown-gate-integration-20261007-001/receipt.json": "30def4efcaeabad62560e8b8fdb0dca9e28fa368af51129e5af34fa13efae5d5",
+    "work/emmc-boot-20261006-001/stage-usb-lockdown-connect1/report.json": "208bb849de04cd6175d87683416a3b4a3fc9fd5f0ba568dffdf8b40107f6e838"
+  },
+  "not_yet_accepted": [
+    "actual listener-gated attachment",
+    "actual stock UDID across two boots",
+    "local pairing",
+    "ideviceinfo",
+    "idevicesyslog",
+    "AFC"
+  ]
+}

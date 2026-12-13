@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "kind": "software-pinephone-selector-damage-build",
+  "passed": true,
+  "hardware_executed": true,
+  "installed": true,
+  "owner_visual_acceptance": true,
+  "c_fixture": "Actual C front/back buffers, damage and padding checked under UBSan",
+  "default_presents": 13,
+  "default_waits": 750,
+  "interaction_presents": 3,
+  "interaction_waits": 99,
+  "nuttx_inputs": {
+    "path": "work/usb-device-7e18-20261005-001/selector-build3/inputs.json",
+    "sha256": "e11e150f1ca2dd2d2591bc0e461032160c1464d71b18b90dd7c58b84e7d39d9b"
+  },
+  "image_validation": {
+    "path": "work/usb-device-7e18-20261005-001/selector-build3/image-validation.json",
+    "sha256": "d3980f6d0c1460d368d94d906fad429d844ed5145885a2a9440e754e6757f2b5"
+  },
+  "bundle": {
+    "path": "work/usb-device-7e18-20261005-001/selector-bundle3/report.json",
+    "sha256": "942b8fb400d96f22baee74f5399075d8316909de8c67424c2d954342335b4488"
+  },
+  "image_sha256": "bfc7c2479e4cd6530d9723ea5dd7b50b74d23c9e53fb9453151adf58f2db79d3",
+  "fit_sha256": "6468e80402e798892cfda75bfa281fb16bd84f43aa205c1f20c3efef103176dc",
+  "hardware_gap": "None for back-buffer hand acceptance. New title/background styling is a separate candidate.",
+  "storage_written": true,
+  "storage_write_scope": "Three verified boot files only, no root/data/GPT staging writes",
+  "owner_buttons_acceptance": true,
+  "physical_observation": {
+    "path": "work/selector-panel-20261005-001/physical2/panel-start-observation.json",
+    "sha256": "3475a08d2200cf67abdd8226acef9ad3675681e4392e69b2b9ff72915bfecf8e"
+  },
+  "owner_acceptance": {
+    "owner_acceptance": true,
+    "owner_quote": "It works!",
+    "accepted_scope": [
+      "back-buffer selector visual stability",
+      "Volume/Power hand test"
+    ],
+    "source": "Owner response to the selector test invitation, 2026-10-05",
+    "uart_capture_closed": true,
+    "protected_audit_completed": true,
+    "legacy_owner_period_data_changes": [
+      "m68_data",
+      "m68_full_window"
+    ],
+    "all_protected_match_old_baseline": false,
+    "raw_capture_passed": false,
+    "raw_capture_passed_note": "Legacy capture criterion required choice R; owner instead selected 3.1.3, used Power slider, powered on and returned to Jumpdrive",
+    "current_baseline": "work/selector-panel-20261005-001/physical2/recovery/recovery-completed.json",
+    "current_baseline_sha256": "d351b5030307cea9441ce588a61e0772f3e6fa074ddd2d1b98443d38cd491fde",
+    "new_title_background_request_separate": true
+  },
+  "protected_recovery": {
+    "path": "work/selector-panel-20261005-001/physical2/recovery/recovery-completed.json",
+    "sha256": "d351b5030307cea9441ce588a61e0772f3e6fa074ddd2d1b98443d38cd491fde"
+  }
+}

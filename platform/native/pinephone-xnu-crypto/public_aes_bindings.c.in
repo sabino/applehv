@@ -1,0 +1,80 @@
+/* Original shared glue; exact-build addresses are generated from the public table. */
+#include "service.h"
+extern const AhvAesServiceLayout private_aes_layout;
+extern int ahv_aes_service_bootstrap_with_layout_entry(const AhvAesServiceBindings *,
+                                                      const AhvAesServiceLayout *);
+extern unsigned ahv_aes_known_answer_test(const AhvAesBindings *);
+extern unsigned ahv_aes_service_known_answer_test_with_layout(void *,
+    void *(*)(uint32_t,uint32_t,uint32_t),const AhvAesServiceLayout *);
+extern void private_aes_worker_entry(void);
+#define FN(role, type) ((type)K_##role)
+static void *lookup(const char *name)
+{
+    void *symbol=FN(symbol_create,void *(*)(const char *))(name);
+    if (!symbol) return 0;
+    void *result=FN(meta_lookup,void *(*)(void *))(symbol);
+    FN(object_release,void (*)(void *))(symbol);
+    return result;
+}
+#define F(field, role) .field=(__typeof__(((AhvAesServiceBindings *)0)->field))K_##role
+static const AhvAesServiceBindings private_aes_bindings={
+    F(object_vtable,object_vtable), F(meta_vtable,meta_vtable), F(parent_meta,parent_meta),
+    F(pre_load,pre_load), F(post_load,post_load), F(meta_construct,meta_construct),
+    F(meta_destruct,meta_destruct), .meta_lookup=lookup,
+    F(instance_constructed,instance_constructed), F(object_alloc,object_alloc),
+    F(object_delete,object_delete), F(object_construct,object_construct),
+    F(object_destruct,object_destruct), F(object_init,object_init),
+    F(object_release,object_release), F(parent_service,parent_service), F(attach,attach),
+    F(base_start,base_start), F(call_allocate,call_allocate), F(call_enter,call_enter),
+    F(call_free,call_free), F(log,log), F(panic,panic),
+    .aes={.encrypt_key=(void *)K_encrypt_key,.decrypt_key=(void *)K_decrypt_key,
+          .encrypt_cbc=(void *)K_encrypt_cbc,.decrypt_cbc=(void *)K_decrypt_cbc}
+};
+static void *worker_call;
+#if REQUIRE_KEXT_RECORD
+static void *module_kext;
+static const char module_info[] =
+    "<dict><key>CFBundleIdentifier</key><string>org.applehv.SoftwareAES</string>"
+    "<key>CFBundleVersion</key><string>1.0.0</string>"
+    "<key>CFBundlePackageType</key><string>KEXT</string>"
+    "<key>OSBundleRequired</key><string>Root</string></dict>";
+#endif
+volatile unsigned private_aes_kat_result=0xffffffffu;
+volatile unsigned private_aes_service_result;
+volatile unsigned private_aes_operation_result=0xffffffffu;
+void private_aes_worker(void)
+{
+    int loaded=FN(load_storage,int (*)(const char *,int))(
+        "com.apple.iokit.IOCryptoAcceleratorFamily",0);
+    private_aes_bindings.log("AppleHV AES: crypto family loaded=%u meta=%p\n",
+                            loaded,lookup("IOAESAccelerator"));
+    if (!loaded) return;
+    private_aes_kat_result=ahv_aes_known_answer_test(&private_aes_bindings.aes);
+    private_aes_bindings.log("AppleHV AES: NIST CBC result=%u cases=6\n",private_aes_kat_result);
+    if (private_aes_kat_result) return;
+#if REQUIRE_KEXT_RECORD
+    void *error=0;
+    void *info=FN(unserialize_xml,void *(*)(const char *,void **))(module_info,&error);
+    if (error) FN(object_release,void (*)(void *))(error);
+    if (!info) return;
+    module_kext=FN(register_kext,void *(*)(void *,const char *))(info,"/AppleHV/SoftwareAES.kext");
+    FN(object_release,void (*)(void *))(info);
+    private_aes_bindings.log("AppleHV AES: original module registry=%p\n",module_kext);
+    if (!module_kext) return;
+#endif
+    private_aes_service_result=ahv_aes_service_bootstrap_with_layout_entry(
+        &private_aes_bindings,&private_aes_layout);
+    private_aes_bindings.log("AppleHV AES: bootstrap result=%u\n",private_aes_service_result);
+    if (private_aes_service_result) {
+        private_aes_operation_result=ahv_aes_service_known_answer_test_with_layout(
+            ahv_aes_service_instance(),(void *)K_descriptor_allocate,&private_aes_layout);
+        private_aes_bindings.log("AppleHV AES: service operation test result=%u cases=7\n",
+                                private_aes_operation_result);
+    }
+}
+void private_aes_start(void)
+{
+    worker_call=private_aes_bindings.call_allocate(private_aes_worker_entry,0);
+    if (!worker_call) private_aes_bindings.panic("AppleHV AES: worker allocation failed");
+    else private_aes_bindings.call_enter(worker_call);
+}

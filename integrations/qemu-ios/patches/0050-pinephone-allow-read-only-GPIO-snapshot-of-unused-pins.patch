@@ -1,0 +1,42 @@
+From 50a3999c23518b7b0554361ed3dab6726d59e557 Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Mon, 28 Sep 2026 14:43:25 -0300
+Subject: [PATCH] pinephone: allow read-only GPIO snapshot of unused pins
+
+Return zero for unmodeled PD, PH and PL configuration registers so the diagnostic can compare all 15 pin controls without an external abort. Writes remain rejected.
+---
+ hw/arm/virt.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 62798d4..b2887d6 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -3365,6 +3365,13 @@ static MemTxResult pinephone_contract_pio_read(void *opaque, hwaddr offset,
+     case 0x68:
+         *data = s->pc_pull[(offset - 0x64) / 4];
+         return MEMTX_OK;
++    case 0x6c: /* PD_CFG0/1/3 are not driven by the current board model. */
++    case 0x70:
++    case 0x78:
++    case 0x104: /* PH_CFG2/3 likewise have no modeled output pins. */
++    case 0x108:
++        *data = 0;
++        return MEMTX_OK;
+     case 0x74:
+         *data = s->pd_cfg2;
+         return MEMTX_OK;
+@@ -4441,6 +4448,10 @@ static MemTxResult pinephone_contract_r_pio_read(void *opaque, hwaddr offset,
+     case 0x04:
+         *data = s->r_pio_cfg1;
+         return MEMTX_OK;
++    case 0x08: /* PL_CFG2/3: read-only, no modeled functions. */
++    case 0x0c:
++        *data = 0;
++        return MEMTX_OK;
+     case 0x10:
+         *data = s->r_pio_data;
+         return MEMTX_OK;
+-- 
+2.55.0
+

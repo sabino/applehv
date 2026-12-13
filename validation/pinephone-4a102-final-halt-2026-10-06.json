@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "kind": "4a102-final-halt",
+  "software_checks_passed": true,
+  "scope": {
+    "profiles": [
+      "m68ap",
+      "n45ap"
+    ],
+    "payload_bytes": {
+      "m68ap": 900,
+      "n45ap": 724
+    },
+    "slot": "0xc06d7c00..0xc06d8000",
+    "stock_shutdown_required": true,
+    "authoritative_drain_before_irq_mask": true,
+    "pmic_unrelated_bits_preserved": true,
+    "other_operations_forwarded": true,
+    "installed": false,
+    "physical_poweroff_accepted": false,
+    "qemu_stock_route_passed": true,
+    "qemu_result": {
+      "error": -3,
+      "drained": 1,
+      "requested": 0
+    },
+    "qemu_pmic_request_succeeded": false,
+    "explicit_unicorn_tests": 8,
+    "staging_previews": [
+      {
+        "profile": "m68ap",
+        "passed": true,
+        "file_count": 5,
+        "manifest_sha256": "7c09f99f98905365cb4b24ca9e24fe37a86e5134551a44941dc1779a2b36e4eb",
+        "live_snapshot_verified": true,
+        "device_accessed": false
+      },
+      {
+        "profile": "n45ap",
+        "passed": true,
+        "file_count": 2,
+        "manifest_sha256": "e8c80670117e73a09e2a6a4e90d2280b846a0de4b7a9d3e086a838526240ab95",
+        "live_snapshot_verified": true,
+        "device_accessed": false
+      }
+    ],
+    "pre_bsd_camera_cleanup_guard": true,
+    "stock_bsd_entry_stack_guard": true,
+    "failed_or_foreign_cleanup_blocks_shutdown": true,
+    "poweroff_grace_failure_report": true,
+    "manual_direct_bsd_qemu_passed": true,
+    "manual_direct_bsd_qemu_cleanup_lines": 1
+  },
+  "records": {
+    "m68-halt4/report.json": {
+      "path": "work/owner-feedback-20261005-001/m68-halt4/report.json",
+      "sha256": "9a6bba2f160f3e627eb23318214bbb5706b7aa46e520f8085cd249bbb561423b"
+    },
+    "n45-halt2/report.json": {
+      "path": "work/owner-feedback-20261005-001/n45-halt2/report.json",
+      "sha256": "82c1797237d1239cf136f820a836669de6a62c8ccd81fd60448c119d38f5840d"
+    },
+    "legacy-arm-tests-005.log": {
+      "path": "work/owner-feedback-20261005-001/legacy-arm-tests-005.log",
+      "sha256": "6d1124a5a82071a646bff540a41238ff5181a4b9e45a3f251978aeea073f5e0c"
+    },
+    "legacy-normal-qemu-scoped2.json": {
+      "path": "work/owner-feedback-20261005-001/legacy-normal-qemu-scoped2.json",
+      "sha256": "efad25be29181bc7d2fab1afd40526174db09fce505e119bfd6361236824cf86"
+    },
+    "legacy-halt-qemu-scoped3.json": {
+      "path": "work/owner-feedback-20261005-001/legacy-halt-qemu-scoped3.json",
+      "sha256": "7d093d376cd247d6828255c7b51f4a49657b9bc56e5dae4ca802ee109aadce94"
+    },
+    "legacy-candidates-ready2.json": {
+      "path": "work/owner-feedback-20261005-001/legacy-candidates-ready2.json",
+      "sha256": "dc6ba15deb615282432f3be041b410360f09ed3aab21f85b133dfa5a5d4a6e96"
+    }
+  },
+  "required_checks": {
+    "make_test": {
+      "path": "work/owner-feedback-20261005-001/make-test-005.log",
+      "sha256": "1177c4db9059ad0a9a12d6ebd216b13e97404388d73a741a9a43b88b0c19c322"
+    },
+    "ctest_passed": 64,
+    "python_tests": 654,
+    "optional_python_class_skipped": 1,
+    "unicorn_halt_tests_passed": 8,
+    "audit": {
+      "path": "work/owner-feedback-20261005-001/audit-003.json",
+      "sha256": "fe007b64513c0a6ae5a791c91eccf4d9873783c655d78a36ca0ac6f563c3390f"
+    }
+  },
+  "hardware_acceptance_pending": true
+}

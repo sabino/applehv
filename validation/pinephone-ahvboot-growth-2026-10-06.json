@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-048",
+  "environment": "physical PinePhone 1.2 via owner-authorized Jumpdrive eMMC LUN",
+  "utc": "2026-10-06T22:00:51.994029+00:00",
+  "owner_approved_plan_sha256": "5b1a8cc384761159451438736f114ca08faa6d4f298c283efe64df9b0dd07a30",
+  "artifact_manifest_sha256": "394a47727d484e308dcf47074c97ed2dd15725332010611866a8ae39d5c9a941",
+  "migration_installed": true,
+  "reviewed_raw_writes_passed": true,
+  "rollback_required": false,
+  "os_payload_writes": false,
+  "microsd_writes": false,
+  "cpu_clock_changed": false,
+  "production_profiles_changed": false,
+  "ahvboot": {
+    "first_sector": 1624064,
+    "sectors": 2097152,
+    "filesystem": "FAT32",
+    "uuid": "redacted",
+    "label": "AHVBOOT",
+    "readback_sha256": "7d9f4642513020d20c502261d558e2631dbeef472c9dff15786ff5dffcd98850",
+    "initial_free_bytes": 943460352,
+    "initial_free_mib": 899.75,
+    "file_count": 215,
+    "all_file_contents_paths_and_dos_attributes_preserved": true,
+    "fsck_exit": 0
+  },
+  "gpt": {
+    "sector_write_count": 6,
+    "sector_write_bytes": 3072,
+    "changed_bytes": 228,
+    "array_crc32": "c3a2f627",
+    "primary_header_crc32": "51c4c353",
+    "backup_header_crc32": "edeb935b",
+    "primary_readback_sha256": "4b5cf65a49474bb12aaca92d697ad75eb05a4d1261998ba534b4fc9c51e8b76f",
+    "backup_readback_sha256": "380943922bd15859a3608e7de15d91b4177d6e66c155339e73557275415b5a04",
+    "boot_prefix_expected_sha256": "d9baf1b590dca91e4b09d1ce215143d0ba4049db5e84195c25ce19eaab7dead9",
+    "protective_mbr_unchanged": true,
+    "bootloader_unchanged": true,
+    "reserved_partitions": [
+      {
+        "number": 4,
+        "name": "AHV M68 reserved",
+        "first_sector": 4194304,
+        "last_sector": 6291455,
+        "type_guid": "8da63339-0007-60c0-c436-083ac8230908",
+        "partition_guid": "redacted",
+        "attributes": "0x8000000000000000"
+      },
+      {
+        "number": 5,
+        "name": "AHV 7E18 reserved",
+        "first_sector": 6291456,
+        "last_sector": 8388607,
+        "type_guid": "8da63339-0007-60c0-c436-083ac8230908",
+        "partition_guid": "redacted",
+        "attributes": "0x8000000000000000"
+      }
+    ],
+    "runtime_reserved_ignore_properties_verified": true
+  },
+  "initial_fresh_recovery": {
+    "passed": true,
+    "region_count": 14,
+    "all_os_payloads_and_microsd_byte_identical": true,
+    "untouched_gap_bytes": 242221056,
+    "untouched_gap_sha256": "235b6a492056d84259547afb535bdc70020c1d2a91b07ecd18b8531c53824b61",
+    "automount_resumed": true
+  },
+  "seven_e18_trial": {
+    "retained_profile": "profiles/iphone313-ram-cow1",
+    "owner_accepted_checks": [
+      "selector",
+      "lock/home",
+      "touch",
+      "Power-slider shutdown"
+    ],
+    "data_writes_volatile": true,
+    "stock_root_mounted": true,
+    "display_touch_battery_published": true,
+    "stock_unmount_zero_busy_buffers": true,
+    "native_storage_drain_error": 0,
+    "axp803_off_ctrl": "0xc3",
+    "userland_signed_text_changes": 0,
+    "boot_time_marker_observed": false,
+    "boot_and_hand_captures_separate": true,
+    "continuous_full_boot_uart_claim": false,
+    "hand_capture_continuous_after_question": true,
+    "uart_reader_released_with_remote_acknowledgement": true
+  },
+  "source_checks": {
+    "ctests": 64,
+    "python_tests": 666,
+    "optional_skips": 3,
+    "new_synthetic_guard_tests": 3,
+    "make_test_exit": 0,
+    "repository_audit": "pass"
+  },
+  "receipts": {
+    "execution": {
+      "path": "work/ahvboot-growth-20261006-001/physical1/execution.json",
+      "sha256": "9b4918558c74c00f5110569d2bb4333f24149b88a8bc64bf53b7cd59b37fd319"
+    },
+    "initial_recovery": {
+      "path": "work/ahvboot-growth-20261006-001/physical1/recovery1/report.json",
+      "sha256": "42afec2ad3478412f391940d1104695bc25413d20ee0f1512268ccb75cbc15ee"
+    },
+    "host_rule": {
+      "path": "work/ahvboot-growth-20261006-001/physical1/host-rule-installed.json",
+      "sha256": "7f620c96a3fb86a133692a98b538a63e48600ec8400270522fe100a83a7caff7"
+    },
+    "owner_acceptance": {
+      "path": "work/ahvboot-growth-20261006-001/hand313-1/owner-acceptance.json",
+      "sha256": "148205b145b0cf72ed532330b84de82968a4c04f859f1a5d4b215c880ae716fe"
+    },
+    "boot_capture": {
+      "path": "work/ahvboot-growth-20261006-001/boot313-2/report.json",
+      "sha256": "25c176ff0d2a3e6833f975450272e56563043dc83fab43a3b4a2a5a0323003fd"
+    },
+    "hand_capture": {
+      "path": "work/ahvboot-growth-20261006-001/hand313-1/report.json",
+      "sha256": "fd14cd010b43aefb4ef981d7f7a1f7e3ce0576e28a7765a65811e3f817ee0fd8"
+    },
+    "first_post_hand_probe": {
+      "path": "work/ahvboot-growth-20261006-001/recovery313-1/report.json",
+      "sha256": "cac99f102bd173543fd5a3f3c1aeceda6adcb5acde5d86b19ec124049eb68af3"
+    },
+    "original_7e18_rollback": {
+      "path": "work/ahvboot-growth-20261006-001/physical1/original-7e18-rollback-check.json",
+      "sha256": "4eb178b84b2ce97d750420172e5690fc743822dbf89000c284627b56ad039292"
+    },
+    "source_audit": {
+      "path": "work/ahvboot-growth-20261006-001/physical1/audit1.json",
+      "sha256": "1584f5037b2108f1d512d2a73bd6199c3740f4f11aecfc38551003748d0d5707"
+    },
+    "post_hand_recovery": {
+      "path": "work/ahvboot-growth-20261006-001/recovery313-2/report.json",
+      "sha256": "30eeae466861cadb0e50c90180ef84e4c47f31c83408655ee8431d3bab66c5a0"
+    },
+    "jumpdrive_return_capture": {
+      "path": "work/ahvboot-growth-20261006-001/jumpdrive-wait1/report.json",
+      "sha256": "3bed1532789aff874012b8d0ae56b515e2bd9b4a567bd7a00f122f2dcd5ccf6a"
+    }
+  },
+  "limitations": [
+    "N45 physical-GPT consumer and M68 routing after migration remain pending; all fallbacks retained.",
+    "Production profile promotion and ordinary relocated-profile restart remain separate pending work.",
+    "Failed loader and echoed-status orchestration attempts are retained; no continuous capture of the entire 7E18 boot is claimed."
+  ],
+  "post_hand_fresh_recovery": {
+    "passed": true,
+    "region_count": 14,
+    "all_215_boot_files_byte_identical": true,
+    "all_protected_regions_matched": true,
+    "fat32_readback_sha256": "7d9f4642513020d20c502261d558e2631dbeef472c9dff15786ff5dffcd98850",
+    "fat_fsck_exit": 0,
+    "reserved_partitions_ignored": true,
+    "automount_resumed": true
+  }
+}

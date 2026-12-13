@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "kind": "direct-pinephone-qemu-xnu-snapshot-card-irq-frontier",
+  "run": {
+    "seconds": 75.22,
+    "qemu_exit_code_after_qmp_quit": 0,
+    "backing_card_bytes": 31268536320,
+    "backing_card_sha256_before": "6c10463991604c455e4c6de7361670f31aa18d5d43884cf07b1568fc46bb5632",
+    "backing_card_sha256_after": "6c10463991604c455e4c6de7361670f31aa18d5d43884cf07b1568fc46bb5632",
+    "snapshot_on": true,
+    "input_hashes_unchanged": true,
+    "first_line_receipt_bytes": 111,
+    "first_line_fnv1a32": "0x4c29150f",
+    "scanout_720x1440_has_iboot_text": true,
+    "qemu_screendump_320x480_black": true,
+    "uart_bytes": 0,
+    "cpu_mode_at_stop": "nonsecure AArch32 IRQ",
+    "pc_at_stop": "0xc066378c",
+    "irq_id_r6": 30,
+    "pc_interpretation": "legacy a53_xnu_irq_handler unexpected-ID loop, whose normal path accepts SGI 1",
+    "data_aborts": 0,
+    "root_mount_or_launchd_observed": false,
+    "physical_phone_used": false
+  },
+  "next_test": "Sample NS timer state and active CPU IRQ callback before and after registration to distinguish skipped initialization from a later overwrite.",
+  "evidence": [
+    {
+      "path": "work/native-xnu-continuing-helper-card-032/report.json",
+      "sha256": "d78dd323bd1a6bc2855f0b1fc4eabadb5e7dd643fa94944df54b0999bd0689b9"
+    },
+    {
+      "path": "work/native-xnu-continuing-helper-card-032/observation-notes.md",
+      "sha256": "9031f291968646f06fd7ce38f608dbe7882815b039dfb7d0f9ad6d392ee2e8d1"
+    },
+    {
+      "path": "work/native-xnu-continuing-helper-card-032/registers.txt",
+      "sha256": "30720f01d8d758796c76c9dd8b64649d53f09c4062c90f70ece03a6922b1b46c"
+    },
+    {
+      "path": "work/native-xnu-continuing-helper-card-032/qemu.log",
+      "sha256": "c721dbdd62a4285e38562d84b89d0e08629fce2addb8b828e77d2d119d848fdc"
+    },
+    {
+      "path": "work/native-xnu-continuing-helper-card-032/scanout.png",
+      "sha256": "415c0aad0dc0ace8c98b819b8b31a2e15416ed661668e0065247099f9952de58"
+    },
+    {
+      "path": "work/native-xnu-continuing-helper-card-032/command.json",
+      "sha256": "02c662d8236932cc8ea01b1cde771ea038857b1523f59cf85fd385a193f996c5"
+    }
+  ]
+}

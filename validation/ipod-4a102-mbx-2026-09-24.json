@@ -1,0 +1,113 @@
+{
+  "date_utc": "2026-09-24",
+  "issue": "AHV-004",
+  "target": {
+    "board": "N45AP",
+    "product": "iPod1,1",
+    "os": "1.1.4",
+    "build": "4A102"
+  },
+  "status": "stock-springboard-setup-screen-rendered-on-cpu",
+  "previous_evidence": "validation/ipod-4a102-2026-09-23.json",
+  "source_identity": {
+    "qemu_upstream": "501c85c4f8a3503965e38d5d4f30a02c4bc9171c",
+    "qemu_local_branch": "applehv/4a102-mbx",
+    "mbx_initialization_fill_commit": "0fca9e2f3049bb0a37f38eb49ae4f20972ffaa73",
+    "cpu_renderer_adapter_commit": "fc03af2d44c0c99041119885d6d8ee43cd36e879",
+    "qemu_binary_sha256": "c11bd2ccb19ef3c1a307e9980545bfaf7223891ba1cc22d27dd4b1378b51c621",
+    "s5lbox_mit_renderer": "6f203ba550b49afadee008c7eb55373a838eed33",
+    "licensing": "Unchanged MIT renderer and license retained inside external GPL QEMU; no vendor source copied into scaffold."
+  },
+  "checks": {
+    "python_unittests": 71,
+    "ctest": 3,
+    "mbx_synthetic": {
+      "passed": true,
+      "observations": 51,
+      "includes_shared_lcd_observations": 9,
+      "private_log": "work/mbx-research-001/qtest-mbx-final.json",
+      "log_sha256": "cbfd384d2fc9609ff60526612bb22ab40b202e6e5dc77fb4d2de763f48091070"
+    },
+    "three_d_synthetic": {
+      "passed": true,
+      "observations": 13,
+      "includes_shared_lcd_observations": 9,
+      "private_log": "work/mbx-research-001/qtest-3d-final.json",
+      "log_sha256": "503f34f81dbaed2a28398d9cdde17794bfcda11e06363d0ca348877113b4313b"
+    },
+    "combined_display_pre_atomic_observations": 22,
+    "s5lbox_mbx_ctest": 1,
+    "trace_only_binary_negative_control": "fails-MBX-reset-as-expected",
+    "older_3a101a_home_screen_regressions_this_step": [
+      "pool",
+      "single-fill",
+      "pre-atomic-renderer"
+    ],
+    "older_3a101a_rerun_after_atomic_staging": false
+  },
+  "runs": [
+    {
+      "directory": "work/ipod-4a102-run-017",
+      "binary_sha256": "ee189bd28289878027405d120586be895d03bc3bee0545af15636a5e11fcd27d",
+      "duration_limit_seconds": 65,
+      "exit_code": 0,
+      "accepted_3d_operations": 28,
+      "rendered_3d_pixels": 201996,
+      "fills": 36,
+      "rejections": 0,
+      "setup_screen_visually_verified": true
+    },
+    {
+      "directory": "work/ipod-4a102-run-019",
+      "binary_sha256": "c11bd2ccb19ef3c1a307e9980545bfaf7223891ba1cc22d27dd4b1378b51c621",
+      "duration_limit_seconds": 45,
+      "exit_code": 0,
+      "accepted_3d_operations": 38,
+      "rendered_3d_pixels": 219210,
+      "fills": 52,
+      "rejections": 0,
+      "setup_screen_visually_verified": true
+    }
+  ],
+  "visible_session": {
+    "directory": "work/ipod-4a102-run-018",
+    "replaced_stuck_run": "work/ipod-4a102-run-006",
+    "qemu_binary_sha256": "ee189bd28289878027405d120586be895d03bc3bee0545af15636a5e11fcd27d",
+    "difference_from_final_binary": "before atomic RAM write staging",
+    "setup_screen_visually_verified": true
+  },
+  "setup_inspection": {
+    "directory": "work/ipod-4a102-run-018/setup-state-002",
+    "read_only": true,
+    "springboard_pid": 15,
+    "cached_activation_state": "Unactivated",
+    "brick_state_derived_flag": true,
+    "normal_lockdown_connection_queried_from_host": false,
+    "host_usb_transport_available": false,
+    "setup_state_written": false,
+    "activation_record_created": false,
+    "server_request_sent": false,
+    "stock_daemon_itunes_transition_confirmed": true,
+    "transition": "Accepted default-domain iTunesHasConnected=true invokes stock non-phone BrickState clearing and notification; not exercised through a host connection."
+  },
+  "milestones": {
+    "xnu": true,
+    "root_and_data_mounts": true,
+    "springboard": true,
+    "cpu_rendered_setup_screen": true,
+    "home_screen_4a102": false,
+    "controlled_input_4a102": false,
+    "keyboard_4a102": false,
+    "durable_data": false,
+    "m68ap_userspace": false,
+    "native_pinephone": false
+  },
+  "limitations": [
+    "Partial MBX object/shader support; no complete 3D or TA FIFO model.",
+    "EVM pool state is internal; full guest-RAM allocator serialization is absent.",
+    "2D support is bounded BGRA fill batches, not all copy/blend/ring forms.",
+    "Setup UI success does not establish app compatibility, responsiveness or persistent writes.",
+    "Apple bytes, firmware-derived analysis and screenshots remain ignored.",
+    "No host packages installed, no host GPU backend, no physical device writes."
+  ]
+}

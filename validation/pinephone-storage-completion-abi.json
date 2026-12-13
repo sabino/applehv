@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "evidence_directory": "work/storage-abi-probe-004",
+  "report_sha256": "a3b50afe502ffc148c01ccd2a4687e6b9943d40845437d2463a019af1128c920",
+  "passed": true,
+  "synthetic_callback_only": true,
+  "apple_executed": false,
+  "physical_pinephone_executed": false,
+  "complete_pinephone_machine": false,
+  "source_sha256": {
+    "platform/baremetal/pinephone-a32-irq-probe/a32.ld": "e69682794c2a462f457d2d70813cf931b158b15cde1cd1cc5a47dcf156ddaef1",
+    "platform/baremetal/pinephone-a32-irq-probe/link.ld": "7581f2c6a9c9c286f7a4e2e93297edaa66e6bc07422adddaf7fc8aa4db35f204",
+    "platform/baremetal/pinephone-a32-irq-probe/start.S": "080670e84a52b4d151316040571e57514bd0a6b2c29ab8cf9236f51d67e33b35",
+    "platform/baremetal/pinephone-a32-irq-probe/a32.S": "1aae5cb73886a8717963a7211719ce13844b1956e161fd38a77112d6df5cceb8",
+    "platform/baremetal/pinephone-storage-abi-probe/probe.S": "c082786456a498cf36e97b9c3f1cbf8e17d1e331c56824c9f9c8648e2a4ceff8",
+    "platform/baremetal/pinephone-storage-abi-probe/receiver.S": "fee09c8f8a7a3135bb74946c0bef0a032619b05ded1f93596c68a59894b8623f",
+    "platform/baremetal/pinephone-storage-abi-probe/probe.c": "c080d94c67f223ff0dd1cda7552e36420b052709ab3f8486c422f7a4726ed172",
+    "platform/native/pinephone-xnu-storage/complete.S": "40bddb8c7d4ea3f121897bb0d9d5740b5b830902cd64f9925986fc529467e3c4",
+    "platform/native/pinephone-xnu-storage/complete.h": "df3e5a1e96260424007b5e6d6ab8c13eb23b344415077f90d1a7606763ebd32d",
+    "scripts/run_pinephone_storage_abi_probe.py": "cb4027f692385c40fae232ad70dcadf7d32c5d31e5042927c0fbab31afbba850"
+  },
+  "qemu_sha256": "e4003566144420b8d54348a13a164921cd2b198b0ab806f2bc1ab1ccd2d239ce",
+  "dtb_sha256": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+  "image_sha256": "6106812278ea47790a1ac5db9d272232e248df7375ab2eba2e4a219fd48e197d",
+  "image_size": 1576920,
+  "image_header_valid": true,
+  "stopped_by_runner": true,
+  "serial_valid": true,
+  "cpu_executed": true,
+  "serial_sha256": "5f0d7e60f853cf4f165e7e9a31df50de426c07127fb7afb96f41d5f6b6131c2f",
+  "observed": {
+    "arm_callback_passed": true,
+    "thumb_callback_passed": true,
+    "arm_r9_preserved": true,
+    "thumb_r9_preserved": true,
+    "null_action_noop": true,
+    "ordinary_eabi_negative_control_detected": true
+  },
+  "limitations": [
+    "No real IOMemoryDescriptor or Apple completion action",
+    "No XNU storage driver loaded or filesystem mounted"
+  ]
+}

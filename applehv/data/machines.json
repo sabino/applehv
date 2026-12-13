@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "meaning": "Research profiles with bounded local validation where recorded; not complete device or version support claims",
+  "machines": [
+    {
+      "id": "n45ap",
+      "product": "iPod1,1",
+      "soc": "S5L8900",
+      "guest_isa": "ARMv6",
+      "implementation": "external-qemu-reference-and-partial-native-pinephone-adaptation",
+      "firmware_candidates": [
+        "upstream-3A101a",
+        "4A102 / 1.1.4",
+        "7E18 / 3.1.3"
+      ],
+      "locally_validated_builds": [
+        "3A101a",
+        "4A102"
+      ],
+      "priority": 0,
+      "validation_scope": "Interactive N45AP reference; 4A102 physical PinePhone original UI/touch/pinch/brightness and clean reboot. Complete apps/network/graphics and full M68AP profile remain unvalidated.",
+      "evidence": [
+        "docs/19-validation-report.md",
+        "specs/guest/compatibility-matrix.json"
+      ]
+    },
+    {
+      "id": "m68ap",
+      "product": "iPhone1,1",
+      "soc": "S5L8900",
+      "guest_isa": "ARMv6",
+      "implementation": "spec-only",
+      "firmware_candidates": [
+        "1.1.4",
+        "3.1.3"
+      ],
+      "locally_validated_builds": [],
+      "priority": 1
+    },
+    {
+      "id": "n82ap",
+      "product": "iPhone1,2",
+      "soc": "S5L8900",
+      "guest_isa": "ARMv6",
+      "implementation": "spec-only",
+      "firmware_candidates": [
+        "4.2.1"
+      ],
+      "locally_validated_builds": [],
+      "priority": 2
+    },
+    {
+      "id": "n88ap",
+      "product": "iPhone2,1",
+      "soc": "S5L8920",
+      "guest_isa": "ARMv7",
+      "implementation": "spec-only",
+      "firmware_candidates": [
+        "6.1.6"
+      ],
+      "locally_validated_builds": [],
+      "priority": 3
+    },
+    {
+      "id": "n90ap",
+      "product": "iPhone3,1",
+      "soc": "A4",
+      "guest_isa": "ARMv7",
+      "implementation": "spec-only",
+      "firmware_candidates": [
+        "7.1.2"
+      ],
+      "locally_validated_builds": [],
+      "priority": 4
+    }
+  ],
+  "updated": "2026-09-30"
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "private_stage_report": "work/native-xnu-pmap-clean-continue-004/stage-report.json",
+  "private_qemu_report": "work/native-xnu-pmap-clean-continue-run-004/report.json",
+  "private_physical_observation": "work/native-xnu-pmap-clean-continue-physical-004/observation.json",
+  "diagnostic": {
+    "kernel_sha256": "258db7744770c337071983d262c6cf9e3d484d69e1bb4c54705d652a39ada330",
+    "console_module_sha256": "f9795c833d115c4f5bf0d95f22ed20446be8fb1fba3e44f66da063788fd3ce86",
+    "stage_report_sha256": "9af1456b2b834f91e3f83875663b92364df259fa1b96d4ee8de0053f20674a1a",
+    "qemu_report_sha256": "b87da6041ffee16ce8a7e51f8d7e3d5f8df8179dd24065110f1154874483671f",
+    "qemu_original_console_line_bytes": 111,
+    "qemu_original_console_line_rendered": true
+  },
+  "physical_observation": {
+    "camera_frame_54_sha256": "b6d2e900c243d0a2abb282eb42a982cc652563251555fbcc3f8e9f91f6940750",
+    "observation_sha256": "ca1b5df33af7e8412c4740bb9f9e2af343a45193e78edc0f18e6e3845802114a",
+    "pmap_return_marker_visible": true,
+    "ml_io_map_return_marker_visible": true,
+    "serial_init_return_marker_visible": true,
+    "pe_init_kprintf_return_marker_visible": true,
+    "original_serial_callback_entry_marker_visible": true,
+    "original_console_line_visible": false,
+    "usb_export_first_absent_sample": 35,
+    "usb_export_returned_sample": 55
+  },
+  "restoration": {
+    "selector_after": "D",
+    "original_kernel_sha256": "5b8e93c1df8573fa2029ac7aba7dca17a9a94b983c0e598b9693e9b223a3ab29",
+    "original_console_module_sha256": "30bd43589eda33ffb7702ad9c85d82a8045e6dd02a6189f3b4ed4b4e727a4411",
+    "restoration_record_sha256": "d79f46ed42c222dfcdbd6272e4bd5f330fa4359aeee47a43600fc4597c4e1a23",
+    "all_host_partitions_unmounted": true
+  },
+  "interpretation": "Physical XNU reached the original serial callback entry with the A53 range helper bound at the UART mapping callsite. No complete verbose line was camera-visible before the guarded reboot. The callback may have stopped after its first entry; the camera alone cannot identify the instruction."
+}

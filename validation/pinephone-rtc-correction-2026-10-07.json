@@ -1,0 +1,56 @@
+{
+  "date": "2026-10-07",
+  "issue": "AHV-036",
+  "calendar_correction_passed": true,
+  "prior_phone_date": "January1970",
+  "target_utc": "2026-10-07T14:01:11+00:00",
+  "host_ntp_synchronized": true,
+  "method": "Jumpdrive date -u -s; hwclock -w -u",
+  "calendar_set": {
+    "path": "work/usb-ep0-host-evidence-20261007-001/phone-rtc-set1.json",
+    "sha256": "5b56792045e4e5f87a51502bea1be483f4a3b84eb078b8aa909c8c300bc17acb"
+  },
+  "preserved_rtc_registers": {
+    "LOSC": "0x00000001",
+    "GP0": "0x00000000",
+    "GP1": "0x00000000"
+  },
+  "raw_calendar_mmio_writes": false,
+  "pmic_writes": false,
+  "physical_storage_writes": false,
+  "os_boot": {
+    "report": {
+      "path": "work/emmc-boot-20261006-001/usb-observe-run3/report.json",
+      "sha256": "ca1265c1f3767ce18faa78bbea02e7f3394158b9b393129ed419c7a4ae47e976"
+    },
+    "uart": {
+      "path": "work/emmc-boot-20261006-001/usb-observe-run3/uart-live.raw",
+      "sha256": "c1ddac1be6bc355df4e663f62d280e18a75593d03e8fcdb9bd9cb552a71d26af"
+    },
+    "boot_request_utc_epoch": 1791382056.7607622,
+    "native_utc_seconds": [
+      1791382063
+    ],
+    "calendar_initialized": true,
+    "calendar_correct": true,
+    "automatic_jumpdrive_recovery": true,
+    "uart_reader_released": true
+  },
+  "jumpdrive_after_reboot": {
+    "path": "work/usb-ep0-host-evidence-20261007-001/phone-rtc-after-reboot1.json",
+    "sha256": "a3400c55e13d21d2733a18c1acbeb96c4098263dcb6c2d970a37d0c96866575f"
+  },
+  "timezone_inspection": {
+    "path": "work/rtc-owner-timezone-20261007-001/receipt.json",
+    "sha256": "bc2e16ea5fa67880063dfd221a7562dd28469d0295e4ec68fed98a947b25be19"
+  },
+  "current_timezone": "US/Pacific",
+  "owner_selected_timezone": "America/Sao_Paulo",
+  "timezone_change_pending": true,
+  "limits": [
+    "Native adapter is read-only; iOS time-setting does not persist into the A64 RTC.",
+    "Six-bit year range1970\u20132033.",
+    "Observed reset persistence does not establish retention after a drained battery.",
+    "Calendar correction does not prove USB enumeration."
+  ]
+}

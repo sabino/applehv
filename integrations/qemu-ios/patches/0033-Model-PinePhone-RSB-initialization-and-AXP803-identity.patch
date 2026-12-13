@@ -1,0 +1,245 @@
+From e8dd5e536384713a9ad528aa7e24e4f16d60dbb1 Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Fri, 25 Sep 2026 01:44:47 -0300
+Subject: [PATCH] Model PinePhone RSB initialization and AXP803 identity
+
+---
+ hw/arm/virt.c | 188 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 188 insertions(+)
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 6193af3..f48fc44 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -2899,12 +2899,14 @@ typedef struct PinephoneContractMachineState {
+     MemoryRegion r_pio;
+     MemoryRegion r_pwm;
+     MemoryRegion tcon0;
++    MemoryRegion rsb;
+     MemoryRegion secure_pio_alias;
+     MemoryRegion secure_ccu_alias;
+     MemoryRegion secure_prcm_alias;
+     MemoryRegion secure_r_pio_alias;
+     MemoryRegion secure_r_pwm_alias;
+     MemoryRegion secure_tcon0_alias;
++    MemoryRegion secure_rsb_alias;
+     MemoryRegion input_bridge;
+     MemoryRegion uart_space;
+     MemoryRegion secure_uart_alias;
+@@ -2958,6 +2960,15 @@ typedef struct PinephoneContractMachineState {
+     uint32_t tcon0_tri1;
+     uint32_t tcon0_tri2;
+     uint32_t tcon0_safe_period;
++    uint32_t rsb_ccr;
++    uint32_t rsb_status;
++    uint32_t rsb_addr;
++    uint32_t rsb_data;
++    uint32_t rsb_dmcr;
++    uint32_t rsb_cmd;
++    uint32_t rsb_dar;
++    bool rsb_device_mode;
++    bool rsb_runtime_assigned;
+     uint32_t ccu_de_pll;
+     int64_t ccu_de_pll_enable_ns;
+     uint32_t button_mask;
+@@ -3601,6 +3612,171 @@ static const MemoryRegionOps pinephone_contract_tcon0_ops = {
+     .impl = { .min_access_size = 4, .max_access_size = 4 },
+ };
+ 
++/* RSB controller register layout and command values follow the Allwinner
++ * A80 RSB manual as used by the pinned NuttX and U-Boot sun8i_rsb drivers.
++ * This partial target represents only the AXP803 identity observed on the
++ * physical PinePhone.  No PMIC rail operation is acknowledged as successful. */
++static bool pinephone_contract_rsb_ready(PinephoneContractMachineState *s)
++{
++    return (s->prcm_apb0_gate & s->prcm_apb0_reset & 8u) != 0 &&
++           (s->r_pio_cfg0 & 0xffu) == 0x22u;
++}
++
++static void pinephone_contract_rsb_reset(PinephoneContractMachineState *s)
++{
++    s->rsb_ccr = 0;
++    s->rsb_status = 0;
++    s->rsb_addr = 0;
++    s->rsb_data = 0;
++    s->rsb_dmcr = 0;
++    s->rsb_cmd = 0;
++    s->rsb_dar = 0;
++    s->rsb_device_mode = false;
++    s->rsb_runtime_assigned = false;
++}
++
++static MemTxResult pinephone_contract_rsb_read(void *opaque, hwaddr offset,
++                                              uint64_t *data, unsigned size,
++                                              MemTxAttrs attrs)
++{
++    PinephoneContractMachineState *s = opaque;
++
++    (void)attrs;
++    if (size != 4 && !(offset == 0x1c && size == 1)) {
++        return MEMTX_ERROR;
++    }
++    switch (offset) {
++    case 0x00:
++        *data = 0; /* SOFT_RST and START_TRANS self-clear. */
++        return MEMTX_OK;
++    case 0x04:
++        *data = s->rsb_ccr;
++        return MEMTX_OK;
++    case 0x0c:
++        *data = s->rsb_status;
++        return MEMTX_OK;
++    case 0x10:
++        *data = s->rsb_addr;
++        return MEMTX_OK;
++    case 0x1c:
++        *data = s->rsb_data;
++        return MEMTX_OK;
++    case 0x28:
++        *data = s->rsb_dmcr;
++        return MEMTX_OK;
++    case 0x2c:
++        *data = s->rsb_cmd;
++        return MEMTX_OK;
++    case 0x30:
++        *data = s->rsb_dar;
++        return MEMTX_OK;
++    default:
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "applehv-pinephone-contract: unsupported RSB read +0x%" HWADDR_PRIx "\n",
++                      offset);
++        return MEMTX_ERROR;
++    }
++}
++
++static MemTxResult pinephone_contract_rsb_write(void *opaque, hwaddr offset,
++                                               uint64_t value, unsigned size,
++                                               MemTxAttrs attrs)
++{
++    PinephoneContractMachineState *s = opaque;
++
++    (void)attrs;
++    if (size != 4 || !pinephone_contract_rsb_ready(s)) {
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "applehv-pinephone-contract: RSB write while gated or invalid size +0x%" HWADDR_PRIx "\n",
++                      offset);
++        return MEMTX_ERROR;
++    }
++    switch (offset) {
++    case 0x00:
++        if (value == 1) {
++            pinephone_contract_rsb_reset(s);
++            return MEMTX_OK;
++        }
++        if (value == 0x80) {
++            s->rsb_status = 2; /* NACK until a supported transfer completes. */
++            if (s->rsb_device_mode && s->rsb_ccr == 0x103) {
++                if (s->rsb_cmd == 0xe8 && s->rsb_dar == 0x2d03a3) {
++                    s->rsb_runtime_assigned = true;
++                    s->rsb_status = 1;
++                } else if (s->rsb_runtime_assigned &&
++                           s->rsb_dar == 0x2d0000 &&
++                           s->rsb_cmd == 0x8b && s->rsb_addr == 3) {
++                    s->rsb_data = 0x51; /* Measured AXP803 ID, register 3. */
++                    s->rsb_status = 1;
++                } else if (s->rsb_runtime_assigned &&
++                           s->rsb_dar == 0x2d0000 &&
++                           s->rsb_cmd == 0x4e) {
++                    qemu_log_mask(LOG_GUEST_ERROR,
++                                  "applehv-pinephone-contract: unsupported AXP803 write reg 0x%x data 0x%x\n",
++                                  s->rsb_addr, s->rsb_data);
++                }
++            }
++            return MEMTX_OK;
++        }
++        break;
++    case 0x04:
++        if (value == 0x103) {
++            s->rsb_ccr = value;
++            return MEMTX_OK;
++        }
++        break;
++    case 0x0c:
++        if (!(value & ~7u)) {
++            s->rsb_status &= ~value; /* Observed status is write-one-clear. */
++            return MEMTX_OK;
++        }
++        break;
++    case 0x10:
++        if (value <= 0xff) {
++            s->rsb_addr = value;
++            return MEMTX_OK;
++        }
++        break;
++    case 0x1c:
++        if (value <= 0xff) {
++            s->rsb_data = value;
++            return MEMTX_OK;
++        }
++        break;
++    case 0x28:
++        if (value == 0x807c3e00 && s->rsb_ccr == 0x103) {
++            s->rsb_dmcr = 0x7c3e00; /* DEVICE_START self-clears. */
++            s->rsb_device_mode = true;
++            s->rsb_status = 1;
++            return MEMTX_OK;
++        }
++        break;
++    case 0x2c:
++        if (value == 0xe8 || value == 0x8b || value == 0x4e) {
++            s->rsb_cmd = value;
++            return MEMTX_OK;
++        }
++        break;
++    case 0x30:
++        s->rsb_dar = value;
++        return MEMTX_OK;
++    default:
++        break;
++    }
++    qemu_log_mask(LOG_GUEST_ERROR,
++                  "applehv-pinephone-contract: unsupported RSB write +0x%" HWADDR_PRIx " value 0x%" PRIx64 "\n",
++                  offset, value);
++    return MEMTX_ERROR;
++}
++
++static const MemoryRegionOps pinephone_contract_rsb_ops = {
++    .read_with_attrs = pinephone_contract_rsb_read,
++    .write_with_attrs = pinephone_contract_rsb_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = { .min_access_size = 1, .max_access_size = 4 },
++    .impl = { .min_access_size = 1, .max_access_size = 4 },
++};
++
+ static uint64_t pinephone_contract_uart_usr_read(void *opaque, hwaddr offset,
+                                                  unsigned size)
+ {
+@@ -3768,6 +3944,7 @@ static void pinephone_contract_reset(void *opaque)
+     s->tcon0_tri1 = 0;
+     s->tcon0_tri2 = 0;
+     s->tcon0_safe_period = 0;
++    pinephone_contract_rsb_reset(s);
+     s->ccu_de_pll = 0x03006207;
+     s->ccu_de_pll_enable_ns = -1;
+     s->button_mask = 0;
+@@ -3907,6 +4084,17 @@ static void pinephone_contract_init(MachineState *machine)
+         memory_region_add_subregion_overlap(secure_sysmem, 0x01c0c000,
+                                             &s->secure_tcon0_alias, 1);
+     }
++    memory_region_init_io(&s->rsb, OBJECT(machine),
++                          &pinephone_contract_rsb_ops, s,
++                          "a64-pinephone-rsb-axp803-id", 0x400);
++    memory_region_add_subregion_overlap(get_system_memory(), 0x01f03400,
++                                        &s->rsb, 1);
++    if (secure_sysmem) {
++        memory_region_init_alias(&s->secure_rsb_alias, OBJECT(machine),
++                                 "a64-secure-rsb", &s->rsb, 0, 0x400);
++        memory_region_add_subregion_overlap(secure_sysmem, 0x01f03400,
++                                            &s->secure_rsb_alias, 1);
++    }
+     memory_region_init_io(&s->input_bridge, OBJECT(machine),
+                           &pinephone_contract_input_ops, s,
+                           "applehv-diagnostic-input", 0x1000);
+-- 
+2.55.0
+

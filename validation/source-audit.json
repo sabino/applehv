@@ -1,0 +1,8 @@
+{
+  "audit": "pass",
+  "source_files": 100,
+  "json_files": 14,
+  "markdown_files": 42,
+  "errors": [],
+  "limitations": "Not a comprehensive secret scan, copyright audit or hardware validation."
+}

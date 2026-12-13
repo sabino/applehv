@@ -1,0 +1,352 @@
+{
+  "date": "2026-10-07",
+  "issue": "AHV-036",
+  "profile": "7E18 / iPhone OS 3.1.3",
+  "owner_selected_timezone": "America/Sao_Paulo",
+  "timezone_configuration_passed": true,
+  "physical_private_data_install_passed": true,
+  "physical_recovery_passed": true,
+  "owner_visible_clock_accepted": false,
+  "overall_timezone_user_acceptance_complete": false,
+  "evidence": {
+    "timezone_inspection": {
+      "path": "work/rtc-owner-timezone-20261007-001/receipt.json",
+      "sha256": "bc2e16ea5fa67880063dfd221a7562dd28469d0295e4ec68fed98a947b25be19"
+    },
+    "prepare_current_timezone": {
+      "path": "work/rtc-timezone-sao-paulo-20261007-001/receipt.json",
+      "sha256": "64ef2e5bb45a296e5ee098252e20241e6a0ff9c977a96901465bd10d2a5d0e4d"
+    },
+    "libc_resolver": {
+      "path": "work/rtc-timezone-sao-paulo-20261007-001/resolver-proof.json",
+      "sha256": "82a44c80af7ac7b46352ad270bcba73f6af26d760b4479f6da3fa797cacdf3ed"
+    },
+    "prepare_cf_path": {
+      "path": "work/rtc-timezone-sao-paulo-20261007-001/bridge-receipt.json",
+      "sha256": "b3dbb0323a3e531d12306cffb6d7b32836e046c43c350c188f18ab019451a607"
+    },
+    "cf_resolver": {
+      "path": "work/rtc-timezone-sao-paulo-20261007-001/bridge-cf-source-proof.json",
+      "sha256": "610e25749624cc43611f63e8aaca9ce93f4aac5369ac987ac87ad3344983022b"
+    },
+    "physical_apply_cf": {
+      "path": "work/rtc-timezone-sao-paulo-20261007-001/physical-apply-cf1/report.json",
+      "sha256": "de9a308319e63fe33bf3d84ab83130a87982cd504de2dee9a6e08a341aa0f497"
+    },
+    "full_recovery": {
+      "path": "work/emmc-boot-20261006-001/recovery-timezone-cf1/report.json",
+      "sha256": "6632b9cfbdebbd4a59d2172949856a9151baeb3fe496a64cc7906d5803d2cbab"
+    }
+  },
+  "files_independently_rehashed": {
+    "original_owner_data_rollback": {
+      "path": "work/rtc-timezone-sao-paulo-20261007-001/data-before.hfsx",
+      "bytes": 536870912,
+      "sha256": "770dc7004969d47e7de833975231d33fe291087efa18897269d2d68869e5d3e9"
+    },
+    "pre_cf_data_rollback": {
+      "path": "work/rtc-timezone-sao-paulo-20261007-001/data-before-cf1.hfsx",
+      "bytes": 536870912,
+      "sha256": "99a0974b8d2aa5ff1a622114dccfbaac773a4290bc705e85e92c4c6e6a089b84"
+    },
+    "final_candidate": {
+      "path": "work/rtc-timezone-sao-paulo-20261007-001/data-sao-paulo-cf1.hfsx",
+      "bytes": 536870912,
+      "sha256": "c9c48fbfbec5cdfbb4a4e762fed953a32db724e610d7ed16e19d623cd8cac4dd"
+    },
+    "physical_final_data_readback": {
+      "path": "work/rtc-timezone-sao-paulo-20261007-001/physical-apply-cf1/data-after.hfsx",
+      "bytes": 536870912,
+      "sha256": "c9c48fbfbec5cdfbb4a4e762fed953a32db724e610d7ed16e19d623cd8cac4dd"
+    },
+    "root_readback": {
+      "path": "work/emmc-boot-20261006-001/recovery-owner3131/root-after.hfsx",
+      "bytes": 433274880,
+      "sha256": "cd86af7b7531c025ddb410f14481427415cdf54691616c9fa8f3f1cdce247636"
+    },
+    "current_private_tzif": {
+      "path": "work/rtc-timezone-sao-paulo-20261007-001/current-Sao_Paulo.tzif",
+      "bytes": 529,
+      "sha256": "7b4425125a42e1abd47407d8091aef731edffce502c069a9e0c6771f4489301d"
+    },
+    "stock_root_tzif": {
+      "path": "work/rtc-timezone-sao-paulo-20261007-001/stock-Sao_Paulo.tzif",
+      "bytes": 721,
+      "sha256": "f8ec05c07d069c2a0f18018f013f84f2d5fa958b2a51991fb821460a7660c21b"
+    },
+    "current_host_tzif": {
+      "path": "/usr/share/zoneinfo/America/Sao_Paulo",
+      "bytes": 1430,
+      "sha256": "04c06744ee3fe078ef3b8b779e38eb30666bf993e67a092fcaf2fc28f63a64ce"
+    },
+    "daily_kernel.bin": {
+      "path": "work/emmc-boot-20261006-001/recovery-owner3131/fat-files/profiles/iphone313-emmc-daily-production1/kernel.bin",
+      "bytes": 8196096,
+      "sha256": "066d6a0ebf2d47735a69d134f95ff326403a02eb27d76314118d437b09e2d7c4"
+    },
+    "daily_input.bin": {
+      "path": "work/emmc-boot-20261006-001/recovery-owner3131/fat-files/profiles/iphone313-emmc-daily-production1/input.bin",
+      "bytes": 27304,
+      "sha256": "c87a9c4d532d7238496e5be4ab4c87d16c446eaec96541543b7ad6e7ccc867d5"
+    }
+  },
+  "calendar_utc_is_separate": {
+    "validation": "validation/pinephone-rtc-correction-2026-10-07.json",
+    "native_adapter_calendar_writes": false,
+    "decoder_year_range": [
+      1970,
+      2033
+    ]
+  },
+  "private_timezone": {
+    "previous_timezone": "US/Pacific",
+    "tzdata_version": "2026c",
+    "private_file_guest_path": "/private/var/db/timezone/zoneinfo/America/Sao_Paulo",
+    "private_file_bytes": 529,
+    "private_file_sha256": "7b4425125a42e1abd47407d8091aef731edffce502c069a9e0c6771f4489301d",
+    "format": "TZif version 1: exact full 32-bit block from current host TZif version 2, with version byte 0",
+    "mode": "0444",
+    "symlink_guest_path": "/private/var/db/timezone/localtime",
+    "symlink_actual": "/usr/share/zoneinfo/../../../private/var/db/timezone/zoneinfo/America/Sao_Paulo",
+    "symlink_uid": 0,
+    "symlink_gid": 0,
+    "symlink_mode": "0755",
+    "private_directories_added": 2,
+    "root_tzif_unchanged": true,
+    "signed_userland_text_changes": 0,
+    "root_changes": 0,
+    "kernel_changes": 0,
+    "input_changes": 0,
+    "plist_changes": 0
+  },
+  "timezone_comparison": {
+    "sample_dates": [
+      {
+        "utc": "2026-10-07T14:01:11+00:00",
+        "stock_7e18_sao_paulo": "2026-10-07T11:01:11-03:00",
+        "current_private_timezone": "2026-10-07T11:01:11-03:00",
+        "current_host_timezone": "2026-10-07T11:01:11-03:00"
+      },
+      {
+        "utc": "2026-10-18T14:01:11+00:00",
+        "stock_7e18_sao_paulo": "2026-10-18T12:01:11-02:00",
+        "current_private_timezone": "2026-10-18T11:01:11-03:00",
+        "current_host_timezone": "2026-10-18T11:01:11-03:00"
+      },
+      {
+        "utc": "2026-11-01T14:01:11+00:00",
+        "stock_7e18_sao_paulo": "2026-11-01T12:01:11-02:00",
+        "current_private_timezone": "2026-11-01T11:01:11-03:00",
+        "current_host_timezone": "2026-11-01T11:01:11-03:00"
+      },
+      {
+        "utc": "2027-01-01T14:01:11+00:00",
+        "stock_7e18_sao_paulo": "2027-01-01T12:01:11-02:00",
+        "current_private_timezone": "2027-01-01T11:01:11-03:00",
+        "current_host_timezone": "2027-01-01T11:01:11-03:00"
+      }
+    ],
+    "monthly_sample_count": 96,
+    "monthly_utc_dates": [
+      "2026-01-01T12:00:00+00:00",
+      "2026-02-01T12:00:00+00:00",
+      "2026-03-01T12:00:00+00:00",
+      "2026-04-01T12:00:00+00:00",
+      "2026-05-01T12:00:00+00:00",
+      "2026-06-01T12:00:00+00:00",
+      "2026-07-01T12:00:00+00:00",
+      "2026-08-01T12:00:00+00:00",
+      "2026-09-01T12:00:00+00:00",
+      "2026-10-01T12:00:00+00:00",
+      "2026-11-01T12:00:00+00:00",
+      "2026-12-01T12:00:00+00:00",
+      "2027-01-01T12:00:00+00:00",
+      "2027-02-01T12:00:00+00:00",
+      "2027-03-01T12:00:00+00:00",
+      "2027-04-01T12:00:00+00:00",
+      "2027-05-01T12:00:00+00:00",
+      "2027-06-01T12:00:00+00:00",
+      "2027-07-01T12:00:00+00:00",
+      "2027-08-01T12:00:00+00:00",
+      "2027-09-01T12:00:00+00:00",
+      "2027-10-01T12:00:00+00:00",
+      "2027-11-01T12:00:00+00:00",
+      "2027-12-01T12:00:00+00:00",
+      "2028-01-01T12:00:00+00:00",
+      "2028-02-01T12:00:00+00:00",
+      "2028-03-01T12:00:00+00:00",
+      "2028-04-01T12:00:00+00:00",
+      "2028-05-01T12:00:00+00:00",
+      "2028-06-01T12:00:00+00:00",
+      "2028-07-01T12:00:00+00:00",
+      "2028-08-01T12:00:00+00:00",
+      "2028-09-01T12:00:00+00:00",
+      "2028-10-01T12:00:00+00:00",
+      "2028-11-01T12:00:00+00:00",
+      "2028-12-01T12:00:00+00:00",
+      "2029-01-01T12:00:00+00:00",
+      "2029-02-01T12:00:00+00:00",
+      "2029-03-01T12:00:00+00:00",
+      "2029-04-01T12:00:00+00:00",
+      "2029-05-01T12:00:00+00:00",
+      "2029-06-01T12:00:00+00:00",
+      "2029-07-01T12:00:00+00:00",
+      "2029-08-01T12:00:00+00:00",
+      "2029-09-01T12:00:00+00:00",
+      "2029-10-01T12:00:00+00:00",
+      "2029-11-01T12:00:00+00:00",
+      "2029-12-01T12:00:00+00:00",
+      "2030-01-01T12:00:00+00:00",
+      "2030-02-01T12:00:00+00:00",
+      "2030-03-01T12:00:00+00:00",
+      "2030-04-01T12:00:00+00:00",
+      "2030-05-01T12:00:00+00:00",
+      "2030-06-01T12:00:00+00:00",
+      "2030-07-01T12:00:00+00:00",
+      "2030-08-01T12:00:00+00:00",
+      "2030-09-01T12:00:00+00:00",
+      "2030-10-01T12:00:00+00:00",
+      "2030-11-01T12:00:00+00:00",
+      "2030-12-01T12:00:00+00:00",
+      "2031-01-01T12:00:00+00:00",
+      "2031-02-01T12:00:00+00:00",
+      "2031-03-01T12:00:00+00:00",
+      "2031-04-01T12:00:00+00:00",
+      "2031-05-01T12:00:00+00:00",
+      "2031-06-01T12:00:00+00:00",
+      "2031-07-01T12:00:00+00:00",
+      "2031-08-01T12:00:00+00:00",
+      "2031-09-01T12:00:00+00:00",
+      "2031-10-01T12:00:00+00:00",
+      "2031-11-01T12:00:00+00:00",
+      "2031-12-01T12:00:00+00:00",
+      "2032-01-01T12:00:00+00:00",
+      "2032-02-01T12:00:00+00:00",
+      "2032-03-01T12:00:00+00:00",
+      "2032-04-01T12:00:00+00:00",
+      "2032-05-01T12:00:00+00:00",
+      "2032-06-01T12:00:00+00:00",
+      "2032-07-01T12:00:00+00:00",
+      "2032-08-01T12:00:00+00:00",
+      "2032-09-01T12:00:00+00:00",
+      "2032-10-01T12:00:00+00:00",
+      "2032-11-01T12:00:00+00:00",
+      "2032-12-01T12:00:00+00:00",
+      "2033-01-01T12:00:00+00:00",
+      "2033-02-01T12:00:00+00:00",
+      "2033-03-01T12:00:00+00:00",
+      "2033-04-01T12:00:00+00:00",
+      "2033-05-01T12:00:00+00:00",
+      "2033-06-01T12:00:00+00:00",
+      "2033-07-01T12:00:00+00:00",
+      "2033-08-01T12:00:00+00:00",
+      "2033-09-01T12:00:00+00:00",
+      "2033-10-01T12:00:00+00:00",
+      "2033-11-01T12:00:00+00:00",
+      "2033-12-01T12:00:00+00:00"
+    ],
+    "monthly_scope": "First day of every month, 12:00 UTC, 2026\u20132033 inclusive",
+    "all_monthly_private_offsets_match_current_host": true,
+    "current_offset_seconds": -10800,
+    "supported_native_calendar_range_covered_for_current_year_forward": true
+  },
+  "resolver": {
+    "libc_default_path": "/var/db/timezone/localtime",
+    "stock_root_var_symlink": "private/var",
+    "cf_actual_version": "478.52.0",
+    "cf_path_prefix": "/usr/share/zoneinfo/",
+    "cf_name_after_prefix_strip": "../../../private/var/db/timezone/zoneinfo/America/Sao_Paulo",
+    "cf_base_appended_path": "/usr/share/zoneinfo/../../../private/var/db/timezone/zoneinfo/America/Sao_Paulo",
+    "canonical_private_target": "/private/var/db/timezone/zoneinfo/America/Sao_Paulo",
+    "actual_firmware_call_sites": [
+      {
+        "call_address": "0x32408992",
+        "target": "_CFURLCreateWithFileSystemPath",
+        "target_address": "0x323dcd86"
+      },
+      {
+        "call_address": "0x324089b6",
+        "target": "_CFURLCreateCopyAppendingPathComponent",
+        "target_address": "0x323fb534"
+      },
+      {
+        "call_address": "0x324089ca",
+        "target": "__CFReadBytesFromFile",
+        "target_address": "0x323e4520"
+      },
+      {
+        "call_address": "0x32408a10",
+        "target": "_CFURLCreateCopyAppendingPathComponent",
+        "target_address": "0x323fb534"
+      },
+      {
+        "call_address": "0x32408a24",
+        "target": "__CFReadBytesFromFile",
+        "target_address": "0x323e4520"
+      },
+      {
+        "call_address": "0x32408b34",
+        "target": "_CFDataCreateWithBytesNoCopy",
+        "target_address": "0x323e4c82"
+      },
+      {
+        "call_address": "0x32408b54",
+        "target": "_CFTimeZoneCreate",
+        "target_address": "0x32409288"
+      },
+      {
+        "call_address": "0x32408bb2",
+        "target": "_CFDataCreateWithBytesNoCopy",
+        "target_address": "0x323e4c82"
+      },
+      {
+        "call_address": "0x32408bd8",
+        "target": "_CFTimeZoneCreate",
+        "target_address": "0x32409288"
+      }
+    ],
+    "primary_reference": {
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/CF/CF-476.19/CFTimeZone.c",
+      "version": "Public 476.19 serves as a reference; the actual 7E18 version is 478.52.0, with matching flow independently checked in its binary.",
+      "system_timezone_lines": "419\u2013430: readlink, prefix strip, CreateWithName",
+      "create_name_lines": "835 and 869\u2013874: root zoneinfo base URL, AppendPathComponent and ReadBytesFromFile"
+    },
+    "live_process_TZ_or_TZFILE_environment_captured": false,
+    "no_timezone_override_in_inspected_private_preferences": true,
+    "full_CFURL_conversion_not_executed_offline": true,
+    "runtime_UI_and_ICU_acceptance_pending": true
+  },
+  "integrity": {
+    "data_first_sector": 7141376,
+    "data_offset_bytes": 3656384512,
+    "data_bytes": 536870912,
+    "data_end_exclusive": 4193255424,
+    "final_data_sha256": "c9c48fbfbec5cdfbb4a4e762fed953a32db724e610d7ed16e19d623cd8cac4dd",
+    "final_full_7e18_window_sha256": "10220aca23591d2ca1927f51db916f7bf12e6514a94b62b282f82b6901dcf879",
+    "final_bridge_sector_relative_ranges": [
+      [
+        50360320,
+        50360832
+      ],
+      [
+        96493568,
+        96494080
+      ]
+    ],
+    "final_bridge_sector_write_bytes": 1024,
+    "final_bridge_differing_bytes": 79,
+    "final_fresh_readback_fsck_exit": 0,
+    "unmounted_clean_bit": true,
+    "photo_and_thumbnail_artifacts_preserved": 35,
+    "original_photo_or_screenshot_paths_preserved": 11,
+    "all_artifacts_byte_identical": true,
+    "protected_region_count": 12,
+    "all_protected_regions_match_expected": true,
+    "root_m68_n45_gpt_and_bootloader_unchanged_in_timezone_operation": true,
+    "staged_file_count": 611,
+    "staged_file_tree_verified": true,
+    "automount_resumed": true
+  },
+  "remaining_acceptance": "With continuous UART, have the owner compare the next 7E18 lock/home clock to host S\u00e3o Paulo local time UTC\u221203, and record the profile, UART receipt and owner result. Neither a UTC boot marker nor filesystem configuration proves UI/ICU clock behavior.",
+  "helper_scope": "Read-only offline verification and original docs/validation only; no physical device access or writes, no Apple binary data committed."
+}

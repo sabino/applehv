@@ -1,0 +1,80 @@
+From b4e6f0bb5374b8334d18e9df32e526684df9e50c Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Fri, 25 Sep 2026 10:51:36 -0300
+Subject: [PATCH] Model A64 PF_CFG0 SDC0 pin setup
+
+---
+ hw/arm/virt.c | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 069b0f4..4b3e93f 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -2957,6 +2957,7 @@ typedef struct PinephoneContractMachineState {
+     uint32_t pd_drive1;
+     uint32_t pd_pull1;
+     uint32_t pb_cfg1;
++    uint32_t pf_cfg0;
+     uint32_t pb_data;
+     uint32_t pb_drive0;
+     uint32_t pb_pull0;
+@@ -3242,6 +3243,9 @@ static MemTxResult pinephone_contract_pio_read(void *opaque, hwaddr offset,
+     case 0x50:
+         *data = s->pc_cfg[(offset - 0x48) / 4];
+         return MEMTX_OK;
++    case 0xb4:
++        *data = s->pf_cfg0;
++        return MEMTX_OK;
+     case 0x5c:
+     case 0x60:
+         *data = s->pc_drv[(offset - 0x5c) / 4];
+@@ -3336,6 +3340,28 @@ static MemTxResult pinephone_contract_pio_write(void *opaque, hwaddr offset,
+     case 0x50:
+         s->pc_cfg[(offset - 0x48) / 4] = value;
+         return MEMTX_OK;
++    case 0xb4: {
++        uint32_t changed = (uint32_t)value ^ s->pf_cfg0;
++
++        /* The SPL's board_mmc_init() configures only PF0..PF5 for SDC0.
++         * Each field is four bits wide in PF_CFG0; function 2 selects the
++         * SDC0 signal. Keep PF6 and reserved bits untouched. */
++        for (unsigned pin = 0; pin < 6; pin++) {
++            uint32_t shift = pin * 4;
++            uint32_t mask = 0xfu << shift;
++
++            if (changed & mask) {
++                if ((((uint32_t)value >> shift) & 0xfu) != 2u) {
++                    goto unsupported_pio_write;
++                }
++            }
++        }
++        if ((changed & ~0x00ffffffu) != 0) {
++            goto unsupported_pio_write;
++        }
++        s->pf_cfg0 = (uint32_t)value;
++        return MEMTX_OK;
++    }
+     case 0x5c:
+     case 0x60:
+         s->pc_drv[(offset - 0x5c) / 4] = value;
+@@ -3416,6 +3442,7 @@ static MemTxResult pinephone_contract_pio_write(void *opaque, hwaddr offset,
+     default:
+         break;
+     }
++unsupported_pio_write:
+     qemu_log_mask(LOG_GUEST_ERROR,
+                   "applehv-pinephone-contract: unsupported PIO write +0x%" HWADDR_PRIx " value 0x%" PRIx64 "\n",
+                   offset, value);
+@@ -5336,6 +5363,8 @@ static void pinephone_contract_reset(void *opaque)
+     s->pd_drive1 = 0x00015555;
+     s->pd_pull1 = 0;
+     s->pb_cfg1 = 0x00000077;
++    /* A64 User Manual v1.0 §3.21.2.37 PF_CFG0 reset value. */
++    s->pf_cfg0 = 0x07777777;
+     s->pb_data = 0;
+     s->pb_drive0 = 0x00055555;
+     s->pb_pull0 = 0;
+-- 
+2.55.0
+

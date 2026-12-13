@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-07",
+  "issue": "AHV-036",
+  "scope": "original-native EP0 dispatch and stock cancellation status fix",
+  "physical_executed": false,
+  "enumeration_accepted": false,
+  "diagnosis_doc": "docs/drafts/7e18-usb-ep0-descriptor-diagnosis.md",
+  "firmware_sha256": "f36a88d611d3b906ae858f377e21853b40b214b2bea99cb2f988e380698e6ce9",
+  "diagnosis_receipts": {
+    "work/usb-ep0-diagnosis-20261007-001/descriptor/control-contract-receipt.json": "5b915b80c292a2cef0937666065e192a6db9d6619034d6342d2d54a067947707",
+    "work/usb-ep0-diagnosis-20261007-001/descriptor/native-contract-repro.json": "e982f1ac3f4a0d0e7568ee26bc9401478a1eb1809429cb54bb5348df319b6377",
+    "work/usb-ep0-diagnosis-20261007-001/timeout/receipt.json": "e4773d2d133f30c8f0210b80244b3f573f84f50e4d6d480bf7f31fdc04d2bc7b"
+  },
+  "source_sha256": {
+    "platform/native/pinephone-xnu-usb/musb_pio.c": "89f50d1c733946be1f52c077a7243a912b1a250cc74716fca77c3bb1cef63b77",
+    "platform/native/pinephone-xnu-usb/musb_pio.h": "4663b2d6ebe4a488a614661e3c3a5653730f3343e2ac5b9ef2f7976ea4b988c7",
+    "platform/native/pinephone-xnu-usb/native_publication.c": "076a6e3d6b69dc975a0a86c03e72f014b2628711525f20b69513d083f650ac27",
+    "platform/native/pinephone-xnu-usb/stock_status.h": "a63d5cde17947501c22e7da5ff8ab09bafa7c0d6bd8d5985e66cea3b00419f0f",
+    "tests/usb_musb_pio_test.c": "1e8dc41bdc3b0a6a7533ee88bf88b6bde40abe6646cadc9c2cfe0967270c65f4",
+    "applehv/usb_build.py": "6b83f9f1233616cce8a143921d2c2b18c06654e92ae979aa93c775ab3d76769d"
+  },
+  "fixes": [
+    "preserve the newly admitted SETUP phase, generation and RX hold only during stock SETUP dispatch pre-send abort",
+    "map local errors before preserving exact e0-domain stock IOReturns; cancellation is e0004050",
+    "keep real reset, new SETUP replacement, stall and external abort invalidation and exactly-once completion",
+    "bounded EP0 submit return diagnostics; no nonzero-timeout or full-speed guard relaxation"
+  ],
+  "negative_fixture": "work/usb-device-unattended-20261007-001/ep0-before-fix1.log",
+  "negative_fixture_sha256": "6c02038084485bc53be612294e6e4599afcf93186cc3ff7135528ebe2d5597c2",
+  "focused_tests": 12,
+  "checks": {
+    "ctests": 65,
+    "python_tests": 737,
+    "skips": 0,
+    "make_test_log": "work/usb-device-unattended-20261007-001/make-test-ep0-gpio1.log",
+    "make_test_log_sha256": "646bf3ee19b91ef076263379c8be974c4b3e32bdaa823d865f52722a18ef98be",
+    "audit": "work/usb-device-unattended-20261007-001/audit-ep0-gpio1.json",
+    "audit_sha256": "8a2a63d481a14521d09bacaf5cd942e69cbd2faed1cc65456f2e3c9da3857a36"
+  },
+  "trial_profile": "work/emmc-boot-20261006-001/iphone313-emmc-usb-transport10",
+  "trial_manifest_sha256": "876507a6785c055cca3380e6232245b3ed58edf1c7be35bc8f2525b7d089d71c",
+  "usb_bytes": 58852,
+  "accepted_input_rebuilt_identically": true,
+  "staging_host_checks": {
+    "passed": true,
+    "dry_run": true,
+    "publish": true,
+    "restore": true,
+    "original_tree_restored": true,
+    "router_sha256": "41098e74755ff7eaaf4450b5374d28ed4e2b4072b2a3575858a540f28c8d112c",
+    "expected_current_router_sha256": "94ccb733e007a6c4a59999db228185ca3c37fe853439942b00744fcb184e36b6",
+    "fixture_files": 485,
+    "normal_production_paths": {
+      "3": "/profiles/iphone313-emmc-daily-production1/native.guarded.scr",
+      "M": "/profiles/m68ap-emmc-daily-production1/native.guarded.scr",
+      "N": "/profiles/n45ap-emmc-daily-production1/native.guarded.scr"
+    },
+    "RTC_trial": "iphone313-emmc-usb-transport10",
+    "production_booted_unattended": false,
+    "physical_executed": false
+  },
+  "staging_host_checks_sha256": "14b1f300cc5582dfdd938e0be484c074e7f5449eb5033cca5b49e143051df3b0",
+  "limits": {
+    "apple_userland_text_changes": 0,
+    "physical_os_writes": false,
+    "cpu_clock_changed": false,
+    "pmic_tuning": false,
+    "early_watchdog_seconds": 16,
+    "finite_pet_lease_seconds": 120
+  },
+  "remaining": "Actual device enumeration and stock request runtime acceptance remain unproven until bounded physical trial.",
+  "physical_followup": {
+    "report": "work/emmc-boot-20261006-001/usb-transport-run3/report.json",
+    "sha256": "70205eb44d3c46f851fbf23ebddaa96b653afe32a6838af12847b35a2533d73e",
+    "stock_device_response_submitted": true,
+    "stock_status_response_submitted": true,
+    "enumeration_proven": false,
+    "recovery_report": "work/emmc-boot-20261006-001/recovery-daily-usb-transport10/report.json",
+    "recovery_sha256": "57c286dc3072fbe00bf17dbff715dde8bb5a9d6a799a34d0639f436d7790678d",
+    "protected_byte_identical": true,
+    "hardware_parked": true
+  },
+  "software_status_timer_followup": {
+    "classification": "software-only original-native safety and opt-in timer followup; not a physical result",
+    "diagnosis_doc": "docs/drafts/7e18-usb-ep0-status-diagnosis.md",
+    "changes": [
+      "STATUS_IN completion requires real TX interrupt, cleared TXPKTRDY and DATAEND, a pending request and no halt; DATAEND-clear without an interrupt cannot complete it",
+      "AHV_USB_TRIAL_NATIVE_TIMER=1 selects the existing exact-build 1 ms workloop timer after transport/publication admission; normal callbacks and statistics remain under the retained family gate",
+      "timer cleanup precedes transport cleanup; confirmed detach retains creator/owner/loop references until reset, while an actual error or live source retains transport resources"
+    ],
+    "source_sha256": {
+      "platform/native/pinephone-xnu-usb/musb_pio.c": "231bd1ccc1b031d80fc617fc9e94427f2019f2cda5c6be2226301d27368fa9e8",
+      "platform/native/pinephone-xnu-usb/native_transport_trial.c": "e14155ba0891f27c6792e1a00143ea9a7775e64f21dbb584aa955dba254dba4b",
+      "tests/usb_musb_pio_test.c": "2527b3a5f6824a0bfe0de79d1d079d3e401f9e4f0bae84a5d691ab46ea0f0a5e",
+      "tests/usb_transport_trial_test.c": "1857c0b255919d4014f26fd852bc7336ccab98fa0d314624d519c4c7e3e6cf64",
+      "tests/test_usb_transport_trial.py": "6fb49927aff8e6bb8beadd779def2878d06ea1fdcd851502496b90b9fa5eea0f"
+    },
+    "receipts_sha256": {
+      "work/usb-ep0-status-20261007-001/status-contract-receipt.json": "b95f408653ad858f924f49530fd5266d767a2da70fd0b1f9a811c8c666f3f8a5",
+      "work/usb-ep0-status-20261007-001/native/changes-receipt.json": "bd50b212ddd21f348c1e4dc7a2caee2ccd8a7aac371fe0de28d2f1996dffe3ae",
+      "work/usb-ep0-status-20261007-001/actual-build.json": "fbb661949914fac4f17d05a6d767b30c3aacd5f569d4a2ccee208a1cc42b904f",
+      "work/usb-ep0-status-20261007-001/focused-tests.json": "87de32a7b08719ba565883756418cba17bcecdb03df92c5188965ce3ce0e3c99"
+    },
+    "focused_checks": {
+      "test_methods": 7,
+      "wrapper_host_scenarios": 12,
+      "timer_host_scenarios": 46,
+      "transport_host_scenarios": 23,
+      "no_undefined_arm_closures": 3,
+      "dataend_status_counterexample": true
+    },
+    "checks": {
+      "ctests": 65,
+      "python_tests": 741,
+      "skips": 0,
+      "result": "PASS",
+      "make_test_log": "work/usb-device-unattended-20261007-001/make-test-status-timing1.log",
+      "make_test_log_bytes": 153949,
+      "make_test_log_sha256": "f15ab98bbe4f86436470186a3a4dcd0f09dbe247706532d7097ccbf5ca07ebb0",
+      "new_audit_invoked": false
+    },
+    "opt_in_module": {
+      "timer_macro": "AHV_USB_TRIAL_NATIVE_TIMER=1",
+      "flat": "work/usb-ep0-status-20261007-001/actual-flat/module.bin",
+      "sha256": "8cf79ebdea1d6b282691477a9114dd0c94bcd71a00c3e4559a18a2ef6c4ca0e9",
+      "bytes": 60288,
+      "base": "0xc0860000",
+      "limit": "0xc0880000",
+      "undefined_imports": 0
+    },
+    "default_trial_arm_object": {
+      "baseline_commit": "6471331",
+      "sha256": "db1d2dce04fec306caee7b3a15008a67de2a505a6c3fa8713f98e5c021a4c0d5",
+      "byte_identical": true
+    },
+    "accepted_production_files_unchanged": 54,
+    "production_freeze": "work/emmc-boot-20261006-001/daily-production1-freeze.json",
+    "production_freeze_sha256": "82d1f6ee386bb85274de0d258d86ad908ba9d2d7a71bae1776b5890823e7daaa",
+    "profile_created": false,
+    "staged": false,
+    "physical_executed": false,
+    "hardware_parked": true,
+    "enumeration_accepted": false,
+    "remaining": "Genuine 1 ms callback cadence, physical status ACK/FADDR timing and complete device enumeration remain unproven. Attempt-3 submission and recovery facts above are preserved; no successful ACK, timeout suppression or additional physical attempt is claimed."
+  },
+  "timer_cadence_physical_followup": {
+    "report": "work/emmc-boot-20261006-001/usb-timer-run2/report.json",
+    "sha256": "290a3bbaeb58dd7dbd98bf13c91cb30c34f14fd858edad841d9b389cbfa99a91",
+    "cadence_observed": true,
+    "enumeration_proven": false,
+    "latest_cadence": {
+      "callbacks": 12236,
+      "polls": 12236,
+      "intervals": 12235,
+      "lt500us": 0,
+      "lt1ms": 0,
+      "lt2ms": 10422,
+      "lt5ms": 6,
+      "ge5ms": 1807,
+      "max_interval_ns": 110268750,
+      "max_poll_ns": 15572584,
+      "error": 0
+    },
+    "automatic_jumpdrive_seconds": 154.024,
+    "recovery": {
+      "report": "work/emmc-boot-20261006-001/recovery-usb-timer2/report.json",
+      "sha256": "0c8845f1c2d4151d506e1c1f9d20f7cd4393b9acb973e774b490709252f8c4d2",
+      "region_count": 12,
+      "file_count": 521,
+      "fat_sha256": "c95033f1f7922c1d9e37c4a78adc130e87c4483ae8e5649b8961d0dc1bf4d38a",
+      "protected_regions_byte_identical": true,
+      "fat_fsck_exit": 0,
+      "reserved_ignored": true,
+      "sd_present": false,
+      "automount_resumed": true
+    },
+    "fixture_vs_trial_serial_proof": "work/usb-device-unattended-20261007-001/timer-serial-proof1/report.json",
+    "fixture_vs_trial_serial_sha256": "85e4a4a961e68767e57ab9780c7f527d37b60a463ec83ce181ef6a4d4705b173"
+  },
+  "hardware_flush_repair": {
+    "classification": "Passing synthetic repair; physical enumeration unproved",
+    "receipt": "work/usb-ep0-hardware-flush-20261007-001/repair-freeze.json",
+    "receipt_sha256": "4b651a98acaea352f4f8c6a3ade738e04f6fd621df11a4756b51cf5c7c5b8dc9",
+    "passed": true,
+    "source_sha256": {
+      "platform/native/pinephone-xnu-usb/musb_pio.c": "1dd04a8c0fb4dd27af9e428d78b1defcbc68e6bbd9be339379e4776f94525c70",
+      "tests/usb_musb_pio_test.c": "4d3c51abbc25930d563254294e3cd0f54ba53c285c8b6fb285252f814e5adbdd",
+      "docs/drafts/7e18-usb-ep0-flush-repair-progress.md": "ba00b6d3e7a5c73515740c718daa4e504d2c3d3af2132eae4615fa32a9ea122d"
+    },
+    "native_build": {
+      "path": "work/usb-ep0-hardware-flush-20261007-001/native-build2",
+      "receipt_sha256": "86702c83f25cd448bc008bf4128eb1d937eaf5d2a975be0de66a7f4aa2b2679c",
+      "object_bytes": 79280,
+      "object_sha256": "226c278f2c6e95acf2fb6c8cf59221daeb38e76efb0933a838788a1c1dc5432f",
+      "unresolved_symbols": [],
+      "kernel_sha256": "f36a88d611d3b906ae858f377e21853b40b214b2bea99cb2f988e380698e6ce9"
+    },
+    "focused_tests": {
+      "count": 9,
+      "log": "work/usb-ep0-hardware-flush-20261007-001/focused-tests2.log",
+      "sha256": "153cc34d9d8a5e38f2c6e4f33eb7d06a6fec287d3e4367c2d9f99a092b9a7e10"
+    },
+    "old_source_negative_counterexample": {
+      "path": "work/usb-ep0-hardware-flush-20261007-001/old-source-counterexample2.json",
+      "sha256": "749ec30c7b07829fd120ebbd6e636ab57236e6d0baac27fc06d6533baeaf4a2c",
+      "old_source_git_head": "1b759d0dabd9d7ba92062e3ff68ee77bd1a59dc3",
+      "old_source_sha256": "231bd1ccc1b031d80fc617fc9e94427f2019f2cda5c6be2226301d27368fa9e8",
+      "exit_code": -6,
+      "passed": true
+    },
+    "read_only_receipt_sha256": "b85b436473954dba65138858ce7de317afd16f298e2b8bfe3d4efdcf48bfb333",
+    "hardware_executed": false,
+    "enumeration_proven": false,
+    "binding_abi_changed": false,
+    "apple_text_changed": false,
+    "cpu_clock_changed": false,
+    "timer_or_phy_changed": false,
+    "combined_checks_pending": false,
+    "diagnosis": "docs/drafts/7e18-usb-ep0-hardware-flush.md",
+    "candidate_preflight": {
+      "freeze": "work/usb-device-unattended-20261007-001/usb-flush-candidate-freeze1.json",
+      "freeze_sha256": "179f6a6c0bae1d9b8687a28d09f23e10aa73164b6d8df408e494a9b88095f38c",
+      "manifest": "work/emmc-boot-20261006-001/iphone313-emmc-usb-flush1/manifest.json",
+      "manifest_sha256": "d36c82e89ccc210c9ccf18e16e78f8b6b7aac0adb25dbdef339d44b2e226f2bf",
+      "linked_receipt": "work/usb-ep0-hardware-flush-20261007-001/transport-timer-linked1/receipt.json",
+      "linked_receipt_sha256": "8d13521dcc6f5b9540049684fd31bf83fad367676f91a2445186f11ccb758846",
+      "router_host_checks": {
+        "passed": true,
+        "dry_run": true,
+        "publish": true,
+        "restore": true,
+        "original_tree_restored": true,
+        "router_sha256": "1ef32e187378fe9215dc2114b443690aa9d90ced1257a9f218b9b766adfabefe",
+        "physical_executed": false
+      },
+      "physical_executed": false
+    },
+    "combined_checks": {
+      "ctests": 65,
+      "python_tests": 748,
+      "skips": 0,
+      "elapsed_python_seconds": 136.523,
+      "make_test_log": "work/usb-device-unattended-20261007-001/make-test-flush-admission-pmgr2.log",
+      "make_test_log_sha256": "36b80d08a0c2474813c488ed3327d2b5b76c028ee73817c161c1aa6ca18a1ab5",
+      "audit": "work/usb-device-unattended-20261007-001/audit-flush-admission-pmgr2.json",
+      "audit_sha256": "930d8097209eda83702ff92ce76c7cf380f5e81f9b7dba41b4cf257f48f92abc",
+      "earlier_sandbox_run": {
+        "log": "work/usb-device-unattended-20261007-001/make-test-flush-admission-pmgr1.log",
+        "sha256": "bb48b5efb7833e0677c5da7dfeb47e64cf73e37e6d3edb8433a1228acfa158c4",
+        "classification": "environmental QEMU socket/sanitizer/synthetic-git restrictions; no test skip or disabled checks; rerun all in authorized local environment"
+      }
+    }
+  }
+}

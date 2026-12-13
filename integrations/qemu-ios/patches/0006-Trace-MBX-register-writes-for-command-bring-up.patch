@@ -1,0 +1,45 @@
+From 0e361cd293f0fe03ae8055c5ada025e48d3c776d Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Wed, 23 Sep 2026 21:03:44 -0300
+Subject: [PATCH 06/11] Trace MBX register writes for command bring-up
+
+
+diff --git a/hw/arm/ipod_touch.c b/hw/arm/ipod_touch.c
+index a656b27..0aef101 100644
+--- a/hw/arm/ipod_touch.c
++++ b/hw/arm/ipod_touch.c
+@@ -15,6 +15,7 @@
+ #include "hw/arm/exynos4210.h"
+ #include "hw/dma/pl080.h"
+ #include <openssl/aes.h>
++#include "trace.h"
+ 
+ static void allocate_ram(MemoryRegion *top, const char *name, uint32_t addr, uint32_t size)
+ {
+@@ -150,7 +151,7 @@ static uint64_t s5l8900_mbx_read(void *opaque, hwaddr addr, unsigned size)
+ 
+ static void s5l8900_mbx_write(void *opaque, hwaddr addr, uint64_t val, unsigned size)
+ {
+-    //fprintf(stderr, "%s: writing 0x%08x to 0x%08x\n", __func__, val, addr);
++    trace_ipod_touch_mbx_write(addr, val, size);
+     // do nothing
+ }
+ 
+diff --git a/hw/arm/trace-events b/hw/arm/trace-events
+index 2dee296..814f6b9 100644
+--- a/hw/arm/trace-events
++++ b/hw/arm/trace-events
+@@ -1,5 +1,8 @@
+ # See docs/devel/tracing.rst for syntax documentation.
+ 
++# ipod_touch.c
++ipod_touch_mbx_write(uint64_t offset, uint64_t value, unsigned size) "offset=0x%"PRIx64" value=0x%"PRIx64" size=%u"
++
+ # virt-acpi-build.c
+ virt_acpi_setup(void) "No fw cfg or ACPI disabled. Bailing out."
+ 
+@@ -52,4 +55,3 @@ smmuv3_config_cache_inv(uint32_t sid) "Config cache INV for sid=0x%x"
+ smmuv3_notify_flag_add(const char *iommu) "ADD SMMUNotifier node for iommu mr=%s"
+ smmuv3_notify_flag_del(const char *iommu) "DEL SMMUNotifier node for iommu mr=%s"
+ smmuv3_inv_notifiers_iova(const char *name, uint16_t asid, uint64_t iova, uint8_t tg, uint64_t num_pages) "iommu mr=%s asid=%d iova=0x%"PRIx64" tg=%d num_pages=0x%"PRIx64
+-

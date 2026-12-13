@@ -1,0 +1,9 @@
+$ python3 -m applehv compare-traces validation/synthetic-trace-a.jsonl validation/synthetic-trace-b.jsonl
+{
+  "equal": true,
+  "interpretation": "Selected records match; unrecorded machine state is not checked",
+  "records_compared": 17,
+  "schema_version": 1
+}
+
+Exit code: 0

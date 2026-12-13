@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "environment": "qemu-tcg-virt-11.1-cortex-a53",
+  "apple_executed": false,
+  "pinephone_executed": false,
+  "stage2_enabled": false,
+  "tools": {
+    "clang": "clang version 22.1.8",
+    "ld.lld": "LLD 22.1.8 (compatible with GNU linkers)",
+    "llvm-objcopy": "llvm-objcopy, compatible with GNU objcopy",
+    "qemu-system-aarch64": "QEMU emulator version 11.1.1"
+  },
+  "source_sha256": {
+    "platform/baremetal/qemu-aarch32/a32.S": "8376cfd60ae1df3fd526e3c054abeac22d36962360fa6c98fbec1eb92d709c3e",
+    "platform/baremetal/qemu-aarch32/a32.ld": "1c19f4ee0bd04cf168687348f76929be8023b961e9799b1108363754eed25d16",
+    "platform/baremetal/qemu-aarch32/boot.c": "611cc4c6622b87878edc2a4cd99ddf014815be442e8b6569fa8886ea4584324e",
+    "platform/baremetal/qemu-aarch32/contract.h": "03a3f92cb2ca3d6ffc6e8abf42a051e48524f419e75e1f20a5810632d16896d5",
+    "platform/baremetal/qemu-aarch32/link.ld": "d90dee81e6e13110dfa8589caec3931869725298cf4feb8260a2154840f3c4cf",
+    "platform/baremetal/qemu-aarch32/start.S": "d9d68c75786100eac9e6823bbbd719bded388ddf544b288e65b351175a2c9972",
+    "scripts/run_cpu_tests.py": "6f8dcf8c1a4b2a46994dc969ff8819bdd3e03c94da126282376401f6ed8e4617"
+  },
+  "runs": {
+    "normal": {
+      "passed": true,
+      "returncode": 0,
+      "stopped_by_runner": true,
+      "elf_sha256": "36bc0c498dd5aeb05348e343bdcb248b093840fa22c9096fa1baac0158bfd17d",
+      "negative_control": false
+    },
+    "unexpected-fault": {
+      "passed": true,
+      "returncode": 0,
+      "stopped_by_runner": true,
+      "elf_sha256": "d99a15d7df10191fe7ef537e27f5b6d2cf7a3e80c7ab2554efa9166c75f2ed4e",
+      "negative_control": true
+    }
+  },
+  "passed": true,
+  "date": "2026-09-23",
+  "issue": "AHV-019",
+  "normal_checks_passed": 7,
+  "guest_greeting": "Hello, world from AArch32! MMU on, Device-mapped UART.",
+  "device_descriptor": "0x09010416",
+  "uart_physical": "0x09000000",
+  "uart_virtual": "0xf0900000",
+  "live_mode_tested": true,
+  "visible_terminal_demo": {
+    "mapped": true,
+    "workspace": 7,
+    "evidence": "work/cpu-demo.wvSrLgce/run/report.json"
+  },
+  "private_evidence": "work/native-hello-001/report.json",
+  "limitations": [
+    "QEMU TCG only",
+    "No physical PinePhone boot",
+    "No Apple kernel adaptation",
+    "Cache ordering and execute-never enforcement untested"
+  ],
+  "demo_script_sha256": "aff4f22b2792ef3705c63c1903263f897d61d9b99928017fcde5bd50c8cb9c6c",
+  "verification": {
+    "python_tests": 67,
+    "ctest_cases": 3,
+    "live_and_captured_runs_passed": true,
+    "demo_shell_syntax": "pass"
+  }
+}

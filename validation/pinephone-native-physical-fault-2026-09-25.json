@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "kind": "physical-pinephone-native-xnu-fault-localization",
+  "board": "PinePhone v1.2a",
+  "boot_path": "microSD one-shot selector to staged eMMC native bundle; no-watchdog U-Boot script",
+  "runs": [
+    {
+      "name": "AFE-only",
+      "usb_left_jumpdrive_utc": "2026-09-25T14:07:39Z",
+      "console_sha256": "34919784ce3bcbe8710a0bfa87b882b2783b673587ed19e1f1bc7f339d2c58dd",
+      "visible_result": "Original iBoot/XNU text and diagnostic bands; user read APPLEHV A64 RTC: UTC SECONDS=38396 as the last line. No later milestone verified.",
+      "evidence": {
+        "path": "work/native-xnu-afe-physical-20260925-001/observation.json",
+        "sha256": "af7e50ecd3e436633f046053c6b97e56088af38b32e08421d9dce0907ac61538"
+      }
+    },
+    {
+      "name": "combined AFE and PPI30/SGI1 callback",
+      "usb_left_jumpdrive_utc": "2026-09-25T14:12:48Z",
+      "kernel_sha256": "eefaf867988cdae261f14690651d409990418034e69e64248a65de706fafb41a",
+      "console_sha256": "7a4d023f4d01b270ffc573b0a102137388bede550b8a0da3968ce4129aae7873",
+      "visible_result": "Same original text/bands at frame 170 of 181; user read a fresh RTC SECONDS=38705. No root mount or userspace verified.",
+      "evidence": {
+        "path": "work/native-xnu-combined-physical-20260925-001/observation.json",
+        "sha256": "3bec00ff968e3cad7ec374ae57cd2ea94a5d942700d6235711f71cf5e3b8db55"
+      }
+    },
+    {
+      "name": "combined bundle with terminal synchronous-exception painter",
+      "usb_left_jumpdrive_utc": "2026-09-25T14:19:20Z",
+      "kernel_sha256": "83ca6ceae1f451553cca28f3910a9ef553f5f974c71287c1dee1af67be82c847",
+      "console_sha256": "d72a2b7887bb5c80a1a18e39fcdd25cdd6f9769ebf066ef9079bc5b9c82dad5a",
+      "screen_result": "Original text visible at frame 026; by frame 028 a stable Data Abort class band appeared. The first 151 captured frames show no return to Jumpdrive.",
+      "fault_class": "Data Abort",
+      "fault_pc_verified": false,
+      "dfar_verified": false,
+      "dfsr_verified": false,
+      "evidence": {
+        "path": "work/native-xnu-fault-physical-20260925-001/observation.json",
+        "sha256": "83cb690c1a257952899a59c6228d90a17946da2cd82bc877840a7bffa4c5540c"
+      },
+      "representative_frame": {
+        "path": "work/native-xnu-fault-physical-20260925-001/frames/frame-040.jpg",
+        "sha256": "21714ae121dea34c6f079c90827bceb63012c4203aeffca254e1f709d4596f57"
+      },
+      "lossless_analysis": {
+        "path": "work/native-xnu-fault-physical-20260925-001/lossless-analysis.json",
+        "sha256": "dbe5c583ed8cf5775ca32ab41d29b74999027a2571689d537c7507af12d8d2b6"
+      }
+    },
+    {
+      "name": "combined bundle with calibrated synchronous-exception readout",
+      "usb_left_jumpdrive_utc": "2026-09-25T15:08:27Z",
+      "kernel_sha256": "83ca6ceae1f451553cca28f3910a9ef553f5f974c71287c1dee1af67be82c847",
+      "console_sha256": "8847218c7191db8505d6c5af4db9d290a16de5dd8b40f65213c86ed2830d5076",
+      "screen_result": "Three Data Abort class bands and four 32-bit lanes appeared and stayed visible. A projective decoder accepted the same words in one lossless capture and five JPEG frames with all bit margins at least 15.13 and an exact fixed sync word.",
+      "fault_class": "Data Abort",
+      "fault_pc": "0xc0142816",
+      "dfar": "0xef6b2000",
+      "dfsr": "0x00000007",
+      "sync": "0xa5c39e71",
+      "fault_pc_verified": true,
+      "dfar_verified": true,
+      "dfsr_verified": true,
+      "interpretation": "The PC is a Thumb LDRB in IOBufferMemoryDescriptor::initWithPhysicalMask, probing a 4 KiB-spaced virtual buffer page. DFSR 7 is a level-2 translation fault. The diagnostic stops at the first abort, so this may be a normal demand fault; it does not establish the cause of the continuing boot stall.",
+      "evidence": {
+        "path": "work/native-xnu-fault-sync-physical-20260925-001/decode-projective-results.json",
+        "sha256": "de6c48d7ed9144f0cc512dbaf80504e5acdaa21bb299042f33576a890401aa43"
+      },
+      "decoder": {
+        "path": "work/native-xnu-fault-sync-physical-20260925-001/decode_projective.py",
+        "sha256": "4b4643a5cf864efdb4a6030260a951eb463091a68ed50135d41b6fa3b0c25c4c"
+      },
+      "representative_frame": {
+        "path": "work/native-xnu-fault-sync-physical-20260925-001/lossless-fault.png",
+        "sha256": "6c75a54cb3d8fe1ce82cdc71561a98b436b6ea63e4023e03cd67eabe8f25fba8"
+      },
+      "physical_stage": {
+        "path": "work/native-xnu-fault-sync-physical-20260925-001/staging.json",
+        "sha256": "c0a1ff66db703d01caaf2070597e28c98b6ccefdba4a51dc7e0d4e4d8d457bc2"
+      },
+      "reboot": {
+        "path": "work/native-xnu-fault-sync-physical-20260925-001/reboot2.json",
+        "sha256": "f44bb3bc4dfc506c7b4f96cf114780ac15ef73637183c5f204403e528773b796"
+      }
+    }
+  ],
+  "calibrated_diagnostic": {
+    "path": "work/native-xnu-physical-fault-sync-048/report.md",
+    "kernel_sha256": "83ca6ceae1f451553cca28f3910a9ef553f5f974c71287c1dee1af67be82c847",
+    "console_sha256": "8847218c7191db8505d6c5af4db9d290a16de5dd8b40f65213c86ed2830d5076",
+    "static_checks_passed": true,
+    "synthetic_camera_decoder_passed": true,
+    "physical_executed": true
+  },
+  "current_recovery_state": "After the calibrated readout, the user manually rebooted. Jumpdrive USB 1209:4201 and the phone eMMC partitions were visible again at 15:19 UTC. The one-shot native marker read back as D, its recovery default.",
+  "limits": [
+    "The old camera barcode cannot establish exact LR, DFSR, PC or DFAR; its provisional unaligned LR is rejected.",
+    "The new calibrated readout stops at the first Data Abort, which may be a normal recoverable demand fault; it does not identify the cause of the continuing boot stall.",
+    "The combined callback's physical timer and SGI paths were not independently counted on the phone.",
+    "No physical root mount, launchd, SpringBoard, touch or usable OS image is verified.",
+    "No QEMU guest run was performed after the user redirected this turn to physical-only testing."
+  ]
+}

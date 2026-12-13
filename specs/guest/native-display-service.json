@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-020",
+  "implementation": "platform/native/pinephone-xnu-display/service.c",
+  "status": "experimental original 4A102 service adaptation; mapped default and nondefault copies show setup image on scanout; the later opaque-black, null-surface submission follows SpringBoard's dimTimerFired path; wake remains unverified",
+  "binding_contract": "AhvDisplayServiceBindings; firmware addresses and staging supplied privately",
+  "target_abi": "AArch32 Thumb, soft float, fixed r9; aligned legacy callback entries",
+  "retained_os_services": [
+    "original class matching and IOMobileFramebuffer startup",
+    "original global CoreSurface registration",
+    "original framebuffer user client and command gate",
+    "original swap completion and Mach notification routine"
+  ],
+  "scanout": {
+    "backend": "partial QEMU guest RAM scanout",
+    "width": 320,
+    "height": 480,
+    "stride_bytes": 1280,
+    "source_policy": "full-screen layer 0, compatible 32-bit pixels; no scaling or blending",
+    "copy": "map the original IOMemoryDescriptor, obtain its virtual address, perform bounded ahv_display_present row copies, then release the mapping; applies to every selected surface including the default",
+    "completion": "after successful synchronous RAM copy; not physical VBlank",
+    "frame_clock": "bound original kernel timer; experimental requested interval 16667 us",
+    "user_access": "CPU-written surface requires writable mapping; measured normal 4A102 descriptor direction3, not fallback2",
+    "default_surface_backing": "required injected default_surface_physical_address; page-aligned, range-checked and nonoverlapping with scanout; same bounded descriptor length",
+    "console_routing": "injected one-shot claim before the first validated nondefault copy; restore saved routing on stop only if claimed; restore does not repaint scanout"
+  },
+  "verified_scope": [
+    "private prototype publishes framebuffer service and global default surface",
+    "original clients attach and request the default surface ID",
+    "two initial default-surface submissions complete",
+    "software timer reaches original notification routine with listeners present",
+    "work/native-display-mapped-capture-001 verifies setup pixels on scanout for sequences 3\u20138; sequences 3\u20134 select nondefault sources and sequences 5\u20138 show default backing bytes equal to scanout",
+    "work/native-display-blank-boundary-001 and the source-tracked checker verify a visible sequence 17 followed by a null-surface, opaque-black sequence 18; default backing pixels and sampled power fields remain intact",
+    "earlier work/native-display-frame-capture-001/frame-04.png also shows the original Connect to iTunes/setup graphic, with sequence metadata identifying the default CoreSurface",
+    "host console-handoff test verifies default does not claim, first validated nondefault claims once before copy, and stop restores routing once",
+    "separate default-surface backing and copy-all-surfaces source builds; host A-to-B-to-A regression passes",
+    "work/native-display-blank-caller-001 identifies SpringBoard PID 15 as the submitting task; work/native-screenblank-caller-001 captures the original dimTimerFired to LayerKit blank request before the first null swap in a separate run"
+  ],
+  "unverified_scope": [
+    "stable graphical boot beyond the bounded mapped capture and a working wake path",
+    "sustained visible state after a real HID wake event; bounded mapped copies and the later dim-to-black path are verified in separate runs",
+    "home-screen presentation and touch interaction",
+    "notification receipt and interpretation in the client",
+    "all surface ownership and descriptor lifetimes",
+    "start-failure unwind and repeated stop/start",
+    "physical cache coherence, panel power and VBlank",
+    "physical A64 display engine, panel and touch",
+    "multi-layer composition, other formats, scaling and GPU rendering",
+    "a real Power or Home HID edge that wakes LayerKit and produces a visible frame"
+  ],
+  "documentation": "docs/59-native-display-service.md"
+}

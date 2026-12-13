@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-05",
+  "scope": "physical PinePhone final-stage reset fallback; root cause and normal-profile integration pending",
+  "physical_pinephone_executed": true,
+  "runtime_watchdog_enabled": false,
+  "cpu_clock_changed": false,
+  "apple_userland_text_words_modified": 0,
+  "protected_regions_written": false,
+  "private_data_fsck_restore_bytes": 2560,
+  "first_fault": {
+    "stage": "watchdog map preparation before shutdown",
+    "cause": "mapping callable used ARM instead of proven Thumb state",
+    "owner_reset": true,
+    "private_preimage_retained": true,
+    "photos_unchanged": 7
+  },
+  "automatic_recovery": {
+    "passed": true,
+    "stock_sync_unmount_completed": true,
+    "busy_buffers": 0,
+    "native_drain_result": 0,
+    "final_watchdog_armed": true,
+    "timeout_ms": 2000,
+    "observed_to_BL31_seconds": 2.516,
+    "owner_reset_required": false,
+    "explicit_trial_recovery": true,
+    "returned_to_jumpdrive": true,
+    "panic_count": 0,
+    "sctlr": "0x00c5383d",
+    "ttbcr": 2,
+    "ttbr0": "0x50bbc018",
+    "ttbr1": "0x50844018",
+    "mpidr": "0x80000000",
+    "hvc_did_not_return": true,
+    "el2_route_localization_pending": true
+  },
+  "normal_profile_changed": false,
+  "ordinary_restart_selector_acceptance": false,
+  "source_sha256": {
+    "platform/native/pinephone-xnu-a53-lifecycle/reset_watchdog.c": "73fcdc37e820767e3f1a871059d579318bc3dc23c9c32371e689e29442b8d8f1",
+    "platform/native/pinephone-xnu-a53-lifecycle/reset_watchdog.h": "b0497dc5b72eb31dc833136b7023d044732717cb718b7964fb9d2f3f5f9689a4",
+    "platform/native/pinephone-xnu-restart/trace.c": "cb71829db5e940fd39aad5572e17412f68bed431f120d9b9bf4d70048da113fc",
+    "specs/guest/restart-trace-bindings.json": "1d9f548d2bd118dfec81d42461406811ab3e5788847ffa52f4ad4319303f4eee",
+    "platform/baremetal/pinephone-a64-a32-display-handoff/reset_trace_el2.S": "90b73036bc9d977c1de3d26556b0cceb977f241a05d52e78c02b5103ff2537a5"
+  },
+  "receipts": {
+    "work/usb-device-7e18-20261005-001/physical11/run1/report.json": "b44c043b23b343ec0a5dd9649af6c4230f89b00cc44f765e09ab7e429266f1b2",
+    "work/usb-device-7e18-20261005-001/physical12/recovery/recovery-report.json": "5a5b5b8d9e337409ccc885708e1c4602f93e8b6a78fd8cb5a803b75913e4e29a",
+    "work/usb-device-7e18-20261005-001/physical10/recovery/data-repair-ready.json": "469152756a11fc0562de7dd7798433d3f1fc4a18e6b27a1e35a530cf10355418",
+    "work/usb-device-7e18-20261005-001/physical10/recovery/data-repair-restored.json": "e8f66cce55c3d387633db0d562c6f3630f1d4b795c558fca5be16671f1f75528",
+    "work/usb-device-7e18-20261005-001/final-reset-cpu-probe1/report.json": "b587c054bab955bb9219b63f128d9d4559f91d9b47a46c765a06a066e7002231",
+    "work/usb-device-7e18-20261005-001/make-test-012.log": "db79d4dd48829f0e511df604f211b4fe050395a28d39e0bb2b91de6d03cceaa4",
+    "work/usb-device-7e18-20261005-001/audit-012.log": "b0c0c0ef2420619e6dbc7ec4e82082553a7c0f7f117a78013698b87b9d284fbf",
+    "work/usb-device-7e18-20261005-001/physical13/run1/report.json": "db5be0ec80c8d79d410edd3e830cb2cc38f70cd0358321491ade1016b038dd0b",
+    "work/usb-device-7e18-20261005-001/make-test-013.log": "4898e5549a5d8e64aaf54aca024d61cd1386aa9854af2bcd202009bd417c3f00",
+    "work/usb-device-7e18-20261005-001/audit-014.log": "7f0b2334c3bdfd3eec5ca9246419abb0295fb45ba1be96bdad9b9796adb6546f"
+  },
+  "checks": {
+    "ctests": 62,
+    "python_tests": 611,
+    "audit": "pass",
+    "original_qemu_a53_cpu_probe": "pass"
+  },
+  "limitations": [
+    "Timing is consistent with watchdog recovery, not an EL2 firmware success receipt.",
+    "The normal 7E18 profile retains its previous payloads.",
+    "The EL2 diagnostic is RAM-only and guarded; its physical result is pending."
+  ],
+  "el2_capture": {
+    "esr": "0x4a005253",
+    "spsr": "0x60000013",
+    "request": "0x41485652",
+    "hcr": "0x00000002",
+    "vbar": "0x40083000",
+    "elr": "0xc0834c20",
+    "qualified_tuple_valid": true,
+    "firmware_call_localization_pending": true,
+    "physical_trial": "physical13"
+  }
+}

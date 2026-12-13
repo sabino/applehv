@@ -1,0 +1,402 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-028",
+  "result": "physical_capture_accepted",
+  "date": "2026-10-01",
+  "board": "original PinePhone A64 rear OV5640",
+  "profile": "separate M68AP single-user bounded read-only camera trial; original HOME profile restored afterward",
+  "mode": {
+    "width": 640,
+    "height": 480,
+    "stride": 1280,
+    "format": "UYVY",
+    "mclk_hz": 24000000,
+    "byte_pclk_hz": 123000000,
+    "csi_clock_hz": 300000000,
+    "sensor_plan_entries": 301,
+    "reset_address": "0x3c",
+    "front_sensor": "held in reset",
+    "sensor_test_pattern_enabled": false
+  },
+  "dma": {
+    "scratch_first": "0x59000000",
+    "scratch_end": "0x59100000",
+    "cpu_physical": "0x59001000",
+    "bus_address": "0x19001000",
+    "fifo_word": "0x06400400",
+    "frame_bytes": 614400,
+    "guard_bytes_each": 4096,
+    "separate_from_allocator_scanout_and_graphics": true,
+    "cache_line_bytes": 64,
+    "device_ownership_sync_passed": true,
+    "cpu_ownership_sync_passed": true
+  },
+  "frame": {
+    "accepted": true,
+    "crc32_ieee": "12e2553c",
+    "luma_samples": 307200,
+    "luma_min": 2,
+    "luma_max": 6,
+    "luma_mean_milli": 3982,
+    "luma_histogram_bins_width": 32,
+    "luma_histogram": [
+      307200,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "unchanged_poison_rows": 0,
+    "guards_intact": true,
+    "frame_done_events": 2,
+    "startup_frame_done_discarded": 1,
+    "vsync_events": 2,
+    "waited_ticks": 744741,
+    "counter_hz": 24000000,
+    "limitation": "Very dark first frame; establishes nonconstant DMA capture, not useful exposure, calibrated color or recognizable scene content."
+  },
+  "physical": {
+    "utc": "2026-10-01T08:02:38.661921+00:00",
+    "elapsed_seconds": 48.71,
+    "markers": {
+      "uboot": 2.77,
+      "prompt": 3.37,
+      "booted": 8.12,
+      "armed": 8.82,
+      "capture": 24.38,
+      "frame": 24.38,
+      "restore": 24.38,
+      "accepted": 24.38,
+      "mach_reboot": 27.55,
+      "jumpdrive": 44.5
+    },
+    "panic_count": 0,
+    "write_opt_in_count": 0,
+    "physical_executed": true,
+    "guest_writes_enabled": false,
+    "uart_sha256": "37e54f76ed8e03ded302885d0e2a623def2f6cba17d1d91e67154ebe8f602e38",
+    "camera_lines": [
+      "AppleHV camera capture: identity=5640 configuring width=640 height=480 format=UYVY settings=301 dma=59001000 timeout_ms=2000",
+      "AppleHV camera capture: address=3c id=5640 error=0 capture_error=0 stage=5 fd=1 status=00000002 waited_ticks=744741 sensor_writes=302 failed_reg=0000 csi_hz=300000000 vs=2 fd_events=2 startup_fd=1",
+      "AppleHV camera frame: width=640 height=480 stride=1280 format=UYVY crc32=12e2553c samples=307200 min=2 max=6 mean_milli=3982 unchanged_rows=0 accepted=1",
+      "AppleHV camera histogram: 307200 0 0 0 0 0 0 0",
+      "AppleHV camera DMA: device_sync=1 cpu_sync=1 line=64 en=00000001 cap=00000002 if=00050000 cfg=00000a00 fifo0=06400400 hsize=05000000 vsize=01e00000 stride=00000500 irq=00000000",
+      "AppleHV camera receiver: before_stop=00000003 fifo=01e00100 pclk=3bff0500 status=00000002",
+      "AppleHV camera restore: csi=1 idle=1 standby=1 guards=1 power=1 csi_error=0 power_error=0 pmic_before=0b/15/16/d9/e8 pmic_after=0b/15/16/d9/e8"
+    ],
+    "reboot_lines": [
+      "AppleHV: UART clean-reboot listener ready",
+      "AppleHV: UART reboot command accepted",
+      "AppleHV: clean reboot thread call fired",
+      "AppleHV watchdog recovery: BSD reboot started; IRQ petting stopped",
+      "MACH Reboot"
+    ],
+    "ahvonce_modified": false,
+    "clean_bsd_mach_reboot": true,
+    "jumpdrive_recovery": true,
+    "sensor_standby_verified": true,
+    "csi_idle_verified": true,
+    "csi_config_clock_and_pads_restored": true,
+    "gate0_reset_power_and_mclk_restored": true,
+    "pmic_before": "0b/15/16/d9/e8",
+    "pmic_after": "0b/15/16/d9/e8"
+  },
+  "storage": {
+    "all_volumes_read_only_during_capture": true,
+    "whole_guest_disk_reports_read_only": true,
+    "eMMC_user_write_opt_in": false,
+    "all_eight_hashes_unchanged_during_trial": true,
+    "volumes": {
+      "n45_root": {
+        "region": "/dev/mmcblk2p1 (full partition)",
+        "before_sha256": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+        "after_sha256": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+        "unchanged": true
+      },
+      "n45_data": {
+        "region": "/dev/mmcblk2p2 (full partition)",
+        "before_sha256": "2e8660cc0e9d6117db7ae29454cbf7b05ddf04bd85283e0776a8a0efc8891f45",
+        "after_sha256": "2e8660cc0e9d6117db7ae29454cbf7b05ddf04bd85283e0776a8a0efc8891f45",
+        "unchanged": true
+      },
+      "gpt_primary": {
+        "region": "/dev/mmcblk2 sectors 0..33",
+        "before_sha256": "5645540a4a99ba391d85717f7b2f4202943dda4f0b6438daba301e90c38367a8",
+        "after_sha256": "5645540a4a99ba391d85717f7b2f4202943dda4f0b6438daba301e90c38367a8",
+        "unchanged": true
+      },
+      "gpt_backup": {
+        "region": "/dev/mmcblk2 sectors 61071327..61071359",
+        "before_sha256": "23d1d3601e730a7203d2658106473e3840d4063b2b14dcfa99fb829b2d65d36c",
+        "after_sha256": "23d1d3601e730a7203d2658106473e3840d4063b2b14dcfa99fb829b2d65d36c",
+        "unchanged": true
+      },
+      "m68_root": {
+        "region": "/dev/mmcblk2 sectors 4196352..4742319",
+        "before_sha256": "14fbd2206049e6d48a17791a92c1ddda0ff82a71638f0b9bfdb4107dcc576b90",
+        "after_sha256": "14fbd2206049e6d48a17791a92c1ddda0ff82a71638f0b9bfdb4107dcc576b90",
+        "unchanged": true
+      },
+      "m68_data": {
+        "region": "/dev/mmcblk2 sectors 4743168..5791743",
+        "before_sha256": "93c4dea01614b188171e15528463639023d9fba30c70856dc8926a4808fb6993",
+        "after_sha256": "93c4dea01614b188171e15528463639023d9fba30c70856dc8926a4808fb6993",
+        "unchanged": true
+      },
+      "sd_boot": {
+        "region": "/dev/mmcblk0p1 (full partition)",
+        "before_sha256": "be1845a48f48c5846b128972ccbcd21598dc62ed58b48d010bf577ed58815e03",
+        "after_sha256": "be1845a48f48c5846b128972ccbcd21598dc62ed58b48d010bf577ed58815e03",
+        "unchanged": true
+      },
+      "ahvboot": {
+        "region": "/dev/mmcblk2p3 (full partition)",
+        "before_sha256": "4a88977edc19d63fea0a9ceeac789ab38b3e5b38ba0831d209635f0028d84064",
+        "after_sha256": "4a88977edc19d63fea0a9ceeac789ab38b3e5b38ba0831d209635f0028d84064",
+        "unchanged": true
+      }
+    },
+    "n45_data_hfs_attributes": "0x80000100",
+    "m68_data_hfs_attributes": "0x80000100",
+    "data_restored": false,
+    "post_run_fsck_executed": false,
+    "cleanliness_basis": "Prior read-only fsck exit 0, byte-identical full data hashes and unchanged clean attribute words; no guest/data writes.",
+    "home_profile_restored": true,
+    "home_files_verified": 14,
+    "capture_files_verified": 14,
+    "n45_boot_files_verified_unchanged": true,
+    "profile_restore_method": "FAT directory renames only, outside read-only capture interval",
+    "protected_seven_hashes_unchanged_after_profile_restore": true,
+    "home_manifest_sha256": "d1a42aef3dccf41013cb8dbad2812de9e6d6d231108831a798721a9accd087c6",
+    "capture_profile_retained_phone": "/profiles/m68ap-capture-final-rollback-20261001-001",
+    "selector_default": "D",
+    "selector_unchanged": true,
+    "recovery_gadget_luns_read_only": true,
+    "host_volumes_unmounted": true,
+    "phone_left": "Jumpdrive recovery"
+  },
+  "checks": {
+    "make_test": {
+      "passed": true,
+      "ctest_count": 38,
+      "python_test_count": 463,
+      "python_elapsed_seconds": 95.928,
+      "log_sha256": "f3146a59004f47394a5af9461457b3068117c7f87db60ff8ab0ac0006dded0e6"
+    },
+    "repository_audit": {
+      "result": "pass",
+      "private_report": "work/camera-capture-20261001-001/audit-final.json",
+      "report_sha256": "d7b6cadae663f16adf039d703e4deff860fce7950f58480ad27c7ef6c905fd8e"
+    },
+    "qemu_gate": {
+      "passed": true,
+      "qemu_exit_code": 0,
+      "elapsed_seconds": 28.72,
+      "panic_count": 0,
+      "backend_readonly": true,
+      "guest_writes_enabled": false,
+      "source_stat_unchanged": true,
+      "logical_window_before_sha256": "4c65431e2886c27853c989161731c31e6da2071bba250cc85a726ff4589df2ab",
+      "logical_window_after_sha256": "4c65431e2886c27853c989161731c31e6da2071bba250cc85a726ff4589df2ab",
+      "logical_window_unchanged": true,
+      "sensor_and_csi_modeled": false,
+      "physical_capture_proven": false
+    },
+    "host_register_stats_tests": "VGA/QVGA, UYVY/YUYV, independent CRC/histogram, masked register/MBUS address programming, start order, startup FD, timeout/stopped counter, overflow, flat/poison/guard rejection, DMA ownership ordering/failure, sensor and restoration failures; ARM cross-build checks both CP15 operations",
+    "no_sensor_or_csi_in_qemu": true
+  },
+  "probe": {
+    "entry": "0xc06b2ee8",
+    "base": "0xc06b2000",
+    "limit": "0xc06bc000",
+    "bytes": 13088,
+    "sha256": "9269ed294d977519439e3e7d1ebebdf3b7a40141790c5d2c7666d23e643b5ed7",
+    "source_sha256": {
+      "camera_gate0.c": "f7b0ef0c3a049ebac8d97da78513ef93ac915d61d361708b705dd8838af6455a",
+      "camera_gate0.h": "fdf53d94f3977b040efaece8de801e53f99834cffcc5484eec1eef4dd26de2bb",
+      "camera_native.c": "f126158ab570569f77c94d40ab1f35e75fbca43b7bf5a90ac63e6ddb2e7f20b1",
+      "camera_capture.c": "aa372bdc26cf352b2800afb3bc424eb15c26c1bb563577979d742ff4d287b0e0",
+      "camera_capture.h": "691415679faf73730ed9288ee7c5b33621dff2bb36ccad1e9f4844fdcaf5dc76"
+    },
+    "unresolved": [],
+    "hardware_executed": false,
+    "capture": {
+      "width": 640,
+      "height": 480,
+      "format": "UYVY",
+      "mclk_hz": 24000000,
+      "provenance": {
+        "linux": "v6.12",
+        "ov5640_sha256": "a991af015db5ce528c3d29d27c21a9071d5f9db9bf0ad861d8280a76268fb605",
+        "table_counts": {
+          "ov5640_init_setting": 219,
+          "ov5640_setting_low_res": 28
+        },
+        "tables_license": "GPL-2.0; extracted tables only in ignored private work input",
+        "functions": [
+          "ov5640_load_regs (skip DVP power-up entry)",
+          "ov5640_restore_mode",
+          "ov5640_set_mode_direct",
+          "ov5640_set_dvp_pclk",
+          "ov5640_set_timings",
+          "ov5640_set_binning",
+          "ov5640_set_ae_target",
+          "ov5640_set_bandingfilter",
+          "ov5640_set_framefmt",
+          "ov5640_set_power_dvp"
+        ],
+        "endpoint": "hash-pinned Jumpdrive FDT: HREF high, VSYNC low, rising PCLK, parallel bus-width 8",
+        "requested_byte_pclk_hz": 122860800,
+        "rounded_byte_pclk_hz": 123000000,
+        "pll_vco_hz": 984000000,
+        "sysclk_10khz": 6150
+      },
+      "setting_count": 301,
+      "plan_sha256": "06c1a422fffb14a60f555bfb01286d504601f75dfb3cb7ba1f87836fdf9a09ca",
+      "scratch_first": "0x59000000",
+      "scratch_end": "0x59100000",
+      "dma_physical": "0x59001000",
+      "dma_bus": "0x19001000",
+      "dma_fifo_word": "0x06400400"
+    }
+  },
+  "source_references": [
+    "S28",
+    "S29",
+    "S32",
+    "S33",
+    "S34",
+    "S35",
+    "S36",
+    "S37",
+    "S38",
+    "S39",
+    "S40"
+  ],
+  "pinned_mainline_source_files": [
+    {
+      "path": "drivers/media/platform/sunxi/sun6i-csi/sun6i_csi.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/drivers/media/platform/sunxi/sun6i-csi/sun6i_csi.c",
+      "sha256": "e8c615d3c341c15eea0831bff8db09d7d9b13e2e2a13473f0f95cdacfa350639",
+      "bytes": 10207
+    },
+    {
+      "path": "drivers/media/platform/sunxi/sun6i-csi/sun6i_csi_reg.h",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/drivers/media/platform/sunxi/sun6i-csi/sun6i_csi_reg.h",
+      "sha256": "7f8a00b18f26a566f6fd4d8d7b6b82360aaaeb4802446a14efc49040a5985ffc",
+      "bytes": 7101
+    },
+    {
+      "path": "drivers/media/platform/sunxi/sun6i-csi/sun6i_csi_bridge.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/drivers/media/platform/sunxi/sun6i-csi/sun6i_csi_bridge.c",
+      "sha256": "fd76e8ef48f6cf25e2a648f0ffa8b85dc3771bd8f5e8f0e30eef6baf3e14a592",
+      "bytes": 23080
+    },
+    {
+      "path": "drivers/media/platform/sunxi/sun6i-csi/sun6i_csi_capture.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/drivers/media/platform/sunxi/sun6i-csi/sun6i_csi_capture.c",
+      "sha256": "e78546cbf78e04d314559d1f6edae86c5e035237e128f2c19f7385bf5ad67708",
+      "bytes": 29808
+    },
+    {
+      "path": "arch/arm64/boot/dts/allwinner/sun50i-a64.dtsi",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/arch/arm64/boot/dts/allwinner/sun50i-a64.dtsi",
+      "sha256": "cc9bc2654319a3f7038a6b84961989631afe428828db5fed114f929006721725",
+      "bytes": 35488
+    },
+    {
+      "path": "drivers/clk/sunxi-ng/ccu-sun50i-a64.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/drivers/clk/sunxi-ng/ccu-sun50i-a64.c",
+      "sha256": "cc63632165229ba3618c7dbf3daa95578e6b0a81cfeb570e9f7b7c1c3febd74a",
+      "bytes": 32125
+    },
+    {
+      "path": "drivers/pinctrl/sunxi/pinctrl-sun50i-a64.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/drivers/pinctrl/sunxi/pinctrl-sun50i-a64.c",
+      "sha256": "4c4da0c109ec97d1404a7fa3ca83056e880a8c49a23f1963983d458ca0067573",
+      "bytes": 23390
+    },
+    {
+      "path": "drivers/media/i2c/ov5640.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/drivers/media/i2c/ov5640.c",
+      "sha256": "a991af015db5ce528c3d29d27c21a9071d5f9db9bf0ad861d8280a76268fb605",
+      "bytes": 104853
+    },
+    {
+      "path": "arch/arm/mm/cache-v7.S",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/arch/arm/mm/cache-v7.S",
+      "sha256": "2a54023e8c37a57f353a776fc7160f6648a8e17e7a800988425bbe62d46214f4",
+      "bytes": 12226
+    },
+    {
+      "path": "drivers/soc/sunxi/sunxi_mbus.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/drivers/soc/sunxi/sunxi_mbus.c",
+      "sha256": "6d9b5012288297ebc4364396cac8becf40a3135c8ae037e1857e967269f6b4a8",
+      "bytes": 3665
+    }
+  ],
+  "rejected_trials": [
+    {
+      "trial": "phone2",
+      "accepted": false,
+      "reason": "intended buffer remained all a5; FIFO programmed without CPU-to-MBUS offset",
+      "frame_line": "AppleHV camera frame: width=640 height=480 stride=1280 format=UYVY crc32=63b9dbc9 samples=307200 min=165 max=165 mean_milli=165000 unchanged_rows=480 accepted=0",
+      "uart_sha256": "10fbda433c4495d49b50e48ea6f5445cb8fdeff97589dd04752dec24ea5440f3",
+      "all_eight_storage_hashes_unchanged": true,
+      "integrity_report_sha256": "b28ef539ac1e65a8e0af22336787a0a288a00fce51c93919aca1b3a15986ae01"
+    },
+    {
+      "trial": "phone3",
+      "accepted": false,
+      "reason": "intended buffer remained all a5; FIFO programmed without CPU-to-MBUS offset",
+      "frame_line": "AppleHV camera frame: width=640 height=480 stride=1280 format=UYVY crc32=63b9dbc9 samples=307200 min=165 max=165 mean_milli=165000 unchanged_rows=480 accepted=0",
+      "uart_sha256": "98463de791df834f6cc51c1bff58321649b01f8a479cb391b2b76739f5b7c5e5",
+      "all_eight_storage_hashes_unchanged": true,
+      "integrity_report_sha256": "12e68c37d7faa579108d3e56ee6cbb0fa5de4039e31f286f17e5284be7acf3b9"
+    },
+    {
+      "trial": "phone4",
+      "accepted": false,
+      "reason": "intended buffer remained all a5; FIFO programmed without CPU-to-MBUS offset",
+      "frame_line": "AppleHV camera frame: width=640 height=480 stride=1280 format=UYVY crc32=63b9dbc9 samples=307200 min=165 max=165 mean_milli=165000 unchanged_rows=480 accepted=0",
+      "uart_sha256": "d68c662a4bf12e02fcce196a56fc37b97c915c8147ef292bcfcc5194696641ba",
+      "all_eight_storage_hashes_unchanged": true,
+      "integrity_report_sha256": "7ddd02107f60fc40e84a72e07ef0b6836c5bed58d5c549b3952ba4b63efcfd21"
+    },
+    {
+      "trial": "phone5",
+      "accepted": false,
+      "reason": "intended buffer remained all a5; FIFO programmed without CPU-to-MBUS offset",
+      "frame_line": "AppleHV camera frame: width=640 height=480 stride=1280 format=UYVY crc32=63b9dbc9 samples=307200 min=165 max=165 mean_milli=165000 unchanged_rows=480 accepted=0",
+      "uart_sha256": "73c01ad69dbd28bf666924c4ceef9641f4e5d43a4068fbafdd0850d925424dce",
+      "all_eight_storage_hashes_unchanged": true,
+      "integrity_report_sha256": "1ccd1186c25b2094cfc1635d21aae3f51a97419c6a05a13cdd61532fe7aa9a73"
+    }
+  ],
+  "private_evidence_root": "work/camera-capture-20261001-001",
+  "private_reports_sha256": {
+    "probe5/report.json": "f41d53a7b868ca8bb4abad2fd034d051de5e0c616011802ec00620646a9d1ae0",
+    "qemu7/report.json": "7840730c3b93fc88b3e428ff68496ed76f3b91e2c1303d5e56ede9746b5e0d10",
+    "profile7/manifest.json": "445a18ed7f7151c5dbd502a328e529afc603069c42d3082f9f336a0740e1d0c0",
+    "profile7-review.json": "1c52e315ab70665ee16c641f5c7afee27a7e506af47412ba8825c4054007fb0e",
+    "phone6/report.json": "0183762b2da3928189d37a24de087a5b9e0ed0693465d6bf1821b2577ae28e5e",
+    "post-phone6/report.json": "86fad6872b7030ddee81c5a9f08e64f1613ea7ad4714ed65a024b0c8d4b4ee50",
+    "restore-home2/report.json": "3fd47f6e32e02f0deae1f29b53ab262c8cf41a7f28409720f4421d3e30c0fea0",
+    "patch-stage2/report.json": "74c9b28f9c60c9cd773b3d797524d7ce4435711fc0a77269dca4bbd32dd33f55",
+    "storage-ro2/report.json": "a2453c88a926a5c981ee2c073424298e6d46aeaf4d362de696b512a6466ebafb",
+    "memory-layout.json": "823483c8fa937abde75382e509b50f0e9b6864b234a13967ebfaaa9a9a9807f5",
+    "host-final-mounts.json": "019f0d8d7a05423acf08fb3cab98669f4cc604c88f53d28aa8b0cd0532227be1",
+    "stage5/rollback-data-fsck.txt": "58b2c79aec7bbc8cce8e28c7f75e1add55128a8acccb01a712b6659f4a9bc2b6"
+  },
+  "excluded": [
+    "display",
+    "BGRA conversion",
+    "Camera app",
+    "LKImageQueue bridge"
+  ],
+  "next_acceptance": "Separately authorized 400x304 BGRA conversion and original LKImageQueue bridge; this issue supplies no app frames.",
+  "documentation": "docs/96-pinephone-camera-capture.md"
+}

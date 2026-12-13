@@ -1,0 +1,115 @@
+{
+  "date": "2026-10-04",
+  "issue": "AHV-035",
+  "build": "7E18",
+  "status": "physical_poweroff_and_read_only_recovery_accepted",
+  "original_kernel_sha256": "f36a88d611d3b906ae858f377e21853b40b214b2bea99cb2f988e380698e6ce9",
+  "owner_pmic_poweroff_write_approved": true,
+  "candidate": {
+    "manifest": {
+      "path": "work/iphone313-camera-20261003-001/profile16-native-halt/manifest.json",
+      "sha256": "a9ca0fa1a7ae56fb9a6b5dfc6fecab0a6820ddf69061f4fa9289f255dede9470"
+    },
+    "camera": {
+      "path": "work/iphone313-camera-20261003-001/service10-rsb-restore/report.json",
+      "sha256": "91db90101dc129717d9c9a3573b57cc4f98f784a06b3fc526545e5ea711e0497"
+    },
+    "input": {
+      "path": "work/iphone313-camera-20261003-001/input8-native-halt/report.json",
+      "sha256": "888fbea94652692537608f33a907a1ee411f81bf8f3ae8f6eda9c475283ab84f"
+    },
+    "stage": {
+      "path": "work/iphone313-camera-20261003-001/stage-native-halt16/report.json",
+      "sha256": "15fe9c6188475b21a511987b9921dd38150544e4cd9e71c358f7552b051dbe1d"
+    },
+    "apple_userland_words_modified": 0,
+    "signature_checks_modified": false,
+    "cpu_clock_changed": false,
+    "timed_watchdog_disabled": true
+  },
+  "tests": {
+    "ctests": 57,
+    "python_tests": 569,
+    "skipped": 0,
+    "full_suite": {
+      "path": "work/iphone313-camera-20261003-001/make-test13-native-halt.log",
+      "sha256": "10baeca7e1f7b8f103aee7924340d15e0169b02fa4050c4bb50ab9031cd7d167"
+    },
+    "audit_passed": true
+  },
+  "regression": {
+    "scope": "Frozen 1.1.4 root/AES/display-client/clean reboot and disk preservation; no Camera publication or BOOT_TIME marker in this window",
+    "report": {
+      "path": "work/iphone313-qemu-20261002-001/halt-legacy-regression1/report.json",
+      "sha256": "f61705544f89cb495f27db29dec25776ba073a9b726a5d68f8aabecc33715579"
+    },
+    "scope_passed": true,
+    "broad_checker_passed": false,
+    "hardware_legacy_executed": false
+  },
+  "physical": {
+    "boot_method": "Normal paced AHVBOOT/source with exact addressed script RAM hash verification",
+    "source_command_sent": true,
+    "root_mount_observed": true,
+    "launchd_observed": true,
+    "camera_and_jpeg_published": true,
+    "uart_capture": "work/iphone313-camera-20261003-001/physical-native-halt-owner1/run1/uart-live.raw",
+    "uart_active_during_hand_test_required": true,
+    "uart_expires_automatically": false,
+    "clean_poweroff_observed": true,
+    "post_run_integrity_pending": false,
+    "staging_m68_n45_root_data_writes": false,
+    "owner_poweroff_acceptance": true,
+    "owner_test_after_selector_reboot": true,
+    "uart_capture_sha256": "448c8936e695f89bb2909409d87dc9bd18ee0c31eeee65dca62fd9436e2c2c4e",
+    "halt_sequences_observed": 2,
+    "camera_restore_failure_masks_zero": true,
+    "final_storage_drain_error": 0,
+    "pmic_request": "OFF_CTRL 0x32 value 0xc3",
+    "panic_count": 0,
+    "cs_invalid_page_count": 0,
+    "acceptance": {
+      "path": "work/iphone313-camera-20261003-001/physical-native-halt-owner1/owner-halt-acceptance.json",
+      "sha256": "426758f4e75a41c84b30d73e64db1603d2dfb2d8ba952993ab9ec8532a4931f9"
+    }
+  },
+  "next_acceptance": "AHV-036: disconnected stock-family publication/lifetime, then real MUSB enumeration, ordinary pairing, syslog and hash-verified AFC photo retrieval. AHV-046 tracks owner-reported selector redraw glitch; sensor track continues separately.",
+  "updated": "2026-10-05",
+  "recovery": {
+    "report": {
+      "path": "work/iphone313-camera-20261003-001/physical-native-halt-owner1/recovery/recovery-report.json",
+      "sha256": "48d423ce55ab23101a4504d77c02924c65c4828cd4c0aae053eb178fb52ee8fe"
+    },
+    "full_1g_readback_sha256": "629b6f97555ddb68e80fc2b1f78de4c685b570ce884e98cfc6146c14d7595e42",
+    "data_sha256": "8e1d90c8d35fbc9e4c3c47ec6cb9479f48e69ada388525968b1e0df78e3c3a24",
+    "data_clean_bit": true,
+    "root_clean_bit": true,
+    "root_data_fsck_exit": 0,
+    "intervals_checked": 14,
+    "root_m68_n45_gpt_unchanged": true,
+    "outside_private_data_unchanged": true,
+    "device_writes": false,
+    "repair_required": false,
+    "photos": {
+      "path": "work/iphone313-camera-20261003-001/physical-native-halt-owner1/recovery/photos/report.json",
+      "sha256": "cf77199fdd56a67bd429c32cf4c710fed57ffde53910e2918b26ed0de3133a5f"
+    },
+    "previous_six_image_hashes_unchanged": true,
+    "jpeg_count": 4,
+    "png_count": 3,
+    "new_jpeg": {
+      "file": "IMG_0007.JPG",
+      "guest_path": "/mobile/Media/DCIM/100APPLE/IMG_0007.JPG",
+      "bytes": 235208,
+      "sha256": "1c308d257d64514a3e6f76c4d5e8584c403aeddd4819ceaf1d004f20d762fec3",
+      "format": "JPEG",
+      "width": 1600,
+      "height": 1200,
+      "EXIF_orientation": 6,
+      "decoded": true,
+      "matched_pre_run": null
+    },
+    "automount_resumed": true,
+    "full_original_1g_rollback_rehashed": true
+  }
+}

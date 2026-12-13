@@ -1,0 +1,76 @@
+{
+  "date": "2026-10-07",
+  "issue": "AHV-036",
+  "hardware": "physical PinePhone via eMMC Tow-Boot",
+  "profile": "iphone313-emmc-usb-observe1",
+  "evidence_capture_passed": true,
+  "enumeration_passed": false,
+  "host": {
+    "reader_version": 3,
+    "candidate_events": 14,
+    "attributed_events": 14,
+    "paired_control_urbs": 7,
+    "withheld_events": 0,
+    "dropped_events": 0,
+    "first_device_descriptor": {
+      "requested_bytes": 64,
+      "actual_bytes": 18,
+      "status": 0,
+      "duration_us": 20760
+    },
+    "addressed_device_descriptors": {
+      "attempts": 3,
+      "requested_bytes": 18,
+      "actual_bytes": 0,
+      "status": -71,
+      "duration_us": [
+        150,
+        143,
+        143
+      ]
+    },
+    "scope": "HCD control URBs; no individual wire status ACK capture",
+    "default_address_attribution_conditional_on_recorded_clock_model": true
+  },
+  "device": {
+    "trace_events": 249,
+    "trace_overflow": 0,
+    "staged_wire_address": 55,
+    "address_applied": false,
+    "status_csr0_write": "0x004c",
+    "status_to_next_poll_ms": 16.263583,
+    "next_poll_usb_latch": "0x0c",
+    "next_poll_tx_latch": 0,
+    "nonzero_faddr_writes": 0,
+    "first_fault": "SET_ADDRESS was staged but not committed before addressed descriptor requests failed",
+    "underlying_status_irq_mechanism_proven": false,
+    "uart_logging_latency_suspect": true
+  },
+  "recovery": {
+    "passed": true,
+    "regions": 12,
+    "boot_files": 611,
+    "protected_regions_byte_identical": true,
+    "automatic_jumpdrive_recovery_seconds": 154.249,
+    "uart_released": true,
+    "automount_resumed": true,
+    "full_7e18_window_sha256": "10220aca23591d2ca1927f51db916f7bf12e6514a94b62b282f82b6901dcf879"
+  },
+  "safety": {
+    "physical_os_writes": false,
+    "boot_watchdog_seconds": 16,
+    "runtime_lease_seconds": 120,
+    "apple_userland_text_changes": 0,
+    "cpu_clock_changed": false,
+    "bootloader_or_partition_writes": false
+  },
+  "evidence": {
+    "work/usb-ep0-host-evidence-20261007-001/USB-OBSERVE-RUN4-ANALYSIS.md": "fe2211f6a8f158142a241e2f3df4246a576c50cd077642a02478725c63df82dd",
+    "work/usb-ep0-host-evidence-20261007-001/usb-observe-run4-analysis.json": "6ae333cfcdc69c75c23317e66cd875c3a9dec68f4332a2c8129cf8fd417a78ce",
+    "work/emmc-boot-20261006-001/usb-observe-run4/report.json": "fa79c6fcc2f109b9ccb60f19de437b24186073f3a298024a82e6f4359259f156",
+    "work/emmc-boot-20261006-001/usb-observe-run4/uart-live.raw": "022cfebc50f105bde7bba131191548e6cb54d0e9ceb7a23b55f0c1d5cce3b13a",
+    "work/emmc-boot-20261006-001/usb-observe-run4/usbmon.jsonl": "05a447e4e0a2b9c55a855cfd19ada17464773a226097e541f50d6e2bfabe2f3e",
+    "work/emmc-boot-20261006-001/recovery-usb-observe4/report.json": "6e67214872096296ac91dde6c4454c9ae91ce90093e49804ed6f6925ec920fbd"
+  },
+  "next_step": "Matched quiet diagnostic before a larger interrupt-path change; preserve the complete in-memory trace and protocol guards."
+}

@@ -1,0 +1,73 @@
+{
+  "date": "2026-09-26",
+  "target": "PinePhone v1.2a, original 4A102 XNU AArch32 user ARM exceptions",
+  "active_issue": "AHV-024",
+  "observer": {
+    "run": "030",
+    "private_dir": "work/native-xnu-user-undef-observer-preserve-r12-20260926-030",
+    "uart_sha256": "54211b87dfa1d55d3e974a7093a9523385a16e4678b53b6e889e3f655c0b5f32",
+    "last_storage_completion_before_undefined": 472,
+    "vfp_fault_pc": "0x2fe08004",
+    "vfp_opcode": "0xed2d8b11",
+    "repeated_swp_pc": "0x2fe25724",
+    "repeated_swp_opcode": "0xe1002091"
+  },
+  "swp_physical": {
+    "run": "031",
+    "private_dir": "work/native-xnu-user-swp-20260926-031",
+    "uart_through_reset_sha256": "1e66aaced1edcb5f354cd2729ab665f2486f41cdb25b171db18ce2c4a04ed474",
+    "successful_swp_log_count": 1,
+    "swp_pc": "0x2fe25724",
+    "last_successful_storage_completion": 6299,
+    "spontaneous_reset_to_uboot": true,
+    "panic_observed": false,
+    "hfs_mount_observed": false,
+    "launchd_observed": false
+  },
+  "quiet_storage_physical": {
+    "run": "032",
+    "private_dir": "work/native-xnu-emmc-quiet-20260926-032",
+    "uart_through_reset_sha256": "d68c5937e3f0e7b9176bd4311c884a9409c8bdd44b7fdb6e7e62a295df0ef064",
+    "storage_module_sha256": "d837291885fe0bb7a9f17d868611e42e22c0344829e4f9796b31e2ccc76bff8c",
+    "routine_transfer_trace_enabled": false,
+    "successful_swp_log_count": 12,
+    "distinct_swp_pcs": ["0x2fe25724", "0x30095ff4"],
+    "spontaneous_reset_to_uboot": true,
+    "panic_observed": false,
+    "hfs_mount_observed": false,
+    "launchd_observed": false,
+    "sector_count_after_quieting": "not observable from UART"
+  },
+  "post_reset_power_readback": {
+    "private_evidence": "work/pinephone-power-after-reset-20260926-001/readback.json",
+    "surface": "Jumpdrive battery sysfs after run 032",
+    "battery_capacity_percent": 1,
+    "battery_voltage_microvolts": 3424000,
+    "battery_current_microamps": 269000,
+    "status": "Charging",
+    "usb_online": true,
+    "a64_watchdog_mode_after_jumpdrive_boot": "0x00000000",
+    "interpretation": "Low battery is a plausible reset cause; the actual PMIC reset reason and XNU-time watchdog state remain unknown"
+  },
+  "reproducible_host_bundle": {
+    "private_dir": "work/native-xnu-user-swp-repro-20260926-034",
+    "source": "scripts/build_pinephone_xnu_swp_bundle.py",
+    "kernel_sha256": "ad69ca96322110b466b20b1edcf950a3ad4dc556dc80d7c049d3f10ec5b79e7c",
+    "timer_sha256": "c3d78a9881ad0bfbef5d8b1234343b64f42508e67a737d18521e75b28dfbd47e",
+    "matches_physical_run_031_images": true,
+    "synthetic_bundle_tests": "3 passed",
+    "physical_executed": false,
+    "device_written": false
+  },
+  "host_verification": {
+    "synthetic_user_swp_and_swpb_tests": "passed",
+    "a53_relocatable_core_crossbuild": "passed",
+    "make_test": "passed (380 Python tests and 23 CTests)",
+    "repository_audit": "passed"
+  },
+  "limitations": [
+    "The physical copyin/copyout exchange is not yet verified for concurrency, COW and memory-fault signal semantics.",
+    "The cause of either spontaneous reset has not been established.",
+    "No physical HFS mount, launchd, SpringBoard or interactive session was observed."
+  ]
+}

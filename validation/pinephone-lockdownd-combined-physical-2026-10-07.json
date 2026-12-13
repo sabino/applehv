@@ -1,0 +1,177 @@
+{
+  "date": "2026-10-07",
+  "issue": "AHV-036",
+  "environment": "physical PinePhone, 7E18, eMMC Tow-Boot, SD absent",
+  "diagnostic_and_recovery_passed": true,
+  "original_runner_passed": false,
+  "original_runner_limits": [
+    "whole usbmon ownership/completeness false: 15 unknown events and three missing completion identities",
+    "early reset/SETUP marker excluded by bounded head trace; not a claim that enumeration lacks real control transfers"
+  ],
+  "profile": "iphone313-emmc-usb-lockdown-diagnostic1",
+  "enumeration_seconds": 83.705,
+  "automatic_jumpdrive_seconds": 248.893,
+  "periodic": {
+    "captured_samples": 25,
+    "periodic_section_complete": true,
+    "bootstrap_section_complete": true,
+    "saved_user_pc_sets": {
+      "lockdownd": [
+        "30fae26c",
+        "33aae488"
+      ],
+      "CommCenter": [
+        "33aae488"
+      ]
+    },
+    "listener62078_observations": [
+      {
+        "sequence": 18,
+        "pid": 18,
+        "version": 18,
+        "fd": 8,
+        "ipv4": "0.0.0.0"
+      },
+      {
+        "sequence": 19,
+        "pid": 18,
+        "version": 18,
+        "fd": 8,
+        "ipv4": "0.0.0.0"
+      },
+      {
+        "sequence": 20,
+        "pid": 18,
+        "version": 18,
+        "fd": 8,
+        "ipv4": "0.0.0.0"
+      },
+      {
+        "sequence": 21,
+        "pid": 18,
+        "version": 18,
+        "fd": 8,
+        "ipv4": "0.0.0.0"
+      },
+      {
+        "sequence": 22,
+        "pid": 18,
+        "version": 18,
+        "fd": 8,
+        "ipv4": "0.0.0.0"
+      },
+      {
+        "sequence": 23,
+        "pid": 18,
+        "version": 18,
+        "fd": 8,
+        "ipv4": "0.0.0.0"
+      },
+      {
+        "sequence": 24,
+        "pid": 18,
+        "version": 18,
+        "fd": 8,
+        "ipv4": "0.0.0.0"
+      },
+      {
+        "sequence": 25,
+        "pid": 18,
+        "version": 18,
+        "fd": 8,
+        "ipv4": "0.0.0.0"
+      }
+    ],
+    "bootstrap_statuses": [
+      {
+        "seq": 1,
+        "pid": 30,
+        "version": 30,
+        "status": "success",
+        "retcode_valid": 0,
+        "retcode": 0
+      }
+    ]
+  },
+  "interpretation": {
+    "lockdownd": "PID/version18/18 remains alive; first retained TCP62078 listener at sample18, ANY address, FD8",
+    "CommCenter": "PID/version30/30 genuine launchd check-in success; available main-thread samples in CFRunLoop",
+    "main_thread": "sample11 ICU locale resource work; sample12 CESM initialization IPC; samples13..25 notification CFRunLoop",
+    "current_log": "18:38:33 startup; 18:38:58 activation key creation; 18:39:10 activated; older1970 lines are donor history",
+    "timing_limit": "listener first positively sampled 41.237s after daemon startup, not exact bind time; 12s creation-to-activation interval is not isolated RSA cost",
+    "identity": "activation-only caller guard observed; stable MAC lookup errors absent in current log; actual GetValue UDID and two-boot stability pending",
+    "host_ordering": "usbmuxd v2.0 connects at attach, before listener; initial preflight fails; no usable idevice_id listing in this trial"
+  },
+  "safety": {
+    "runtime_pet_seconds": 300,
+    "early_watchdog_seconds": 16,
+    "independent_dump_watchdog_seconds": 16,
+    "bounded_log_bytes": 8192,
+    "ep0_head": 32,
+    "ep0_tail": 16,
+    "protected_regions_byte_identical": true,
+    "region_count": 12,
+    "staged_files_verified": 793,
+    "fat_fsck_exit": 0,
+    "volumes": {
+      "root": {
+        "path": "work/emmc-boot-20261006-001/recovery-owner3131/root-after.hfsx",
+        "sha256": "cd86af7b7531c025ddb410f14481427415cdf54691616c9fa8f3f1cdce247636",
+        "first_sector": 6293504,
+        "bytes": 433274880,
+        "attributes": "0x100",
+        "unmounted_clean_bit": true,
+        "fsck_exit": 0,
+        "fresh_post_run_copy": true,
+        "reused_byte_identical_copy": true
+      },
+      "data": {
+        "path": "work/rtc-timezone-sao-paulo-20261007-001/physical-apply-cf1/data-after.hfsx",
+        "sha256": "c9c48fbfbec5cdfbb4a4e762fed953a32db724e610d7ed16e19d623cd8cac4dd",
+        "first_sector": 7141376,
+        "bytes": 536870912,
+        "attributes": "0x80000100",
+        "unmounted_clean_bit": true,
+        "fsck_exit": 0,
+        "fresh_post_run_copy": true,
+        "reused_byte_identical_copy": true
+      }
+    },
+    "historical_n45_root_clean_bit": false,
+    "automount_resumed": true,
+    "uart_reader_released": true,
+    "apple_userland_text_changes": 0,
+    "physical_os_writes": false
+  },
+  "verification": {
+    "ctests": 65,
+    "python_tests": 799,
+    "skips": 0,
+    "fresh_strict_114_regression_passed": true,
+    "full_source_suite_preceded_listener_gate_changes": true
+  },
+  "not_accepted": [
+    "local pairing",
+    "ideviceinfo",
+    "idevicesyslog",
+    "AFC",
+    "actual stock UDID across two boots",
+    "phone-side listener gate (next candidate)"
+  ],
+  "evidence_sha256": {
+    "work/emmc-boot-20261006-001/iphone313-emmc-usb-lockdown-diagnostic1/manifest.json": "4fea2e8d2b495b904fc59b9535bb45cb011e5022b2a13c46557ce1c68de432ce",
+    "work/emmc-boot-20261006-001/stage-usb-lockdown-diagnostic1/report.json": "cbdde830026f5c92ac12adc98ba3203eaa1635cf7604517a28a4bd033432c4c9",
+    "work/emmc-boot-20261006-001/usb-lockdown-diagnostic-run1/report.json": "50675103893d2d3cd99941702805cd7fe2e6f4d517e9ee675e965d2d91b496fd",
+    "work/emmc-boot-20261006-001/usb-lockdown-diagnostic-run1/uart-live.raw": "45d54c1726aae316153685a9bc8c09392e00de7777b7ad30f096532fbb1a752a",
+    "work/emmc-boot-20261006-001/usb-lockdown-diagnostic-run1/usbmuxd-journal.txt": "8789814c770a992b5226721795c6084786e59ba72f6db6d0039271469d18ca4b",
+    "work/emmc-boot-20261006-001/recovery-usb-lockdown-diagnostic1/report.json": "5850033fdd617cb3408ea362bd7be2792f8e99bdf32932f39b352481580ae30b",
+    "work/usb-mux-handshake-20261007-001/lockdown-diagnostic1-parsed1/parsed.json": "47ea25978d0230952a70311c70af8900361b16c2b8283037ec9350ea83f2cfa6",
+    "work/usb-mux-handshake-20261007-001/lockdown-diagnostic1-parsed1/receipt.json": "18bdc8668356886d1b04c3fd89e70bb8ebf1fb59632a459a4d542077510081c8",
+    "work/usb-mux-handshake-20261007-001/lockdown-diagnostic1-ownlog1/report.json": "7b193e3ad90d48cb3d88fe40f16947d748a742d303f656b04b5505319a2eaea3",
+    "work/usb-mux-handshake-20261007-001/lockdown-static-root1/trial-maps1/findings.md": "f6d9620de39d4a530c2a866e698c2b64010cf1432937db83e9ff81e74d5ff73e",
+    "work/usb-mux-handshake-20261007-001/lockdown-static-root1/trial-maps1/receipt2.json": "4e26d63d28f31e76e795d66e6b9d0739dc67a98e77a0cc4c207d871d2fc922e0",
+    "work/usb-mux-handshake-20261007-001/commcenter-static1/followup1/findings.md": "5156ded15f649dd42529d5d689104cce4f09e28af6243cc06e6eebb7e8ef0ae2",
+    "work/usb-mux-handshake-20261007-001/commcenter-static1/followup1/receipt.json": "50447abd93afc9fbcb84b32687025e7361fb6f63dc3176ae41fff99c77de92bf",
+    "work/usb-mux-handshake-20261007-001/lockdown-combined114-regression1/receipt.json": "eae736486d6a0ef4c1c847f351c447cf6b9f4a0f1a9e8c5e1667ebd2feae01d1"
+  }
+}

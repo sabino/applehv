@@ -1,0 +1,49 @@
+--- a/boards/arm64/a64/pinephone/src/pinephone_display.c
++++ b/boards/arm64/a64/pinephone/src/pinephone_display.c
+@@ -1064,7 +1064,7 @@
+ int pinephone_display_boot_text(void)
+ {
+   AhvFbConsole console;
+-  char frame_line[] = "FRAME 0 / 8\n";
++  char frame_line[] = " FRAME 0 / 8\n";
+   int frame;
+ 
+   /* Keep the proven color pattern visible briefly before the text pages. */
+@@ -1091,21 +1091,27 @@
+ 
+       ahv_fbcon_clear(&console);
+       ahv_fbcon_write(&console,
+-                      "PINEPHONE DISPLAY DIAGNOSTIC\n"
+-                      "NUTTX A64 / DIRECT FEL\n"
++                      " PINEPHONE DISPLAY DIAGNOSTIC\n"
+                       "\n"
+-                      "INIT CHECKPOINTS\n"
+-                      "RSB AND PMIC: OK\n"
+-                      "ST7703 AND DSI: OK\n"
+-                      "DISPLAY ENGINE: OK\n"
+-                      "FRAMEBUFFER: OK\n"
++                      " NUTTX A64 / DIRECT FEL\n"
++                      "\n"
++                      " INIT CHECKPOINTS\n"
++                      "\n"
++                      " RSB AND PMIC: OK\n"
++                      "\n"
++                      " ST7703 AND DSI: OK\n"
++                      "\n"
++                      " DISPLAY ENGINE: OK\n"
++                      "\n"
++                      " FRAMEBUFFER: OK\n"
+                       "\n");
+-      frame_line[6] = (char)('0' + frame);
++      frame_line[7] = (char)('0' + frame);
+       ahv_fbcon_write(&console, frame_line);
+       ahv_fbcon_write(&console,
+                       "\n"
+-                      "720 X 1440 XRGB8888\n"
+-                      "WATCHDOG RETURNS TO FEL\n");
++                      " 720 X 1440 XRGB8888\n"
++                      "\n"
++                      " WATCHDOG RETURNS TO FEL\n");
+ 
+       /* NuttX maps the DRAM framebuffers cacheable.  DE reads them by DMA,
+        * so barriers alone do not publish the pixel and alpha writes.

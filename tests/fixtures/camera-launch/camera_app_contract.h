@@ -1,0 +1,13 @@
+/* Original synthetic bytes; deliberately unrelated to firmware. */
+#define AHV_CAMERA_ENCODE_BASE 0x2f100000u
+static const uint8_t camera_encode_code[] = {0x11,0x22,0x33,0x44};
+static const uint8_t guard_0[] = {
+    0x44,0x33,0x22,0x11,0x44,0x33,0x22,0x11,
+    0x44,0x33,0x22,0x11,0x44,0x33,0x22,0x11};
+static const uint8_t guard_1[] = {0x55,0xaa,0x55,0xaa};
+static const AhvActivationPatchWord camera_app_words[] = {
+    {0x31001000u,0x11223344u,0x55667788u},
+    {0x31001004u,0x11223344u,0x99aabbccu}};
+static const AhvCameraGuard camera_app_guards[] = {
+    {0x31001000u,sizeof(guard_0),guard_0},
+    {0x32002000u,sizeof(guard_1),guard_1}};

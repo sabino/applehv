@@ -1,0 +1,118 @@
+From 412e31eb731ab1b0be4ace3d34959dfe982a9437 Mon Sep 17 00:00:00 2001
+From: AppleHV <applehv@localhost>
+Date: Tue, 29 Sep 2026 14:23:42 -0300
+Subject: [PATCH] pinephone: model polled A64 LRADC for exact phone kernel gate
+
+---
+ hw/arm/virt.c | 67 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index ca52e39..2f8bcde 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -2926,6 +2926,8 @@ typedef struct PinephoneContractMachineState {
+     MemoryRegion secure_dram_ctl_alias;
+     MemoryRegion secure_prcm_alias;
+     MemoryRegion secure_watchdog_alias;
++    MemoryRegion lradc;
++    MemoryRegion secure_lradc_alias;
+     MemoryRegion secure_r_pio_alias;
+     MemoryRegion secure_r_pwm_alias;
+     MemoryRegion secure_tcon0_alias;
+@@ -3040,6 +3042,9 @@ typedef struct PinephoneContractMachineState {
+     QEMUTimer *watchdog_timer;
+     uint32_t watchdog_cfg;
+     uint32_t watchdog_mode;
++    uint32_t lradc_ctrl;
++    uint32_t lradc_inten;
++    uint32_t lradc_intsta;
+     bool dsi_tx_pending;
+     uint32_t dsi_tx_clock_generation;
+     uint32_t dsi_tx_start_generation;
+@@ -3209,6 +3214,54 @@ static const MemoryRegionOps pinephone_contract_watchdog_ops = {
+     .valid.max_access_size = 4,
+ };
+ 
++/* The phone button poller programs A64 LRADC without enabling its IRQ.
++ * An unpressed resistor ladder has a clear status and a zero data sample. */
++static uint64_t pinephone_contract_lradc_read(void *opaque, hwaddr offset,
++                                             unsigned size)
++{
++    PinephoneContractMachineState *s = opaque;
++
++    (void)size;
++
++    switch (offset) {
++    case 0x00: return s->lradc_ctrl;
++    case 0x04: return s->lradc_inten;
++    case 0x08: return s->lradc_intsta;
++    case 0x0c: return 0;
++    default:
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "applehv-pinephone-contract: unsupported LRADC read +0x%" HWADDR_PRIx "\n",
++                      offset);
++        return 0;
++    }
++}
++
++static void pinephone_contract_lradc_write(void *opaque, hwaddr offset,
++                                          uint64_t value, unsigned size)
++{
++    PinephoneContractMachineState *s = opaque;
++
++    (void)size;
++
++    switch (offset) {
++    case 0x00: s->lradc_ctrl = value; break;
++    case 0x04: s->lradc_inten = value; break;
++    case 0x08: s->lradc_intsta &= ~value; break;
++    default:
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "applehv-pinephone-contract: unsupported LRADC write +0x%" HWADDR_PRIx "\n",
++                      offset);
++    }
++}
++
++static const MemoryRegionOps pinephone_contract_lradc_ops = {
++    .read = pinephone_contract_lradc_read,
++    .write = pinephone_contract_lradc_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid.min_access_size = 4,
++    .valid.max_access_size = 4,
++};
++
+ static void pinephone_contract_set_buttons(PinephoneContractMachineState *s,
+                                            uint32_t mask)
+ {
+@@ -5596,6 +5649,9 @@ static void pinephone_contract_reset(void *opaque)
+     timer_del(s->watchdog_timer);
+     s->watchdog_cfg = 1;
+     s->watchdog_mode = 0;
++    s->lradc_ctrl = 0;
++    s->lradc_inten = 0;
++    s->lradc_intsta = 0;
+     pinephone_contract_dsi_tx_abort(s);
+     s->dsi_tx_clock_generation = 0;
+     s->dsi_tx_start_generation = 0;
+@@ -5905,6 +5961,17 @@ static void pinephone_contract_init(MachineState *machine)
+         memory_region_add_subregion_overlap(secure_sysmem, 0x01c20ca0,
+                                             &s->secure_watchdog_alias, 1);
+     }
++    memory_region_init_io(&s->lradc, OBJECT(machine),
++                          &pinephone_contract_lradc_ops, s,
++                          "a64-pinephone-lradc", 0x20);
++    memory_region_add_subregion_overlap(get_system_memory(), 0x01c21800,
++                                        &s->lradc, 1);
++    if (secure_sysmem) {
++        memory_region_init_alias(&s->secure_lradc_alias, OBJECT(machine),
++                                 "a64-secure-lradc", &s->lradc, 0, 0x20);
++        memory_region_add_subregion_overlap(secure_sysmem, 0x01c21800,
++                                            &s->secure_lradc_alias, 1);
++    }
+     memory_region_init_io(&s->r_pio, OBJECT(machine),
+                           &pinephone_contract_r_pio_ops, s,
+                           "a64-pinephone-r-pio-pl", 0x400);
+-- 
+2.55.0
+

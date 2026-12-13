@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-020",
+  "scope": "Native framebuffer service discovery, initial surface and software frame-clock integration; not graphical SpringBoard",
+  "build": {
+    "schema_version": 1,
+    "passed": true,
+    "apple_code_executed": false,
+    "xnu_integrated": false,
+    "physical_pinephone_executed": false,
+    "component": "experimental-native-ram-display-service",
+    "target": "armv8a-none-eabi",
+    "cpu": "cortex-a53",
+    "instruction_set": "Thumb",
+    "float_abi": "soft",
+    "simd_enabled": false,
+    "fixed_r9": true,
+    "expected_unresolved_symbols": [
+      "ahv_display_service_bindings"
+    ],
+    "source_sha256": {
+      "platform/native/pinephone-xnu-display/service.c": "ed1f03214836204e6b3c71b23afcf6043e47780b5bd2dd43b6bc41f5bdf0d1b6",
+      "platform/native/pinephone-xnu-display/service.h": "03df820fc0d546ef338b93e29d6a8329c0ee106b29f2b6ca2165c3bda0e78fed",
+      "platform/native/pinephone-xnu-display/service-entry.S": "41eaf2e950fb58042eae13351a77afd10bc681572ef7b024d7f2ec11aff68483",
+      "platform/native/pinephone-xnu-display/display.c": "5bc68235762f74bfca5a1c1e4794b37ca72164d7502c3b2a9fb44b3dd6853f65",
+      "platform/native/pinephone-xnu-display/display.h": "b8a82fb202e6bf60adb3bb2dc2d760aabb8ef436ddda8ef5ce783f558412daf7"
+    },
+    "sources_stable": true,
+    "defined_global_symbols": [
+      "ahv_display_present",
+      "ahv_display_service_default_body",
+      "ahv_display_service_kick_body",
+      "ahv_display_service_power_body",
+      "ahv_display_service_register_read_body",
+      "ahv_display_service_register_write_body",
+      "ahv_display_service_setup_body",
+      "ahv_display_service_start_body",
+      "ahv_display_service_stop_body",
+      "ahv_display_service_tick_body",
+      "ahv_display_service_validate_body",
+      "native_display_default",
+      "native_display_kick",
+      "native_display_power",
+      "native_display_register_read",
+      "native_display_register_write",
+      "native_display_setup",
+      "native_display_start",
+      "native_display_stop",
+      "native_display_tick",
+      "native_display_validate"
+    ],
+    "unresolved_symbols": [
+      "ahv_display_service_bindings"
+    ],
+    "simd_instruction_found": false,
+    "relocatable_elf": true,
+    "object_path": "./work/native-display-service-build-005/display-service.o",
+    "object_sha256": "da093ef014bb9fbce110fe82f51e915dcc8bcc5b1015e11c76fad61f855cac0d",
+    "object_bytes": 7400
+  },
+  "runs": [
+    {
+      "private_run": "work/native-display-service-run-001",
+      "elapsed_seconds": 64.4479171760031,
+      "qemu_exit_code": 0,
+      "inputs_unchanged": true,
+      "snapshot_backing_unchanged": true,
+      "inputs_sha256": {
+        "qemu": "8116e007c2fae9b524882ed6f0e7f749500c933fb90813c1baa4688160cef0eb",
+        "image": "4bd7645d7c337fa33da73cd31a86d179790a74e79a2c2ecb7ced8569efc16793",
+        "kernel": "765d4d13a0412e0e55e6ee873812d6a66398faaa32c9be38eb262c7397e576cf",
+        "module": "8f1cce994e0f8fb4f41f609daea665498e3dbc2499aa246a2b1ca56ca237b94b",
+        "bootargs": "cd50df176b680cc54a750f6ba437bbff36d5a618f4709f4bb0437f545d9d98a9",
+        "tree": "d1c41f00cfa9d53e351fa9498a47cdaeaa2ae17be87babfce348a1fcd504e58f",
+        "dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+        "display": "25fc0eeb895f1a4882b176444a21e9e2533e0a82a5c59c3e41835f683ef02763"
+      },
+      "uart_sha256": "8fef6a7984ead3465448963bc67729c08335bc242fa6b4ab55b16390eb3aa488",
+      "screen_sha256": "975862c6d383b54fd5efc1ef1432125ca3407f340bccc0d92860345be9874f98",
+      "process_capture_sha256": "0701673170c16ede181b8ee1f3e7db1c88242353144a83f8523257df83fbd2a4",
+      "real_default_surface_id_queried": true,
+      "initial_present_sequences": [
+        "1",
+        "2"
+      ],
+      "software_frame_notification_calls": 0
+    },
+    {
+      "private_run": "work/native-display-service-run-002",
+      "elapsed_seconds": 104.22372855697176,
+      "qemu_exit_code": 0,
+      "inputs_unchanged": true,
+      "snapshot_backing_unchanged": true,
+      "inputs_sha256": {
+        "qemu": "8116e007c2fae9b524882ed6f0e7f749500c933fb90813c1baa4688160cef0eb",
+        "image": "4bd7645d7c337fa33da73cd31a86d179790a74e79a2c2ecb7ced8569efc16793",
+        "kernel": "765d4d13a0412e0e55e6ee873812d6a66398faaa32c9be38eb262c7397e576cf",
+        "module": "8f1cce994e0f8fb4f41f609daea665498e3dbc2499aa246a2b1ca56ca237b94b",
+        "bootargs": "cd50df176b680cc54a750f6ba437bbff36d5a618f4709f4bb0437f545d9d98a9",
+        "tree": "d1c41f00cfa9d53e351fa9498a47cdaeaa2ae17be87babfce348a1fcd504e58f",
+        "dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+        "display": "25fc0eeb895f1a4882b176444a21e9e2533e0a82a5c59c3e41835f683ef02763"
+      },
+      "uart_sha256": "c76bb70370ba073407e55bbf565b86863e8e649a4ef7de09f00e3c70d68c3f64",
+      "screen_sha256": "2a812c5ee43a180ba5ebcb2f5e1594973d54324224eac35b6c9329542bac719e",
+      "process_capture_sha256": "ed9fcb9ef1c9cf4dddf90dbb46aa1e6f7af23c4903f426bf2766c6e472e3212c",
+      "real_default_surface_id_queried": true,
+      "initial_present_sequences": [
+        "1",
+        "2",
+        "3"
+      ],
+      "software_frame_notification_calls": 0
+    },
+    {
+      "private_run": "work/native-display-service-run-003",
+      "elapsed_seconds": 105.14297096797964,
+      "qemu_exit_code": 0,
+      "inputs_unchanged": true,
+      "snapshot_backing_unchanged": true,
+      "inputs_sha256": {
+        "qemu": "8116e007c2fae9b524882ed6f0e7f749500c933fb90813c1baa4688160cef0eb",
+        "image": "4bd7645d7c337fa33da73cd31a86d179790a74e79a2c2ecb7ced8569efc16793",
+        "kernel": "808b6c2965c446c89d5557ca239c22a3586685b1eaa4b91472595d789095b2e6",
+        "module": "8f1cce994e0f8fb4f41f609daea665498e3dbc2499aa246a2b1ca56ca237b94b",
+        "bootargs": "cd50df176b680cc54a750f6ba437bbff36d5a618f4709f4bb0437f545d9d98a9",
+        "tree": "d1c41f00cfa9d53e351fa9498a47cdaeaa2ae17be87babfce348a1fcd504e58f",
+        "dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+        "display": "bd8585a317080ae8075dd8127ba63ac33599fc8b74cb23d41cbe405fc832ab24"
+      },
+      "uart_sha256": "2cd94d5676a04bea8273cb6ec89a7935668e4b712e5a11468a635ec1b18c3d77",
+      "screen_sha256": "a04fa9d299b9a84a501cea3088569d5d1b543ed9abdfb0e75e216cb3ca8d0a2a",
+      "process_capture_sha256": "da1790710b91b6752e5c6cdbe16ab8f2dd2ab73053b459738611d85499d4c969",
+      "real_default_surface_id_queried": true,
+      "initial_present_sequences": [
+        "1",
+        "2"
+      ],
+      "software_frame_notification_calls": 4
+    },
+    {
+      "private_run": "work/native-display-service-run-004",
+      "elapsed_seconds": 107.46781268299674,
+      "qemu_exit_code": 0,
+      "inputs_unchanged": true,
+      "snapshot_backing_unchanged": true,
+      "inputs_sha256": {
+        "qemu": "8116e007c2fae9b524882ed6f0e7f749500c933fb90813c1baa4688160cef0eb",
+        "image": "4bd7645d7c337fa33da73cd31a86d179790a74e79a2c2ecb7ced8569efc16793",
+        "kernel": "1bfe512f29140bd19e1a117cb0ff454a89ea427afb30aa4cfd93b1737255433d",
+        "module": "8f1cce994e0f8fb4f41f609daea665498e3dbc2499aa246a2b1ca56ca237b94b",
+        "bootargs": "cd50df176b680cc54a750f6ba437bbff36d5a618f4709f4bb0437f545d9d98a9",
+        "tree": "d1c41f00cfa9d53e351fa9498a47cdaeaa2ae17be87babfce348a1fcd504e58f",
+        "dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+        "display": "5fb19aa4949a6fcff3576e2ee9a9160f42214242fde2a1632ff9968e64f9ff10"
+      },
+      "uart_sha256": "fd976f379ffbfa0a5047456284084f7e715595fa88533210d6553144243f4558",
+      "screen_sha256": "39674bdd7f191372791e54f9394387cd5d3c21952aa4fb26ad6188d581fb6c63",
+      "process_capture_sha256": "f3a5e4ec6d99816870ab0483b9f204f45888559128b8a2ff4c8fbd7d932156e0",
+      "real_default_surface_id_queried": true,
+      "initial_present_sequences": [
+        "1",
+        "2"
+      ],
+      "software_frame_notification_calls": 4
+    }
+  ],
+  "final_tracked_source_run": "work/native-display-service-run-004",
+  "media_fault": {
+    "private_run": "work/native-display-exit-debug-002",
+    "elapsed_seconds": 88.71712429498439,
+    "qemu_exit_code": 0,
+    "gdb_exit_code": 0,
+    "inputs_unchanged": true,
+    "checkpoints_sha256": "e75c54fc6cd786c1603db0cf437b28a620aa308bc3a76ccac1a580daa6d3bb1f",
+    "process": "mediaserverd",
+    "pid": 24,
+    "wait_status": 10,
+    "signal": "SIGBUS",
+    "user_pc": "0x313d84c0",
+    "r0": "0x0",
+    "location": "MeCCAAudioDevice_CoreAudio::init +0x90",
+    "instruction": "ldr r3, [r0]",
+    "preceding_pointer_source": "device object +0xc8",
+    "null_pointer_cause": "not yet established"
+  },
+  "tests": {
+    "ctest": 8,
+    "python": 195
+  },
+  "application_frame_presented": false,
+  "springboard_rendered": false,
+  "physical_pinephone_executed": false,
+  "remaining_lifecycle_limits": [
+    "start-failure resource unwind",
+    "restart after stop",
+    "descriptor ownership and final teardown"
+  ],
+  "documentation": "docs/59-native-display-service.md",
+  "mecca_original_firmware_check": {
+    "report": "work/mecca-firmware-verification-001/report.json",
+    "devices": [
+      "iPod1,1",
+      "iPhone1,1"
+    ],
+    "product_version": "1.1.4",
+    "build": "4A102",
+    "path": "/System/Library/Frameworks/MeCCA.framework/MeCCA",
+    "bundle_version": "2.1.65",
+    "binary_bytes": 1651300,
+    "same_binary_in_both": true,
+    "binary_sha256": "a9bf9d2ad4c8f50b18224535fe5a4bee6b11265d04f5b3785ddad80d73a06bc4",
+    "read_only": true
+  },
+  "audio_enumeration": {
+    "run": "work/native-audio-enumeration-001",
+    "elapsed_seconds": 45.331981473980704,
+    "read_only_hardware_breakpoints": true,
+    "inputs_unchanged": true,
+    "gdb_exit_code": 0,
+    "qemu_exit_code": 0,
+    "device_list_osstatus": 0,
+    "device_list_bytes": 0,
+    "device_count": 0,
+    "device_array_is_null": true,
+    "active_audio_object_is_null": true,
+    "default_output_query_reached": false,
+    "interpretation": "CoreAudio succeeds with an empty device list; MeCCA has no active device before its unchecked dereference",
+    "sha256": {
+      "report.json": "c121f602b21887a7c7e165ec999f82a281c8971b997d23882a7bb7b5b08f7cfe",
+      "checkpoints.jsonl": "049d58887e049608a64d848217ebbdf616cde06112aa7069b592c381ac0bdee9",
+      "processes.json": "471806c90fed12b9f825089bd4a533ec59e542188aa02c7d64c1549a15af1597",
+      "uart0.txt": "ea53e68e051c9555e1b745361fcd0c834b98b21820b385c89f6da7e0cf25534c",
+      "guest-screen.ppm": "abc7510a18c202dca1b9ce97b68eee118417767f5be2ec552238d158df4c3412"
+    }
+  }
+}

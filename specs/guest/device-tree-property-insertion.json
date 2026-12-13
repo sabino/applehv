@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-020",
+  "implementation": "applehv.device_tree.add_apple_property_bytes",
+  "input": "bounded validated Apple device-tree bytes, unique absolute node path, new ASCII property name and bytes value",
+  "operation": "insert new property before children; increment only target property count; preserve all unrelated bytes including padding",
+  "limits": {
+    "tree_bytes": 1048576,
+    "total_properties": 16384,
+    "properties_per_node": 1024,
+    "name_bytes": 32
+  },
+  "rejects": [
+    "missing or ambiguous target",
+    "existing property",
+    "name property modification",
+    "invalid path, name or value",
+    "malformed input or oversized output"
+  ],
+  "evidence": "tests/test_device_tree_insert.py",
+  "capability_semantics": "insertion does not establish the hardware capability named by the property"
+}

@@ -1,0 +1,138 @@
+From a51fe1817472a671813f8001bb0fa89f17b5d699 Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Fri, 25 Sep 2026 01:02:16 -0300
+Subject: [PATCH] Model PinePhone R_PRCM APB0 gate and reset state
+
+---
+ hw/arm/virt.c | 78 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 78 insertions(+)
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 29cbdc1..736a05c 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -2895,8 +2895,10 @@ typedef struct PinephoneContractMachineState {
+     MemoryRegion sram_a1;
+     MemoryRegion pio;
+     MemoryRegion ccu;
++    MemoryRegion prcm;
+     MemoryRegion secure_pio_alias;
+     MemoryRegion secure_ccu_alias;
++    MemoryRegion secure_prcm_alias;
+     MemoryRegion input_bridge;
+     MemoryRegion uart_space;
+     MemoryRegion secure_uart_alias;
+@@ -2927,6 +2929,8 @@ typedef struct PinephoneContractMachineState {
+     uint32_t ccu_ahb_gate0;
+     uint32_t ccu_ahb_reset0;
+     uint32_t ccu_mmc2_clk;
++    uint32_t prcm_apb0_gate;
++    uint32_t prcm_apb0_reset;
+     uint32_t ccu_de_pll;
+     int64_t ccu_de_pll_enable_ns;
+     uint32_t button_mask;
+@@ -3055,6 +3059,8 @@ static uint64_t pinephone_contract_pio_read(void *opaque, hwaddr offset,
+ {
+     PinephoneContractMachineState *s = opaque;
+ 
++    (void)size;
++
+     switch (offset) {
+     case 0x48:
+     case 0x4c:
+@@ -3216,6 +3222,65 @@ static const MemoryRegionOps pinephone_contract_ccu_ops = {
+     .impl = { .min_access_size = 4, .max_access_size = 4 },
+ };
+ 
++static MemTxResult pinephone_contract_prcm_read(void *opaque, hwaddr offset,
++                                                uint64_t *data, unsigned size,
++                                                MemTxAttrs attrs)
++{
++    PinephoneContractMachineState *s = opaque;
++
++    (void)size;
++    (void)attrs;
++
++    switch (offset) {
++    case 0x28:
++        *data = s->prcm_apb0_gate;
++        return MEMTX_OK;
++    case 0xb0:
++        *data = s->prcm_apb0_reset;
++        return MEMTX_OK;
++    default:
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "applehv-pinephone-contract: unsupported R_PRCM read +0x%" HWADDR_PRIx "\n",
++                      offset);
++        return MEMTX_ERROR;
++    }
++}
++
++static MemTxResult pinephone_contract_prcm_write(void *opaque, hwaddr offset,
++                                                 uint64_t value, unsigned size,
++                                                 MemTxAttrs attrs)
++{
++    PinephoneContractMachineState *s = opaque;
++
++    (void)size;
++    (void)attrs;
++
++    /* A64 APB0 gate/reset are separate read/write registers.  This stores
++     * their state; it does not assert that unmodeled R_PIO/RSB peripherals
++     * become operational when their clock and reset bits are set. */
++    switch (offset) {
++    case 0x28:
++        s->prcm_apb0_gate = value;
++        return MEMTX_OK;
++    case 0xb0:
++        s->prcm_apb0_reset = value;
++        return MEMTX_OK;
++    default:
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "applehv-pinephone-contract: unsupported R_PRCM write +0x%" HWADDR_PRIx "\n",
++                      offset);
++        return MEMTX_ERROR;
++    }
++}
++
++static const MemoryRegionOps pinephone_contract_prcm_ops = {
++    .read_with_attrs = pinephone_contract_prcm_read,
++    .write_with_attrs = pinephone_contract_prcm_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = { .min_access_size = 4, .max_access_size = 4 },
++    .impl = { .min_access_size = 4, .max_access_size = 4 },
++};
++
+ static uint64_t pinephone_contract_uart_usr_read(void *opaque, hwaddr offset,
+                                                  unsigned size)
+ {
+@@ -3360,6 +3425,8 @@ static void pinephone_contract_reset(void *opaque)
+     s->ccu_ahb_gate0 = 0;
+     s->ccu_ahb_reset0 = 0;
+     s->ccu_mmc2_clk = 0;
++    s->prcm_apb0_gate = 0;
++    s->prcm_apb0_reset = 0;
+     s->ccu_de_pll = 0x03006207;
+     s->ccu_de_pll_enable_ns = -1;
+     s->button_mask = 0;
+@@ -3455,6 +3522,17 @@ static void pinephone_contract_init(MachineState *machine)
+         memory_region_add_subregion_overlap(secure_sysmem, 0x01c20000,
+                                             &s->secure_ccu_alias, 1);
+     }
++    memory_region_init_io(&s->prcm, OBJECT(machine),
++                          &pinephone_contract_prcm_ops, s,
++                          "a64-pinephone-r-prcm-apb0", 0x400);
++    memory_region_add_subregion_overlap(get_system_memory(), 0x01f01400,
++                                        &s->prcm, 1);
++    if (secure_sysmem) {
++        memory_region_init_alias(&s->secure_prcm_alias, OBJECT(machine),
++                                 "a64-secure-r-prcm", &s->prcm, 0, 0x400);
++        memory_region_add_subregion_overlap(secure_sysmem, 0x01f01400,
++                                            &s->secure_prcm_alias, 1);
++    }
+     memory_region_init_io(&s->input_bridge, OBJECT(machine),
+                           &pinephone_contract_input_ops, s,
+                           "applehv-diagnostic-input", 0x1000);
+-- 
+2.55.0
+

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "profile": "m68ap",
+  "product": "iPhone1,1",
+  "build": "4A102",
+  "status": "bootloader-experiment-only",
+  "machine_profile_implemented": false,
+  "device_tree_expectations": {
+    "pmu": {"path": "/arm-io/i2c0/pmu", "compatible": "pmu,pcf50635"},
+    "baseband": {"path": "/arm-io/uart1/baseband", "compatible": "baseband,m68"},
+    "bluetooth": {"path": "/arm-io/uart3/bluetooth", "compatible": "bluetooth,m68"},
+    "panel": {"path": "/arm-io/spi1/lcd0", "compatible": "lcd,merlot"},
+    "evidence": "private:work/iphone-4a102-preparation-001/devicetree.json",
+    "physical_register_semantics": "not established by device-tree declarations"
+  },
+  "boot_entry": {
+    "stage": "iboot",
+    "address": "0x18000000",
+    "input": "raw M68AP iBoot extracted from verified 4A102 archive",
+    "runtime": "external QEMU-iOS iPod-Touch shared-SoC experiment"
+  },
+  "observations": [
+    {
+      "register": "SYSIC POWER_ID",
+      "address": "0x39a00044",
+      "observed_read_width_bytes": 4,
+      "predicate": "bits 31:24 equal 3",
+      "firmware_function": "0x180028b0",
+      "default_model_value": "0x02000000",
+      "experimental_model_value": "0x03000000",
+      "qemu_startup_property": "sysic-epoch",
+      "local_qemu_commit": "001ca3d",
+      "guest_writes_in_model": "ignored",
+      "physical_write_semantics": "unknown",
+      "test": "scripts/check_qemu_sysic.py",
+      "evidence": "docs/20-iphone-1g-4a102.md"
+    }
+  ],
+  "remaining": [
+    "Consistent M68AP NOR and NAND/FTL input layout",
+    "Phone-specific GPIO, PMU, panel and radio transport contracts",
+    "Earliest kernel trace on a separate M68AP board profile",
+    "Repeatable userspace, display and controlled input",
+    "Keyboard responsiveness and durable storage across restarts",
+    "PinePhone host CPU and peripheral backend validation"
+  ]
+}

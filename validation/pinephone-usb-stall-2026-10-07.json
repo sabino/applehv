@@ -1,0 +1,163 @@
+{
+  "date": "2026-10-07",
+  "issue": "AHV-036",
+  "kind": "Post-STALL DATAEND repair, ordinary-user capture and transient physical enumeration",
+  "passed": true,
+  "hardware_executed": true,
+  "physical_usb_acceptance_complete": false,
+  "installed": true,
+  "profile": "iphone313-emmc-usb-stall1",
+  "changes": [
+    "EP0 rejected control transfer issues ServicedRxPktRdy plus SENDSTALL without DATAEND",
+    "Halt-clear omits inherited DATAEND only for saved fresh SETUP, IDLE stage and no pending EP0 request; preserves RX/FIFO ownership",
+    "Strict FIFO/ACK/completion guards and legitimate status-stage DATAEND remain enforced"
+  ],
+  "tests": {
+    "ctests": 65,
+    "python_tests": 758,
+    "full_suite_passed": true,
+    "focused_actual_c_fixture_asan_ubsan_passed": true,
+    "regression_fixture_covers_real_presubmit_abort": true,
+    "ordinary_capture_reader_synthetic_tests": 17,
+    "repository_audit_passed": true,
+    "capture_runner_mocked_tests": 34
+  },
+  "build": {
+    "usb_sha256": "3d689ac5210c3c5c9da22d8c329c0df1e655f5372b1beeab239f482ad838f38e",
+    "usb_bytes": 106441,
+    "usb_slot_headroom": 24628,
+    "unaffected_objects_byte_identical": 15,
+    "accepted_input_rebuilt_identically": true,
+    "kernel_delta_bytes_from_previous_quiet_profile": 0,
+    "manifest_sha256": "b27d1a44442ae6c9b4e2ec28dcbd7bdd7490b06bd255be4959043cd3be623f6a",
+    "apple_userland_text_changes": 0
+  },
+  "offline_staging": {
+    "passed": true,
+    "dry_run": true,
+    "publish": true,
+    "restore": true,
+    "original_tree_restored": true,
+    "router_sha256": "8fbba321bf7efdd89f04cfa8bf57db28995dd41f871dab6b563cb1e9764c12a3",
+    "physical_executed": true
+  },
+  "trial_safety": {
+    "boot_watchdog_seconds": 16,
+    "finite_timer_pet_seconds": 120,
+    "transport_cutoff_seconds": 80,
+    "volatile_writes_only": true,
+    "rtc_trial_record": "0x5aab54a5",
+    "rtc_recovery_record": "0x5ab946a5",
+    "production_watchdogs_unchanged": true
+  },
+  "hardware_pending": [
+    "retain exact later device fault and stabilize the enumerated connection",
+    "local lockdownd pairing, ideviceinfo, idevicesyslog and AFC"
+  ],
+  "legacy_regression": {
+    "fresh_boot_time_gate_passed": false,
+    "status": "Unchanged pre-existing fresh 1.1.4 QEMU BOOT_TIME failure; retained earlier passing regression. This USB-only change has no installed legacy-profile delta."
+  },
+  "evidence": {
+    "work/usb-stall-20261007-001/build-receipt.json": "261cf94983f8fda1ff6bf3be09bdca9043dd0640fea7ad13f0bb76dfaf2ce3c5",
+    "work/usb-stall-20261007-001/profile-build-receipt.json": "02078f89ffa351bacf8dbb3d8a3217364d46a113731191dc53b185bdd989ce02",
+    "work/usb-stall-20261007-001/pio-focused/focused-receipt.json": "ecdf3af97ed04e6e628f37037e7011d096316d71828797a68419db8ae9e1acb9",
+    "work/usb-stall-20261007-001/make-test.log": "4632ca19ef269042c818a965d47b4882d837757de6925d6976d10399d03abf95",
+    "work/usb-stall-20261007-001/usb-stall1-router1.json": "d8e6ce6e5a409f1943233970f7e806b6360924a5c627e3732cafa9c7ea6d9d87",
+    "work/usb-stall-20261007-001/host-read-open-receipt.json": "b6c0d50b368020fbeec967bd4cfa4b7a2e6e0ad2e5ed960f63beb4f2748e148e",
+    "work/usb-stall-20261007-001/user-capture-admission.jsonl": "f3db8f75c7ea0f1b1a7d89cae9767567cc2a49401a21e0795724822be2a8e237",
+    "work/usb-stall-20261007-001/user-capture-admission.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "platform/native/pinephone-xnu-usb/musb_pio.c": "0f22194127b2e45af8081923fde780ff3d32df19e0912b70c851357f1f2aea42",
+    "tests/usb_musb_pio_test.c": "47d359ae99b45e929f34c26f4f6942bb09cf7e9cd40ca312e1c7760471abf751",
+    "work/usb-user-capture-20261007-001/test-receipt.json": "6f237a9ceaa117abb02b0bdf17b9e31385e7c1bebd01ebdc85351d92c931be7d",
+    "work/usb-user-capture-20261007-001/usbmon_user_reader.py": "3878bcea6e0e50de10567a4ae57301949d79c29b478832717d79a054564cb97f",
+    "work/usb-stall-20261007-001/audit.json": "950e809b50b2fd124b33b8b3626faca3b833cf3052bd13b746e7268ad44f5580",
+    "work/usb-stall-20261007-001/all-usbmon-admission.json": "5a39c1c3f4f5277a3d23d2ab076c9445a59199884a1bc39a67ea69bced28ceda",
+    "work/usb-stall-20261007-001/runner-receipt2.json": "dc23a770908ad171168939291e358a6d2fe65e63b4b5d554db64fecc4b284434",
+    "work/usb-stall-20261007-001/run_stall2.py": "3d88450ede1c3bff1164e0e23a433fa89f9a14cec8a575711ff4912e35709241",
+    "work/usb-stall-20261007-001/runner-tests2.log": "732bc8c640f05b2e15f87606752bbb02f0220129795df595756e37465b00412a",
+    "work/usb-stall-20261007-001/admission2/report.json": "55d4dfbd5e31612b370c23b0c07306071255f2c82dca50b49bca501b6407e368",
+    "work/usb-stall-20261007-001/admission2/usbmon.jsonl": "08164690b7fb398329d89df756f40d0b5855821531e0493bbf6fd341d2fabbe0",
+    "work/usb-stall-20261007-001/stock-config-mux-evidence.json": "52ab3c43d680d17f61bc5e0daee9c15ada7ce33bd8680af58db3d109a074461f",
+    "work/usb-stall-20261007-001/stock-config-mux-plan.md": "b646d17a7f92c4af6a427fb7407f74c9228aceaf57b0c1282f346bf107d978ec",
+    "work/usb-stall-20261007-001/usbmon-permissions-installed.json": "c19d06895e2b9ed2e3e605e9a3f8d8d3aaf29dceeab39cf029c89b0978169233",
+    "work/usb-stall-20261007-001/admission3/report.json": "06847aa97de4a7e6c221adfd45cac7e80ee7279d40b992f5dbce6bd7f435789a",
+    "work/usb-stall-20261007-001/run1-analysis.json": "b93a28b17067bc0da1556d0d818794474caa333515d35fabc170ae5442b6776e",
+    "work/usb-stall-20261007-001/run1-analysis.md": "4c704e731a4051adb2fadeabb487c3abdf0bba8cc2b4895c1bb28f26a9c05eb3",
+    "work/emmc-boot-20261006-001/stage-usb-stall1/report.json": "40cfa9d33ef52e052815b0cecba9b004038c51a4a26de45601bd2ab1d517ec84",
+    "work/emmc-boot-20261006-001/usb-stall-run1/report.json": "092e3ac9c18a96f0d479d80633282f8c7b597cd03f1aa85b9c0290d6b5f06c63",
+    "work/emmc-boot-20261006-001/recovery-usb-stall1/report.json": "e4fba227028ddd858488ffe047efdad36f190c85ec55c102ed401bc18d741309"
+  },
+  "runner": {
+    "path": "work/usb-stall-20261007-001/run_stall2.py",
+    "ordinary_user_ready_precedes_hardware": true,
+    "preboot_failure_rollback_guarded": true,
+    "preboot_rollback_hardware_accepted": false,
+    "no_desktop_elevation": true
+  },
+  "host_admission_history": {
+    "ordinary_uid": 1000,
+    "usbmon_read_open": false,
+    "usbmon_errno": 13,
+    "usbmon_mode": "root:root0600",
+    "kmsg_read_open": false,
+    "kmsg_errno": 1,
+    "desktop_authentication_attempted": false,
+    "permission_changes": false,
+    "ready_event_emitted": false,
+    "phone_booted": false,
+    "all_usbmon_nodes_0_through_4_read_open": false,
+    "runner_admission_only_executed": true,
+    "runner_hardware_admitted": false,
+    "automount_unchanged": true
+  },
+  "host_admission": {
+    "ordinary_uid": 1000,
+    "usbmon_read_open": true,
+    "usbmon_owner_group_mode": "root:sabino0640",
+    "persistent_udev_rule": "/etc/udev/rules.d/62-applehv-usbmon-user.rules",
+    "persistent_module": "/etc/modules-load.d/applehv-usbmon.conf",
+    "rule_sha256": "48183707b2123cf207f01238a1d648b23f8e7559182498ebe57f71329adffcc1",
+    "module_config_sha256": "5857a92f4666d598bbb127510bc588d595deb3eb9742cc89f8db1aee65326a22",
+    "owner_approved_live_elevation": true,
+    "bounded_ordinary_capture_passed": true,
+    "future_capture_requires_elevation": false,
+    "optional_kmsg_policy_unchanged": true
+  },
+  "physical_run1": {
+    "config_header_bytes": 9,
+    "full_config_bytes": 62,
+    "both_host_control_completions_status": 0,
+    "set_configuration_host_status0_sequence": [
+      1,
+      0,
+      1
+    ],
+    "sysfs_native_identity": "05ac:1290",
+    "native_device_number": 16,
+    "transient_enumeration_proven": true,
+    "stock_usbmuxd_discovery_proven": true,
+    "stable_usb_acceptance": false,
+    "one_second_lsusb_samples_missed_transient_device": true,
+    "trace_event_capacity": 512,
+    "attempted_events": 908,
+    "overflow_events": 396,
+    "later_timer_error": -1,
+    "exact_later_fault": "Unknown: first error and later events overflowed the bounded trace",
+    "automatic_jumpdrive_recovery": true,
+    "elapsed_seconds": 156.739,
+    "ordinary_user_usbmon_complete": true,
+    "uart_released": true,
+    "automount_resumed": true
+  },
+  "post_run_integrity": {
+    "passed": true,
+    "region_count": 12,
+    "protected_regions_byte_identical": true,
+    "staged_file_tree_verified": true,
+    "file_count": 647,
+    "fat_fsck_exit": 0,
+    "reserved_ignored": true,
+    "automount_resumed": true
+  }
+}

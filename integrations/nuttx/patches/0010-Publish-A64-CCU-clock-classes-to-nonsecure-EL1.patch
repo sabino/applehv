@@ -1,0 +1,32 @@
+--- a/arch/arm64/src/a64/a64_boot.c
++++ b/arch/arm64/src/a64/a64_boot.c
+@@ -95,8 +95,29 @@
+ 
+   if (arm64_current_el() == 3)
+     {
++      volatile uint32_t *ccu_security =
++        (volatile uint32_t *)(uintptr_t)0x01c202f0;
++      uint32_t security;
++
+       write_sysreg(24000000ull, cntfrq_el0);
+       UP_ISB();
++
++      /* Direct FEL entry omits TF-A BL31.  A64's CCU security switch
++       * initially restricts MBUS, bus-clock and PLL registers to secure
++       * accesses.  Publish the standard TF-A clock classes to NS EL1
++       * before dropping out of EL3; retain all unrelated switch bits.
++       */
++
++      security = *ccu_security;
++      a64_boottrace_stage(52);
++      a64_boottrace_status((int)(security & 0xffff));
++      a64_boottrace_status((int)(security >> 16));
++      *ccu_security = security | 0x7;
++      __asm__ volatile("dsb sy" ::: "memory");
++      security = *ccu_security;
++      a64_boottrace_stage(53);
++      a64_boottrace_status((int)(security & 0xffff));
++      a64_boottrace_status((int)(security >> 16));
+     }
+ }
+ 

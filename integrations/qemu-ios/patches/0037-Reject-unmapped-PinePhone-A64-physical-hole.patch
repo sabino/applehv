@@ -1,0 +1,96 @@
+From 9d997e3da6443ece1f9461471ab1484e6d3dc6a0 Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Fri, 25 Sep 2026 08:16:18 -0300
+Subject: [PATCH] Reject unmapped PinePhone A64 physical hole
+
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index d8a3c77..700b527 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -2887,12 +2887,16 @@ DEFINE_VIRT_MACHINE_AS_LATEST(6, 2)
+ #define PINEPHONE_PANEL_FB_HEIGHT 1440
+ #define PINEPHONE_PANEL_FB_PITCH (PINEPHONE_PANEL_FB_WIDTH * 4)
+ #define PINEPHONE_PANEL_FB_BYTES (PINEPHONE_PANEL_FB_HEIGHT * PINEPHONE_PANEL_FB_PITCH)
++#define PINEPHONE_UNMAPPED_BASE 0x02000000u
++#define PINEPHONE_UNMAPPED_SIZE 0x02000000u
+ /* Deliberately outside the A64 map: a QEMU-only host-input bridge. */
+ #define PINEPHONE_INPUT_BRIDGE_BASE 0x0b000000u
+ #define PINEPHONE_INPUT_BRIDGE_MASK 7u
+ typedef struct PinephoneContractMachineState {
+     VirtMachineState parent;
+     MemoryRegion sram_a1;
++    MemoryRegion unmapped_hole;
++    MemoryRegion secure_unmapped_hole_alias;
+     MemoryRegion pio;
+     MemoryRegion ccu;
+     MemoryRegion prcm;
+@@ -2987,6 +2991,46 @@ typedef struct PinephoneContractMachineState {
+     uint32_t button_sequence;
+ } PinephoneContractMachineState;
+ 
++/* virt places pflash0 across 0..64 MiB. The A64 has no physical target in
++ * its 0x02000000..0x03ffffff range. In particular, the old iPod VIC and
++ * EdgeIC addresses must abort rather than be silently accepted by pflash.
++ */
++static MemTxResult pinephone_contract_unmapped_read(void *opaque,
++                                                     hwaddr offset,
++                                                     uint64_t *data,
++                                                     unsigned size,
++                                                     MemTxAttrs attrs)
++{
++    (void)opaque;
++    (void)data;
++    qemu_log_mask(LOG_GUEST_ERROR,
++                  "applehv-pinephone-contract: unmapped A64 physical read 0x%" HWADDR_PRIx " size %u secure=%u\n",
++                  PINEPHONE_UNMAPPED_BASE + offset, size, attrs.secure);
++    return MEMTX_ERROR;
++}
++
++static MemTxResult pinephone_contract_unmapped_write(void *opaque,
++                                                      hwaddr offset,
++                                                      uint64_t value,
++                                                      unsigned size,
++                                                      MemTxAttrs attrs)
++{
++    (void)opaque;
++    (void)value;
++    qemu_log_mask(LOG_GUEST_ERROR,
++                  "applehv-pinephone-contract: unmapped A64 physical write 0x%" HWADDR_PRIx " size %u secure=%u\n",
++                  PINEPHONE_UNMAPPED_BASE + offset, size, attrs.secure);
++    return MEMTX_ERROR;
++}
++
++static const MemoryRegionOps pinephone_contract_unmapped_ops = {
++    .read_with_attrs = pinephone_contract_unmapped_read,
++    .write_with_attrs = pinephone_contract_unmapped_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = { .min_access_size = 1, .max_access_size = 8 },
++    .impl = { .min_access_size = 1, .max_access_size = 8 },
++};
++
+ static void pinephone_contract_set_buttons(PinephoneContractMachineState *s,
+                                            uint32_t mask)
+ {
+@@ -4287,6 +4331,21 @@ static void pinephone_contract_init(MachineState *machine)
+         secure_sysmem = MEMORY_REGION(object_property_get_link(
+             OBJECT(qemu_get_cpu(0)), "secure-memory", &error_abort));
+     }
++    memory_region_init_io(&s->unmapped_hole, OBJECT(machine),
++                          &pinephone_contract_unmapped_ops, s,
++                          "a64-unmapped-physical-hole", PINEPHONE_UNMAPPED_SIZE);
++    memory_region_add_subregion_overlap(get_system_memory(),
++                                        PINEPHONE_UNMAPPED_BASE,
++                                        &s->unmapped_hole, 1);
++    if (secure_sysmem) {
++        memory_region_init_alias(&s->secure_unmapped_hole_alias,
++                                 OBJECT(machine), "a64-secure-unmapped-hole",
++                                 &s->unmapped_hole, 0,
++                                 PINEPHONE_UNMAPPED_SIZE);
++        memory_region_add_subregion_overlap(secure_sysmem,
++                                            PINEPHONE_UNMAPPED_BASE,
++                                            &s->secure_unmapped_hole_alias, 1);
++    }
+     /* A64 SRAM A1: 32 KiB at 0x00010000 (A64 User Manual, memory map).
+      * Real RAM is needed for the retained FEL diagnostic journal.  Override
+      * virt's low pflash window; no BootROM or reset-retention model is implied.

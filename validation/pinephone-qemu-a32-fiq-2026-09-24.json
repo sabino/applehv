@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-24",
+  "issue": "AHV-020",
+  "machine": "applehv-pinephone-contract",
+  "complete_pinephone_emulation": false,
+  "apple_code_executed": false,
+  "physical_pinephone_executed": false,
+  "emmc_written": false,
+  "aarch32_fiq_run": {
+    "passed": true,
+    "qemu_sha256": "13cd54468828691f912f0b4fe628db2099f2e8f79ac34bc00ddc7853bd0b736d",
+    "dtb_sha256": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+    "image_sha256": "a19df9a9f4ae46044420237776ccb0090da896b5d25fceab2b1433442ae29746",
+    "source_sha256": {
+      "platform/baremetal/pinephone-a32-irq-probe/a32.S": "1aae5cb73886a8717963a7211719ce13844b1956e161fd38a77112d6df5cceb8",
+      "platform/baremetal/pinephone-a32-irq-probe/a32.ld": "e69682794c2a462f457d2d70813cf931b158b15cde1cd1cc5a47dcf156ddaef1",
+      "platform/baremetal/pinephone-a32-irq-probe/link.ld": "7581f2c6a9c9c286f7a4e2e93297edaa66e6bc07422adddaf7fc8aa4db35f204",
+      "platform/baremetal/pinephone-a32-irq-probe/probe.c": "5443d8e401c29297e6c740ce399d5f632818b54932eb9f3f03265a86d213d722",
+      "platform/baremetal/pinephone-a32-irq-probe/start.S": "080670e84a52b4d151316040571e57514bd0a6b2c29ab8cf9236f51d67e33b35",
+      "platform/baremetal/pinephone-a32-irq-probe/timebase.S": "197bfac925bb4ee554a1fa93292462858aaf6afea34fff8392d03d3b28dc2322"
+    },
+    "stage1_mmu_enabled": true,
+    "gicc_ctlr": "0x00000009",
+    "counter_frequency_hz_in_qemu": 62500000,
+    "counter_start": "0x00000000:0x0002a30d",
+    "counter_end": "0x00000000:0x0002ad21",
+    "counter_fiq": "0x00000000:0x00165bb4",
+    "fiq_id": 30,
+    "timer_marker": "A32_TIMER_FIQ_PASS",
+    "private_evidence": "work/pinephone-a32-fiq-probe-001/report.json"
+  },
+  "irq_regression": {
+    "passed": true,
+    "image_sha256": "ca0d52a70185f8730be0a3b84006e3b11378d36a135bbd742880384831aa56fa",
+    "timer_marker": "A32_TIMER_IRQ_PASS",
+    "private_evidence": "work/pinephone-a32-irq-probe-007/report.json"
+  },
+  "xnu_timebase_callbacks_integrated": false,
+  "xnu_fiq_vector_exercised": false,
+  "physical_counter_frequency_measured": false
+}

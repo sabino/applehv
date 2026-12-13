@@ -1,0 +1,3 @@
+$ sh -n scripts/bootstrap_qemu.sh
+
+Exit code: 0

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "private_stage_report": "work/native-xnu-pmap-clean-continue-011/stage-report.json",
+  "private_qemu_report": "work/native-xnu-pmap-clean-continue-run-011/report.json",
+  "private_physical_observation": "work/native-xnu-pmap-clean-continue-physical-011/observation.json",
+  "diagnostic": {
+    "kernel_sha256": "07a8bf4e56bfbc80e1783817c6106bf086fe0279f6e49879740f7e46ac8af30a",
+    "console_module_sha256": "dbf67bfc76a6c4a68f199ba6aaf20411d6d0a28da734184c4afb43888aab7cc7",
+    "stage_report_sha256": "5948c8822cfa4a65f64ad7e136df2216afe418a70d918f09f7265452066935f7",
+    "qemu_report_sha256": "90f1fab8b5c036abca0a2a990ec9a36d2bcfc21cf9c926b51f90113397fd8528",
+    "qemu_original_darwin_line_bytes": 111,
+    "qemu_original_darwin_line_complete": true,
+    "qemu_log_putc_seen": false,
+    "qemu_conslog_putc_seen": true
+  },
+  "physical_observation": {
+    "camera_frame_18_sha256": "d930219b07a1eebd7d0cab58ce48156015df5a2f749ce1fb1b497ba5baf7186a",
+    "observation_sha256": "d566127fb62a535714a8cc748606a84f7fbeff5f6332d731ee8d91fe925b2b02",
+    "partial_original_line_progress_visible": true,
+    "complete_original_darwin_line_visible": false,
+    "first_usb_export_absent_sample": 1,
+    "usb_export_returned_sample": 32
+  },
+  "restoration": {
+    "selector_after": "D",
+    "original_kernel_sha256": "5b8e93c1df8573fa2029ac7aba7dca17a9a94b983c0e598b9693e9b223a3ab29",
+    "original_console_module_sha256": "30bd43589eda33ffb7702ad9c85d82a8045e6dd02a6189f3b4ed4b4e727a4411",
+    "all_host_partitions_unmounted": true
+  },
+  "interpretation": "Skipping the original _log_putc call leaves the physical first-line stop. The secondary kernel log sink is therefore not sufficient to explain the stop. This diagnostic deliberately omitted the in-memory kernel log write and is not a production fix."
+}

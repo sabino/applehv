@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "passed": true,
+  "acceptance_scope": "Read-only ifuse AFC mount/photo retrieval, bounded backup2 attempt, complete host payload capture and protected recovery; not automatic preflight",
+  "profile": "iphone313-emmc-usb-lockdown-connect1",
+  "manifest_sha256": "c39ecdbd00c68433d2af03131af43849be4eace820c079e048d1210146f6a1b1",
+  "physical_executed": true,
+  "synthetic_udid": "eb258025e5eabddb4c43488dfe899b14eb3842de",
+  "host_restart_attempted": true,
+  "automatic_preflight_without_restart": false,
+  "stock_pair_info_syslog_afc_pass": true,
+  "ifuse": {
+    "attempted": true,
+    "read_only": true,
+    "photo_read": true,
+    "unmounted": true,
+    "child_reaped": true,
+    "fstype": "fuse.ifuse",
+    "options": "ro,nosuid,nodev,noexec,relatime,user_id=1000,group_id=1000",
+    "photo": {
+      "dcim": [
+        ".MISC",
+        "100APPLE"
+      ],
+      "bytes": 183524,
+      "sha256": "2158a70777c288e5267f8fa47d2864af17f9e65183e0ee50193dfb646b4ac498"
+    },
+    "unmount_rc": 0,
+    "child_exit": 0
+  },
+  "backup2": {
+    "command_success": false,
+    "output": "Backup directory is \"./work/usb-mux-handshake-20261007-001/lockdown-connect3-host-probe1/backup2\"\nERROR: Could not start service com.apple.mobilebackup2: Invalid configuration",
+    "bounded_seconds": 20,
+    "host_allocated_bytes": 0,
+    "complete_backup_claimed": false
+  },
+  "stock_services_sha256": "872636899070bc99dd9f65f01a2ba0c42d6b58879da31d75d5929065ee5484f0",
+  "stock_backup_service_keys": [
+    "com.apple.mobilebackup"
+  ],
+  "usbmon_metadata_complete": true,
+  "usbmon_payload_truncations": 0,
+  "whole_capture_passed": false,
+  "whole_capture_limits": {
+    "unknown_ownership_events": 3,
+    "bulk_capture_counts": {
+      "admitted_bulk_events": 3062,
+      "bulk_completion_identity_missing": 3,
+      "non_mux_bulk_events_discarded": 44,
+      "unknown_bulk_events_discarded": 1676
+    },
+    "bulk_guarded_urb_capture_complete": false
+  },
+  "automatic_jumpdrive_recovery": true,
+  "uart_reader_released": true,
+  "protected_regions_byte_identical": true,
+  "automount_resumed": true,
+  "apple_userland_text_changes": 0,
+  "physical_guest_writes": false,
+  "records": [
+    {
+      "path": "work/usb-mux-handshake-20261007-001/lockdown-connect3-host-probe1/report.json",
+      "sha256": "f04e75d06efb2f3fefa2342a5c347cedbadd1c9ceb7b139c70f2c7509d592adc"
+    },
+    {
+      "path": "work/emmc-boot-20261006-001/usb-lockdown-connect-run3/report.json",
+      "sha256": "a6808ce226b34ea85c83728ce174b3794a18d2b26d48e7293d7e5b3008d9df5e"
+    },
+    {
+      "path": "work/emmc-boot-20261006-001/recovery-usb-lockdown-connect3/report.json",
+      "sha256": "a4891fe4788916356816a63626292a2ad20ab440676dbee4f4d468bcb56f0593"
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/lockdown-connect3-tls-static1.json",
+      "sha256": "cb215e55c8ffa83f39dba9201e943a107ed38f57ccd78725f7c71d58a64404dc"
+    }
+  ]
+}

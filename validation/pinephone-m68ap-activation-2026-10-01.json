@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-01",
+  "issue": "AHV-026",
+  "scope": "isolated owned M68AP 4A102 QEMU activation candidate",
+  "authorization_and_boundaries": {
+    "owner_authorized_preservation_research": true,
+    "owner_controlled_qemu_or_pinephone_only": true,
+    "synthetic_activation_inputs_only": true,
+    "apple_or_carrier_activation_service_contact": false,
+    "real_identity_or_activation_record_reuse": false,
+    "activation_lock_find_my_or_carrier_lock_targeted": false,
+    "fairplay_or_drm_targeted": false,
+    "physical_candidate_staging_authorized_2026_10_01": true,
+    "physical_execution_required_for_acceptance": true,
+    "later_eg25g_modem_integration_is_separate": true,
+    "known_good_n45_bundle_kept_separate": true
+  },
+  "implementation": {
+    "lockdownd_words": 2,
+    "springboard_words": 1,
+    "runtime_memory_only": true,
+    "apple_binary_on_disk_modified": false,
+    "activation_record_created": false,
+    "ticket_or_certificate_used": false,
+    "firmware_specific_addresses_or_bytes_in_public_source": false
+  },
+  "transaction_safety": {
+    "task_suspended_during_validation_and_write": true,
+    "private_wider_exact_build_guard": true,
+    "mixed_original_and_replacement_rejected": true,
+    "already_requires_executable_mapping_validation": true,
+    "replacement_bytes_read_back": true,
+    "instruction_cache_synchronized": true,
+    "restored_current_and_maximum_protections_read_back": true,
+    "unverifiable_rollback_keeps_task_suspended": true
+  },
+  "qemu": {
+    "private_run": "work/m68ap-activation-20260930-001/qemu4",
+    "candidate": "work/m68ap-activation-20260930-001/candidate1",
+    "passed": true,
+    "physical_executed": false,
+    "springboard_receipt": {
+      "result": 1,
+      "words": 1,
+      "suspended": 0
+    },
+    "lockdownd_receipt": {
+      "result": 1,
+      "words": 2,
+      "suspended": 0
+    },
+    "stock_lock_screen_observed": true,
+    "waiting_for_activation_alert_observed": false,
+    "panic_count": 0,
+    "unsafe_transaction_count": 0,
+    "clean_reboot_command_seconds": 90.18,
+    "mach_reboot_seconds": 94.0,
+    "data_attributes": "0x80000100",
+    "data_clean_bit": true,
+    "data_fsck_exit": 0,
+    "root_sha256": "14fbd2206049e6d48a17791a92c1ddda0ff82a71638f0b9bfdb4107dcc576b90",
+    "root_matches_source": true
+  },
+  "n45_baseline_sha256": {
+    "kernel.bin": "583447d2873e41d35dfb4c748e530328350d932460b3e22faca9fffe2fc9656b",
+    "display.bin": "61e49a29d716fa1b03e24f6e1772110ac3099682c6270c66f186ef9b6f13bfbe",
+    "storage.bin": "cfff9a0209583d9aca1386c74219608c64b40c49290712ec926012fcc889d516",
+    "timer.bin": "7bc6c80bdbcf8258f356890015a988bae65f37de817db0b3bc7c3f5b1272515d"
+  },
+  "remaining": [
+    "Run the exact candidate on the physical PinePhone M68 selector.",
+    "Confirm both install receipts and absence of rejected, failed or unsafe transactions.",
+    "Unlock to the home screen and exercise Settings and Photos Camera Roll by touch.",
+    "Cleanly reboot, verify data fsck exit 0 and recheck root and N45 hashes.",
+    "Retain the previous M68 profile and N45 bundle as independent rollback paths."
+  ]
+}

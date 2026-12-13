@@ -1,0 +1,136 @@
+{
+  "date": "2026-09-23",
+  "issue": "AHV-004",
+  "target": {
+    "board": "N45AP",
+    "product": "iPod1,1",
+    "os": "1.1.4",
+    "build": "4A102"
+  },
+  "status": "kernel-and-userspace-running-home-screen-blocked",
+  "source_identity": {
+    "qemu_upstream": "501c85c4f8a3503965e38d5d4f30a02c4bc9171c",
+    "qemu_local_branch": "applehv/4a102-display",
+    "qemu_clcd": "aa11daa5d121570cc360ca40e792b0c783901532",
+    "qemu_tvout": "29706b7f6bea2c126936500fbfb74663a59f045b",
+    "qemu_trace": "0e361cd293f0fe03ae8055c5ada025e48d3c776d",
+    "qemu_binary_sha256": "0cff6dfd61ac12024e0d06a2fe9643c055dafc93739fb9e1e686ee8b68362374",
+    "nand_generator": "e5cccc915ac2823b3fb8745c7eb4b0c53bf9eafa",
+    "nor_generator": "12c846dcee8ad5c2935370ee48559b82b42249a2",
+    "xpwn_upstream": "20c32e5c12d1b22a9d55a59a0ff6267f539b77f4",
+    "xpwn_hfs_local": "1d6e718fe8a7487ae32ce4de1822774689bf3961",
+    "s5lbox_reference": "6f203ba550b49afadee008c7eb55373a838eed33"
+  },
+  "inputs": {
+    "original_root_sha256": "1755e3258802bcd6d12b296c3aa3102863db6c8b0d0a0aaa440cfaa445e446ee",
+    "original_root_edited": false,
+    "private_manifest": "work/ipod-4a102-two-volumes-inputs.json",
+    "nand_page_files": 176178,
+    "page_bytes": 2112,
+    "data_volume_bytes": 67108864,
+    "activation_records_created": false
+  },
+  "checks": {
+    "python_unittests": 71,
+    "ctest": 3,
+    "clcd_qtest_observations": 9,
+    "combined_display_qtest_observations": 22,
+    "pre_fix_negative_controls": "fail-as-expected",
+    "nand_synthetic_layout_tests": 3,
+    "xpwn_hfs_synthetic_import": "pass",
+    "s5lbox_clang_ctest": 67,
+    "s5lbox_gcc16_build": "test-fixture-warning-treated-as-error",
+    "original_3a101a_home_screen_regressions": 2
+  },
+  "milestones": {
+    "iboot": true,
+    "xnu": true,
+    "root_mount": true,
+    "data_rw_mount": true,
+    "launchd": true,
+    "springboard_process": true,
+    "tvout_close_after_fix": true,
+    "home_screen": false,
+    "controlled_input_4a102": false,
+    "durable_data": false,
+    "successful_respring": false,
+    "dfu_restore_tested": false,
+    "m68ap_userspace": false,
+    "pinephone_execution": false
+  },
+  "remaining_blocker": {
+    "device": "MBX",
+    "status_offset": "0x12c",
+    "awaited_bit": "0x40",
+    "event": "EVM_DALLOC",
+    "evidence": "Exact kernel call path plus 51 opt-in MMIO writes in run 013, ending with pool setup and BACKGROUND_TAG. Existing stub discards writes and returns fixed 0x100.",
+    "completion_override_added": false
+  },
+  "private_runs": [
+    {
+      "directory": "work/ipod-4a102-run-001",
+      "result": "private logs and work copies retained"
+    },
+    {
+      "directory": "work/ipod-4a102-run-002",
+      "result": "private logs and work copies retained"
+    },
+    {
+      "directory": "work/ipod-4a102-run-003",
+      "result": "private logs and work copies retained"
+    },
+    {
+      "directory": "work/ipod-4a102-run-004",
+      "result": "private logs and work copies retained"
+    },
+    {
+      "directory": "work/ipod-4a102-run-005",
+      "result": "private logs and work copies retained"
+    },
+    {
+      "directory": "work/ipod-4a102-run-006",
+      "result": "private logs and work copies retained"
+    },
+    {
+      "directory": "work/ipod-4a102-run-007",
+      "result": "private logs and work copies retained"
+    },
+    {
+      "directory": "work/ipod-4a102-run-008",
+      "result": "private logs and work copies retained"
+    },
+    {
+      "directory": "work/ipod-4a102-run-009",
+      "result": "private logs and work copies retained"
+    },
+    {
+      "directory": "work/ipod-4a102-run-010",
+      "result": "private logs and work copies retained"
+    },
+    {
+      "directory": "work/ipod-4a102-run-011",
+      "result": "private logs and work copies retained"
+    },
+    {
+      "directory": "work/ipod-4a102-run-012",
+      "result": "private logs and work copies retained"
+    },
+    {
+      "directory": "work/ipod-4a102-run-013",
+      "result": "private logs and work copies retained"
+    }
+  ],
+  "visible_session": {
+    "directory": "work/ipod-4a102-run-006",
+    "restarted_with_display_fixes": false,
+    "reason": "User requested replacement once working; fresh 4A102 tests remain at Apple logo."
+  },
+  "limitations": [
+    "Reference starts at iBoot; no full original BootROM chain demonstrated.",
+    "CLCD presentation remains approximately 10 Hz; TV-output timing is approximately 60 Hz.",
+    "TV-out completion is modeled; analog output, field timing and underflow generation are not.",
+    "Full MBX rendering, Wi-Fi, Bluetooth, phone services and NAND persistence remain incomplete.",
+    "All Apple material and firmware-derived analysis remain private and ignored.",
+    "No host software installed and no physical device written."
+  ]
+}

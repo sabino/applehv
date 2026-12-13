@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-020",
+  "implementation": "platform/native/pinephone-xnu-display",
+  "entry": "ahv_display_present",
+  "format": "XRGB8888 byte-preserving; no conversion or blending",
+  "operation": "synchronous copy of visible row bytes between caller-mapped buffers",
+  "validation": [
+    "nonzero dimensions and pointers",
+    "supported format and equal dimensions",
+    "stride covers visible row",
+    "full row span fits supplied buffer length",
+    "pointer end does not overflow uintptr_t",
+    "non-exact source/destination span overlap rejected"
+  ],
+  "padding": "destination row padding unchanged; final-row padding need not be mapped",
+  "metadata": "all copy controls snapshotted before any write; descriptor storage may overlap destination pixels",
+  "self_present": "same base and layout is a validated no-op",
+  "caller_responsibilities": [
+    "mapping ownership and lifetime",
+    "synchronization",
+    "cache and DMA visibility",
+    "presentation/scanout commit",
+    "VSync and completion delivery"
+  ],
+  "not_implemented": [
+    "IOKit service binding",
+    "CoreSurface lifetime integration",
+    "A64 DE/TCON/DSI/panel initialization",
+    "GPU rendering"
+  ],
+  "evidence": "validation/pinephone-native-display-copy.json"
+}

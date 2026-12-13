@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "apple_executed": false,
+  "physical_pinephone_executed": false,
+  "xnu_service_integrated": false,
+  "panel_or_vsync_validated": false,
+  "source_sha256": {
+    "platform/baremetal/pinephone-display-probe/probe.c": "8d0565c6034b44f9ace36a5fc6cc4ab25b34ebf88abadc172a99ab03a62ce57f",
+    "platform/native/pinephone-xnu-display/display.c": "5bc68235762f74bfca5a1c1e4794b37ca72164d7502c3b2a9fb44b3dd6853f65",
+    "platform/native/pinephone-xnu-display/display.h": "b8a82fb202e6bf60adb3bb2dc2d760aabb8ef436ddda8ef5ce783f558412daf7",
+    "platform/baremetal/pinephone-a32-irq-probe/start.S": "080670e84a52b4d151316040571e57514bd0a6b2c29ab8cf9236f51d67e33b35",
+    "platform/baremetal/pinephone-a32-irq-probe/a32.S": "1aae5cb73886a8717963a7211719ce13844b1956e161fd38a77112d6df5cceb8",
+    "platform/baremetal/pinephone-a32-irq-probe/link.ld": "7581f2c6a9c9c286f7a4e2e93297edaa66e6bc07422adddaf7fc8aa4db35f204",
+    "platform/baremetal/pinephone-a32-irq-probe/a32.ld": "e69682794c2a462f457d2d70813cf931b158b15cde1cd1cc5a47dcf156ddaef1",
+    "scripts/run_pinephone_display_probe.py": "e8eb27d3ba07604cb4fa4feac31564a13ca1ed99b4749876b1f09ba4bd2f5859",
+    "scripts/run_pinephone_a32_irq_probe.py": "6868c8b14ea13d697a5feb952706a4b6339cea7e94f41c62629f38504d087d64",
+    "scripts/check_pinephone_framebuffer.py": "e020a09215820070e900c2e1d89c660158396847d431df6438711813b3fcf4c2"
+  },
+  "qemu_sha256": "8116e007c2fae9b524882ed6f0e7f749500c933fb90813c1baa4688160cef0eb",
+  "image_sha256": "88fef5f0d82ce586e97c00a3ea19f0112a03697f442ea7b366d886e99d9cd42d",
+  "a32_sha256": "ecbc138d8e684a9326ce5233b4bb97454e3c8a114514d7cfe5acf896c04810a2",
+  "qemu_exit_code": 0,
+  "screen_sha256": "9010076b65f46d18fc996d1af59fb295bbf6d05582dc3fc23283585eba1b18d9",
+  "uart_sha256": "8f06e5a00fa1eff13e70eb3b8c956001c1a51284ffb536697b2906f3d1b2bacb",
+  "serial_valid": true,
+  "all_pixels_valid": true,
+  "sources_unchanged": true,
+  "private_run": "work/native-display-copy-003",
+  "host_tests": {
+    "ctest": 8,
+    "python": 193,
+    "focused_verifier_rerun_after_order_check": 2
+  },
+  "earlier_runs": "001 exploratory before source-stability verification; 002 before final serial-order check; 003 is final source-pinned acceptance"
+}

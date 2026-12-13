@@ -1,0 +1,262 @@
+From 29706b7f6bea2c126936500fbfb74663a59f045b Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Wed, 23 Sep 2026 20:53:16 -0300
+Subject: [PATCH 05/11] Model TV-out completion interrupts and remove RAM
+ workaround
+
+
+diff --git a/hw/arm/ipod_touch.c b/hw/arm/ipod_touch.c
+index 615b198..a656b27 100644
+--- a/hw/arm/ipod_touch.c
++++ b/hw/arm/ipod_touch.c
+@@ -16,22 +16,6 @@
+ #include "hw/dma/pl080.h"
+ #include <openssl/aes.h>
+ 
+-static uint64_t tvout_workaround_read(void *opaque, hwaddr addr, unsigned size)
+-{
+-    return 0;
+-}
+-
+-static void tvout_workaround_write(void *opaque, hwaddr addr, uint64_t value, unsigned size)
+-{
+-
+-}
+-
+-static const MemoryRegionOps tvout_workaround_ops = {
+-    .read = tvout_workaround_read,
+-    .write = tvout_workaround_write,
+-    .endianness = DEVICE_NATIVE_ENDIAN,
+-};
+-
+ static void allocate_ram(MemoryRegion *top, const char *name, uint32_t addr, uint32_t size)
+ {
+         MemoryRegion *sec = g_new(MemoryRegion, 1);
+@@ -661,18 +645,19 @@ static void ipod_touch_machine_init(MachineState *machine)
+     nms->tvout2_state = tvout_state;
+     memory_region_add_subregion(sysmem, TVOUT2_MEM_BASE, &tvout_state->iomem);
+     busdev = SYS_BUS_DEVICE(dev);
+-    sysbus_connect_irq(busdev, 0, s5l8900_get_irq(nms, S5L8900_TVOUT_SDO_IRQ));
++    sysbus_connect_irq(busdev, 0, s5l8900_get_irq(nms, S5L8900_TVOUT_MIXER_IRQ));
+ 
+     dev = qdev_new("ipodtouch.tvout");
+     tvout_state = IPOD_TOUCH_TVOUT(dev);
+     tvout_state->index = 3;
+     nms->tvout3_state = tvout_state;
+     memory_region_add_subregion(sysmem, TVOUT3_MEM_BASE, &tvout_state->iomem);
+-
+-    // setup workaround for TVOut
+-    iomem = g_new(MemoryRegion, 1);
+-    memory_region_init_io(iomem, OBJECT(nms), &tvout_workaround_ops, NULL, "tvoutworkaround", 0x4);
+-    memory_region_add_subregion(sysmem, TVOUT_WORKAROUND_MEM_BASE, iomem);
++    busdev = SYS_BUS_DEVICE(dev);
++    sysbus_connect_irq(busdev, 0, s5l8900_get_irq(nms, S5L8900_TVOUT_SDO_IRQ));
++    nms->tvout1_state->sdo = nms->tvout3_state;
++    nms->tvout2_state->sdo = nms->tvout3_state;
++    nms->tvout3_state->sdo = nms->tvout3_state;
++    nms->tvout3_state->mixer = nms->tvout2_state;
+ 
+     qemu_register_reset(ipod_touch_cpu_reset, nms);
+ 
+diff --git a/hw/arm/ipod_touch_tvout.c b/hw/arm/ipod_touch_tvout.c
+index a68e187..5299cc9 100644
+--- a/hw/arm/ipod_touch_tvout.c
++++ b/hw/arm/ipod_touch_tvout.c
+@@ -1,55 +1,121 @@
+ #include "hw/arm/ipod_touch_tvout.h"
+-#include "qapi/error.h"
++#include "sysemu/reset.h"
++
++/* N45AP 4A102: bank 3 is SDO, bank 2 mixer, bank 1 control.
++ * SDO+0x280 bit 0 is W1C, +0x284 bit 0 masks with one.
++ * This models completion, not analog output. 60 Hz approximates timing;
++ * PAL/NTSC field timing is not implemented.
++ */
++#define TVOUT_FRAME_NS (NANOSECONDS_PER_SECOND / 60)
++
++static bool tvout_running(IPodTouchTVOutState *s)
++{
++    return s->mixer && (s->data[0] & 1) && (s->mixer->data[0] & 1);
++}
++
++static void tvout_update(IPodTouchTVOutState *s)
++{
++    bool running;
++
++    if (!s) {
++        return;
++    }
++    running = tvout_running(s);
++    if (running != s->timing_active) {
++        s->timing_active = running;
++        if (running) {
++            timer_mod(s->frame_timer,
++                      qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + TVOUT_FRAME_NS);
++        } else {
++            timer_del(s->frame_timer);
++        }
++    }
++    qemu_set_irq(s->irq, running && (s->data[SDO_IRQ / 4] & 1) &&
++                 !(s->data[SDO_MASK / 4] & 1));
++}
++
++static void tvout_frame(void *opaque)
++{
++    IPodTouchTVOutState *s = opaque;
++
++    if (tvout_running(s)) {
++        s->data[SDO_IRQ / 4] |= 1;
++        timer_mod(s->frame_timer,
++                  qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + TVOUT_FRAME_NS);
++    }
++    tvout_update(s);
++}
+ 
+ static uint64_t ipod_touch_tvout_read(void *opaque, hwaddr offset, unsigned size)
+ {
+-    IPodTouchTVOutState *s = (IPodTouchTVOutState *)opaque;
++    IPodTouchTVOutState *s = opaque;
++    uint32_t value = s->data[offset / 4];
+ 
+-    //fprintf(stderr, "%s (%d): offset = 0x%08x\n", __func__, s->index, offset);
+-
+-    // switch(offset) {
+-    //     case SDO_IRQ:
+-    //         return s->sdo_irq_reg;
+-    // }
+-
+-    return s->data[offset];
++    /* Shutdown polls ready after stopping control and mixer. */
++    if (offset / 4 == 0 && s->index != 3) {
++        value = (value & ~2U) | ((value & 1) ? 0 : 2);
++    }
++    return value >> ((offset & 3) * 8);
+ }
+ 
+-static void ipod_touch_tvout_write(void *opaque, hwaddr offset, uint64_t value, unsigned size)
++static void ipod_touch_tvout_write(void *opaque, hwaddr offset,
++                                  uint64_t value, unsigned size)
+ {
+-    IPodTouchTVOutState *s = (IPodTouchTVOutState *)opaque;
++    IPodTouchTVOutState *s = opaque;
++    unsigned word = offset / 4;
++    unsigned shift = (offset & 3) * 8;
++    uint32_t mask = (size == 4 ? UINT32_MAX : (1U << (size * 8)) - 1) << shift;
++    uint32_t lane = value << shift;
+ 
+-    //fprintf(stderr, "%s (%d): writing 0x%08x to 0x%08x\n", __func__, s->index, value, offset);
+-    s->data[offset] = value;
+-    // switch(offset) {
+-    //     case SDO_IRQ:
+-    //         s->sdo_irq_reg = value;
+-    //         break;
+-    //     default:
+-    //         break;
+-    // }
++    if (s->index == 3 && word == SDO_IRQ / 4) {
++        s->data[word] &= ~(lane & mask);
++    } else if (s->index == 2 && word == 0x4c / 4) {
++        /* Underflow bit 1 is W1C; this model generates no underflow.
++         * Start writes 3, stop writes 2: retain bit-0 control.
++         */
++        s->data[word] = ((s->data[word] & ~mask) | (lane & mask)) & ~2U;
++    } else {
++        s->data[word] = (s->data[word] & ~mask) | (lane & mask);
++        if (word == 0 && s->index != 3) {
++            s->data[word] &= ~2U;
++        }
++    }
++    tvout_update(s->sdo);
+ }
+ 
+ static const MemoryRegionOps ipod_touch_tvout_ops = {
+     .read = ipod_touch_tvout_read,
+     .write = ipod_touch_tvout_write,
+-    .endianness = DEVICE_NATIVE_ENDIAN,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = { .min_access_size = 1, .max_access_size = 4,
++               .unaligned = false },
++    .impl = { .min_access_size = 1, .max_access_size = 4,
++              .unaligned = false },
+ };
+ 
++static void tvout_reset(void *opaque)
++{
++    IPodTouchTVOutState *s = opaque;
++
++    memset(s->data, 0, sizeof(s->data));
++    if (s->index == 3) {
++        s->data[SDO_MASK / 4] = 1;
++    }
++    s->timing_active = false;
++    timer_del(s->frame_timer);
++    qemu_set_irq(s->irq, 0);
++}
++
+ static void ipod_touch_tvout_init(Object *obj)
+ {
+-    DeviceState *dev = DEVICE(obj);
+     IPodTouchTVOutState *s = IPOD_TOUCH_TVOUT(obj);
+     SysBusDevice *sbd = SYS_BUS_DEVICE(obj);
+ 
+     memory_region_init_io(&s->iomem, obj, &ipod_touch_tvout_ops, s, "tvout", 4096);
+     sysbus_init_mmio(sbd, &s->iomem);
+     sysbus_init_irq(sbd, &s->irq);
+-}
+-
+-static void ipod_touch_tvout_class_init(ObjectClass *klass, void *data)
+-{
+-
++    s->frame_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, tvout_frame, s);
++    qemu_register_reset(tvout_reset, s);
+ }
+ 
+ static const TypeInfo ipod_touch_tvout_type_info = {
+@@ -57,7 +123,6 @@ static const TypeInfo ipod_touch_tvout_type_info = {
+     .parent = TYPE_SYS_BUS_DEVICE,
+     .instance_size = sizeof(IPodTouchTVOutState),
+     .instance_init = ipod_touch_tvout_init,
+-    .class_init = ipod_touch_tvout_class_init,
+ };
+ 
+ static void ipod_touch_tvout_register_types(void)
+diff --git a/include/hw/arm/ipod_touch.h b/include/hw/arm/ipod_touch.h
+index c42d08e..766c166 100644
+--- a/include/hw/arm/ipod_touch.h
++++ b/include/hw/arm/ipod_touch.h
+@@ -121,7 +121,6 @@ const int S5L8900_GPIO_IRQS[7] = { S5L8900_GPIO_G0_IRQ, S5L8900_GPIO_G1_IRQ, S5L
+ #define MPVD_MEM_BASE 0x39600000
+ #define H264BPD_MEM_BASE 0x39800000
+ 
+-#define TVOUT_WORKAROUND_MEM_BASE 0x8a25960  // workaround for TV Out, to make sure that it can be correctly deallocated without reverse engineering the entire TVOut protocol
+ 
+ typedef struct {
+     MachineClass parent;
+diff --git a/include/hw/arm/ipod_touch_tvout.h b/include/hw/arm/ipod_touch_tvout.h
+index b3c50ac..b33b0b9 100644
+--- a/include/hw/arm/ipod_touch_tvout.h
++++ b/include/hw/arm/ipod_touch_tvout.h
+@@ -8,6 +8,7 @@
+ #include "hw/irq.h"
+ 
+ #define SDO_IRQ 0x280
++#define SDO_MASK 0x284
+ 
+ #define TYPE_IPOD_TOUCH_TVOUT                "ipodtouch.tvout"
+ OBJECT_DECLARE_SIMPLE_TYPE(IPodTouchTVOutState, IPOD_TOUCH_TVOUT)
+@@ -19,8 +20,11 @@ typedef struct IPodTouchTVOutState {
+     qemu_irq irq;
+     uint32_t index;
+ 
+-    //uint32_t sdo_irq_reg;
+-    uint32_t data[4096];
++    IPodTouchTVOutState *sdo;
++    IPodTouchTVOutState *mixer;
++    QEMUTimer *frame_timer;
++    bool timing_active;
++    uint32_t data[1024];
+ } IPodTouchTVOutState;
+ 
+-#endif
+\ No newline at end of file
++#endif

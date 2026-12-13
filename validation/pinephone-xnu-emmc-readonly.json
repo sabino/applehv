@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-024",
+  "qemu_mmc2_xnu_provider": true,
+  "qemu_binary_sha256": "f02eb6fdbb3e9df555d349dec1def6c8eccdf2307622581d7418cac15d5e2f7a",
+  "installed_layout_source_sha256": "6c10463991604c455e4c6de7361670f31aa18d5d43884cf07b1568fc46bb5632",
+  "qemu_run": "work/native-xnu-emmc-run-004/report.json",
+  "uart_sha256": "ddf05da2b7ea7271c10699d3241cea2faf5ff1c321f38338b6a85daa1b735302",
+  "mmc2_sector_reads": 10462,
+  "bsd_root_selected": true,
+  "hfs_root_mounted_read_only": true,
+  "launchd_pid1_seen": true,
+  "root_remounted_writable": false,
+  "data_mounted_writable": false,
+  "fsck_hfs_no_write_access": true,
+  "fsck_hfs_unexpected_inconsistency": true,
+  "mmc0_regression": "work/native-xnu-sd-regression-run-001/report.json",
+  "physical_phone_executed": false,
+  "physical_emmc_cold_boot_verified": false,
+  "full_graphical_boot_verified": false,
+  "source_checks": {
+    "ctests": 17,
+    "python_tests": 304,
+    "audit_passed": true,
+    "test_log": "work/native-xnu-emmc-full-tests-001.log",
+    "audit_report": "work/native-xnu-emmc-audit-001.json"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "issue": "PinePhone native buttons through original AppleM68Buttons HID",
+  "date_utc": "2026-09-29",
+  "firmware_profile": "original 4A102, hash-pinned private inputs",
+  "qemu": {
+    "source": "work/native-buttons-20260929-001/qemu-gate-v18/report.json",
+    "original_hid_client_attached": true,
+    "native_poller_started": true,
+    "synthetic_short_power_taps": 2,
+    "consumer_hold_press_release_pairs": 2,
+    "scanout_before_sha256": "b9144dc490f4f44f1b7c15dacbd6a4286db6cb79f817685558604097507ae7ce",
+    "scanout_after_first_sha256": "5a30e5bd84214e15ff5080c7dd83851fa1b5f9f6f1b6dc1a410d7cea513f1075",
+    "scanout_after_second_sha256": "b9144dc490f4f44f1b7c15dacbd6a4286db6cb79f817685558604097507ae7ce",
+    "visual_sequence": ["black", "Connect to iTunes", "black"],
+    "panic": false,
+    "source_card_unchanged": true
+  },
+  "phone_power": {
+    "uart": "work/native-buttons-20260929-001/phone-run/uart-native.raw",
+    "postrun": "work/native-buttons-20260929-001/phone-post/serial-postrun-image-report.json",
+    "rsb_mapped": true,
+    "lradc_mapped": true,
+    "poll_call_allocated": true,
+    "original_hid_client_attached": true,
+    "physical_short_power_taps": 3,
+    "consumer_hold_press_release_pairs": 3,
+    "user_observed": ["Connect to iTunes", "black", "Connect to iTunes"],
+    "nonzero_wake_panel_frames": [9, 10],
+    "uart_clean_reboot_to_jumpdrive": true,
+    "battery_percent_before_after": [28, 27],
+    "charging_after": true,
+    "data_clean_bit": true,
+    "data_fsck_exit": 0,
+    "root_unchanged": true
+  },
+  "phone_volume": {
+    "uart": "work/native-buttons-20260929-001/phone-run/uart-volume.raw",
+    "postrun": "work/native-buttons-20260929-001/phone-volume-post/serial-postrun-image-report.json",
+    "volume_up_consumer_menu_press_release_pairs": 1,
+    "volume_down_consumer_menu_press_release_pairs": 1,
+    "uart_clean_reboot_to_jumpdrive": true,
+    "battery_percent_before_after": [27, 26],
+    "charging_after": true,
+    "data_clean_bit": true,
+    "data_fsck_exit": 0,
+    "root_unchanged": true
+  },
+  "staging": {
+    "source": "work/native-buttons-20260929-001/stage-report.json",
+    "changed_kernel_sectors": [7522],
+    "changed_timer_sectors": [74, 75, 76, 77, 78, 79],
+    "rollback_verified": true,
+    "selector_default_recovery_restored": true,
+    "root_sha256": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c"
+  },
+  "not_executed": [
+    "long Power press, which can hard-power-off the board",
+    "touch input or a complete Home-screen interaction",
+    "volume-key auto-repeat under a sustained hold"
+  ]
+}

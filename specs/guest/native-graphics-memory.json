@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-020",
+  "implementation": "applehv/memory_layout.py",
+  "contract": {
+    "address_space_bits": 32,
+    "ranges": "named page-aligned half-open physical spans",
+    "backing": "each reserved byte must be covered by supplied backed RAM; adjacent segments may jointly cover a reservation",
+    "ownership": "general allocator, staged modules, display scanout, default surface and graphics pools must have nonoverlapping reservations",
+    "rejections": [
+      "missing backing",
+      "overlap",
+      "overflow",
+      "invalid alignment",
+      "duplicate names"
+    ]
+  },
+  "diagnostic_profile": {
+    "backed_ram_start": "0x40000000",
+    "backed_ram_bytes": "0x20000000",
+    "xnu_reported_start": "0x50000000",
+    "xnu_reported_bytes": "0x07400000",
+    "scanout_start": "0x57e00000",
+    "scanout_bytes": "0x00096000",
+    "graphics_pool_start": "0x58000000",
+    "graphics_pool_bytes": "0x00c00000",
+    "default_surface_start": "0x57f00000",
+    "default_surface_bytes": "0x00096000"
+  },
+  "physical_use": "derive and validate against actual bootloader DRAM and firmware reservations before physical execution",
+  "not_proven": [
+    "physical DRAM initialization",
+    "physical display and cache coherence",
+    "complete native graphical session"
+  ],
+  "documentation": "docs/62-native-graphics-memory.md"
+}

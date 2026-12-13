@@ -1,0 +1,204 @@
+{
+  "date": "2026-10-01",
+  "issue": "AHV-032",
+  "status": "bounded_physical_trial_passed_owner_wrap_requested",
+  "scope": "Owner-requested charging improvement supporting Camera testing on the same laptop attachment",
+  "source_budget_ma": 900,
+  "source_budget_basis": "Bounded owner-authorized same-port recovery trials; not inferred from USB2 enumeration, sysfs current_max or presence bits",
+  "recovery_comparison": {
+    "log": "work/camera-app-20261001-001/charging-900-applied2.log",
+    "log_sha256": "e39618ad3a1fb72403560fd6cc25f9a180ad7c5a69e64e2b2e49244706e0ed73",
+    "before_input_limit_ma": 500,
+    "before_net_battery_ma": 24,
+    "trial_input_limit_ma": 900,
+    "trial_net_battery_ma": [
+      453,
+      454,
+      456,
+      454,
+      451,
+      455
+    ],
+    "sample_interval_seconds": 2,
+    "usb_online_all": true,
+    "health_all": "Good",
+    "status_all": "Charging",
+    "final_900mA_retained_for_recharge": true,
+    "long_term_thermal_acceptance": false
+  },
+  "native_prior_control": {
+    "profile": 28,
+    "run": "phone15",
+    "uart_sha256": "71d3262eff455a5e7c59c30768e1e55cc632ede5d69eea4fa69793845166e55f",
+    "input_limit_ma": 500,
+    "preview_net_battery_ma_range": [
+      -386,
+      -385
+    ],
+    "recovery_900mA_survived_boot": false
+  },
+  "tests": {
+    "c_passed": 46,
+    "python_passed": 466,
+    "log": "work/camera-app-20261001-001/native-tests14-approved.log",
+    "log_sha256": "99c0d3f2dc944f74e20518879aee7fc32064f40305d3415ae42ca9953ba54fb9",
+    "fault_coverage": "every apply read; writes including applied-but-failed; preserved bits; loss/mismatch; safe-current restoration before BC; persistent failure and retry",
+    "audit": {
+      "audit": "pass",
+      "source_files": 949,
+      "json_files": 186,
+      "markdown_files": 143,
+      "errors": [],
+      "limitations": "Not a comprehensive secret scan, copyright audit or hardware validation."
+    }
+  },
+  "compiled_arm": {
+    "passed": true,
+    "compiled_arm_code_executed": true,
+    "actual_module_sha256": "8b8d5c8f6a85ec6cfa0900b5626f020d2740ed01a3268dfccd2c11e112192409",
+    "synthetic_pmic_callbacks": true,
+    "hardware_power_proven": false,
+    "only_two_pmic_registers_written": true,
+    "unplug_restores_without_reapply": true,
+    "failed_restore_keeps_retry_state": true,
+    "bc_restore_waits_for_safe_limit": true,
+    "memmove_overlap_cases": 3
+  },
+  "exact_qemu": {
+    "passed": true,
+    "elapsed_seconds": 99.62,
+    "markers": {
+      "storage": 0.4,
+      "armed": 0.6,
+      "root_mount": 0.6,
+      "boot_time": 14.43,
+      "jpeg_unsupported": 20.05,
+      "usb_trial": 20.05,
+      "published": 20.05,
+      "client": 26.48,
+      "token_sent": 90.11,
+      "camera_shutdown": 90.32,
+      "reboot": 91.33
+    },
+    "panic_count": 0,
+    "data_clean_bit": true,
+    "data_fsck_exit": 0,
+    "changed_sectors": 29,
+    "changed_sectors_outside_m68_data": 0,
+    "immutable_source_unchanged": true
+  },
+  "qemu_usb_policy": "Unsupported BC-register read returns error -3 with active0, before any field write; clean shutdown succeeds. No analog charging model.",
+  "native_physical_executed": true,
+  "cpu_clock_changes": false,
+  "cpu_voltage_changes": false,
+  "higher_resolution_photos": "Deferred to the next session at the owner request; current JPEG geometry remains 640x480.",
+  "physical_trial": {
+    "profile": 29,
+    "run": "phone16",
+    "native_physical_executed": true,
+    "owner_feedback": "Tested; stable; ready to finish",
+    "owner_feedback_utc": "2026-10-02T00:42:41.671612+00:00",
+    "uart_sha256": "5cbae5ea939cf207bc315cb309be6822b0f3ea399faeb42f381f3123f76055fa",
+    "markers": {
+      "uboot": 2.97,
+      "prompt": 3.48,
+      "booted": 8.52,
+      "armed": 9.22,
+      "usb_trial": 25.93,
+      "jpeg_unsupported": 25.93,
+      "published": 25.93,
+      "ui_done": 91.84,
+      "bitmap_install": 92.25,
+      "request": 94.67,
+      "capture": 95.17,
+      "frame": 95.88,
+      "still_complete": 154.12,
+      "thumbnail": 154.42,
+      "restore": 159.47,
+      "usb_end": 267.16,
+      "camera_shutdown": 267.16,
+      "mach_reboot": 269.99,
+      "jumpdrive": 284.64
+    },
+    "panic_count": 0,
+    "steady_camera": {
+      "samples": 11,
+      "kernel_ms_range": [
+        107020,
+        149651
+      ],
+      "net_battery_ma_range": [
+        87,
+        109
+      ],
+      "median_net_battery_ma": 101,
+      "battery_mv_range": [
+        3769,
+        3774
+      ],
+      "all_900mA": true,
+      "all_net_charging": true,
+      "percentage_values": [
+        33
+      ]
+    },
+    "camera_closed_after_boost": {
+      "samples": 10,
+      "kernel_ms_range": [
+        31801,
+        89137
+      ],
+      "net_battery_ma_range": [
+        188,
+        518
+      ],
+      "median_net_battery_ma": 354.0,
+      "battery_mv_range": [
+        3785,
+        3835
+      ],
+      "all_900mA": true,
+      "all_net_charging": true,
+      "percentage_values": [
+        33
+      ]
+    },
+    "usb_begin_verified": true,
+    "usb_restore_before_shutdown_verified": true,
+    "usb_monitor_errors_observed": 0,
+    "recovery_input_limit_ma": 500,
+    "recovery_usb_health": "Good",
+    "recovery_capacity_pct": 33,
+    "recovery_net_battery_ma": 23,
+    "recovery_sample_log_sha256": "c9ed33d33b353d79d4787d360850446a875f484c308af79fc97e13892494a1d5",
+    "data_copy_bytes": 536870912,
+    "data_sha256": "79e39d8a0589b29d803cbc1a590c4f2198cc9f739e620b88a030f4d28df6d791",
+    "data_clean_bit": true,
+    "fsck_exit": 0,
+    "all_nine_protected_regions_unchanged": true,
+    "photo_count": 7,
+    "preexisting_photo_count": 6,
+    "all_preexisting_jpegs_byte_identical": true,
+    "new_photo": {
+      "guest_path": "mobile/Media/DCIM/100APPLE/IMG_0007.JPG",
+      "sha256": "510b82f9b03cb7119c873a5e695e86ed32f38fe20442146607d4f8f9736965b7",
+      "bytes": 40735,
+      "encoded_size": [
+        640,
+        480
+      ],
+      "exif_orientation": 6,
+      "thumbnail_size": [
+        75,
+        75
+      ]
+    },
+    "data_source_unchanged_during_extraction": true,
+    "host_mounts_released": true,
+    "uart_work_finished": true,
+    "usb_port_released": true,
+    "native_temperature_available": false,
+    "long_term_thermal_acceptance": false
+  },
+  "automatic_native_policy": "This M68 profile reapplies the reviewed 900 mA setting on boot when its source, battery and initial 500 mA prerequisites pass; monitored fallback and normal shutdown restore 500 mA. Other sources need their own budget review."
+}

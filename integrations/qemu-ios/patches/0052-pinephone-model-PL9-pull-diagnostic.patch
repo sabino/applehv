@@ -1,0 +1,62 @@
+From 93e37f63928edc74202a0f3342e2c4aa153ceb05 Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Mon, 28 Sep 2026 16:57:54 -0300
+Subject: [PATCH] pinephone: model read-only PL9 pull diagnostics
+
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 607afaf..11c020c 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -3017,6 +3017,7 @@ typedef struct PinephoneContractMachineState {
+     uint32_t r_pio_data;
+     uint32_t r_pio_drive0;
+     uint32_t r_pio_pull0;
++    uint32_t r_pio_pull1;
+     uint32_t r_pwm_ctrl;
+     uint32_t r_pwm_period;
+     uint32_t tcon0_gctl;
+@@ -4483,6 +4484,9 @@ static MemTxResult pinephone_contract_r_pio_read(void *opaque, hwaddr offset,
+     case 0x1c:
+         *data = s->r_pio_pull0;
+         return MEMTX_OK;
++    case 0x20:
++        *data = s->r_pio_pull1;
++        return MEMTX_OK;
+     default:
+         qemu_log_mask(LOG_GUEST_ERROR,
+                       "applehv-pinephone-contract: unsupported R_PIO read +0x%" HWADDR_PRIx "\n",
+@@ -4505,6 +4509,7 @@ static MemTxResult pinephone_contract_r_pio_write(void *opaque, hwaddr offset,
+     case 0x10:
+     case 0x14:
+     case 0x1c:
++    case 0x20:
+         break;
+     default:
+         qemu_log_mask(LOG_GUEST_ERROR,
+@@ -4533,6 +4538,17 @@ static MemTxResult pinephone_contract_r_pio_write(void *opaque, hwaddr offset,
+     case 0x1c:
+         s->r_pio_pull0 = value & 0x03ffffffu;
+         return MEMTX_OK;
++    case 0x20:
++        /* The PL9 diagnostic may remove its pull; no other PL pull changes. */
++        if ((((uint32_t)value ^ s->r_pio_pull1) & ~0xcu) == 0 &&
++            (((uint32_t)value & 0xcu) == 0)) {
++            s->r_pio_pull1 = (uint32_t)value;
++            return MEMTX_OK;
++        }
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "applehv-pinephone-contract: unsupported PL_PULL1 write 0x%" PRIx64 "\n",
++                      value);
++        return MEMTX_ERROR;
+     default:
+         g_assert_not_reached();
+     }
+@@ -5612,6 +5628,7 @@ static void pinephone_contract_reset(void *opaque)
+     s->r_pio_data = 0;
+     s->r_pio_drive0 = 0x01555555;
+     s->r_pio_pull0 = 0x00000005;
++    s->r_pio_pull1 = 0;
+     s->r_pwm_ctrl = 0;
+     s->r_pwm_period = 0;
+     s->tcon0_gctl = 0;

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "applehv-research"
+version = "0.1.0"
+description = "Legacy iPhone OS virtual-platform research scaffold"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+[project.scripts]
+applehv = "applehv.cli:main"
+[tool.setuptools]
+packages = ["applehv"]
+
+[tool.setuptools.package-data]
+applehv = ["data/*.json"]

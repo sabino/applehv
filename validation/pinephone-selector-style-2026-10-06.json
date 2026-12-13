@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "kind": "selector-style",
+  "software_checks_passed": true,
+  "scope": {
+    "installed": true,
+    "physical_backend_executed": true,
+    "owner_visual_acceptance": false,
+    "title": "PinePhone iOS",
+    "title_width": 539,
+    "left_margin": 90,
+    "right_margin": 91,
+    "extra_de2_channels_disabled": [
+      2,
+      3
+    ],
+    "image_sha256": "ea8caeec93b83650c50f9282c96284001ea0f98bae8fa6a9c22a424515bbb0c2",
+    "fit_sha256": "5d61279a30dcb46284db6b68fc31da6f32b56b1dec56dc299bb16630588108f0",
+    "protected_recovery_after_install_pending": true
+  },
+  "records": {
+    "selector-build1/inputs.json": {
+      "path": "work/owner-feedback-20261005-001/selector-build1/inputs.json",
+      "sha256": "5a9f677b5b2ddfb7b3a66ff7c22dd1061fb51bfa67e275664c0d7e04b8b80311"
+    },
+    "selector-build1/image-validation.json": {
+      "path": "work/owner-feedback-20261005-001/selector-build1/image-validation.json",
+      "sha256": "9c623487e9e1374caf6b526cf1132b3af9f39a5635ff894261c5ca315e18a403"
+    },
+    "selector-bundle1/report.json": {
+      "path": "work/owner-feedback-20261005-001/selector-bundle1/report.json",
+      "sha256": "3fa8a49cc76cb974ab2dc3a72b63dcd3aa9a139b9e1de8307f6ab964694d880a"
+    },
+    "physical1/capture1/report.json": {
+      "path": "work/owner-feedback-20261005-001/physical1/capture1/report.json",
+      "sha256": "c450e3dd5edfadf5b3ddde9a5a650101d505dae6723fd96c69a3b5307bf8accf"
+    }
+  },
+  "required_checks": {
+    "make_test": {
+      "path": "work/owner-feedback-20261005-001/make-test-005.log",
+      "sha256": "1177c4db9059ad0a9a12d6ebd216b13e97404388d73a741a9a43b88b0c19c322"
+    },
+    "ctest_passed": 64,
+    "python_tests": 654,
+    "optional_python_class_skipped": 1,
+    "unicorn_halt_tests_passed": 8,
+    "audit": {
+      "path": "work/owner-feedback-20261005-001/audit-003.json",
+      "sha256": "fe007b64513c0a6ae5a791c91eccf4d9873783c655d78a36ca0ac6f563c3390f"
+    }
+  },
+  "hardware_acceptance_pending": true
+}

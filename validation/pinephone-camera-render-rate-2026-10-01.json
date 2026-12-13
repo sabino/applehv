@@ -1,0 +1,966 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-032",
+  "date": "2026-10-01",
+  "status": "physical-admission-bottleneck-fixed-downstream-selection-and-quality-work-in-progress",
+  "physical_baseline": {
+    "run": "phone7",
+    "uart_sha256": "10f1b16277864e296f38f3f782dbe1f7e3eef41f95b8d1c5de1d82a3de6b7d56",
+    "native": {
+      "first": 1,
+      "last": 1560,
+      "intervals": 1559,
+      "ticks": 1268038675,
+      "fps": 29.506986448974043
+    },
+    "panel_update_fps": 30.26346628130443,
+    "panel_updates_are_distinct_camera_images": false,
+    "renderer": {
+      "accepted": 417,
+      "dropped": 1138,
+      "released": 415,
+      "distinct_selected": 414,
+      "render_calls": 1591,
+      "not_rendered": 1,
+      "unknown": 0,
+      "error": "00000000",
+      "first_time": 102.01022616666667,
+      "last_time": 154.25924379166668,
+      "fps": 7.904454835192702,
+      "physical_panel_presentation_proven_by_counter": false
+    },
+    "submitted": 1555,
+    "dropped_percent": 73.18327974276528,
+    "mean_render_uses_per_selected_image": 3.842995169082126,
+    "mean_distinct_image_interval_ms": 126.51093855932204,
+    "native_phases": {
+      "complete_groups": 54,
+      "acquired_frames": 1620,
+      "poll_ms_per_acquired": 0.4150572530864197,
+      "deliver_ms_per_acquired": 10.658027597736625,
+      "release_ms_per_acquired": 0.00047613168724279834,
+      "first_group_excluded": true,
+      "timings_include_preemption": true,
+      "deliver_includes_conversion_cache_completion_notification": true
+    }
+  },
+  "source_findings": {
+    "exact_m68_layerkit_sha256": "7d449bd9b24e960541f6b23638039b08bd3d44231795b91970527dde73010bdf",
+    "camera_queue_capacity": 2,
+    "native_bitmap_pool_slots": 6,
+    "default_display_page_count": 3,
+    "three_surface_cycle_observed_on_phone": true,
+    "admission_requires_collect_free_entry": true,
+    "selected_images_remain_protected_until_completed_update_reaches_last_use": true,
+    "repeated_selections_refresh_last_use_update": true,
+    "completed_update_comes_from_reused_display_page": true,
+    "insert_timestamp": "current Mach time converted by LayerKit",
+    "render_timestamp": "display-link Mach timestamp converted by LayerKit",
+    "software_tick_uses_actual_uptime_and_measured_elapsed_interval": true
+  },
+  "isolated_arm_replay": {
+    "passed": true,
+    "elapsed_seconds": 23.176189745077863,
+    "original_queue_and_display_bookkeeping_executed": true,
+    "source_unchanged": true,
+    "synthetic_bitmap_ids": true,
+    "stubbed_boundaries": [
+      "allocator and debug configuration",
+      "locks and atomics",
+      "thread-local callback state",
+      "Mach clock and integer conversion",
+      "shared-memory allocation",
+      "framebuffer swap service"
+    ],
+    "pixels_kernel_sensor_and_physical_display_modeled": false,
+    "scenario_frames": 400,
+    "renderer_phase_ms": 1,
+    "probe_source_sha256": "c3634c7fbbaf2f98bd8fe5a8807a7064eb5a8be4356aca5beface078a50e6293",
+    "private_report_sha256": "8e3528037f1bb938267948957e4c991934f17dbbca92dc625c737742945bb172",
+    "scenarios": [
+      {
+        "capacity": 2,
+        "display_pages": 3,
+        "render_timestamp_lag_ms": 0,
+        "accepted": 135,
+        "dropped": 265,
+        "distinct_fps": 9.91516988189436,
+        "render_uses": 416,
+        "fence_age_histogram": {
+          "1": 3,
+          "3": 413
+        }
+      },
+      {
+        "capacity": 2,
+        "display_pages": 3,
+        "render_timestamp_lag_ms": 16.667,
+        "accepted": 120,
+        "dropped": 280,
+        "distinct_fps": 8.826844332047122,
+        "render_uses": 415,
+        "fence_age_histogram": {
+          "1": 3,
+          "3": 413
+        }
+      },
+      {
+        "capacity": 2,
+        "display_pages": 3,
+        "render_timestamp_lag_ms": 33.333,
+        "accepted": 103,
+        "dropped": 297,
+        "distinct_fps": 7.584455923078752,
+        "render_uses": 415,
+        "fence_age_histogram": {
+          "1": 3,
+          "3": 413
+        }
+      },
+      {
+        "capacity": 6,
+        "display_pages": 3,
+        "render_timestamp_lag_ms": 0,
+        "accepted": 400,
+        "dropped": 0,
+        "distinct_fps": 29.451519624976765,
+        "render_uses": 416,
+        "fence_age_histogram": {
+          "1": 3,
+          "3": 413
+        }
+      },
+      {
+        "capacity": 6,
+        "display_pages": 3,
+        "render_timestamp_lag_ms": 16.667,
+        "accepted": 400,
+        "dropped": 0,
+        "distinct_fps": 29.52352823041679,
+        "render_uses": 415,
+        "fence_age_histogram": {
+          "1": 3,
+          "3": 413
+        }
+      },
+      {
+        "capacity": 6,
+        "display_pages": 3,
+        "render_timestamp_lag_ms": 33.333,
+        "accepted": 400,
+        "dropped": 0,
+        "distinct_fps": 29.451519624976733,
+        "render_uses": 415,
+        "fence_age_histogram": {
+          "1": 3,
+          "3": 413
+        }
+      },
+      {
+        "capacity": 2,
+        "display_pages": 1,
+        "render_timestamp_lag_ms": 0,
+        "accepted": 400,
+        "dropped": 0,
+        "distinct_fps": 29.451519624976765,
+        "render_uses": 416,
+        "fence_age_histogram": {
+          "1": 416
+        }
+      },
+      {
+        "capacity": 2,
+        "display_pages": 1,
+        "render_timestamp_lag_ms": 16.667,
+        "accepted": 300,
+        "dropped": 100,
+        "distinct_fps": 22.124147721540403,
+        "render_uses": 415,
+        "fence_age_histogram": {
+          "1": 416
+        }
+      },
+      {
+        "capacity": 2,
+        "display_pages": 1,
+        "render_timestamp_lag_ms": 33.333,
+        "accepted": 201,
+        "dropped": 199,
+        "distinct_fps": 14.76266647868508,
+        "render_uses": 415,
+        "fence_age_histogram": {
+          "1": 416
+        }
+      },
+      {
+        "capacity": 4,
+        "display_pages": 3,
+        "render_timestamp_lag_ms": 0,
+        "accepted": 400,
+        "dropped": 0,
+        "distinct_fps": 29.451519624976765,
+        "render_uses": 416,
+        "fence_age_histogram": {
+          "1": 3,
+          "3": 413
+        }
+      },
+      {
+        "capacity": 4,
+        "display_pages": 3,
+        "render_timestamp_lag_ms": 16.667,
+        "accepted": 350,
+        "dropped": 50,
+        "distinct_fps": 25.8238379759786,
+        "render_uses": 415,
+        "fence_age_histogram": {
+          "1": 3,
+          "3": 413
+        }
+      },
+      {
+        "capacity": 4,
+        "display_pages": 3,
+        "render_timestamp_lag_ms": 33.333,
+        "accepted": 303,
+        "dropped": 97,
+        "distinct_fps": 22.29162638281447,
+        "render_uses": 415,
+        "fence_age_histogram": {
+          "1": 3,
+          "3": 413
+        }
+      }
+    ]
+  },
+  "interpretation": "The matched phone comparison confirms renderer retirement blocked the two-entry queue. Six entries with one producer surface reserved remove full-queue drops and raise distinct selection from 7.893 to 16.520 images/s. Remaining selection losses and interactive slowdowns are downstream of admission.",
+  "limits": [
+    "Selected-image counters do not independently prove physical scanout.",
+    "The isolated replay does not model scheduling, pixel rendering, memory traffic or the panel.",
+    "The longer candidate interval includes interactive actions; its last window falls below 15 distinct images/s.",
+    "Saved photos remain 640x480; higher-resolution quality and the moving-line report remain unresolved.",
+    "Per-image completed-safe update IDs remain unmeasured."
+  ],
+  "next_controlled_experiment": {
+    "baseline_capacity": 2,
+    "candidate_capacity": 6,
+    "keep_retirement_checks_and_pixel_ownership": true,
+    "measure": [
+      "collect-no-space drops separately from other failures",
+      "image insertion and first selection timestamps",
+      "current and completed render update IDs",
+      "last-use and release timing",
+      "distinct selected-image rate independently of panel update rate"
+    ],
+    "single_core": true,
+    "exposure_and_sensor_geometry_unchanged": true,
+    "requires_exact_build_qemu_and_rollback_gates": true,
+    "owner_feedback_before_shutdown": true,
+    "verify_saved_jpeg_hashes_and_nine_protected_regions": true,
+    "status": "comparison complete; measure lifetime and CPU registers, improve still detail, preserve all five photos"
+  },
+  "private_evidence": "work/camera-app-20261001-001/perf32/",
+  "implementation_candidate": {
+    "status": "physical-preview-and-saving-regression-passed-downstream-performance-remains",
+    "baseline_queue_capacity": 2,
+    "candidate_queue_capacity": 6,
+    "original_preview_surface_count": 6,
+    "configured_max_in_flight": 5,
+    "preserve_completed_update_checks": true,
+    "public_sources": {
+      "platform/native/pinephone-xnu-input/camera_bitmap_queue.c": "875b6c115e331293769e489b5ce795b8e80fa376b9e7361da658f487af526aa9",
+      "platform/native/pinephone-xnu-input/camera_bitmap_queue.h": "22e54d0089dc298edc341433ce3fb0f210f6fb1974cb9903d64c8238a8652e0d",
+      "tests/camera_bitmap_queue_test.c": "7817cead0ea746c061104ae146855faf65c762c5d39889afd36c5ef17344ea85"
+    },
+    "host_tests": {
+      "ctest_passed": 45,
+      "python_passed": 466,
+      "focused_asan_ubsan_passed": true
+    },
+    "generated_helper_arm_probe": {
+      "passed": true,
+      "scenarios": [
+        {
+          "capacity": 2,
+          "lag_ms": 0,
+          "profile": "render27",
+          "helper_sha256": "6632805ecc83df8f03783a5ec857584ce3e86702c45a0c9f2b902fbedf583370",
+          "accepted": 135,
+          "dropped": 265,
+          "no_space": 265,
+          "other_drop": 0,
+          "max_held": 2,
+          "client_starved": 0,
+          "selected_fps": 9.91516988189436,
+          "released_final": 135,
+          "locks_and_buffers_drained": true,
+          "source_unchanged": true,
+          "invalid_memory": 0,
+          "generated_helper_executed": true,
+          "fail_lock": false,
+          "fail_register": false
+        },
+        {
+          "capacity": 2,
+          "lag_ms": 33.333,
+          "profile": "render27",
+          "helper_sha256": "6632805ecc83df8f03783a5ec857584ce3e86702c45a0c9f2b902fbedf583370",
+          "accepted": 103,
+          "dropped": 297,
+          "no_space": 297,
+          "other_drop": 0,
+          "max_held": 2,
+          "client_starved": 0,
+          "selected_fps": 7.584455923078752,
+          "released_final": 103,
+          "locks_and_buffers_drained": true,
+          "source_unchanged": true,
+          "invalid_memory": 0,
+          "generated_helper_executed": true,
+          "fail_lock": false,
+          "fail_register": false
+        },
+        {
+          "capacity": 6,
+          "lag_ms": 0,
+          "profile": "render27",
+          "helper_sha256": "6632805ecc83df8f03783a5ec857584ce3e86702c45a0c9f2b902fbedf583370",
+          "accepted": 400,
+          "dropped": 0,
+          "no_space": 0,
+          "other_drop": 0,
+          "max_held": 4,
+          "client_starved": 0,
+          "selected_fps": 29.451519624976765,
+          "released_final": 400,
+          "locks_and_buffers_drained": true,
+          "source_unchanged": true,
+          "invalid_memory": 0,
+          "generated_helper_executed": true,
+          "fail_lock": false,
+          "fail_register": false
+        },
+        {
+          "capacity": 6,
+          "lag_ms": 16.667,
+          "profile": "render27",
+          "helper_sha256": "6632805ecc83df8f03783a5ec857584ce3e86702c45a0c9f2b902fbedf583370",
+          "accepted": 400,
+          "dropped": 0,
+          "no_space": 0,
+          "other_drop": 0,
+          "max_held": 5,
+          "client_starved": 0,
+          "selected_fps": 29.52352823041679,
+          "released_final": 400,
+          "locks_and_buffers_drained": true,
+          "source_unchanged": true,
+          "invalid_memory": 0,
+          "generated_helper_executed": true,
+          "fail_lock": false,
+          "fail_register": false
+        },
+        {
+          "capacity": 6,
+          "lag_ms": 33.333,
+          "profile": "render27",
+          "helper_sha256": "6632805ecc83df8f03783a5ec857584ce3e86702c45a0c9f2b902fbedf583370",
+          "accepted": 400,
+          "dropped": 0,
+          "no_space": 0,
+          "other_drop": 0,
+          "max_held": 5,
+          "client_starved": 0,
+          "selected_fps": 29.451519624976733,
+          "released_final": 400,
+          "locks_and_buffers_drained": true,
+          "source_unchanged": true,
+          "invalid_memory": 0,
+          "generated_helper_executed": true,
+          "fail_lock": false,
+          "fail_register": false
+        },
+        {
+          "capacity": 6,
+          "lag_ms": 100,
+          "profile": "render27",
+          "helper_sha256": "6632805ecc83df8f03783a5ec857584ce3e86702c45a0c9f2b902fbedf583370",
+          "accepted": 272,
+          "dropped": 128,
+          "no_space": 0,
+          "other_drop": 128,
+          "max_held": 5,
+          "client_starved": 0,
+          "selected_fps": 20.003413078618284,
+          "released_final": 272,
+          "locks_and_buffers_drained": true,
+          "source_unchanged": true,
+          "invalid_memory": 0,
+          "generated_helper_executed": true,
+          "fail_lock": false,
+          "fail_register": false
+        },
+        {
+          "capacity": 6,
+          "lag_ms": 0,
+          "profile": "render27",
+          "helper_sha256": "6632805ecc83df8f03783a5ec857584ce3e86702c45a0c9f2b902fbedf583370",
+          "accepted": 0,
+          "dropped": 400,
+          "no_space": 0,
+          "other_drop": 400,
+          "max_held": 0,
+          "client_starved": 0,
+          "selected_fps": 0,
+          "released_final": 0,
+          "locks_and_buffers_drained": true,
+          "source_unchanged": true,
+          "invalid_memory": 0,
+          "generated_helper_executed": true,
+          "fail_lock": true,
+          "fail_register": false
+        },
+        {
+          "capacity": 6,
+          "lag_ms": 0,
+          "profile": "render27",
+          "helper_sha256": "6632805ecc83df8f03783a5ec857584ce3e86702c45a0c9f2b902fbedf583370",
+          "accepted": 0,
+          "dropped": 400,
+          "no_space": 0,
+          "other_drop": 400,
+          "max_held": 1,
+          "client_starved": 0,
+          "selected_fps": 0,
+          "released_final": 400,
+          "locks_and_buffers_drained": true,
+          "source_unchanged": true,
+          "invalid_memory": 0,
+          "generated_helper_executed": true,
+          "fail_lock": false,
+          "fail_register": true
+        }
+      ],
+      "unreserved_control": {
+        "capacity": 6,
+        "lag_ms": 100,
+        "profile": "render23",
+        "helper_sha256": "3e598d6f0c6b7c4d095218ee906034b2ec5586304b7a9b28092c413357592314",
+        "accepted": 6,
+        "dropped": 0,
+        "no_space": 0,
+        "other_drop": 0,
+        "max_held": 6,
+        "client_starved": 394,
+        "selected_fps": 25.21955523442,
+        "released_final": 6,
+        "locks_and_buffers_drained": true,
+        "source_unchanged": true,
+        "invalid_memory": 0,
+        "generated_helper_executed": true,
+        "fail_lock": false,
+        "fail_register": false
+      },
+      "private_report_sha256": "90ed9191e7c5c4d8169ba2f173926e25278c3c847a742f5c8881a6e580a99169",
+      "pixels_and_hardware_modeled": false
+    },
+    "qemu": [
+      {
+        "profile": 26,
+        "report_sha256": "ef1f3792cdf9a5d4a268c96cfe8b0ddbfffa04c51ef41a627b65c3c2bfe0198e",
+        "passed": true,
+        "elapsed_seconds": 117.18,
+        "changed_sectors": 29,
+        "changed_sectors_outside_m68_data": 0,
+        "data_clean_bit": true,
+        "data_fsck_exit": 0,
+        "immutable_source_unchanged": true
+      },
+      {
+        "profile": 27,
+        "report_sha256": "1c5188935e081af8b51a5e5df7711166a5e5e2c3a02ccf07a3d05e3dbfb3cf1e",
+        "passed": true,
+        "elapsed_seconds": 100.21,
+        "changed_sectors": 27,
+        "changed_sectors_outside_m68_data": 0,
+        "data_clean_bit": true,
+        "data_fsck_exit": 0,
+        "immutable_source_unchanged": true
+      }
+    ]
+  },
+  "controlled_phone_comparison": {
+    "phone13": {
+      "queue_capacity": 2,
+      "metric_scope": "before first still",
+      "uart_sha256": "05071d0c5040a0a1ea4cb4b117798a9f56f6e5591df1d4ffaae876d1b19eb0dd",
+      "metrics_report_sha256": "66953cd44b9dde16fc109e181dad1aa071c1fb5f7925d85e09a4b80ddd15f683",
+      "native": {
+        "first": 1,
+        "last": 1140,
+        "intervals": 1139,
+        "ticks": 922868638,
+        "fps": 29.62068367524263
+      },
+      "renderer": {
+        "accepted": 310,
+        "dropped": 855,
+        "released": 308,
+        "distinct_selected": 307,
+        "render_calls": 1178,
+        "not_rendered": 1,
+        "unknown": 0,
+        "error": "00000000",
+        "first_time": 1054.5398035833334,
+        "last_time": 1093.3078287083333,
+        "fps": 7.893102602295655,
+        "physical_panel_presentation_proven_by_counter": false,
+        "no_space": 856,
+        "other_drop": 0,
+        "drop_percent": 73.39055793991416,
+        "render_uses_per_image": 3.8371335504885993
+      },
+      "recent_renderer": {
+        "window_seconds": 19.26415916666656,
+        "selected": 154,
+        "selected_fps": 7.9941199959804905,
+        "accepted": 154,
+        "dropped": 416,
+        "no_space": 416,
+        "other_drop": 0
+      },
+      "panel_update_fps": 30.210111872728284,
+      "single_core": true,
+      "owner_feedback_received": true,
+      "clean_mach_reboot": true,
+      "panic_count": 0,
+      "full_data_bytes": 536870912,
+      "data_sha256": "4b996bf3c3a2ad8089ab11ed68c07077520b94f9166e36869455a5242de0563e",
+      "data_clean_bit": true,
+      "fsck_exit": 0,
+      "all_nine_protected_regions_unchanged": true,
+      "photo_count": 4,
+      "preexisting_photos_preserved": true,
+      "photos": [
+        {
+          "guest_path": "mobile/Media/DCIM/100APPLE/IMG_0001.JPG",
+          "sha256": "caa09e2b70c1f9b989f08e4224a383473bba124dc17370c70388c2e423c1aa79"
+        },
+        {
+          "guest_path": "mobile/Media/DCIM/100APPLE/IMG_0002.JPG",
+          "sha256": "3d05f47667aa4df22eeb42211d196a6fdf795812bde736117b85452ea5e21a01"
+        },
+        {
+          "guest_path": "mobile/Media/DCIM/100APPLE/IMG_0003.JPG",
+          "sha256": "3eda475a3dfbea27648ee65a1e71d40cee7c0c85bfe87ea6a70fed0dfbefd3dc"
+        },
+        {
+          "guest_path": "mobile/Media/DCIM/100APPLE/IMG_0004.JPG",
+          "sha256": "8d1e009a73b805d9caeae6cf790d56f5a586c690356225f441069234f768bbf7"
+        }
+      ]
+    },
+    "phone14": {
+      "queue_capacity": 6,
+      "metric_scope": "early steady preview before first still",
+      "uart_sha256": "f6a569cdc85a4e65a097ed5524de731c78c1a4c4ead92d42bdec8714a916f8ee",
+      "metrics_report_sha256": "33be07a609ba4c8d45042bc41c9b8e154a414bf017dae28a52f2d4b17de4761c",
+      "native": {
+        "first": 1,
+        "last": 2610,
+        "intervals": 2609,
+        "ticks": 2382762403,
+        "fps": 26.278742656491378
+      },
+      "renderer": {
+        "accepted": 2593,
+        "dropped": 14,
+        "released": 2590,
+        "distinct_selected": 1635,
+        "render_calls": 3047,
+        "not_rendered": 955,
+        "unknown": 0,
+        "error": "00000000",
+        "first_time": 94.12391916666667,
+        "last_time": 193.03556925,
+        "fps": 16.519793155036343,
+        "physical_panel_presentation_proven_by_counter": false,
+        "no_space": 0,
+        "other_drop": 14,
+        "drop_percent": 0.5370157268891446,
+        "render_uses_per_image": 1.8636085626911314
+      },
+      "recent_renderer": {
+        "window_seconds": 19.81920600000001,
+        "selected": 326,
+        "selected_fps": 16.448691234149333,
+        "accepted": 507,
+        "dropped": 4,
+        "no_space": 0,
+        "other_drop": 4
+      },
+      "panel_update_fps": 30.54386549735618,
+      "single_core": true,
+      "owner_feedback_received": true,
+      "clean_mach_reboot": true,
+      "panic_count": 0,
+      "full_data_bytes": 536870912,
+      "data_sha256": "a2027c245b2f516ad256d1bf5f61a29d183f34efbfaf5195cec9560b8becd3b1",
+      "data_clean_bit": true,
+      "fsck_exit": 0,
+      "all_nine_protected_regions_unchanged": true,
+      "photo_count": 5,
+      "preexisting_photos_preserved": true,
+      "photos": [
+        {
+          "guest_path": "mobile/Media/DCIM/100APPLE/IMG_0001.JPG",
+          "sha256": "caa09e2b70c1f9b989f08e4224a383473bba124dc17370c70388c2e423c1aa79"
+        },
+        {
+          "guest_path": "mobile/Media/DCIM/100APPLE/IMG_0002.JPG",
+          "sha256": "3d05f47667aa4df22eeb42211d196a6fdf795812bde736117b85452ea5e21a01"
+        },
+        {
+          "guest_path": "mobile/Media/DCIM/100APPLE/IMG_0003.JPG",
+          "sha256": "3eda475a3dfbea27648ee65a1e71d40cee7c0c85bfe87ea6a70fed0dfbefd3dc"
+        },
+        {
+          "guest_path": "mobile/Media/DCIM/100APPLE/IMG_0004.JPG",
+          "sha256": "8d1e009a73b805d9caeae6cf790d56f5a586c690356225f441069234f768bbf7"
+        },
+        {
+          "guest_path": "mobile/Media/DCIM/100APPLE/IMG_0005.JPG",
+          "sha256": "f06f803be748ac5cec32bdeec7a9c5d9ad8e0682b6edb948a66b41878794e74c"
+        }
+      ],
+      "longer_interval": {
+        "native": {
+          "first": 1,
+          "last": 5970,
+          "intervals": 5969,
+          "ticks": 5476070209,
+          "fps": 26.160365833980123
+        },
+        "renderer": {
+          "accepted": 5926,
+          "dropped": 41,
+          "released": 5923,
+          "distinct_selected": 3760,
+          "render_calls": 6885,
+          "not_rendered": 2163,
+          "unknown": 0,
+          "error": "00000000",
+          "first_time": 94.12391916666667,
+          "last_time": 321.99438975000004,
+          "fps": 16.496213793639903,
+          "physical_panel_presentation_proven_by_counter": false,
+          "no_space": 0,
+          "other_drop": 41,
+          "drop_percent": 0.6871124518183341,
+          "render_uses_per_image": 1.8311170212765957
+        },
+        "recent_renderer": {
+          "window_seconds": 17.84816683333338,
+          "selected": 226,
+          "selected_fps": 12.66236483053938,
+          "accepted": 402,
+          "dropped": 19,
+          "no_space": 0,
+          "other_drop": 19
+        }
+      },
+      "owner_feedback": [
+        "Preview is smoother; photo opens; preview resumes",
+        "but still needs improved quality photo"
+      ]
+    }
+  },
+  "diagnostic_phone15": {
+    "uart_sha256": "71d3262eff455a5e7c59c30768e1e55cc632ede5d69eea4fa69793845166e55f",
+    "single_core": true,
+    "queue_capacity": 6,
+    "owner_feedback": "Stable; ready to finish",
+    "cpu_registers": [
+      {
+        "pll_hex": "90001031",
+        "mux_axi_hex": "00020102",
+        "pll_mhz": 816.0,
+        "source_select": 2,
+        "actual_cpu_mhz": 816.0,
+        "pll_enabled": true,
+        "pll_locked": true,
+        "axi_divisor": 3,
+        "rail_code": 54,
+        "rail_mv": 1040,
+        "rail_read_ok": true,
+        "enable_read_ok": true,
+        "dcdc2_enabled": true,
+        "clock_writes": 0
+      },
+      {
+        "pll_hex": "90001031",
+        "mux_axi_hex": "00020102",
+        "pll_mhz": 816.0,
+        "source_select": 2,
+        "actual_cpu_mhz": 816.0,
+        "pll_enabled": true,
+        "pll_locked": true,
+        "axi_divisor": 3,
+        "rail_code": 54,
+        "rail_mv": 1040,
+        "rail_read_ok": true,
+        "enable_read_ok": true,
+        "dcdc2_enabled": true,
+        "clock_writes": 0
+      }
+    ],
+    "coherent_image_trace_summary": {
+      "complete_rows": 62,
+      "valid_rows": 62,
+      "rendered": 34,
+      "unrendered": 28,
+      "uart_interleaving_may_remove_incomplete_rows": true,
+      "insert_to_first_ms": {
+        "min": 17.05037499999662,
+        "median": 32.859375000043656,
+        "max": 57.65987500001302,
+        "mean": 31.802128676474695
+      },
+      "insert_to_release_ms": {
+        "min": 14.480291666700396,
+        "median": 132.147166666698,
+        "max": 231.35600000000522,
+        "mean": 121.46551747312444
+      }
+    },
+    "trace_includes_two_preview_sessions_and_gallery_gap": true,
+    "recent_steady_renderer": {
+      "window_seconds": 19.745354541666643,
+      "selected": 311,
+      "selected_fps": 15.750540176107139,
+      "accepted": 509,
+      "dropped": 2,
+      "no_space": 0,
+      "other_drop": 2
+    },
+    "whole_run_rate_is_not_a_steady_preview_measurement": true,
+    "completed_safe_update_id_measured": false,
+    "maximum_seen_last_use_is_not_completed_safe_id": true,
+    "camera_ring_memory_guard_passed": true,
+    "clock_or_cpu_rail_writes": 0,
+    "native_usb_limit_ma": 500,
+    "jumpdrive_preboot_limit_ma": 900,
+    "limit_survived_native_boot": false,
+    "new_photo": {
+      "guest_path": "mobile/Media/DCIM/100APPLE/IMG_0006.JPG",
+      "sha256": "c2ce249e2f8f15084f6d65c67d003c609f787e596b4aad57fd4c40c9542f7528",
+      "encoded_size": [
+        640,
+        480
+      ],
+      "orientation": 6
+    },
+    "all_five_preexisting_jpegs_byte_identical": true,
+    "photo_count": 6,
+    "data_sha256": "5e3e613c2c934c985a92c798fa522a5c5b352faad7e9e182d7f9eaa32ddf929f",
+    "full_data_copy_bytes": 536870912,
+    "all_nine_protected_regions_unchanged": true,
+    "data_clean_bit": true,
+    "fsck_exit": 0,
+    "clean_mach_reboot": true,
+    "panic_count": 0,
+    "integrity_report_sha256": "9c6150e0dd567d3276fc5823a2ed69a5cbd907304feed8bc5e6e59e0bce0c5eb",
+    "persistence_report_sha256": "1c2993bf9c1cc2b7798a7457482d62fd5b9bb171777b2d42ab203eadc636ce91"
+  },
+  "final_charging_logging_phone16": {
+    "native": {
+      "first": 1,
+      "last": 1560,
+      "intervals": 1559,
+      "ticks": 1379098480,
+      "fps": 27.13076734012498
+    },
+    "renderer": {
+      "accepted": 1548,
+      "dropped": 9,
+      "released": 1545,
+      "distinct_selected": 1014,
+      "render_calls": 1976,
+      "not_rendered": 531,
+      "unknown": 0,
+      "error": "00000000",
+      "first_time": 94.1589265,
+      "last_time": 151.11547104166667,
+      "fps": 17.785489062787825,
+      "physical_panel_presentation_proven_by_counter": false,
+      "no_space": 0,
+      "other_drop": 9,
+      "drop_percent": 0.5780346820809249,
+      "render_uses_per_image": 1.9487179487179487
+    },
+    "recent_renderer": {
+      "window_seconds": 19.583885374999994,
+      "selected": 349,
+      "selected_fps": 17.820774239493836,
+      "accepted": 536,
+      "dropped": 4,
+      "no_space": 0,
+      "other_drop": 4
+    },
+    "uart_wire_estimate": {
+      "bytes": 19098,
+      "receive_seconds": 19.673540646093898,
+      "bytes_per_second": 970.7454465646391,
+      "baud": 115200,
+      "wire_seconds_minimum_8n1": 1.6578125,
+      "wire_share_percent": 8.426609779206936,
+      "cpu_blocking_cost_proven": false
+    },
+    "display_copy_log_frames_before": 4,
+    "display_copy_log_frames_after": 64,
+    "private_native_source_baseline_reproduced_exactly": true,
+    "native_immediate_bytes_changed": 2,
+    "native_symbol_addresses_unchanged": true,
+    "scanout_and_queue_ownership_unchanged": true,
+    "cpu_registers": [
+      {
+        "pll_hex": "90001031",
+        "mux_axi_hex": "00020102",
+        "pll_mhz": 816.0,
+        "source_select": 2,
+        "actual_cpu_mhz": 816.0,
+        "pll_enabled": true,
+        "pll_locked": true,
+        "axi_divisor": 3,
+        "rail_code": 54,
+        "rail_mv": 1040,
+        "rail_read_ok": true,
+        "enable_read_ok": true,
+        "dcdc2_enabled": true,
+        "clock_writes": 0
+      }
+    ],
+    "initial_snapshot_analysis_superseded": "performance-before-still.json includes photo/gallery pause after an interleaved firstrequestprefix; corrected immutable firstsessionprefix uses intactrequestpayload",
+    "improvement_causality_isolated": false,
+    "physical_distinct_scanout_proven": false,
+    "quality_geometry_unchanged": true,
+    "physical_integrity": {
+      "profile": 29,
+      "run": "phone16",
+      "native_physical_executed": true,
+      "owner_feedback": "Tested; stable; ready to finish",
+      "owner_feedback_utc": "2026-10-02T00:42:41.671612+00:00",
+      "uart_sha256": "5cbae5ea939cf207bc315cb309be6822b0f3ea399faeb42f381f3123f76055fa",
+      "markers": {
+        "uboot": 2.97,
+        "prompt": 3.48,
+        "booted": 8.52,
+        "armed": 9.22,
+        "usb_trial": 25.93,
+        "jpeg_unsupported": 25.93,
+        "published": 25.93,
+        "ui_done": 91.84,
+        "bitmap_install": 92.25,
+        "request": 94.67,
+        "capture": 95.17,
+        "frame": 95.88,
+        "still_complete": 154.12,
+        "thumbnail": 154.42,
+        "restore": 159.47,
+        "usb_end": 267.16,
+        "camera_shutdown": 267.16,
+        "mach_reboot": 269.99,
+        "jumpdrive": 284.64
+      },
+      "panic_count": 0,
+      "steady_camera": {
+        "samples": 11,
+        "kernel_ms_range": [
+          107020,
+          149651
+        ],
+        "net_battery_ma_range": [
+          87,
+          109
+        ],
+        "median_net_battery_ma": 101,
+        "battery_mv_range": [
+          3769,
+          3774
+        ],
+        "all_900mA": true,
+        "all_net_charging": true,
+        "percentage_values": [
+          33
+        ]
+      },
+      "camera_closed_after_boost": {
+        "samples": 10,
+        "kernel_ms_range": [
+          31801,
+          89137
+        ],
+        "net_battery_ma_range": [
+          188,
+          518
+        ],
+        "median_net_battery_ma": 354.0,
+        "battery_mv_range": [
+          3785,
+          3835
+        ],
+        "all_900mA": true,
+        "all_net_charging": true,
+        "percentage_values": [
+          33
+        ]
+      },
+      "usb_begin_verified": true,
+      "usb_restore_before_shutdown_verified": true,
+      "usb_monitor_errors_observed": 0,
+      "recovery_input_limit_ma": 500,
+      "recovery_usb_health": "Good",
+      "recovery_capacity_pct": 33,
+      "recovery_net_battery_ma": 23,
+      "recovery_sample_log_sha256": "c9ed33d33b353d79d4787d360850446a875f484c308af79fc97e13892494a1d5",
+      "data_copy_bytes": 536870912,
+      "data_sha256": "79e39d8a0589b29d803cbc1a590c4f2198cc9f739e620b88a030f4d28df6d791",
+      "data_clean_bit": true,
+      "fsck_exit": 0,
+      "all_nine_protected_regions_unchanged": true,
+      "photo_count": 7,
+      "preexisting_photo_count": 6,
+      "all_preexisting_jpegs_byte_identical": true,
+      "new_photo": {
+        "guest_path": "mobile/Media/DCIM/100APPLE/IMG_0007.JPG",
+        "sha256": "510b82f9b03cb7119c873a5e695e86ed32f38fe20442146607d4f8f9736965b7",
+        "bytes": 40735,
+        "encoded_size": [
+          640,
+          480
+        ],
+        "exif_orientation": 6,
+        "thumbnail_size": [
+          75,
+          75
+        ]
+      },
+      "data_source_unchanged_during_extraction": true,
+      "host_mounts_released": true,
+      "uart_work_finished": true,
+      "usb_port_released": true,
+      "native_temperature_available": false,
+      "long_term_thermal_acceptance": false
+    },
+    "owner_requested_deferral": [
+      "higher resolution savedphotos",
+      "remaining throughput/startupwork"
+    ]
+  },
+  "owner_wrap_checkpoint": {
+    "higher_resolution_photos_deferred": true,
+    "remaining_work_deferred": true,
+    "backlog_issue_remains_in_progress": true,
+    "usb_port_released": true
+  }
+}

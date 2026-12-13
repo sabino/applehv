@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "private_stage_report": "work/native-xnu-io-map-inner-002/stage-report.json",
+  "private_qemu_report": "work/native-xnu-io-map-inner-run-003/report.json",
+  "private_physical_observation": "work/native-xnu-io-map-inner-physical-001/observation.json",
+  "diagnostic": {
+    "kernel_sha256": "5082a4d6f93a9995f8338132132c8b01f1a881aba117628dcb89a3367c66da93",
+    "console_module_sha256": "f5553e5a86947dd7262a36f0c63164d69e571cda4837ee9f3e8498f2366b7676",
+    "teal_before_io_map_rows": [176, 191],
+    "green_before_pmap_map_bd_rows": [256, 271],
+    "red_before_kmem_alloc_pageable_rows": [288, 303],
+    "blue_after_selected_subcall_rows": [336, 351],
+    "qemu_kernel_map": "0x0",
+    "qemu_early_branch_and_return": true,
+    "qemu_report_sha256": "6dc606ef708e9c9a1b9b4ef599c205971f8e497db4a352665ddc4163aead4e0a",
+    "stage_report_sha256": "f923be597fef6d4c1da5ecad07db5e2210026271abf69163675599fbd7e583ea"
+  },
+  "physical_observation": {
+    "camera_entry_frame_24_sha256": "3ebcd155dca1589777bd43b2d07b863f56ec13d6076c7d9ad3b7024eaf948f41",
+    "camera_entry_frame_26_sha256": "072cb1d92af3c0f660e22725a579c12c68fc265bb8e148ff5c3a7833b6aa172b",
+    "teal_marker_observed": true,
+    "green_marker_observed": true,
+    "red_marker_observed": false,
+    "blue_marker_observed": false,
+    "original_pmap_map_bd_entry_supported": true,
+    "original_pmap_map_bd_return_supported": false,
+    "original_console_text_observed": false,
+    "usb_export_absent_at_sample": 16,
+    "usb_export_returned_at_sample": 40,
+    "selector_marker_after": "D",
+    "observation_sha256": "213da42bdcf57ccd6a6c862599ddb2429efcd3f6ce21249ce202d2cfb9c078e1"
+  },
+  "restoration": {
+    "kernel_sha256": "5b8e93c1df8573fa2029ac7aba7dca17a9a94b983c0e598b9693e9b223a3ab29",
+    "console_module_sha256": "30bd43589eda33ffb7702ad9c85d82a8045e6dd02a6189f3b4ed4b4e727a4411",
+    "all_host_partitions_unmounted": true,
+    "jumpdrive_returned": true
+  },
+  "interpretation": "Physical XNU enters early original pmap_map_bd for UART mapping but its return was not observed. The next diagnostic belongs in PTE lookup/write and cache/TLB maintenance."
+}

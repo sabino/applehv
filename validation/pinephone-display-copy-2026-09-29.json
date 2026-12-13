@@ -1,0 +1,60 @@
+{
+  "date": "2026-09-29",
+  "counter_hz": 24000000,
+  "change": "Aligned 32-bit XRGB pixel copy, with byte-wise unaligned fallback; Device scanout mapping unchanged",
+  "qemu": {
+    "baseline": {
+      "frame_count": 76,
+      "mean_copy_ms": 11.945,
+      "max_copy_ms": 31.954,
+      "mean_present_gap_ms": 98.874,
+      "original_client_attached": true,
+      "blank_reached": true,
+      "panic": false,
+      "log": "work/native-display-perf-20260929-001/qemu-perf4/report.json"
+    },
+    "aligned_pixels": {
+      "frame_count": 85,
+      "mean_copy_ms": 6.667,
+      "max_copy_ms": 13.417,
+      "mean_present_gap_ms": 87.91,
+      "original_client_attached": true,
+      "blank_reached": true,
+      "panic": false,
+      "log": "work/native-display-perf-20260929-001/qemu-pixel/report.json"
+    }
+  },
+  "pinephone": {
+    "baseline": {
+      "frame_count": 44,
+      "mean_copy_ms": 163.167,
+      "max_copy_ms": 235.607,
+      "mean_present_gap_ms": 262.218,
+      "clean_reboot_to_jumpdrive": true,
+      "queue_full": 0,
+      "request_failed": 0,
+      "panic": false,
+      "data_sha256": "b283d876a128d033d1f29c1ed7dd14238b0d14e5864a6ed5630ede03e2043f73",
+      "data_clean_bit": true,
+      "data_fsck_exit": 0,
+      "log": "work/native-display-perf-20260929-001/phone/report.json"
+    },
+    "aligned_pixels": {
+      "frame_count": 39,
+      "mean_copy_ms": 144.103,
+      "max_copy_ms": 230.896,
+      "mean_present_gap_ms": 257.676,
+      "clean_reboot_to_jumpdrive": true,
+      "queue_full": 0,
+      "request_failed": 0,
+      "panic": false,
+      "data_sha256": "fb515a226c975a53a40b9af2300ab6c43a43d5926a1ee3fc4e3470e9d325bb14",
+      "data_clean_bit": true,
+      "data_fsck_exit": 0,
+      "log": "work/native-display-perf-20260929-001/phone-pixel/report.json"
+    },
+    "root_sha256_both": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+    "panel_observed_by_owner": false
+  },
+  "limits": "The runs did not include an interactive slide gesture; times describe SpringBoard lock-screen presentation. No memory-type or CPU-clock change was tested."
+}

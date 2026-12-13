@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "date": "2026-10-05",
+  "status": "Physical direct EL2 reset, ordinary selector and clean protected recovery confirmed; final-only normal profile prepared",
+  "hardware_executed_this_step": true,
+  "runtime_watchdog_enabled": false,
+  "stock_userland_words_modified": 0,
+  "signature_checks_changed": false,
+  "cpu_clock_changed": false,
+  "protected_region_writes": false,
+  "normal_profile": {
+    "passed": true,
+    "mode": "normal",
+    "hardware_accessed": false,
+    "manifest_sha256": "f2f2903c712894d50da640f1482f83f257b8da0beccce293e8a8e9aec5021ef3",
+    "files": 15,
+    "script_bytes": 17946,
+    "staged_bytes": 15199350,
+    "input_module_bytes": 27264,
+    "input_slot_bytes": 28672,
+    "kernel_ram_words": 13,
+    "firmware_called": false,
+    "runtime_watchdog": false,
+    "ordinary_selector": true
+  },
+  "trial_profile": {
+    "passed": true,
+    "mode": "trial",
+    "hardware_accessed": false,
+    "manifest_sha256": "3502bb00ec9294075df1e134e610c61c79b1382ab180be88d8917cf0c1b029d2",
+    "files": 6,
+    "script_bytes": 32800,
+    "staged_bytes": 212564,
+    "input_module_bytes": 27336,
+    "input_slot_bytes": 28672,
+    "kernel_ram_words": 48,
+    "firmware_called": false,
+    "runtime_watchdog": false,
+    "ordinary_selector": true
+  },
+  "checks": {
+    "c_tests": 62,
+    "python_tests": 639,
+    "make_test_passed": true,
+    "make_test_sha256": "19e8194b4a517d42365e1fc553cddf307ac4ab46ce3232254f1a1e11d09bb651",
+    "audit": {
+      "audit": "pass",
+      "source_files": 1224,
+      "json_files": 215,
+      "markdown_files": 167,
+      "errors": [],
+      "limitations": "Not a comprehensive secret scan, copyright audit or hardware validation."
+    }
+  },
+  "source_hashes": {
+    "applehv/restart_trace.py": "dd87e71c87e5fde45bf3b2a5b1b5d7ad60d0a03bc8c336debdd0c5439d229754",
+    "applehv/uboot_guard.py": "80e8dfde022159ee380637d0d9b0cbe16489ec5aa1149220becfaf493f7d2c74",
+    "platform/native/pinephone-xnu-restart/trace.c": "ebd03f85f369899bbbdb5920fb8e93c6151b493707e0011cb8d35996f6adf266",
+    "platform/native/pinephone-xnu-input/native_buttons.c": "e4de32057e9dd5d7b5a334ef6da8d23e543056a2f4cdda8d8661d788433b88d5",
+    "platform/baremetal/pinephone-a64-a32-display-handoff/native_reset_vector.S": "093ddbda75c4fe0737b30ef415865010b999b1f88c393de47de9a7b9fd0ac594",
+    "platform/baremetal/pinephone-a64-a32-display-handoff/reset_trace_el2.S": "e1485d099a5e1252ff550c3a7823d76787733f91735d99e519928bad59baa55c"
+  },
+  "limits": [
+    "CPU fixture is original synthetic execution, not physical MMIO proof",
+    "Corrected CRC byte order and per-step hush guards passed on physical U-Boot",
+    "One physical restart confirmation as requested by the owner; ordinary menu observed through UART, back-buffer visual acceptance remains separate",
+    "final-only profile has not replaced the accepted profile yet"
+  ],
+  "uboot_guard_observations": {
+    "evidence": "work/restart-el2-20261005-001/physical-trial1/capture-window1/run1/uart-live.raw",
+    "first_attempt_entered_xnu": false,
+    "crc_store_byte_order": "network order; itest.l reads little endian",
+    "missing_bootargs_delete_exit": "failure",
+    "multiline_and_chain_preserves_failure": false,
+    "corrected_guard": "independent status variable gates every step; absent bootargs accepted; network-byte-order CRC operand",
+    "recovered_to_jumpdrive": true,
+    "uart_reader_release_acknowledged": true
+  },
+  "physical_confirmation": {
+    "passed": true,
+    "hardware_executed": true,
+    "markers": {
+      "native_drain_complete": {
+        "offset": 177265,
+        "seconds": 59.207
+      },
+      "selector_record_cleared": {
+        "offset": 177364,
+        "seconds": 59.217
+      },
+      "fallback_armed": {
+        "offset": 177518,
+        "seconds": 59.23
+      },
+      "el2_entry": {
+        "offset": 177647,
+        "seconds": 59.242
+      },
+      "ordinary_selector": {
+        "offset": 180049,
+        "seconds": 62.868
+      },
+      "default_choice": {
+        "offset": 180087,
+        "seconds": 74.896
+      },
+      "explicit_recovery": {
+        "offset": 181247,
+        "seconds": 80.977
+      },
+      "jumpdrive": {
+        "offset": 181284,
+        "seconds": 80.977
+      },
+      "post_reset_spl": {
+        "offset": 177746,
+        "seconds": 60.326
+      }
+    },
+    "el2_to_spl_seconds": 1.084,
+    "ordinary_selector_observed": true,
+    "physical_reset_required": false,
+    "firmware_reset_called": false,
+    "runtime_watchdog": false,
+    "uart_sha256": "8cd2643b9200ee53d27b19070f1bbd2c0aca8fc3f73415f5311ccb809dabe3a7",
+    "uart_bytes": 181769,
+    "legacy_template_mach_reboot_gate": false,
+    "gate_note": "Direct WDOG0 does not print the stock MACH Reboot banner; acceptance uses ordered stock unmount/drain, qualified EL2 entry, new SPL, ordinary selector and explicit recovery.",
+    "uart_reader_release_acknowledged": true,
+    "script_verified_by_full_uart_sha256": true,
+    "panic_count": 0
+  },
+  "recovery": {
+    "passed": true,
+    "device_writes": false,
+    "region_count": 14,
+    "full_1g_readback_sha256": "7e964cb228db2a8199837322ffa387ed3e92a1735689d3dcbec6aa12d884f98b",
+    "full_1g_readback_bytes": 1073741824,
+    "root_unchanged": true,
+    "outside_private_7e18_data_unchanged": true,
+    "volumes": {
+      "root": {
+        "first_sector": 6293504,
+        "bytes": 433274880,
+        "sha256": "cd86af7b7531c025ddb410f14481427415cdf54691616c9fa8f3f1cdce247636",
+        "fsck_exit": 0,
+        "attributes": "0x100",
+        "unmounted_clean_bit": true
+      },
+      "data": {
+        "first_sector": 7141376,
+        "bytes": 536870912,
+        "sha256": "0599ad50b027f58a2dd38f309fde92b961fb1abc678e3e194fbee814e8a07fda",
+        "fsck_exit": 0,
+        "attributes": "0x80000100",
+        "unmounted_clean_bit": true
+      }
+    },
+    "ordinary_selector_observed": true
+  },
+  "photos": {
+    "passed": true,
+    "source_data_sha256": "0599ad50b027f58a2dd38f309fde92b961fb1abc678e3e194fbee814e8a07fda",
+    "source_unchanged": true,
+    "all_seven_pre_run_images_unchanged": true,
+    "JPEG_count": 4,
+    "PNG_count": 3
+  },
+  "evidence": [
+    {
+      "path": "work/restart-el2-20261005-001/physical-trial3/protected-before.json",
+      "sha256": "5ab3d9a3afc4a0c1bf79337cf3b5011564ecc562fdbb76a9129aadc878f1a65d"
+    },
+    {
+      "path": "work/restart-el2-20261005-001/physical-trial3/stage1/report.json",
+      "sha256": "b80ad22b01aded6acd2c427606788a91472faec112bea6e5b8a3d7ff1ab374ad"
+    },
+    {
+      "path": "work/restart-el2-20261005-001/physical-trial3/capture-window1/run1/report.json",
+      "sha256": "eb52e47702cd74a4125120ab41fab5cd85e806cc23b311123717989c7d5bc98d"
+    },
+    {
+      "path": "work/restart-el2-20261005-001/physical-trial3/capture-window1/run1/timeline.jsonl",
+      "sha256": "cda329c031439b1e40db656e519ed463a5736fcdb816f39de563fabd7d6aa633"
+    },
+    {
+      "path": "work/restart-el2-20261005-001/physical-trial3/restart-confirmation.json",
+      "sha256": "c4d020462e6d15cd0079a9fc880ca7923d9bd491677eb403b81ad3a465e9edf1"
+    },
+    {
+      "path": "work/restart-el2-20261005-001/physical-trial3/recovery/recovery-report.json",
+      "sha256": "63f75525621fd8914c93f92706545fed5d8bb07f84e29aef4d06066dae46ad9b"
+    },
+    {
+      "path": "work/restart-el2-20261005-001/physical-trial3/recovery/photos/report.json",
+      "sha256": "2fb56b779a89daaa3af7a0f7f159e753bb57b7780b479fc7c014dece66a2550b"
+    },
+    {
+      "path": "work/restart-el2-20261005-001/physical-trial3/recovery-preflight/recovery-automount-resumed.json",
+      "sha256": "ffa4673ee3b4e91724660639038192acbe6b04167dbb1b516997b21c96190db1"
+    }
+  ]
+}

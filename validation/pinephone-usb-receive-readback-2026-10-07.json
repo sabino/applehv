@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "passed": true,
+  "acceptance_scope": "Physical EP2 descriptor byte readback and protected recovery; not stock BSD/TLS consumption or automatic preflight",
+  "physical_executed": true,
+  "profile": "iphone313-emmc-usb-receive-readback1",
+  "manifest_sha256": "337b2f5a7f33f4379dbfa292fb3b2ae942185729a9a828b34c4f1fe53099b86a",
+  "module_bytes": 128437,
+  "module_sha256": "a84682450797e5f60ac7930fae26bfb55df419b527f495ecf4b4f56161780702",
+  "native_tests": 66,
+  "python_tests": 803,
+  "strict_114_qemu_boot_reboot_pass": true,
+  "nonempty_records": 49,
+  "per_byte_descriptor_readback_matches_all_nonempty": true,
+  "source_checksum_matches_all_nonempty": true,
+  "source_bytes": 15870,
+  "readback_bytes": 15870,
+  "records_count": 53,
+  "cancelled_zero_byte_completions": 4,
+  "short_or_mismatched_readbacks": 0,
+  "first_encrypted_request_records": [
+    {
+      "ordinal": 46,
+      "endpoint": 2,
+      "requested": 32768,
+      "actual": 110,
+      "source": 110,
+      "fnv32": 200619797,
+      "writes": 2,
+      "flags": 0,
+      "readback": 110,
+      "status": 0,
+      "synchronize": 0,
+      "complete": 0,
+      "matching_host_out_indices": [
+        45
+      ],
+      "source_counts_and_copy_results_valid": true
+    },
+    {
+      "ordinal": 47,
+      "endpoint": 2,
+      "requested": 32768,
+      "actual": 73,
+      "source": 73,
+      "fnv32": 2233060899,
+      "writes": 2,
+      "flags": 0,
+      "readback": 73,
+      "status": 0,
+      "synchronize": 0,
+      "complete": 0,
+      "matching_host_out_indices": [
+        46
+      ],
+      "source_counts_and_copy_results_valid": true
+    },
+    {
+      "ordinal": 48,
+      "endpoint": 2,
+      "requested": 32768,
+      "actual": 4585,
+      "source": 4585,
+      "fnv32": 2614334144,
+      "writes": 72,
+      "flags": 0,
+      "readback": 4585,
+      "status": 0,
+      "synchronize": 0,
+      "complete": 0,
+      "matching_host_out_indices": [
+        47
+      ],
+      "source_counts_and_copy_results_valid": true
+    }
+  ],
+  "record_overflow": 0,
+  "active_overflow": 0,
+  "unmatched": 0,
+  "listener_before_first_attach": true,
+  "enumeration_seconds": 124.529,
+  "recovery_seconds": 388.784,
+  "host_restart_attempted": false,
+  "automatic_preflight_without_restart": false,
+  "automatic_jumpdrive_recovery": true,
+  "uart_reader_released": true,
+  "independent_dump_recovery_armed": true,
+  "whole_capture_passed": false,
+  "whole_capture_limits": {
+    "unknown_ownership_events": 3,
+    "bulk_capture_counts": {
+      "admitted_bulk_events": 166,
+      "bulk_completion_identity_missing": 3,
+      "non_mux_bulk_events_discarded": 44,
+      "unknown_bulk_events_discarded": 1530
+    }
+  },
+  "protected_regions_byte_identical": true,
+  "protected_region_count": 12,
+  "boot_file_count": 850,
+  "fat_sha256": "061c5aeac35da0ee608d4270b8a283588cbf741195fdfed30f7031f60425d552",
+  "automount_resumed": true,
+  "apple_userland_text_changes": 0,
+  "physical_guest_writes": false,
+  "records": [
+    {
+      "path": "work/usb-mux-handshake-20261007-001/receive-readback-usb1/build-receipt.json",
+      "sha256": "610750bf92fce87ffcf0bde2cfe618a6bc28cd9babba263625adc16d24b4c60d"
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/receive-readback-usb1/profile-build-receipt1.json",
+      "sha256": "1533803048f7402d4306d2db7c57ca7dbc99fc357dd268bfa9ca95b4938d1d02"
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/receive-readback-usb1/usb-receive-readback1-router1.json",
+      "sha256": "e8c399f5ad9ed221390a88f620faa6faadbeb1eb3007fb7180196de98e553cd0"
+    },
+    {
+      "path": "work/emmc-boot-20261006-001/stage-usb-receive-readback1/report.json",
+      "sha256": "8a8efb7cdda7e34b662f42405eb890a500b46289fe8555bcb5b80f1bc3994887"
+    },
+    {
+      "path": "work/emmc-boot-20261006-001/usb-receive-readback-run1/report.json",
+      "sha256": "1946d22e116e7b1a1289a8d8060e516ec5dcc245cde6075902288b6d38bc435d"
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/receive-readback1-host-probe1/report.json",
+      "sha256": "c465c3e9dddb70f60bb2f0e52226610b8cc24379f2737fd5ab7d9ae2907d719d"
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/receive-readback1-analysis.json",
+      "sha256": "53d83466742cc14cb5f7d8cc456c774596d2fb71ab084725fcca5bf2c078d1db"
+    },
+    {
+      "path": "work/emmc-boot-20261006-001/recovery-usb-receive-readback1/report.json",
+      "sha256": "0465ada4535f79756ef4dc3bcaae5f324831ce961bd6baa00bc7e0a5a76a4b9d"
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/receive-readback-make1.log",
+      "sha256": "aee9cadce049b4c3c94be12ce59f807026de7dbaa2e648c816a4adbbf78a7396"
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/receive-readback114-regression1/run1/report.json",
+      "sha256": "fa6a0b0980dc055404563530581d689b3a32db3a2ce6d976801586304ddc58f9"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-24",
+  "issue": "AHV-020",
+  "machine": "applehv-pinephone-contract",
+  "complete_pinephone_emulation": false,
+  "apple_code_executed": false,
+  "physical_irq_tested": false,
+  "qemu_local_commit": "c5a239f8b46d2682f18abe8895ff39f864b60c48",
+  "qemu_sha256": "13cd54468828691f912f0b4fe628db2099f2e8f79ac34bc00ddc7853bd0b736d",
+  "aarch32_run": {
+    "passed": true,
+    "input_arch": "aarch64-image",
+    "guest_arch": "aarch32-svc",
+    "mmu_enabled": false,
+    "dtb_sha256": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+    "image_sha256": "2f5996034f38b5d2a32b5e96d5bab01840e79e8d21fd326c52ac0cdf25cebcc2",
+    "image_size": 1575657,
+    "cpsr": "0x000001d3",
+    "gicd_typer": "0x00000008",
+    "cntfrq_hz_in_qemu": 62500000,
+    "irq_id": 30,
+    "serial_marker": "A32_TIMER_IRQ_PASS",
+    "stopped_by_runner": true,
+    "private_evidence": "work/pinephone-a32-irq-probe-002/report.json"
+  },
+  "aarch64_irq_regression": {
+    "passed": true,
+    "private_evidence": "work/pinephone-irq-probe-002/report.json"
+  },
+  "missing_for_iphone_os": [
+    "xnu933_a53_entry_adaptation",
+    "aarch32_mmu_cache_and_legacy_ppmr_replacement",
+    "a64_board_boot_and_drivers",
+    "userspace_boot_and_app_validation"
+  ],
+  "emmc_written": false
+}

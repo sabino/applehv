@@ -1,0 +1,26 @@
+From f3e0446c38b1b29f1eb31ade45b26458c00b4799 Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Mon, 28 Sep 2026 18:22:19 -0300
+Subject: [PATCH] pinephone: expose read-only PB_CFG0 reset mux for PIO probe
+
+---
+ hw/arm/virt.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 11c020c..ca52e39 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -3340,6 +3340,9 @@ static MemTxResult pinephone_contract_pio_read(void *opaque, hwaddr offset,
+      * have board consumers here. Other register words fail closed.
+      */
+     switch (offset) {
++    case 0x24: /* PB_CFG0: unused PB0-7 retain the reset mux. */
++        *data = 0x77777777;
++        return MEMTX_OK;
+     case 0x28:
+         *data = s->pb_cfg1;
+         return MEMTX_OK;
+-- 
+2.55.0
+

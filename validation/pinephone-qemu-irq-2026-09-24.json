@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-24",
+  "issue": "AHV-020",
+  "machine": "applehv-pinephone-contract",
+  "qemu_base": "virt-6.2",
+  "complete_pinephone_emulation": false,
+  "apple_code_executed": false,
+  "physical_irq_tested": false,
+  "qemu_local_commit": "c5a239f8b46d2682f18abe8895ff39f864b60c48",
+  "qemu_sha256": "13cd54468828691f912f0b4fe628db2099f2e8f79ac34bc00ddc7853bd0b736d",
+  "qtest": {
+    "passed": true,
+    "synthetic_inputs": true,
+    "cpu_executed": false,
+    "observations": [
+      "reset",
+      "blue-data-without-output-mode",
+      "blue-output",
+      "both-outputs",
+      "blue-input",
+      "gic-distributor-alias",
+      "gic-cpu-alias",
+      "system-reset",
+      "reject-gicv3"
+    ],
+    "private_evidence": "work/pinephone-irq-probe-002/qtest-report.json"
+  },
+  "el1_timer_run": {
+    "passed": true,
+    "arch": "aarch64",
+    "image_sha256": "0270e1e66c8a66d295ce4bfc667699d40be47c41a69ba65a73b7ff71daa369ef",
+    "dtb_sha256": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+    "current_el": "0x4",
+    "gicd_typer": "0x8",
+    "cntfrq_hz_in_qemu": 62500000,
+    "irq_id": 30,
+    "serial_marker": "EL1_TIMER_IRQ_PASS",
+    "stopped_by_runner": true,
+    "private_evidence": "work/pinephone-irq-probe-002/report.json"
+  },
+  "previous_cpu_probe_regression": {
+    "passed": true,
+    "blue_led": true,
+    "green_led": false,
+    "private_evidence": "work/pinephone-qemu-contract-005/report.json"
+  },
+  "regression": {
+    "qemu_arm_build_passed": true,
+    "ipod_multitouch_qtest_observations": 13,
+    "ipod_mbx_2d_qtest_observations": 55,
+    "ipod_mbx_3d_qtest_observations": 32,
+    "ipod_interactive_run_retested": false
+  },
+  "physical_comparison": {
+    "user_confirmed_blue_led": true,
+    "uart_captured": false,
+    "el1_irq_captured": false,
+    "generic_timer_frequency_captured": false
+  },
+  "emmc_written": false
+}

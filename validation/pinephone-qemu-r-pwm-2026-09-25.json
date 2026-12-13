@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "machine": "applehv-pinephone-contract",
+  "qemu_local_commit": "365e9d511fd9ff27a651c0d40e12158615b2765b",
+  "qemu_sha256": "475b5b91a3bd41844c6b3319583c3f8b3b96fe695191193b0b150479b55d63e9",
+  "dtb_sha256": "48067a76594bf8689d29af8e9ed2dbdab1308b19d8f8d0a190e4216d9171526a",
+  "nuttx_image_sha256": "ed981cbe557913c146b970978bed13e179170078eb930ae120825b52b3b925fb",
+  "secure_off_passed": true,
+  "secure_on_passed": true,
+  "supported_register_words": ["0x01f03800", "0x01f03804"],
+  "observed_control_and_period": ["0x0000005f", "0x04af0437"],
+  "unsupported_read_and_write_fault": true,
+  "complete_r_pwm_emulation": false,
+  "full_nuttx_next_abort_far": "0x01c0c000",
+  "full_nuttx_next_abort_elr": "0x400bb08c",
+  "full_nuttx_next_register": "TCON0 global control write",
+  "fb_register_completed": false,
+  "physical_device_used": false,
+  "private_probe_evidence": "work/qemu-r-pwm-evidence-001/report.json",
+  "private_initializer_evidence": "work/qemu-r-pwm-fel-001/fel"
+}

@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-058",
+  "date": "2026-10-07",
+  "status": "PASS_TWO_VIRTUAL_INPUT_FRONTIER_NEXT_CLOCK_GATE_PARKED",
+  "source_sha256": {
+    "platform/native/ios6-10b500-buttons/frontend.h": "2fbb446d2fba1476717dfc9b77551c175451bc166d869d13c1c3d9b7369dd63c",
+    "platform/native/ios6-10b500-buttons/frontend.c": "8c022a1be5f117ba8d05930c749bf18282b27142d77c18f9d89f49560d1e93ef",
+    "platform/native/ios6-10b500-buttons/entry.S": "e54d1500e9876d52caed923f04e90a7b35c2ef4769524c9dc7e7b39a7c212e6e",
+    "platform/native/ios6-10b500-buttons/native.c": "0c3e7832bf5fbe934e1319d17ec0039e4447399bdf8cc5b10769ed5509b0c061",
+    "applehv/ios6_10b500_buttons.py": "f47053c0b126f587b152b681b3f36d8671f74a5f9180fc667e1fd17261a2f939",
+    "scripts/run_ios6_10b500_buttons_qemu.py": "77010d1f71e349c17eb2c1beecf25ed48bfd961e227eb4d49f0560654d3f3179",
+    "tests/test_ios6_10b500_buttons.py": "871f5053161c173379f3d923f28848186ca7dce326cb87401e5dc04190cfe1f1",
+    "tests/ios6_buttons_frontend_test.c": "b66218d55fb609c36898924c3f03d742fd55044d04ea359284857a9790073018",
+    "tests/ios6_buttons_native_test.c": "079e1de84e2637b19b7becae0e30fa2bc5253887b6ef7420d122671b691d56bd"
+  },
+  "inputs_unchanged": {
+    "work/next-ios-feasibility-20261007-001/B/iPhone2,1/kernel-decoded/Kernelcache.bin": {
+      "bytes": 11821056,
+      "sha256": "ec4787ac012567f9c10ba2d5ab611058545bce7e17cd95ef310eba94bfca9b78"
+    },
+    "work/next-ios-feasibility-20261007-001/B/iPhone2,1/kernel-decoded/DeviceTree.bin": {
+      "bytes": 57856,
+      "sha256": "6608eba10d4a1086a4d3f5d299b8b9582bcb27262206152ea4029ca1a25718ad"
+    },
+    "vendor/qemu-ios/build-applehv-aarch64/qemu-system-aarch64": {
+      "bytes": 91257888,
+      "sha256": "fc5b34c3af2f48b774d5b683f0544dfad9469b58ec4b7b76972767a52f28c01c"
+    },
+    "work/pinephone-arm64-probe-003/card-backup/sun50i-a64-pinephone-1.2.dtb": {
+      "bytes": 35950,
+      "sha256": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6"
+    }
+  },
+  "footprint": {
+    "code_start": "0x80789300",
+    "code_capacity": 3496,
+    "actual_flat_bytes": 2012,
+    "code_sha256": "efd6134d259e8b09e305958cb32e9693e7fc24dfe2ff96b0303442a88c4d5a2c",
+    "text_end": "0x80789adc",
+    "literal_rodata_padding_included": true,
+    "context_start": "0x81002000",
+    "context_end": "0x810023f0",
+    "existing_XN_data_reserve": [
+      "0x81000000",
+      "0x81010000"
+    ],
+    "no_new_execute_permission": true,
+    "preserved_dormant_original_pmgr_UDF_entries": [
+      "0x8078971c",
+      "0x8078977c",
+      "0x807899e8",
+      "0x80789bd0",
+      "0x80789d58",
+      "0x80789e00",
+      "0x80789e10",
+      "0x80789e40",
+      "0x80789ee0",
+      "0x80789ee4",
+      "0x80789f2c",
+      "0x8078a088",
+      "0x8078a090",
+      "0x8078a098",
+      "0x8078a0a0",
+      "0x80789e68"
+    ],
+    "accepted_pmgr_prefix_bytes": 1646,
+    "accepted_pmgr_prefix_sha256": "df64c7a9733e5b998f84e80f3d4d2076abf242236edaf2b2da21e500d1ad5db3",
+    "delta_intervals": [
+      [
+        "0x80988550",
+        "0x80988554"
+      ],
+      [
+        "0x80789300",
+        "0x80789adc"
+      ]
+    ],
+    "everything_outside_intervals_identical": true,
+    "tree_bootargs_Image_module_identical_to_accepted_pmgr": true,
+    "current_frozen_recipe_rebuild_identical": true
+  },
+  "focused_tests": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 ASAN_OPTIONS=detect_leaks=0 python3 -B -m unittest tests.test_ios6_10b500_buttons -v",
+    "passed": 5,
+    "seconds": 2.436,
+    "ASAN_UBSAN_policy_and_actual_native": true,
+    "full_make_owned_by_root": true
+  },
+  "environment_failure_no_guest": {
+    "out": "work/ios6-qemu-20261007-001/buttons-publication-001",
+    "reason": "sandbox denied local QMP Unix socket bind; no guest UART created"
+  },
+  "actual_boot": {
+    "out": "work/ios6-qemu-20261007-001/buttons-publication-002",
+    "stopped_on": "stock panic",
+    "two_input_prepared": true,
+    "actual_released_source_reads": [
+      "AHV virtual Buttons HID input=0 down=0 state=0",
+      "AHV virtual Buttons HID input=1 down=0 state=0"
+    ],
+    "CPUIdle_allocator_and_CPU_setup_observed": true,
+    "next_first_fault": "function-clock_gate is genuinely absent; AppleS5L8920XIO::start caller0x80787c77",
+    "normal_Darwin_banner": false,
+    "launchd": false,
+    "root_storage": false,
+    "stock_reset": false,
+    "stock_registry_publication_independently_queried": false,
+    "stock_open_observed": false
+  },
+  "actual_host_stimulus": {
+    "out": "work/ios6-qemu-20261007-001/buttons-stimulus-001",
+    "receipt_sha256": "72dde9fecdca99bbdb240e5cf7a826875d0fe751f4a7a6e03e8caf3cce2759b6",
+    "actual_QOM_masks": [
+      1,
+      0,
+      2,
+      0
+    ],
+    "qom_readbacks_and_stock_update_returns": true,
+    "terminal": "four_actual_stimuli_observed",
+    "source_assets_unchanged": true,
+    "trace_decoded_stock_keyboard_dispatch": "0x8076bad8",
+    "stock_hid_client_delivery_proven": false,
+    "physical_IRQ": false
+  },
+  "limitations": [
+    "Original PMGR full lifecycle/unload/complete indirect call graph remains unaccepted; all identified dormant entry halfwords retain existing UDF",
+    "Bridge IO mapping retained for kernel lifetime; no unmap binding admitted",
+    "No five-input stock GPIO contract claimed",
+    "Software timer/workloop delivery only",
+    "Normal root/BSD/launchd/reset/UI still unaccepted"
+  ],
+  "artifact_hashes": {
+    "work/ios6-qemu-20261007-001/buttons-publication-002/buttons-report.json": "0e958b2bb4d1fcf67c12540aa8eb37cc532ffccdee8c7fd6c3254aa12243e028",
+    "work/ios6-qemu-20261007-001/buttons-publication-002/report.json": "3bd8a06adce1c99a3c99d4a881faf3c8732e450493a452aa623d385ff381fc4d",
+    "work/ios6-qemu-20261007-001/buttons-publication-002/uart0.txt": "4aadcc1a250899f7c82bb65f5042ee8839e1010d1026c3dcd43b45ab95583c95",
+    "work/ios6-qemu-20261007-001/buttons-stimulus-001/uart0.txt": "f4607d6bdc1956a6ff105db2ae5f83cf2d9ca6d8dddacaee0e78aff33da4e4ec",
+    "work/ios6-qemu-20261007-001/buttons-stimulus-001/qemu.log": "eda51c8623692e4a0a5f42f9cea5573a6761a163006a6975f333bfda111fd7a4",
+    "work/ios6-qemu-20261007-001/buttons-build-006/build-receipt.json": "4ee2fd5a1f3e8736c17f316db5685a716f69511118fe66f3b53188e41a5d785f"
+  },
+  "physical_executed": false,
+  "storage_attached": false,
+  "network_attached": false,
+  "qemu_source_modified": false,
+  "disk_free_bytes": 173328097280,
+  "kind": "QEMU two virtual Buttons inputs and next genuine clock-gate frontier",
+  "passed": true,
+  "root_verification": {
+    "focused_tests": 5,
+    "ctests": 65,
+    "python_tests": 763,
+    "skips": 0,
+    "full_make_test_passed": true,
+    "tests_log": "work/ios6-qemu-20261007-001/make-test-buttons1.log",
+    "root_focused_log": "work/ios6-qemu-20261007-001/buttons-contract-001/root-focused-tests.log"
+  },
+  "integration_receipt_sha256": "e68b5f03032932cf03d1f47165df0955d6bddee3dc52c755ce2d6e6498a8d6b3"
+}

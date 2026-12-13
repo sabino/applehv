@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "kind": "physical-pinephone-display-bringup",
+  "board": "PinePhone v1.2a, A64, reported 3072 MiB",
+  "dram_test": {
+    "address": "0x43000000",
+    "bytes": 4096,
+    "patterns_matched": 2,
+    "original_restored": true
+  },
+  "aarch64_dram_entry": {
+    "blue_led_camera_confirmed": true,
+    "watchdog_return_to_fel": true
+  },
+  "lcd": {
+    "payload_sha256": "3a5dfcce9b5e55e68ab813045506adff29c77170b906819a45d9a1969b94c810",
+    "upload_chunks": 78,
+    "readback_matches": true,
+    "launch_requested": true,
+    "observation": "screen dark during 16-second test; no test pattern verified",
+    "watchdog_return_to_fel": true
+  },
+  "sram_retention": {
+    "address": "0x28000",
+    "bytes": 4096,
+    "reset": "one-second whole-system watchdog through existing SD FEL stub",
+    "retained": true,
+    "original_restored": true,
+    "scope": "single physical trial; no general retention guarantee"
+  },
+  "storage_writes_in_these_tests": false,
+  "xnu_executed_on_phone": false,
+  "evidence": [
+    {
+      "path": "work/pinephone-fel-dram-001/report.json",
+      "sha256": "938b8aa5beb081a174d5ed54036225b922e4da8e46a9f77cce3eb30def05ea54"
+    },
+    {
+      "path": "work/pinephone-watchdog-fel-001/report.json",
+      "sha256": "1a9ba9625e8d3fa03d3be01357657302ca47a43694664f3bef96d2c20a27677b"
+    },
+    {
+      "path": "work/pinephone-watchdog-a64-001/report.json",
+      "sha256": "d2f678077281c3a5ce496d7fb7a7672c3576db582d36afcfd00917f8831cfaea"
+    },
+    {
+      "path": "work/pinephone-watchdog-marker-physical-001/report.json",
+      "sha256": "ce402d31b558044e289be7d7567c2bd59d1cabfaa97e393fe1879d8efc017782"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-001/upload.json",
+      "sha256": "b5693368bde7a76f5ed05e1d73f0735144d96e305e339296ca9bae7567eb580b"
+    },
+    {
+      "path": "work/pinephone-fel-lcd-upload-001/report.json",
+      "sha256": "3c253d245818f73b11905954fbce6951eaa2e9851ad7d491be64aa54c3afbbdd"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-002/report.json",
+      "sha256": "efe8bce840fc0b8b3cf833555a89e26be74c6e1d1bc0e341316ed366342d2214"
+    },
+    {
+      "path": "work/pinephone-sram-retention-001/report.json",
+      "sha256": "29b8f52f472e2509d5a100725700564dc57f45ea032247f90f0d17c119bcd6a3"
+    },
+    {
+      "path": "work/pinephone-fel-lcd-upload-002/report.json",
+      "sha256": "8a462d5e3675c9c77c0ed9fe598a301c909cfe5ac9e0e7db6693c21c48ef029a"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-003/report.json",
+      "sha256": "894eb13742bd890d68f29cc091aa367dfa4815734ae0707228cf4ea0778b60be"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-003/decoded.json",
+      "sha256": "5c436e4ce11b01eff30f8bacb7c518c30ff7ce6b56c8dc5a2f0e9e0f97e90001"
+    },
+    {
+      "path": "work/pinephone-fel-lcd-upload-003/report.json",
+      "sha256": "3b00708808a727c46d96952bd5eda287c8306e8e2773563973f0dfc1682d787f"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-004/report.json",
+      "sha256": "3f4294111d9581c00162d8c36c0b4eb0015ff79e1674a8b8dd005482ad3e6564"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-004/decoded.json",
+      "sha256": "cd1f2fd4e89318fc3989974f0942aa6faf95976607821ab7c99e1b12dad0bf71"
+    },
+    {
+      "path": "work/pinephone-fel-lcd-upload-004/report.json",
+      "sha256": "a1e3c33dad6e4a57a60bf97dc7f95f4110ba43a3331095699fae194460c20063"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-005/report.json",
+      "sha256": "c3e58e0e64c371a884d810889d8141d7bdaa38b11c982f67e2f8ea0e808bfa65"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-005/decoded.json",
+      "sha256": "923ad4812493ba49bea191518967a91595bb0b6d96e3809aae2a26e672bd4d63"
+    },
+    {
+      "path": "work/pinephone-fel-lcd-upload-005/report.json",
+      "sha256": "b25d853a84ce02efb933d588af8f5bc53cb886f59deadd4f9d222f43dfdaa01b"
+    },
+    {
+      "path": "work/pinephone-fel-lcd-upload-006/report.json",
+      "sha256": "dad3d93652b2a9ae861053c86aa2b219d8f31cfacf8e799ae8e59ced9f232a60"
+    },
+    {
+      "path": "work/pinephone-fel-lcd-upload-007/report.json",
+      "sha256": "ced2f17205d5b7583a03e1a3c0ce5a98b79c7f00aee6a6ea0a29399ac0205f30"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-006/report.json",
+      "sha256": "78f3041ceb63264e7e75f884074b1ca7d79d1ff7675935b66f3bf8462d9456be"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-006/decoded.json",
+      "sha256": "80c2806ea892a5b76513355904a15533d0efe785c70307befe0bc0bfa084c809"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-007/report.json",
+      "sha256": "ff908f08ac37aa5d094f65e0c4609a67ae087da0e5d7c8f63b98637dd2834f00"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-007/decoded.json",
+      "sha256": "d53db4898c3e63562839ab787737187fc77af9c30a812dc0643f8f7ef8699a14"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-008/report.json",
+      "sha256": "32f9f9f7d3a974ae3f2dfa56f38dbeb4fa51ae7d832ac060149b12effec9fcdb"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-008/decoded.json",
+      "sha256": "80659cd9c8a1ab94435fcff06bae92e0015b7809ffea912001ad40d90ae98bfb"
+    },
+    {
+      "path": "work/pinephone-sram-a1-retention-001/report.json",
+      "sha256": "04c6f8231dbd57b02358055d05b76d1690d784a559887aca730eb0bf26a667dc"
+    },
+    {
+      "path": "work/pinephone-fel-lcd-upload-008/report.json",
+      "sha256": "6b29cf18a375b5225da73f0d396e48c5478ec9d93e8893cb306ed09173073f9e"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-009/report.json",
+      "sha256": "beaa7a2728025949dbc7b70ee5b588afd07697ad524780ba351e717cc08185f4"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-009/decoded.json",
+      "sha256": "87da451827e3f7fc84aa47952ba4f1125e550ca0b1137fcd00837acbe088ba68"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-009/fel-ccu-readback.txt",
+      "sha256": "c11e0b62e5aae9402e0caa174286e50fb3281db6853a9abf2e702d1392671caa"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-009/fel-a64-ccu-security-readback.txt",
+      "sha256": "aefd549bfb101a871957118609fbb95ac22b85a7a9440077d26d49588da0a948"
+    },
+    {
+      "path": "work/pinephone-fel-lcd-upload-009/report.json",
+      "sha256": "a70d76fceaa160d6bffcf21526dbd6d336414361371657a233ac26897a166931"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-010/report.json",
+      "sha256": "1161c6cd41d834c352d3906b575887d384b3662ac79e72e7df6ca027f6804c13"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-010/decoded.json",
+      "sha256": "e5c3e6000b1bf2eb693f20b7df356daa177c239b48ba26480ee53439181ff76f"
+    },
+    {
+      "path": "work/pinephone-fel-lcd-upload-010/report.json",
+      "sha256": "5b2b7a5d77f2d375b0ea4f793ea0fdb55e7a2a5aec17c64de160fc9395137ce4"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-011/report.json",
+      "sha256": "3ef18b7b2a032542a05d6636393be2282eca0662408cbedb11a45d3c189021df"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-011/decoded.json",
+      "sha256": "2882319da882d5dc2db00f06711b515b3db6f6b24626fbbf5a4693701444f7a6"
+    },
+    {
+      "path": "work/pinephone-fel-lcd-upload-011/report.json",
+      "sha256": "0bf76f8c6afd20397a81367dff9b0f12384ceca4408cd2646246ee4eef0ae139"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-012/report.json",
+      "sha256": "6ce76c3f1099a2393e185775b38a1b09e3cc87150f4245bae2c66e81ab03a4b8"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-012/decoded.json",
+      "sha256": "5a16563bb6a2511058c071d049f1ee04224e7a75bee7fc20764f00b6496cc697"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-012/frame-032.jpg",
+      "sha256": "be6070717d75dac35a9ea06765e6d40ca709a41b4410d1fd8ed6e91cc8450a12"
+    }
+  ],
+  "boot_journal": {
+    "physical_captured": true,
+    "image_sha256": "806bd69fcffa1242d9944a8de11d55f2a34d79e84f06233e3f4ac92ccd1227b1",
+    "sram_address": "0x28000",
+    "bytes": 4096,
+    "next_seq": 2074,
+    "latest_stage": 9,
+    "meaning": "arm64_chip_boot returned after MMU/board/UART init; board_late_initialize stage10 not observed",
+    "missing_slots": 0,
+    "partial_slots": 0,
+    "console": "retained 508-record tail contains NuttX register/task panic dump",
+    "watchdog_return_to_fel": true,
+    "sram_original_restored": true,
+    "limitation": "historical first tail lacked panic cause; subsequent first-window and corrected captures below supersede this frontier",
+    "first_window": {
+      "private_evidence": "work/pinephone-lcd-physical-004/decoded.json",
+      "latest_stage": 9,
+      "records": 508,
+      "assertion_file": "include/nuttx/timers/oneshot.h",
+      "assertion_line": 304,
+      "condition": "lower && frequency",
+      "interpretation": "timer lower half is a static object; its frequency read from CNTFRQ_EL0 is zero",
+      "timer_fix_validated": true
+    },
+    "timer_fix": {
+      "private_evidence": "work/pinephone-lcd-physical-005/decoded.json",
+      "image_sha256": "b46e347792ea4412c52b867194a4eacdfd99954402dd057f5c7b1a8e350d83e6",
+      "latest_stage": 12,
+      "records": 12,
+      "observed": "prior assertion cleared; reached fb_register; illuminated blank panel",
+      "test_pattern_verified": false,
+      "watchdog_return_to_fel": true
+    }
+  },
+  "current_frontier": {
+    "run": "work/pinephone-lcd-physical-012/report.json",
+    "image_sha256": "6396399df575c5b77910fefc6b3e4a6bd29b038f4ba57058501c45eb129949f6",
+    "test_pattern_visually_verified": true,
+    "visible": "RGB regions, translucent rectangle and circle",
+    "camera_evidence": "work/pinephone-lcd-physical-012/frame-032.jpg",
+    "pl_mux_before": "0x77777",
+    "pl_mux_after": "0x77277",
+    "framebuffer_registration": 0,
+    "test_pattern_function_completed": true,
+    "watchdog_recovery": true,
+    "sram_restored": true,
+    "physical_xnu": false,
+    "onscreen_text": false
+  },
+  "sram_a1_retention": {
+    "address": "0x12000",
+    "bytes": 4096,
+    "retained": true,
+    "original_restored": true,
+    "scope": "watchdog + current 8KiB SD FEL stub only; read before any SPL"
+  },
+  "pll_diagnostic": {
+    "run": "work/pinephone-lcd-physical-009/report.json",
+    "kernel_readbacks": [
+      "0x00000000",
+      "0x00000000",
+      "0x00000000"
+    ],
+    "fel_after_reset_pll_de": "0x03006207",
+    "fel_after_reset_a64_ccu_security": "0x00000000",
+    "hypothesis": "missing secure-to-nonsecure CCU handoff; TF-A A64 initializes CCU_BASE+0x2f0 to7",
+    "test_pattern_verified": false
+  },
+  "backlight_diagnostic": {
+    "run": "work/pinephone-lcd-physical-011/report.json",
+    "el3_ccu_security": [
+      "0x0",
+      "0x7"
+    ],
+    "r_pio_gate_before": "0x80",
+    "r_pio_reset_before": "0x0",
+    "pl_mux_before": "0x77777",
+    "pl_mux_after": "0x77777",
+    "pl_mux_final": "0x77777",
+    "pl10_function": 7,
+    "pwm_control": "0x5f",
+    "ph10_high": true,
+    "ui_dma_address": "0x400dca60",
+    "cpu_framebuffer_address": "0x400dca60",
+    "cpu_pixels": [
+      "0x80000080",
+      "0x80800000",
+      "0x80800000"
+    ],
+    "finding": "R_PIO pinmux setup did not take effect before its later clock/reset enable",
+    "fix_pending": false,
+    "fix_verified_run": "physical012"
+  },
+  "previous_frontier_run010": {
+    "run": "work/pinephone-lcd-physical-010/report.json",
+    "image_sha256": "711eab59508551314de58737f474a94bce865d205d89dba1526bbde61bd78dce",
+    "journal_address": "0x12000",
+    "pll_readbacks": [
+      "0x03006207",
+      "0x81001701",
+      "0x91001701"
+    ],
+    "all_display_initializers_return_zero": true,
+    "framebuffer_registration": 0,
+    "test_pattern_function_completed": true,
+    "test_pattern_visually_verified": false,
+    "camera_observation": "sideways phone screen dark at frames016,032,048",
+    "watchdog_recovery": true,
+    "journal_restored": true,
+    "limitation": "EL3 trace52/53 overwritten by fixed stage3 in this artifact; later PLL samples validate permissionfix"
+  },
+  "host_checks": {
+    "ctest": 10,
+    "python_tests": 250,
+    "audit": "pass"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "default_profile": "iphone-3.1.3",
+  "profiles": ["iphone-3.1.3", "iphone-1.1.4", "ipod-1.1.4"],
+  "tracked_stages": [
+    {"name": "firmware and userland extraction", "source": "scripts/prepare_public.py"},
+    {"name": "HFS formatter and checker source preparation", "source": "scripts/prepare_public_hfs_tools.py"},
+    {"name": "7E18 stock data-volume seed", "source": "scripts/prepare_public_data_7e18.py"},
+    {"name": "4A102 blank data-volume seed", "source": "scripts/prepare_public_data_4a102.py"},
+    {"name": "Three-profile eMMC layout, renderer root, daily boot tree and recovery routing", "source": "scripts/prepare_pinephone.py"},
+    {"name": "offline boot FAT packaging", "source": "scripts/prepare_public_boot_fat.py"},
+    {"name": "7E18 early kernel and tree integration", "source": "scripts/build_public_313_early_port.py"},
+    {"name": "7E18 read-only QEMU storage parent", "source": "scripts/build_public_313_storage.py"},
+    {"name": "7E18 QEMU AES parent", "source": "scripts/build_public_313_aes.py"},
+    {"name": "7E18 two-call SWP relink", "source": "scripts/build_public_313_swp_relink.py"},
+    {"name": "7E18 Stage 4 physical profile composition", "source": "scripts/build_public_313_stage4_profile.py"},
+    {"name": "7E18 Stage 4 private-calibration input merge", "source": "scripts/build_public_313_stage4_input.py"},
+    {"name": "7E18 Stage 4 display integration", "source": "scripts/build_public_313_stage4_display.py"},
+    {"name": "7E18 long-run watchdog-off profile", "source": "scripts/build_public_313_longrun_watchdog.py"},
+    {"name": "7E18 long-run parent without delayed BSD reboot", "source": "scripts/build_public_313_longrun.py"},
+    {"name": "7E18 clean Camera preview composition", "source": "scripts/build_public_313_clean_preview.py"},
+    {"name": "7E18 bounded persistent data composition", "source": "scripts/build_public_313_persistent.py"},
+    {"name": "7E18 Camera input parent", "source": "scripts/build_public_313_camera_input.py"},
+    {"name": "7E18 upright Camera parent composition", "source": "scripts/build_public_313_camera_profile15.py"},
+    {"name": "7E18 Camera and final-halt parent composition", "source": "scripts/build_public_313_camera_halt.py"},
+    {"name": "7E18 activation integration", "source": "scripts/build_public_activation_7e18.py"},
+    {"name": "4A102 activation integration", "source": "scripts/build_public_activation_4a102.py"},
+    {"name": "4A102 M68 original and manual Camera rebuild", "source": "scripts/build_pinephone_m68_manual_camera.py"},
+    {"name": "exact-build partition policy integration", "source": "scripts/build_public_partition_profile.py"},
+    {"name": "7E18 initial physical profile assembly", "source": "scripts/build_public_phone_profile_7e18.py"},
+    {"name": "7E18 late driver-layout profile assembly", "source": "scripts/build_public_313_trial5.py"},
+    {"name": "7E18 final-restart profile assembly", "source": "scripts/build_public_313_restart_profile.py"},
+    {"name": "7E18 final Camera adoption input relink", "source": "scripts/build_public_313_camera_adopt_input.py"},
+    {"name": "4A102 M68 manual Camera/halt composition", "source": "scripts/compose_public_m68_manual_halt.py"},
+    {"name": "4A102 N45 COW trial composition", "source": "scripts/build_public_n45_cow_trial.py"},
+    {"name": "production profile composition", "source": "scripts/compose_public_production_profile.py"},
+    {"name": "daily profile composition", "source": "scripts/compose_public_daily_profile.py"},
+    {"name": "offline image layout", "source": "scripts/build_pinephone_standalone_image.py"}
+  ],
+  "missing_stages": [
+    {
+      "name": "7E18 base and Stage 4 parent profiles",
+      "historical_sources": ["work/iphone313-qemu-20261002-001/build_swp_integration.py", "work/iphone313-qemu-20261002-001/stage4-input-power1/bind_touch.py", "work/iphone313-camera-20261003-001/build_camera_qemu12_clean.py"],
+      "required_result": "Build the normal Stage 4 input/display and clean Camera/input parents from the selected IPSW and tracked source; the new clean preview and persistence composers still need those inputs"
+    },
+    {
+      "name": "4A102 M68 parent profile",
+      "historical_sources": ["work/owner-feedback-20261005-001/prepare_legacy_candidates2.py", "work/owner-feedback-20261005-001/build_camera_manual2.py"],
+      "required_result": "Build the accepted M68 Camera parent profile from the selected IPSW, then use the tracked Camera, halt and timer builders for its later payloads"
+    },
+    {
+      "name": "4A102 N45 parent profile",
+      "historical_sources": ["work/queued-candidates-20261006-001/prepare_n45_trial2.py", "work/emmc-boot-20261006-001/build_legacy_production.py"],
+      "required_result": "Build the accepted N45 halt and timer parent payloads from the selected IPSW"
+    },
+    {
+      "name": "Fresh data acceptance and reconstruction of pinned boot inputs",
+      "historical_sources": ["work/iphone313-qemu-20261002-001/stage4-activation-owner1/build_data_seed.py", "work/continue-7e18-stage4-20261003-001/physical-stage4-owner1/prepare_media.py"],
+      "required_result": "Qualify newly seeded data volumes, reproduce the 45 pinned payloads from public sources and compare the generated menu against the production route"
+    },
+    {
+      "name": "fresh-device staging and rollback",
+      "historical_sources": ["work/continue-7e18-stage4-20261003-001/physical-stage4-owner1/stage_stage4_profile.py"],
+      "required_result": "Validate a generic fresh-device installer and full-region rollback without owner-specific identifiers"
+    },
+    {
+      "name": "4A102 activation regression",
+      "historical_sources": ["work/m68ap-activation-20260930-001/build_private.py"],
+      "required_result": "Pass QEMU and physical gates for the newly rebuilt module, whose bytes differ from the archived candidate"
+    }
+  ]
+}

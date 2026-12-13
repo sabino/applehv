@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "kind": "software-pinephone-7e18-usb-clock-lease",
+  "passed": true,
+  "hardware_executed": false,
+  "native_mmio_bound": false,
+  "installed": false,
+  "published": false,
+  "scope": "Original bounded CCU field lease only; no mapping, controller, PHY-route or boot hook",
+  "original_kernel_sha256": "f36a88d611d3b906ae858f377e21853b40b214b2bea99cb2f988e380698e6ce9",
+  "object": {
+    "path": "work/usb-device-7e18-20261005-001/clock-lease-object1/usb.o",
+    "sha256": "8f51e9f2ea7008daf6c460ca40c6c599cc1bc7cf724fc30285788468d1d6c6dc"
+  },
+  "object_bytes": 14884,
+  "undefined_symbols": [],
+  "build_receipt": {
+    "path": "work/usb-device-7e18-20261005-001/clock-lease-object1/receipt.json",
+    "sha256": "9980cdc0dc2bcfa6528668ad854a97e12635530a0b4f98b5c6c074524f7823d1"
+  },
+  "fixture": {
+    "path": "tests/usb_clock_lease_test.c",
+    "sha256": "bd9c60c1d3ff12dbb2c629c7401b5cd148c2b13850952a50082d07cf7269d820"
+  },
+  "direct_ubsan_fixture_passed": true,
+  "c_fixtures": {
+    "acquire_dispose_cycles": 2,
+    "occupied_field_combinations_rejected": 15,
+    "host_conflicts_rejected": 5,
+    "all_modeled_acquire_restore_read_errors": true,
+    "ambiguous_applied_unapplied_writes": true,
+    "failed_readbacks": true,
+    "cleanup_prerequisites_retained": true,
+    "retry_restores_original_fields": true,
+    "unrelated_mmc_phy1_fields_preserved": true,
+    "verification_read_errors_reject_admission": true,
+    "confirmed_owner_conflicts_retain_state": true,
+    "irq_token_and_balanced_serialization": true
+  },
+  "tests": {
+    "ctest_passed": 61,
+    "python_passed": 604,
+    "log": {
+      "path": "work/usb-device-7e18-20261005-001/make-test-010.log",
+      "sha256": "453a376ed215fd07483f6aa680fdfcfb9a56993e16a8d4bae0e6b54a538d337e"
+    }
+  },
+  "next_acceptance": "Bind Device/IRQ/exclusive-owner callbacks; two physical lease/observe/restore cycles with no connect/publication and clean protected recovery, after reliable unattended recovery is available",
+  "cpu_clock_changed": false,
+  "gpt_changed": false,
+  "apple_userland_words_modified": 0,
+  "phone_left_in_jumpdrive": true,
+  "repository_audit": {
+    "passed": true,
+    "path": "work/usb-device-7e18-20261005-001/audit-010.log",
+    "sha256": "b8236af8b9d8dc0a9937a20026331a7d403cd6dff2b662956c5d8c7bf3d1a801"
+  },
+  "paused_checkpoint": {
+    "passed": true,
+    "path": "work/usb-device-7e18-20261005-001/paused-checkpoint-010.json",
+    "sha256": "e2361c04a4d83cd8bb85752378ea1e79d92cc38d33c250513560a26cb2f261db"
+  }
+}

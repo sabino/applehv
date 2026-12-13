@@ -1,0 +1,62 @@
+{
+  "date": "2026-09-23",
+  "issue": "AHV-019",
+  "environment": "qemu-tcg-virt-11.1-cortex-a53",
+  "tools": {
+    "clang": "clang version 22.1.8",
+    "ld.lld": "LLD 22.1.8 (compatible with GNU linkers)",
+    "llvm-objcopy": "llvm-objcopy, compatible with GNU objcopy",
+    "qemu-system-aarch64": "QEMU emulator version 11.1.1"
+  },
+  "apple_executed": false,
+  "pinephone_executed": false,
+  "stage2_enabled": false,
+  "normal_checks_passed": [
+    "A32_SVC_ENTRY",
+    "THUMB_INTERWORK",
+    "UNDEFINED_RETURN",
+    "SHORT_DESCRIPTOR_ALIAS",
+    "TRANSLATION_FAULT_RETURN",
+    "CONTROLLED_HVC_RETURN"
+  ],
+  "legacy_ppmr_read": "Undefined exception; no emulated value supplied",
+  "runs": {
+    "normal": {
+      "passed": true,
+      "returncode": 0,
+      "stopped_by_runner": true,
+      "elf_sha256": "0534bc6c2d38b585aed20eaf421939890ffb56a4ed84cc9f8cb555bfbc88cecb",
+      "negative_control": false
+    },
+    "unexpected-fault": {
+      "passed": true,
+      "returncode": 0,
+      "stopped_by_runner": true,
+      "elf_sha256": "6a346c644e422ee1ac092d9908b55ae33ef261a6668e2a09130f9ab5c0368c07",
+      "negative_control": true
+    }
+  },
+  "source_sha256": {
+    "platform/baremetal/qemu-aarch32/a32.S": "8913bc4523e0f8ff6bdd2215ab9321a61c760d9e867b574f8b8c097217b4a025",
+    "platform/baremetal/qemu-aarch32/a32.ld": "1c19f4ee0bd04cf168687348f76929be8023b961e9799b1108363754eed25d16",
+    "platform/baremetal/qemu-aarch32/boot.c": "7d648c990dc6c4f5cb4be11173785db49ce13c42cacdf143840a0d4783d42998",
+    "platform/baremetal/qemu-aarch32/contract.h": "1ff85f3bd3b277a0c5bc67a8818a2043067dd78794e4e6c0dff080da5e924906",
+    "platform/baremetal/qemu-aarch32/link.ld": "d90dee81e6e13110dfa8589caec3931869725298cf4feb8260a2154840f3c4cf",
+    "platform/baremetal/qemu-aarch32/start.S": "d9d68c75786100eac9e6823bbbd719bded388ddf544b288e65b351175a2c9972",
+    "scripts/run_cpu_tests.py": "1120b2fe098ede9a27239514bc42e068f2937e63ddb2926361dca19796159bc9"
+  },
+  "capability_probe": {
+    "passed": true,
+    "bounded_stop": true,
+    "elf_sha256": "ed9285c9211bbff9cc6fda05b8a62335590224cf96133e6196fe749ee8a7e0cf"
+  },
+  "private_evidence_directory": "work/native-cpu-001/run-003",
+  "earlier_failed_experiment": "run-001 misused direct CPSR read for Thumb-state observation; corrected with exception-saved CPSR",
+  "limitations": [
+    "QEMU software model only",
+    "No Apple kernel or physical boot",
+    "Caches disabled",
+    "No GIC/timer/VFP/EL0 tests",
+    "No kernel adaptation or flash image"
+  ]
+}

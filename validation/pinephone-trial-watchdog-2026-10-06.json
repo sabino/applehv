@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-06",
+  "target": "explicit native PinePhone boot trials",
+  "physical_executed": true,
+  "production_changed": false,
+  "hardware_acceptance": true,
+  "boot_watchdog_seconds": 16,
+  "runtime_deadline_seconds": null,
+  "short_shutdown_timer_reloaded": false,
+  "tests": {
+    "system_python": {
+      "tests": 4,
+      "passed": true,
+      "optional_cpu_class_skipped": true
+    },
+    "existing_unicorn_environment": {
+      "tests": 7,
+      "passed": true,
+      "skipped": 0
+    },
+    "full_suite": {
+      "ctests": 64,
+      "python_tests": 659,
+      "passed": true,
+      "optional_skips": 2,
+      "log": "work/queued-candidates-20261006-001/make-test2.log"
+    },
+    "qemu_4a102": {
+      "passed": true,
+      "boot_time": true,
+      "stock_mach_reboot": true,
+      "manual_camera_policy": true,
+      "physical_poweroff_proven": false,
+      "unchanged_readonly_card": true,
+      "inherited_watchdog_state": "explicit synthetic loader fixture; real initializer entry checked separately"
+    }
+  },
+  "sources": {
+    "applehv/trial_watchdog_bindings.py": "618d12566f92e9eaad0775ef7683b20d305a6a696b0f00c21dda3fb19a19ed23",
+    "platform/baremetal/pinephone-a32-kernel-handoff/trial_watchdog_entry.S": "5a048e0515dbe1cd91a6cf59d02e8764da62181e96d2d609641f8f5c03110cfb",
+    "platform/native/pinephone-xnu-input/trial_watchdog.c": "40f0442d208b81d4e084365a39eb520637e73e1085fe9a33707b77a708fce545",
+    "platform/native/pinephone-xnu-input/trial_watchdog.h": "9b557a33b100cc70f2f39416a8572ae0a4a9ce647a3d5c88347b31bd97f7cbc4",
+    "platform/native/pinephone-xnu-input/trial_watchdog_irq.S": "45aab673cdc1a33371cc4c33aab4370fb66bb66d4b615cd47c39a4c70db13b4b",
+    "scripts/build_pinephone_trial_watchdog.py": "77d82785328dec1a15c581a12b863f76e983f2b4702e884e6b4ad0ba8c463a71",
+    "specs/guest/trial-watchdog-bindings.json": "d20eadbfa9efd0bb9b7db4240f9438bc9407bb1089f330f3e830f27f03e38ae9",
+    "tests/test_trial_watchdog.py": "d7486f0ea67f2166d831ee7e013a55e7597c551cfb6b817565f397f1aa0292a7"
+  },
+  "private_evidence": [
+    "work/queued-candidates-20261006-001/watchdog-tests-system1.log",
+    "work/queued-candidates-20261006-001/watchdog-tests-arm1.log",
+    "work/queued-candidates-20261006-001/m68-watchdog1/report.json",
+    "work/queued-candidates-20261006-001/recovery-initial/report.json",
+    "work/queued-candidates-20261006-001/watchdog-tests-arm2.log",
+    "work/queued-candidates-20261006-001/m68-watchdog2/report.json",
+    "work/queued-candidates-20261006-001/legacy-normal-qemu-scoped5.json",
+    "work/queued-candidates-20261006-001/proof-window3/report.json",
+    "work/queued-candidates-20261006-001/proof-window3/uart-live.raw",
+    "work/queued-candidates-20261006-001/m68-window3/owner-acceptance.json",
+    "work/queued-candidates-20261006-001/recovery-m68-1/report.json",
+    "work/queued-candidates-20261006-001/ram-window1/owner-acceptance.json",
+    "work/queued-candidates-20261006-001/recovery-ram-2/report.json"
+  ],
+  "initial_recovery": {
+    "regions": 14,
+    "passed": true,
+    "read_only": true,
+    "legacy_data_unchanged": true,
+    "7e18_volumes_clean": true,
+    "automount_resumed": true
+  },
+  "pending": [
+    "ordinary restart in enlarged-RAM profile",
+    "production promotion and runtime-off hardware check"
+  ],
+  "hardware_acceptance_scope": "initializer-only automatic recovery and all four isolated hand gates; production unchanged",
+  "physical_recovery": {
+    "automatic": true,
+    "seconds_from_source_to_jumpdrive": 22.165,
+    "xnu_started": false,
+    "ios_filesystem_mounted": false,
+    "uart_reader_released": true,
+    "remote_closed_acknowledged": true,
+    "automount_resumed": true,
+    "uart_sha256": "a70982d2b1d8a6bef24c6bed64ad6cd1355215463a3415353ba87ef4be8826c6"
+  },
+  "regression_corrections": [
+    "First scoped QEMU run reached the obsolete secure timer helper; corrected to the original B.W nonsecure target and added a fail-closed decoded-target guard.",
+    "Second scoped run lacked the early watchdog inherited by a physical initializer; explicit QEMU loader fixture now supplies it. No physical iOS run used either failed candidate."
+  ]
+}

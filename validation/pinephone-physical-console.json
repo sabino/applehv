@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-021",
+  "kind": "physical-pinephone-diagnostic-text",
+  "image_sha256": "ed981cbe557913c146b970978bed13e179170078eb930ae120825b52b3b925fb",
+  "width": 720,
+  "height": 1440,
+  "stride_bytes": 2880,
+  "visible_camera_frames": {
+    "016": 1,
+    "032": 5,
+    "048": 8
+  },
+  "journal_update_values": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "journal_latest_stage": 72,
+  "journal_missing_slots": 0,
+  "journal_partial_slots": 0,
+  "watchdog_return_to_fel": true,
+  "recovery_seconds": 17.02364640001906,
+  "sram_original_restored": true,
+  "storage_writes": false,
+  "physical_xnu": false,
+  "physical_aarch32_renderer": false,
+  "physical_uart_reception": false,
+  "host_checks": {
+    "ctest": 11,
+    "python_tests": 250,
+    "focused_asan_ubsan": "pass",
+    "arm32_cross_compile": "pass; not executed",
+    "patch_series_apply": 15
+  },
+  "limits": [
+    "Standalone NuttX status display, not XNU verbose output",
+    "No touch, VSync/tearing, long-session or application validation"
+  ],
+  "evidence": [
+    {
+      "path": "work/pinephone-fel-lcd-upload-012/report.json",
+      "sha256": "4cb8efe9f5a726be25ebcadb66f44b523a6eb9db85ca614b95c93b9dc052d627"
+    },
+    {
+      "path": "work/pinephone-fel-lcd-upload-013/report.json",
+      "sha256": "3cf15dec3e4a79f31ff7d929092c5c6be88221ad816957ebcfac3da28cbe2d6a"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-013/report.json",
+      "sha256": "550dcf16de6d75f4b242f7695f055f3344424206ad05ea477ff82f8a39458abd"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-013/decoded.json",
+      "sha256": "7ce000cb4dd5d23e24cd496624fba96b104fda464529f4abb06ec04ad816675f"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-014/report.json",
+      "sha256": "3439a4dae3ff8ae91ea82f33eaddfbfeae9be95c20636e00d71c65af3832c08b"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-014/decoded.json",
+      "sha256": "7ce000cb4dd5d23e24cd496624fba96b104fda464529f4abb06ec04ad816675f"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-014/frame-016.jpg",
+      "sha256": "b461ee3a1bcd54afa9d267bb5d2b4986afc31cd3f9d860a907bb0a193b22a39a"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-014/frame-032.jpg",
+      "sha256": "6d575c8d99fac2fe3affe7a12578ee6856ac8690e798726f514a14fecec269f8"
+    },
+    {
+      "path": "work/pinephone-lcd-physical-014/frame-048.jpg",
+      "sha256": "a81f0e62f6e74dfba9b5e7e5c2e4805537c6765b56ed7a79701179ba80d8a48b"
+    },
+    {
+      "path": "work/framebuffer-console-make-test.log",
+      "sha256": "dba48b09e4772d67b785c4e8ef82e5420b06eaa26be82f0236e5c8cc3b068c99"
+    },
+    {
+      "path": "work/framebuffer-console-build-001/Testing/Temporary/LastTest.log",
+      "sha256": "36300877a8af7d9e66382cbb7be999568a994f9370ba3600196931c90121cf24"
+    },
+    {
+      "path": "work/framebuffer-console-a32-001/elf-header.txt",
+      "sha256": "c5b1f2215e3446c46371b170001c7979ea55cd654e9efa277a66a292e45b3d3e"
+    },
+    {
+      "path": "work/nuttx-text-patch-series-check.json",
+      "sha256": "772261e8c78e02a58e56def98fa00f3ea76370590725616dcf5bd76f3420772f"
+    }
+  ]
+}

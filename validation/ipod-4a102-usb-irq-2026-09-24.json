@@ -1,0 +1,69 @@
+{
+  "date_utc": "2026-09-24",
+  "issue": "AHV-004",
+  "target": "N45AP iPod1,1, iPhone OS 1.1.4 build 4A102",
+  "external_qemu_branch": "applehv/4a102-usb",
+  "external_qemu_commit": "cea3c8aa38d3fe4e96373c0a2576d24ca50994cd",
+  "qemu_binary_sha256": "1ffb67eb663bd53fe3d9f7d189bea6e275977186e81444172029566f7c42e090",
+  "private_device_tree_checks": [
+    {
+      "board": "N45AP",
+      "raw_tree_sha256": "9e31efa6aeec93bb5b94d1a2e61d354803e3f184d34978be3de244a28040a585",
+      "fully_parsed_bytes": 32040,
+      "usb_vic_interrupt": 19,
+      "clcd_vic_interrupt": 13
+    },
+    {
+      "board": "M68AP",
+      "raw_tree_sha256": "ab3726ebc273c2a3e83290a6cff7082efb050e2c6ae6d5e064ac496629f0073e",
+      "usb_vic_interrupt": 19,
+      "clcd_vic_interrupt": 13
+    }
+  ],
+  "synthetic_checks": {
+    "commands": [
+      "python3 scripts/check_qemu_usb_setup.py vendor/qemu-ios/build-applehv/qemu-system-arm",
+      "python3 scripts/check_qemu_usb_cable.py vendor/qemu-ios/build-applehv/qemu-system-arm",
+      "python3 scripts/check_qemu_power.py vendor/qemu-ios/build-applehv/qemu-system-arm"
+    ],
+    "all_passed": true,
+    "cpu_executed": false,
+    "usb_reset_clears_clock_gate_and_endpoint": true,
+    "usb_host_reset_routes_to_vic_19_without_vic_13": true,
+    "usb_setup_routes_to_vic_19_without_vic_13": true
+  },
+  "real_guest_probes": [
+    {
+      "private_directory": "work/ipod-4a102-run-027",
+      "probe_sha256": "6842c2dd7c38d9ce3dad00885d02a5bef394ba52384d3327ece3f1cb84735623",
+      "host_setup_accepted": true,
+      "guest_acked_setup": false,
+      "vic_routing": "QEMU USB and CLCD both on 13"
+    },
+    {
+      "private_directory": "work/ipod-4a102-run-028",
+      "probe_sha256": "96a21b538a5b0cee2ac17748363d3bd4ca80c428e9c955ea204f369fcb907af0",
+      "usb_global_out_interrupt_after_setup": "0x00080000",
+      "vic_13_raw_after_setup": true,
+      "guest_acked_setup": false
+    },
+    {
+      "private_directory": "work/ipod-4a102-run-029",
+      "probe_sha256": "87bd96e954ee56aaa0ab961648497164ff79816178cb875ea615c7a4575ba3d4",
+      "trace_sha256": "2c5d23328f407f78cf7e086a20c31b8a527a1e2cac31319dea7c804bbdf5f54c",
+      "serial_sha256": "920b757effffe0daf9e1d6ca25bd9bfb8cf9f1199fecfb1cf94dd91708c171e9",
+      "qemu_exit_code": 0,
+      "host_bus_reset_handled": true,
+      "setup_packet": "8006000100001200",
+      "guest_acked_setup_interrupt": true,
+      "guest_rearmed_out_endpoint_zero": true,
+      "guest_queued_in_endpoint_zero_descriptor": false
+    }
+  ],
+  "device_descriptor_returned": false,
+  "usb_enumeration_completed": false,
+  "lockdown_exchange_completed": false,
+  "activation_state_changed": false,
+  "iphone_firmware_booted": false,
+  "pinephone_accessed": false
+}

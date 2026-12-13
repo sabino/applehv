@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AppleHV N45AP input manifest v1; runtime checks are authoritative",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "machine",
+    "product_type",
+    "build_id",
+    "os_version",
+    "boot_stage",
+    "authenticity",
+    "boot_validated",
+    "assets"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "machine": {
+      "const": "n45ap"
+    },
+    "product_type": {
+      "const": "iPod1,1"
+    },
+    "build_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,64}$"
+    },
+    "os_version": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,64}$"
+    },
+    "boot_stage": {
+      "const": "iboot"
+    },
+    "authenticity": {
+      "const": "modified-or-unverified"
+    },
+    "boot_validated": {
+      "const": false
+    },
+    "assets": {
+      "type": "object",
+      "required": [
+        "bootrom",
+        "iboot",
+        "nor",
+        "nand"
+      ],
+      "properties": {
+        "bootrom": {
+          "$ref": "#/$defs/asset"
+        },
+        "iboot": {
+          "$ref": "#/$defs/asset"
+        },
+        "nor": {
+          "$ref": "#/$defs/asset"
+        },
+        "nand": {
+          "$ref": "#/$defs/asset"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "asset": {
+      "type": "object",
+      "required": [
+        "kind",
+        "path",
+        "sha256",
+        "size_bytes"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "file",
+            "directory"
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "files": {
+          "type": "array"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

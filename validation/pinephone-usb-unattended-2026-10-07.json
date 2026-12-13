@@ -1,0 +1,105 @@
+{
+  "date": "2026-10-07",
+  "issue": "AHV-036",
+  "environment": "physical PinePhone, eMMC Tow-Boot, no SD; original synthetic C/ARM tests",
+  "status": "physical two-cycle clock lease, automatic watchdog/RTC return and protected recovery passed",
+  "source_tests": {
+    "ctests": 65,
+    "python_tests": 701,
+    "skips": 0,
+    "make_test": {
+      "path": "work/usb-device-unattended-20261007-001/make-test-clock1.log",
+      "sha256": "9ac6c063464b20a912fd4c07da60267b8ed4f80c1b2f430592a6ad17d2a1dde3"
+    },
+    "watchdog_focused_tests": 10,
+    "watchdog_focused": {
+      "path": "work/usb-device-unattended-20261007-001/watchdog-tests1.log",
+      "sha256": "fa86ea6b1c88e2dde853387b85ae7ba8f26aca2a6065f8cc06a740a4e8c5c6ec"
+    },
+    "audit": {
+      "path": "work/usb-device-unattended-20261007-001/audit-clock1.json",
+      "sha256": "78fe5c37320b9c7347fa252b6da2b1a6dbc026ce15fbfeb11d6ff25aa4f8aa27"
+    }
+  },
+  "clock_trial": {
+    "profile": "iphone313-emmc-usb-clock2",
+    "boot_watchdog_seconds": 16,
+    "unattended_pet_lease_seconds": 120,
+    "physical_writes": false,
+    "publication": false,
+    "soft_connect": false,
+    "hardware_executed": true,
+    "manifest_sha256": "c5088b04d170585fe0bd9dff8437cec5e7edfec7a575e41ee50b8d27bde2b87b",
+    "cycles": 2,
+    "cycles_restored": 2,
+    "automatic_jumpdrive_recovery": true,
+    "elapsed_seconds": 58.884,
+    "report": {
+      "path": "work/emmc-boot-20261006-001/usb-clock-run3/report.json",
+      "sha256": "0565db6b6e70834de6ebb6929ce56a54cea9262037fa0048b16048359d9bd028"
+    },
+    "uart": {
+      "path": "work/emmc-boot-20261006-001/usb-clock-run3/uart-live.raw",
+      "sha256": "c5eb68f6e7e0696da969af1a53a2dee68ce77ccc8830b2873baae3fe3634c508"
+    },
+    "post_recovery_pending": false,
+    "finite_pet_lease_expiry_executed": false,
+    "observed": {
+      "ccu_before": [
+        "00004702",
+        "00000000",
+        "00004702"
+      ],
+      "ccu_enabled": [
+        "00804702",
+        "00000101",
+        "00804702"
+      ],
+      "power": "20",
+      "devctl": "80",
+      "iscr": "40000000",
+      "phyctl": "00000002",
+      "route": "00000001"
+    }
+  },
+  "boundaries": {
+    "production_watchdogs_changed": false,
+    "apple_userland_text_changes": 0,
+    "cpu_clock_changes": false,
+    "pmic_power_changes": false,
+    "protected_storage_changes": false
+  },
+  "next_acceptance": "Stock family publication and descriptor admission without soft-connect; subsequently real PIO bus enumeration.",
+  "legacy_regression": {
+    "environment": "QEMU only; prior exact production profile",
+    "report": {
+      "path": "work/usb-device-unattended-20261007-001/legacy-qemu3/report.json",
+      "sha256": "b0bb23d1bd9e70faa0de77289778418ed312a6bd20f6b8817b784abac23e5f8b"
+    },
+    "root": true,
+    "aes": true,
+    "volatile_cow": true,
+    "display_client_seconds": 51.77,
+    "mach_reboot_seconds": 141.15,
+    "backing_window_unchanged": true,
+    "panic_count": 0,
+    "boot_time_marker": false,
+    "full_inherited_checker_passed": false,
+    "limitation": "BOOT_TIME absent in both 75-second and 135-second token runs; older checker also requires obsolete Camera publication. Scoped root/display/reboot checks pass; do not claim full userland regression."
+  },
+  "protected_recovery": {
+    "passed": true,
+    "report": {
+      "path": "work/emmc-boot-20261006-001/recovery-usb-clock2/report.json",
+      "sha256": "24f55f9260bea28173c9de125fd73613ae84a8f6525cbfa40b80b301855fcda9"
+    },
+    "region_count": 12,
+    "boot_file_count": 283,
+    "sd_absent": true,
+    "all_protected_regions_byte_identical": true,
+    "whole_7e18_sha256": "102fa845204385c8fd11029ad2e05d416947fba7f8990de229c52423acf305e9",
+    "fat_fsck_exit": 0,
+    "reserved_ignored": true,
+    "automount_resumed": true
+  }
+}

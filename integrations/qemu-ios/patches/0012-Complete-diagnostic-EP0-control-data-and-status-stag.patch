@@ -1,0 +1,222 @@
+From d0ce12644dd985d2fd79a2477cb9f124fd2c6530 Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Wed, 23 Sep 2026 23:50:24 -0300
+Subject: [PATCH] Complete diagnostic EP0 control data and status stages
+
+---
+ hw/arm/ipod_touch.c                 | 48 +++++++++++++++
+ hw/arm/ipod_touch_usb_otg.c         | 90 ++++++++++++++++++++++++++++-
+ hw/arm/trace-events                 |  2 +
+ include/hw/arm/ipod_touch_usb_otg.h |  3 +
+ 4 files changed, 142 insertions(+), 1 deletion(-)
+
+diff --git a/hw/arm/ipod_touch.c b/hw/arm/ipod_touch.c
+index f3501ee..0549c59 100644
+--- a/hw/arm/ipod_touch.c
++++ b/hw/arm/ipod_touch.c
+@@ -303,6 +303,47 @@ static bool ipod_touch_get_usb_host_reset(Object *obj, Error **errp)
+     return false;
+ }
+ 
++static char *ipod_touch_get_usb_host_in(Object *obj, Error **errp)
++{
++    IPodTouchMachineState *nms = IPOD_TOUCH_MACHINE(obj);
++    if (!nms->usb_otg) {
++        error_setg(errp, "USB controller has not initialized");
++        return NULL;
++    }
++    return synopsys_usb_host_in(nms->usb_otg, errp);
++}
++
++static char *ipod_touch_get_usb_host_out(Object *obj, Error **errp)
++{
++    return g_strdup("");
++}
++
++static void ipod_touch_set_usb_host_out(Object *obj, const char *value,
++                                         Error **errp)
++{
++    IPodTouchMachineState *nms = IPOD_TOUCH_MACHINE(obj);
++    uint8_t packet[64];
++    size_t digits = strlen(value);
++    if ((digits & 1) || digits > sizeof(packet) * 2) {
++        error_setg(errp, "usb-host-out requires zero to 64 hex bytes");
++        return;
++    }
++    for (size_t i = 0; i < digits / 2; i++) {
++        int hi = g_ascii_xdigit_value(value[i * 2]);
++        int lo = g_ascii_xdigit_value(value[i * 2 + 1]);
++        if (hi < 0 || lo < 0) {
++            error_setg(errp, "usb-host-out contains a non-hex digit");
++            return;
++        }
++        packet[i] = (hi << 4) | lo;
++    }
++    if (!nms->usb_otg) {
++        error_setg(errp, "USB controller has not initialized");
++        return;
++    }
++    synopsys_usb_host_out(nms->usb_otg, packet, digits / 2, errp);
++}
++
+ static void ipod_touch_set_usb_host_reset(Object *obj, bool value, Error **errp)
+ {
+     IPodTouchMachineState *nms = IPOD_TOUCH_MACHINE(obj);
+@@ -331,6 +372,13 @@ static void ipod_touch_instance_init(Object *obj)
+                             ipod_touch_set_usb_host_setup);
+     object_property_set_description(obj, "usb-host-setup",
+                                     "Inject one diagnostic eight-byte USB EP0 setup packet as hex");
++    object_property_add_str(obj, "usb-host-in", ipod_touch_get_usb_host_in, NULL);
++    object_property_set_description(obj, "usb-host-in",
++                                    "Consume one guest-produced EP0 IN packet and return its hex bytes");
++    object_property_add_str(obj, "usb-host-out", ipod_touch_get_usb_host_out,
++                            ipod_touch_set_usb_host_out);
++    object_property_set_description(obj, "usb-host-out",
++                                    "Deliver one bounded EP0 OUT packet as hex (empty for status)");
+     object_property_add_bool(obj, "usb-host-reset", ipod_touch_get_usb_host_reset,
+                              ipod_touch_set_usb_host_reset);
+     object_property_set_description(obj, "usb-host-reset",
+diff --git a/hw/arm/ipod_touch_usb_otg.c b/hw/arm/ipod_touch_usb_otg.c
+index 5c86104..5478b34 100644
+--- a/hw/arm/ipod_touch_usb_otg.c
++++ b/hw/arm/ipod_touch_usb_otg.c
+@@ -104,7 +104,8 @@ bool synopsys_usb_host_setup(synopsys_usb_state *state,
+     }
+     if (!(ep->control & USB_EPCON_ENABLE) ||
+         !(ep->control & USB_EPCON_ACTIVE) ||
+-        (ep->tx_size & DEPTSIZ_XFERSIZ_MASK) < 8) {
++        (ep->tx_size & DEPTSIZ0_XFERSIZ_MASK) < 8 ||
++        !(ep->tx_size & (DOEPTSIZ0_PKTCNT_MASK << DEPTSIZ_PKTCNT_SHIFT))) {
+         error_setg(errp, "USB OUT endpoint 0 is not armed for setup");
+         return false;
+     }
+@@ -118,6 +119,11 @@ bool synopsys_usb_host_setup(synopsys_usb_state *state,
+         error_setg(errp, "USB setup DMA address is not writable");
+         return false;
+     }
++    /* The DMA engine reports bytes and packets still pending. The guest
++     * consults DOEPTSIZ0 after the SETUP interrupt to determine what arrived. */
++    ep->tx_size = (ep->tx_size & ~(DEPTSIZ0_XFERSIZ_MASK |
++                                    (DOEPTSIZ0_PKTCNT_MASK << DEPTSIZ_PKTCNT_SHIFT))) |
++                  ((ep->tx_size & DEPTSIZ0_XFERSIZ_MASK) - 8);
+     ep->control &= ~USB_EPCON_ENABLE;
+     ep->interrupt_status |= USB_EPINT_SetUp;
+     trace_ipod_touch_usb_host_setup(ep->dma_address, packet[0], packet[1],
+@@ -126,6 +132,88 @@ bool synopsys_usb_host_setup(synopsys_usb_state *state,
+     return true;
+ }
+ 
++/* Diagnostic host token for one complete EP0 IN packet. The bytes come from
++ * guest DMA; the host neither supplies a descriptor nor changes guest RAM. */
++char *synopsys_usb_host_in(synopsys_usb_state *state, Error **errp)
++{
++    synopsys_usb_ep_state *ep = &state->in_eps[0];
++    uint32_t length = ep->tx_size & DEPTSIZ0_XFERSIZ_MASK;
++    uint8_t packet[64];
++    char *hex;
++    static const char digits[] = "0123456789abcdef";
++
++    if (!state->cable_connected || (state->pcgcctl & 3) ||
++        (state->dctl & DCTL_SFTDISCONNECT)) {
++        error_setg(errp, "USB device is disconnected or clock gated");
++        return NULL;
++    }
++    if (!(ep->control & USB_EPCON_ENABLE) ||
++        !(ep->control & USB_EPCON_ACTIVE) ||
++        !(ep->tx_size & (1u << DEPTSIZ_PKTCNT_SHIFT)) || length > sizeof(packet)) {
++        error_setg(errp, "USB IN endpoint 0 has no single armed packet");
++        return NULL;
++    }
++    if (length && (ep->dma_address < 0x08000000 ||
++                   ep->dma_address > 0x10000000 - length ||
++                   address_space_read(&address_space_memory, ep->dma_address,
++                                      MEMTXATTRS_UNSPECIFIED, packet, length) != MEMTX_OK)) {
++        error_setg(errp, "USB IN DMA address is outside readable guest RAM");
++        return NULL;
++    }
++
++    hex = g_malloc(2 * length + 1);
++    for (uint32_t i = 0; i < length; i++) {
++        hex[2 * i] = digits[packet[i] >> 4];
++        hex[2 * i + 1] = digits[packet[i] & 15];
++    }
++    hex[2 * length] = '\0';
++    ep->tx_size &= ~(DEPTSIZ0_XFERSIZ_MASK |
++                     (DOEPTSIZ0_PKTCNT_MASK << DEPTSIZ_PKTCNT_SHIFT));
++    ep->control &= ~USB_EPCON_ENABLE;
++    ep->interrupt_status |= USB_EPINT_XferCompl;
++    trace_ipod_touch_usb_host_in(ep->dma_address, length);
++    synopsys_usb_update_irq(state);
++    return hex;
++}
++
++/* One EP0 OUT packet, including the zero-length status stage of a control
++ * read. This is deliberately bounded to one packet and guest-owned DMA. */
++bool synopsys_usb_host_out(synopsys_usb_state *state,
++                            const uint8_t *packet, size_t length, Error **errp)
++{
++    synopsys_usb_ep_state *ep = &state->out_eps[0];
++    uint32_t remaining = ep->tx_size & DEPTSIZ0_XFERSIZ_MASK;
++
++    if (!state->cable_connected || (state->pcgcctl & 3) ||
++        (state->dctl & DCTL_SFTDISCONNECT)) {
++        error_setg(errp, "USB device is disconnected or clock gated");
++        return false;
++    }
++    if (!(ep->control & USB_EPCON_ENABLE) ||
++        !(ep->control & USB_EPCON_ACTIVE) ||
++        !(ep->tx_size & (1u << DEPTSIZ_PKTCNT_SHIFT)) ||
++        length > 64 || length > remaining) {
++        error_setg(errp, "USB OUT endpoint 0 has no matching armed packet");
++        return false;
++    }
++    if (length && (ep->dma_address < 0x08000000 ||
++                   ep->dma_address > 0x10000000 - length ||
++                   address_space_write(&address_space_memory, ep->dma_address,
++                                       MEMTXATTRS_UNSPECIFIED, packet, length) != MEMTX_OK)) {
++        error_setg(errp, "USB OUT DMA address is outside writable guest RAM");
++        return false;
++    }
++
++    ep->tx_size = (ep->tx_size & ~(DEPTSIZ0_XFERSIZ_MASK |
++                                    (DOEPTSIZ0_PKTCNT_MASK << DEPTSIZ_PKTCNT_SHIFT))) |
++                  (remaining - length);
++    ep->control &= ~USB_EPCON_ENABLE;
++    ep->interrupt_status |= USB_EPINT_XferCompl;
++    trace_ipod_touch_usb_host_out(ep->dma_address, length);
++    synopsys_usb_update_irq(state);
++    return true;
++}
++
+ static void synopsys_usb_update_ep(synopsys_usb_state *_state, synopsys_usb_ep_state *_ep)
+ {
+ 	if(_ep->control & USB_EPCON_SETNAK)
+diff --git a/hw/arm/trace-events b/hw/arm/trace-events
+index 54a04b7..191e3b2 100644
+--- a/hw/arm/trace-events
++++ b/hw/arm/trace-events
+@@ -10,6 +10,8 @@ ipod_touch_usb_read(uint64_t offset, unsigned size) "offset=0x%" PRIx64 " size=%
+ ipod_touch_usb_write(uint64_t offset, uint64_t value, unsigned size) "offset=0x%" PRIx64 " value=0x%" PRIx64 " size=%u"
+ ipod_touch_usb_endpoint(bool in, unsigned endpoint, uint32_t control, uint32_t transfer_size, uint64_t dma_address) "in=%d ep=%u control=0x%x transfer=0x%x dma=0x%" PRIx64
+ ipod_touch_usb_host_setup(uint64_t dma_address, unsigned type, unsigned request, unsigned value) "dma=0x%" PRIx64 " type=0x%x request=0x%x value=0x%x"
++ipod_touch_usb_host_in(uint64_t dma_address, unsigned length) "dma=0x%" PRIx64 " length=%u"
++ipod_touch_usb_host_out(uint64_t dma_address, unsigned length) "dma=0x%" PRIx64 " length=%u"
+ ipod_touch_usb_host_reset(uint32_t clock, uint32_t control) "clock=0x%x control=0x%x"
+ ipod_touch_usb_phy_read(uint64_t offset, unsigned size) "offset=0x%" PRIx64 " size=%u"
+ ipod_touch_usb_phy_write(uint64_t offset, uint64_t value, unsigned size) "offset=0x%" PRIx64 " value=0x%" PRIx64 " size=%u"
+diff --git a/include/hw/arm/ipod_touch_usb_otg.h b/include/hw/arm/ipod_touch_usb_otg.h
+index 5342a0d..7b1319d 100644
+--- a/include/hw/arm/ipod_touch_usb_otg.h
++++ b/include/hw/arm/ipod_touch_usb_otg.h
+@@ -267,5 +267,8 @@ DeviceState *ipod_touch_init_usb_otg(qemu_irq _irq, uint32_t _hwcfg[4]);
+ bool synopsys_usb_host_setup(synopsys_usb_state *state,
+                              const uint8_t packet[8], Error **errp);
+ bool synopsys_usb_host_reset(synopsys_usb_state *state, Error **errp);
++char *synopsys_usb_host_in(synopsys_usb_state *state, Error **errp);
++bool synopsys_usb_host_out(synopsys_usb_state *state,
++                            const uint8_t *packet, size_t length, Error **errp);
+ 
+ #endif
+-- 
+2.55.0
+

@@ -1,0 +1,199 @@
+From 497e1f81f860cdfee308f72e0814231aa62d0180 Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Thu, 24 Sep 2026 10:41:37 -0300
+Subject: [PATCH] Expose opt-in PinePhone guest RAM framebuffer scanout
+
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index f987f32..01ecc32 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -82,8 +82,11 @@
+ #include "hw/sd/allwinner-sdhost.h"
+ #include "hw/sd/sd.h"
+ #include "hw/rtc/applehv-a64-rtc.h"
++#include "hw/display/framebuffer.h"
+ #include "sysemu/blockdev.h"
+ #include "qemu/guest-random.h"
++#include "ui/console.h"
++#include "ui/pixel_ops.h"
+ 
+ #define DEFINE_VIRT_MACHINE_LATEST(major, minor, latest) \
+     static void virt_##major##_##minor##_class_init(ObjectClass *oc, \
+@@ -2870,9 +2873,15 @@ DEFINE_VIRT_MACHINE_AS_LATEST(6, 2)
+ 
+ /* Early PinePhone MMIO contract test. The parent remains QEMU virt: its
+  * GIC, timer, boot protocol and other peripherals are not an A64 model.
+- * Only UART0 transmit and the two observed PinePhone LED pins are added.
++ * The optional fixed scanout displays pixels written to guest RAM; it does
++ * not emulate the A64 display engine or claim that a panel is initialized.
+  */
+ #define TYPE_APPLEHV_PINEPHONE_CONTRACT MACHINE_TYPE_NAME("applehv-pinephone-contract")
++#define PINEPHONE_FB_BASE 0x57e00000u
++#define PINEPHONE_FB_WIDTH 320
++#define PINEPHONE_FB_HEIGHT 480
++#define PINEPHONE_FB_PITCH (PINEPHONE_FB_WIDTH * 4)
++#define PINEPHONE_FB_BYTES (PINEPHONE_FB_HEIGHT * PINEPHONE_FB_PITCH)
+ typedef struct PinephoneContractMachineState {
+     VirtMachineState parent;
+     MemoryRegion pio;
+@@ -2881,10 +2890,60 @@ typedef struct PinephoneContractMachineState {
+     MemoryRegion gic_cpu_alias;
+     AwSdHostState *mmc0;
+     DeviceState *rtc;
++    QemuConsole *fb_console;
++    MemoryRegionSection fb_section;
++    bool framebuffer_enabled;
++    bool initialized;
++    bool fb_invalidate;
+     uint32_t pd_cfg2;
+     uint32_t pd_data;
+ } PinephoneContractMachineState;
+ 
++static void pinephone_contract_fb_draw(void *opaque, uint8_t *destination,
++                                      const uint8_t *source, int pixels,
++                                      int destination_step)
++{
++    for (int x = 0; x < pixels; x++) {
++        uint32_t pixel = 0xff000000u |
++            rgb_to_pixel32(source[2], source[1], source[0]);
++        memcpy(destination, &pixel, sizeof(pixel));
++        source += 4;
++        destination += destination_step;
++    }
++}
++
++static void pinephone_contract_fb_invalidate(void *opaque)
++{
++    PinephoneContractMachineState *s = opaque;
++    s->fb_invalidate = true;
++}
++
++static void pinephone_contract_fb_update(void *opaque)
++{
++    PinephoneContractMachineState *s = opaque;
++    DisplaySurface *surface = qemu_console_surface(s->fb_console);
++    int first = 0, last = 0;
++
++    if (!surface || surface_bits_per_pixel(surface) != 32) {
++        return;
++    }
++    framebuffer_update_display(surface, &s->fb_section,
++                               PINEPHONE_FB_WIDTH, PINEPHONE_FB_HEIGHT,
++                               PINEPHONE_FB_PITCH, surface_stride(surface), 4,
++                               s->fb_invalidate, pinephone_contract_fb_draw,
++                               s, &first, &last);
++    if (first >= 0) {
++        dpy_gfx_update(s->fb_console, 0, first, PINEPHONE_FB_WIDTH,
++                       last - first + 1);
++    }
++    s->fb_invalidate = false;
++}
++
++static const GraphicHwOps pinephone_contract_fb_ops = {
++    .invalidate = pinephone_contract_fb_invalidate,
++    .gfx_update = pinephone_contract_fb_update,
++};
++
+ static uint64_t pinephone_contract_pio_read(void *opaque, hwaddr offset,
+                                            unsigned size)
+ {
+@@ -2953,12 +3012,34 @@ static bool pinephone_contract_get_green(Object *obj, Error **errp)
+     return pinephone_contract_led(obj, false);
+ }
+ 
++static bool pinephone_contract_get_framebuffer(Object *obj, Error **errp)
++{
++    PinephoneContractMachineState *s =
++        OBJECT_CHECK(PinephoneContractMachineState, obj,
++                     TYPE_APPLEHV_PINEPHONE_CONTRACT);
++    return s->framebuffer_enabled;
++}
++
++static void pinephone_contract_set_framebuffer(Object *obj, bool value,
++                                               Error **errp)
++{
++    PinephoneContractMachineState *s =
++        OBJECT_CHECK(PinephoneContractMachineState, obj,
++                     TYPE_APPLEHV_PINEPHONE_CONTRACT);
++    if (s->initialized) {
++        error_setg(errp, "applehv-pinephone-contract framebuffer is set at machine creation");
++        return;
++    }
++    s->framebuffer_enabled = value;
++}
++
+ static void pinephone_contract_reset(void *opaque)
+ {
+     PinephoneContractMachineState *s = opaque;
+ 
+     s->pd_cfg2 = 0;
+     s->pd_data = 0;
++    s->fb_invalidate = true;
+ }
+ 
+ static void pinephone_contract_init(MachineState *machine)
+@@ -3036,7 +3117,32 @@ static void pinephone_contract_init(MachineState *machine)
+     s->rtc = qdev_new(TYPE_APPLEHV_A64_RTC);
+     sysbus_realize_and_unref(SYS_BUS_DEVICE(s->rtc), &error_fatal);
+     sysbus_mmio_map_overlap(SYS_BUS_DEVICE(s->rtc), 0, 0x01f00000, 1);
++    if (s->framebuffer_enabled) {
++        hwaddr ram_base = vms->memmap[VIRT_MEM].base;
++        hwaddr fb_offset = PINEPHONE_FB_BASE - ram_base;
++
++        if (PINEPHONE_FB_BASE < ram_base || fb_offset > machine->ram_size ||
++            machine->ram_size - fb_offset < PINEPHONE_FB_BYTES) {
++            error_report("applehv-pinephone-contract framebuffer requires RAM through 0x%x",
++                         PINEPHONE_FB_BASE + PINEPHONE_FB_BYTES);
++            exit(1);
++        }
++        framebuffer_update_memory_section(&s->fb_section, get_system_memory(),
++                                          PINEPHONE_FB_BASE,
++                                          PINEPHONE_FB_HEIGHT,
++                                          PINEPHONE_FB_PITCH);
++        if (!s->fb_section.mr) {
++            error_report("applehv-pinephone-contract framebuffer is not backed by RAM");
++            exit(1);
++        }
++        s->fb_console = graphic_console_init(NULL, 0,
++                                              &pinephone_contract_fb_ops, s);
++        qemu_console_resize(s->fb_console, PINEPHONE_FB_WIDTH,
++                            PINEPHONE_FB_HEIGHT);
++        s->fb_invalidate = true;
++    }
+     qemu_register_reset(pinephone_contract_reset, s);
++    s->initialized = true;
+ }
+ 
+ static void pinephone_contract_instance_init(Object *obj)
+@@ -3047,6 +3153,9 @@ static void pinephone_contract_instance_init(Object *obj)
+                              NULL);
+     object_property_add_bool(obj, "green-led", pinephone_contract_get_green,
+                              NULL);
++    object_property_add_bool(obj, "framebuffer",
++                             pinephone_contract_get_framebuffer,
++                             pinephone_contract_set_framebuffer);
+ }
+ 
+ static void pinephone_contract_instance_finalize(Object *obj)
+@@ -3056,6 +3165,11 @@ static void pinephone_contract_instance_finalize(Object *obj)
+                      TYPE_APPLEHV_PINEPHONE_CONTRACT);
+ 
+     qemu_unregister_reset(pinephone_contract_reset, s);
++    if (s->fb_section.mr) {
++        memory_region_set_log(s->fb_section.mr, false, DIRTY_MEMORY_VGA);
++        memory_region_unref(s->fb_section.mr);
++        s->fb_section.mr = NULL;
++    }
+ }
+ 
+ static void pinephone_contract_class_init(ObjectClass *oc, void *data)
+@@ -3063,7 +3177,7 @@ static void pinephone_contract_class_init(ObjectClass *oc, void *data)
+     MachineClass *mc = MACHINE_CLASS(oc);
+ 
+     virt_machine_6_2_options(mc);
+-    mc->desc = "AppleHV PinePhone UART/LED contract on QEMU virt (incomplete A64)";
++    mc->desc = "AppleHV PinePhone peripheral and optional RAM scanout contract (incomplete A64)";
+     mc->init = pinephone_contract_init;
+     mc->default_cpu_type = ARM_CPU_TYPE_NAME("cortex-a53");
+     mc->max_cpus = 4;

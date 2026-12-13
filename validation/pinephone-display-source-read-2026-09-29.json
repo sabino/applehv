@@ -1,0 +1,88 @@
+{
+  "date": "2026-09-29",
+  "counter_hz": 24000000,
+  "change": "Retain the surface mapping for a descriptor and use four-word ARM LDM/STM bursts for aligned source rows; retain the byte fallback",
+  "pte_probe_qemu": {
+    "submitted_surface_pa": "0x58000000",
+    "submitted_surface_bytes": 614400,
+    "user_pages": 150,
+    "user_pages_physically_contiguous": true,
+    "user_first_pte": "0x58000837",
+    "user_memory_index": 1,
+    "kernel_default_pte": "0x58000016",
+    "kernel_default_memory_index": 1,
+    "kernel_copyback_option": "0x300",
+    "kernel_copyback_pte": "0x5800001e",
+    "kernel_copyback_memory_index": 3,
+    "phone_surface_contiguity_measured": false,
+    "default_probe": "work/native-display-perf-20260929-001/qemu-sourceprobe-user/report.json",
+    "copyback_probe": "work/native-display-perf-20260929-001/qemu-cacheprobe-user/report.json",
+    "decision": "Do not stage a copyback alias on the phone while the user alias remains memory index 1"
+  },
+  "qemu": {
+    "word_source_baseline": {
+      "frames": 83,
+      "mean_copy_ms": 4.49,
+      "steady_last_10_buckets_copy_ms": 4.219,
+      "steady_last_10_buckets_read_ms": 1.105,
+      "original_client": true,
+      "blank_reached": true,
+      "panic": false,
+      "evidence": "work/native-display-perf-20260929-001/qemu-readword/report.json"
+    },
+    "burst_and_persistent_mapping": {
+      "first_run_stalled_after_five_frames": true,
+      "repeat_frames": 70,
+      "repeat_steady_last_10_buckets_copy_ms": 3.987,
+      "repeat_steady_last_10_buckets_read_ms": 0.893,
+      "repeat_original_client": true,
+      "repeat_blank_reached": true,
+      "repeat_panic": false,
+      "quiet_production_original_client": true,
+      "quiet_production_blank_reached": true,
+      "quiet_production_panic": false,
+      "evidence": [
+        "work/native-display-perf-20260929-001/qemu-maponce/report.json",
+        "work/native-display-perf-20260929-001/qemu-maponce-retry/report.json",
+        "work/native-display-perf-20260929-001/qemu-maponce-final/report.json"
+      ]
+    }
+  },
+  "phone": {
+    "word_source_baseline": {
+      "frames": 82,
+      "mean_copy_ms": 44.363,
+      "mean_read_ms": 34.933,
+      "mean_present_gap_ms": 113.37,
+      "data_fsck_exit": 0,
+      "root_sha256": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+      "evidence": "work/native-display-perf-20260929-001/phone-readword/report.json"
+    },
+    "burst_and_persistent_mapping": {
+      "frames": 140,
+      "mean_copy_ms": 17.322,
+      "steady_last_10_buckets_copy_ms": 16.267,
+      "mean_read_ms": 8.559,
+      "steady_last_10_buckets_read_ms": 8.419,
+      "mean_present_gap_ms": 80.548,
+      "scanout_sync_bytes": 4147200,
+      "scanout_dsb_ticks_per_frame_mean": 5.688,
+      "animation_wfi_residency_percent_approx": 0.09,
+      "post_blank_wfi_residency_percent_approx": 98.7,
+      "busy_heartbeat_pc": "0xc06c2194",
+      "busy_heartbeat_pid": 0,
+      "clean_reboot_to_jumpdrive": true,
+      "queue_full": 0,
+      "request_failed": 0,
+      "panic": false,
+      "data_clean_bit": true,
+      "data_fsck_exit": 0,
+      "root_sha256": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+      "evidence": [
+        "work/native-display-perf-20260929-001/phone-maponce/report.json",
+        "work/native-display-perf-20260929-001/post-maponce/serial-postrun-image-report.json"
+      ]
+    }
+  },
+  "limits": "No physical copyback alias was tried because QEMU confirmed the user and copyback kernel aliases would have different PTE memory types. The phone's submitted surface physical contiguity was not measured. The first persistent-map QEMU run stopped after five frames without panic, while its exact repeat and quiet production build reached blank. Phone timing describes automatic lock-screen frames, not a touch-driven slide."
+}

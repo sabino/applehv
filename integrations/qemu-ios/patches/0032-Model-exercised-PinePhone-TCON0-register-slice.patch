@@ -1,0 +1,243 @@
+From 5da90c3f0092e4722446ebbda34a603e2221df13 Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Fri, 25 Sep 2026 01:32:56 -0300
+Subject: [PATCH] Model exercised PinePhone TCON0 register slice
+
+---
+ hw/arm/virt.c | 187 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 187 insertions(+)
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 5b16673..6193af3 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -2898,11 +2898,13 @@ typedef struct PinephoneContractMachineState {
+     MemoryRegion prcm;
+     MemoryRegion r_pio;
+     MemoryRegion r_pwm;
++    MemoryRegion tcon0;
+     MemoryRegion secure_pio_alias;
+     MemoryRegion secure_ccu_alias;
+     MemoryRegion secure_prcm_alias;
+     MemoryRegion secure_r_pio_alias;
+     MemoryRegion secure_r_pwm_alias;
++    MemoryRegion secure_tcon0_alias;
+     MemoryRegion input_bridge;
+     MemoryRegion uart_space;
+     MemoryRegion secure_uart_alias;
+@@ -2942,6 +2944,20 @@ typedef struct PinephoneContractMachineState {
+     uint32_t r_pio_pull0;
+     uint32_t r_pwm_ctrl;
+     uint32_t r_pwm_period;
++    uint32_t tcon0_gctl;
++    uint32_t tcon0_gint0;
++    uint32_t tcon0_gint1;
++    uint32_t tcon0_io_tri;
++    uint32_t tcon0_tcon1_io_tri;
++    uint32_t tcon0_ecc_fifo;
++    uint32_t tcon0_ctrl;
++    uint32_t tcon0_dclk;
++    uint32_t tcon0_basic0;
++    uint32_t tcon0_cpu_if;
++    uint32_t tcon0_tri0;
++    uint32_t tcon0_tri1;
++    uint32_t tcon0_tri2;
++    uint32_t tcon0_safe_period;
+     uint32_t ccu_de_pll;
+     int64_t ccu_de_pll_enable_ns;
+     uint32_t button_mask;
+@@ -3439,6 +3455,152 @@ static const MemoryRegionOps pinephone_contract_r_pwm_ops = {
+     .impl = { .min_access_size = 4, .max_access_size = 4 },
+ };
+ 
++/* The A64 manual, section 6.2.4, places the first four documented words
++ * below at 0x01c0c000.  U-Boot's sunxi_lcdc_reg and the physically tested
++ * PinePhone NuttX initializer also place TCON1_IO_TRI at this base +0xf4,
++ * despite a conflicting A64 manual TCON1 base table.  NuttX additionally
++ * writes exactly 8 to undocumented +0xf8.  That observed write is accepted
++ * provisionally; other +0xf8 values and reads fault.  This is register state
++ * only: no timing, IRQ, pixel stream or DSI link is synthesized. */
++static MemTxResult pinephone_contract_tcon0_read(void *opaque, hwaddr offset,
++                                                uint64_t *data, unsigned size,
++                                                MemTxAttrs attrs)
++{
++    PinephoneContractMachineState *s = opaque;
++
++    (void)size;
++    (void)attrs;
++    switch (offset) {
++    case 0x00:
++        *data = s->tcon0_gctl;
++        return MEMTX_OK;
++    case 0x04:
++        *data = s->tcon0_gint0;
++        return MEMTX_OK;
++    case 0x08:
++        *data = s->tcon0_gint1;
++        return MEMTX_OK;
++    case 0x40:
++        *data = s->tcon0_ctrl;
++        return MEMTX_OK;
++    case 0x44:
++        *data = s->tcon0_dclk;
++        return MEMTX_OK;
++    case 0x48:
++        *data = s->tcon0_basic0;
++        return MEMTX_OK;
++    case 0x60:
++        *data = s->tcon0_cpu_if;
++        return MEMTX_OK;
++    case 0x8c:
++        *data = s->tcon0_io_tri;
++        return MEMTX_OK;
++    case 0xf4:
++        *data = s->tcon0_tcon1_io_tri;
++        return MEMTX_OK;
++    case 0x160:
++        *data = s->tcon0_tri0;
++        return MEMTX_OK;
++    case 0x164:
++        *data = s->tcon0_tri1;
++        return MEMTX_OK;
++    case 0x168:
++        *data = s->tcon0_tri2;
++        return MEMTX_OK;
++    case 0x1f0:
++        *data = s->tcon0_safe_period;
++        return MEMTX_OK;
++    default:
++        qemu_log_mask(LOG_GUEST_ERROR,
++                      "applehv-pinephone-contract: unsupported TCON0 read +0x%" HWADDR_PRIx "\n",
++                      offset);
++        return MEMTX_ERROR;
++    }
++}
++
++static MemTxResult pinephone_contract_tcon0_write(void *opaque, hwaddr offset,
++                                                 uint64_t value, unsigned size,
++                                                 MemTxAttrs attrs)
++{
++    PinephoneContractMachineState *s = opaque;
++
++    (void)size;
++    (void)attrs;
++    switch (offset) {
++    case 0x00:
++        s->tcon0_gctl = value & 0xc0000001u;
++        return MEMTX_OK;
++    case 0x04:
++        /* IRQ flags have no source in this partial model; they remain clear.
++         * Enable and 3D FIFO configuration bits retain their written state. */
++        s->tcon0_gint0 = value & 0xfc000003u;
++        return MEMTX_OK;
++    case 0x08:
++        s->tcon0_gint1 = value & 0x0fff0fffu;
++        return MEMTX_OK;
++    case 0x40:
++        s->tcon0_ctrl = value & 0x93a001f7u;
++        return MEMTX_OK;
++    case 0x44:
++        s->tcon0_dclk = value & 0xf000007fu;
++        return MEMTX_OK;
++    case 0x48:
++        s->tcon0_basic0 = value & 0x0fff0fffu;
++        return MEMTX_OK;
++    case 0x60:
++        /* Pending transfer flags stay clear without a FIFO/DSI backend. */
++        s->tcon0_cpu_if = value & 0xf603003fu;
++        return MEMTX_OK;
++    case 0x8c:
++        /* Bits 31:28 are reserved in the A64 manual. */
++        s->tcon0_io_tri = value & 0x0fffffffu;
++        return MEMTX_OK;
++    case 0xf4:
++        /* U-Boot and NuttX both write all ones to this tristate word.
++         * Its bit layout is not documented for this shared address. */
++        if (value == 0xffffffffu) {
++            s->tcon0_tcon1_io_tri = value;
++            return MEMTX_OK;
++        }
++        break;
++    case 0xf8:
++        /* No public bit definition; this one physical-init write is known.
++         * Do not turn the entire reserved window into a successful stub. */
++        if (value == 8) {
++            s->tcon0_ecc_fifo = 8;
++            return MEMTX_OK;
++        }
++        break;
++    case 0x160:
++        s->tcon0_tri0 = value & 0x0fff0fffu;
++        return MEMTX_OK;
++    case 0x164:
++        /* Upper current-block counter is read-only. */
++        s->tcon0_tri1 = value & 0xffffu;
++        return MEMTX_OK;
++    case 0x168:
++        s->tcon0_tri2 = value;
++        return MEMTX_OK;
++    case 0x1f0:
++        s->tcon0_safe_period = value & 0x1ffffff7u;
++        return MEMTX_OK;
++    default:
++        break;
++    }
++    qemu_log_mask(LOG_GUEST_ERROR,
++                  "applehv-pinephone-contract: unsupported TCON0 write +0x%" HWADDR_PRIx "\n",
++                  offset);
++    return MEMTX_ERROR;
++}
++
++static const MemoryRegionOps pinephone_contract_tcon0_ops = {
++    .read_with_attrs = pinephone_contract_tcon0_read,
++    .write_with_attrs = pinephone_contract_tcon0_write,
++    .endianness = DEVICE_LITTLE_ENDIAN,
++    .valid = { .min_access_size = 4, .max_access_size = 4 },
++    .impl = { .min_access_size = 4, .max_access_size = 4 },
++};
++
+ static uint64_t pinephone_contract_uart_usr_read(void *opaque, hwaddr offset,
+                                                  unsigned size)
+ {
+@@ -3592,6 +3754,20 @@ static void pinephone_contract_reset(void *opaque)
+     s->r_pio_pull0 = 0x00000005;
+     s->r_pwm_ctrl = 0;
+     s->r_pwm_period = 0;
++    s->tcon0_gctl = 0;
++    s->tcon0_gint0 = 0;
++    s->tcon0_gint1 = 0;
++    s->tcon0_io_tri = 0;
++    s->tcon0_tcon1_io_tri = 0;
++    s->tcon0_ecc_fifo = 0;
++    s->tcon0_ctrl = 0;
++    s->tcon0_dclk = 0;
++    s->tcon0_basic0 = 0;
++    s->tcon0_cpu_if = 0;
++    s->tcon0_tri0 = 0;
++    s->tcon0_tri1 = 0;
++    s->tcon0_tri2 = 0;
++    s->tcon0_safe_period = 0;
+     s->ccu_de_pll = 0x03006207;
+     s->ccu_de_pll_enable_ns = -1;
+     s->button_mask = 0;
+@@ -3720,6 +3896,17 @@ static void pinephone_contract_init(MachineState *machine)
+         memory_region_add_subregion_overlap(secure_sysmem, 0x01f03800,
+                                             &s->secure_r_pwm_alias, 1);
+     }
++    memory_region_init_io(&s->tcon0, OBJECT(machine),
++                          &pinephone_contract_tcon0_ops, s,
++                          "a64-pinephone-tcon0-registers", 0x1000);
++    memory_region_add_subregion_overlap(get_system_memory(), 0x01c0c000,
++                                        &s->tcon0, 1);
++    if (secure_sysmem) {
++        memory_region_init_alias(&s->secure_tcon0_alias, OBJECT(machine),
++                                 "a64-secure-tcon0", &s->tcon0, 0, 0x1000);
++        memory_region_add_subregion_overlap(secure_sysmem, 0x01c0c000,
++                                            &s->secure_tcon0_alias, 1);
++    }
+     memory_region_init_io(&s->input_bridge, OBJECT(machine),
+                           &pinephone_contract_input_ops, s,
+                           "applehv-diagnostic-input", 0x1000);
+-- 
+2.55.0
+

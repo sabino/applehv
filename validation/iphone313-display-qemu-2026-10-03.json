@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-033",
+  "date": "2026-10-03",
+  "environment": "partial PinePhone QEMU model with TCG, Cortex-A53, one CPU",
+  "build": "7E18",
+  "original_kernel_sha256": "f36a88d611d3b906ae858f377e21853b40b214b2bea99cb2f988e380698e6ce9",
+  "physical_executed": false,
+  "stage4_complete": false,
+  "display_consumer_published": true,
+  "original_springboard_setup_screen_rendered": true,
+  "home_screen_proven": false,
+  "touch_delivery_proven": false,
+  "network_attached": false,
+  "backend_readonly": true,
+  "guest_writes_volatile_only": true,
+  "original_inputs_unchanged": true,
+  "configured_root_sha256": "cd86af7b7531c025ddb410f14481427415cdf54691616c9fa8f3f1cdce247636",
+  "original_root_sha256": "c3251e7f092c939d5818e92086cb47680981cfb03731de7b55d238c942eb5e82",
+  "root_configuration": {
+    "guest_file": "System/Library/LaunchDaemons/com.apple.SpringBoard.plist",
+    "environment": {
+      "CA_ENABLE_MBX2D": "0",
+      "CA_ENABLE_OGL": "0",
+      "CA_AUTO_ENABLE_OGL": "0"
+    },
+    "readonly_fsck_exit": 0,
+    "gpts_data_and_nonroot_bytes_unchanged": true,
+    "executable_code_or_signatures_modified": false,
+    "physical_device_accessed": false
+  },
+  "module_layout": {
+    "display_start": "0xc0802000",
+    "display_limit": "0xc0808000",
+    "input_start": "0xc0809000",
+    "input_limit": "0xc0810000",
+    "timer_and_sealed_recovery_preserved": true,
+    "display_payload_bytes": 10041
+  },
+  "candidate_files": {
+    "kernel.bin": "9f9fcc7f22a58efbb1ca358de5fdbeff3e56f0e4f403799f5894ba9843e6cbc4",
+    "bootargs.bin": "399ab50dcaf48d2f58420166e7fe2e88af5cb0f8108ffaedb8245dfbbcd01107",
+    "storage.bin": "9bd347cbb5aa90663295b367747aa0df75ce418c40b440d9c602d8f4063f5044",
+    "module.bin": "4c2dafe4d53b5f66e347b2bd6c24e225ec44ca6a1734d68dac63fc5eeba7b157",
+    "aes.bin": "c76c6be6b766c20ed1d6eb745b056e668a9239c45119940089bf5ad1aace2ea4",
+    "device-tree.bin": "818326f334f0bace7c178943bba3eb8eb194241b31cfb3c2604540d0d45e0f1b",
+    "policy.bin": "958be2883c97f71363b55121edb63f8b3ac71c373d74c2e6bcf63f8a4126f80c",
+    "qemu-image.bin": "42f88052eb5e8b6980bf9d1ae18fadcaef0cd86e99f43b8d5006556bf1afed14"
+  },
+  "process_snapshots": [
+    {
+      "seconds": 75.016,
+      "pid": 26,
+      "proc": "0xe034e0c0",
+      "state": 2,
+      "threads": 5,
+      "task_bsd_info_matches": true
+    },
+    {
+      "seconds": 120.464,
+      "pid": 26,
+      "proc": "0xe034e0c0",
+      "state": 2,
+      "threads": 9,
+      "task_bsd_info_matches": true
+    }
+  ],
+  "display_counters": {
+    "rejected": 0,
+    "ticks": 6075,
+    "completed": 347,
+    "notifications": 234
+  },
+  "storage": {
+    "worker_active": 0,
+    "queue_count": 0,
+    "overflow_head": 0,
+    "overflow_tail": 0,
+    "overflow_pending": 0,
+    "worker_thread": 0,
+    "write_failed": 0,
+    "accepted": 323,
+    "finished": 323,
+    "physical_writes_armed": 0
+  },
+  "run": {
+    "elapsed_seconds": 120.464,
+    "qemu_exit": 0,
+    "stop_reason": "bounded timeout",
+    "root_mount": true,
+    "boot_time": false,
+    "fatal_panic": false,
+    "aes_primitive_kat": true,
+    "aes_service_kat": true,
+    "undefined_count": 2748,
+    "data_abort_count": 37752,
+    "card_logical_before_sha256": "e4e81c8013c85028d66636b4732a52950b8c1c3a427647a4c7fd7b50c578ae1a",
+    "card_logical_after_sha256": "e4e81c8013c85028d66636b4732a52950b8c1c3a427647a4c7fd7b50c578ae1a",
+    "card_unchanged": true
+  },
+  "frame_ram_reads": [
+    {
+      "index": 1,
+      "label": "source",
+      "physical": "0x57f00000",
+      "bytes": 614400,
+      "seconds_after_claim": 5.033,
+      "sha256": "34c69899504b36f13e8b22120cf0fd894e61fcd6b046fb8535b79cc491fa3b3f",
+      "rgb_nonzero_bytes": 0
+    },
+    {
+      "index": 1,
+      "label": "panel",
+      "physical": "0x47c00000",
+      "bytes": 4149248,
+      "seconds_after_claim": 5.191,
+      "sha256": "b4beb814fcd1c42a7aadbf264641d190bbc4a106209973c4df929307f3d62328",
+      "rgb_nonzero_bytes": 48912
+    },
+    {
+      "index": 2,
+      "label": "source",
+      "physical": "0x57f00000",
+      "bytes": 614400,
+      "seconds_after_claim": 15.038,
+      "sha256": "34c69899504b36f13e8b22120cf0fd894e61fcd6b046fb8535b79cc491fa3b3f",
+      "rgb_nonzero_bytes": 0
+    },
+    {
+      "index": 2,
+      "label": "panel",
+      "physical": "0x47c00000",
+      "bytes": 4149248,
+      "seconds_after_claim": 15.157,
+      "sha256": "bfc0c22537301d5099b0413610942354e3976d1be4dbe48a898af15096f58445",
+      "rgb_nonzero_bytes": 39864
+    },
+    {
+      "index": 3,
+      "label": "source",
+      "physical": "0x57f00000",
+      "bytes": 614400,
+      "seconds_after_claim": 30.02,
+      "sha256": "3bf4aa5022907d3154c10e834be0f5ce45b0bca8801eab84d34ad6b661303ee9",
+      "rgb_nonzero_bytes": 99367
+    },
+    {
+      "index": 3,
+      "label": "panel",
+      "physical": "0x47c00000",
+      "bytes": 4149248,
+      "seconds_after_claim": 30.151,
+      "sha256": "f54bd7418bae2a9ad0fcc306f0a4b307acd9e532b15a6e87bd29c8c7ddee3724",
+      "rgb_nonzero_bytes": 397468
+    }
+  ],
+  "evidence_sha256": {
+    "work/iphone313-qemu-20261002-001/stage4-display1/minimal-clcd1/build-report.json": "9e62089a273398710b38cc244f26a4e56200b5113789c2a6bd4a41afea0c4080",
+    "work/iphone313-qemu-20261002-001/stage4-display1/minimal-clcd1/run3-software/report.json": "1d66f5d8a9d57f30f81dcda9db5e48924d1b4ab333b07daee1652fb5700a702c",
+    "work/iphone313-qemu-20261002-001/stage4-display1/minimal-clcd1/run3-software/display-evidence/report.json": "004ec0c1370288445827a19fbc0fc3db4a1793fa5433d88acd2154e0893a6a41",
+    "work/iphone313-qemu-20261002-001/stage4-display1/minimal-clcd1/run3-software/process-snapshot-midpoint.json": "bf2089f3ecc3bdd95bc24c15c528022d007883c6213ff137836037d62620bf01",
+    "work/iphone313-qemu-20261002-001/stage4-display1/minimal-clcd1/run3-software/process-snapshot.json": "aa142181d4282cf2d8c95699e43f574e8c20c073cf4c2e8e118c619dbf502d14",
+    "work/iphone313-qemu-20261002-001/stage4-display1/minimal-clcd1/run4-frames/report.json": "918361c68998060e4da92e76bb225b4404cde188321f6598077d86587059b8a7",
+    "work/iphone313-qemu-20261002-001/stage4-display1/minimal-clcd1/run4-frames/frame-captures/report.json": "39faaa30a45f40a219b47dbe78e2cab066831fdd1d20132cd5bed89fc5c635b6",
+    "work/iphone313-qemu-20261002-001/stage4-display1/software-root1/report.json": "cae8589cff2bd208c4d308ebe113a688e751890b9e6262a047577e759a29e6d6",
+    "work/iphone313-qemu-20261002-001/stage4-display1/arm-io-publication-proof.json": "fb2021f807690316dee86412eddbbf1af4b58292c08f8f42fa5ea29d21ebb4a6",
+    "work/iphone313-qemu-20261002-001/stage4-display1/quartzcore-static-report.json": "857c7d235afcb8cab2a6ebf724ba8b762a2f89083380e090e50fe33d40330d35",
+    "work/iphone313-qemu-20261002-001/stage4-combined-owner1/qemu-profile/build-report.json": "e6f2ef87b29ffd37ddd8db27502d63d65f3d13ffb70eb1f5654ddd36ae9d9598",
+    "work/iphone313-qemu-20261002-001/stage4-combined-owner1/qemu-profile/run3-home/report.json": "5eb52e6ad75bdba30a11bef1f316440ee108bbd40616b9be9cb3ec6695890170",
+    "work/iphone313-qemu-20261002-001/stage4-combined-owner1/qemu-profile/run3-home/home-replay/report.json": "7812c1bcc94089d601585b4bc07e675cf20754b9d93723475f22e62f81d1310f",
+    "work/iphone313-qemu-20261002-001/stage4-combined-owner1/qemu-profile/run3-home/uart0.txt": "172238665d52464337eac16071d49da9d3aeefafe4d3f7d58eeeaa06ad55d805"
+  },
+  "limits": [
+    "Captured framebuffer RAM is not physical panel output.",
+    "Setup/emergency screen is not activation, unlock or a home screen.",
+    "No physical staging or root installation in this milestone.",
+    "BOOT_TIME absent; bounded snapshots do not establish indefinite stability.",
+    "Trace retains handled CPU exceptions.",
+    "Physical staging must review the configured root hash and rollback separately from Stage 3."
+  ],
+  "combined_button_acceptance": {
+    "candidate_files": {
+      "kernel.bin": "6f8f6b59ce4e61b6c99d894e111b2e3a59dd5cf7e18ec2f5b0417ff4adaaaaf5",
+      "bootargs.bin": "eccd7724048ad01ed81317014c54926bcf2b60a3d8804cb99049c1c55cee99a1",
+      "storage.bin": "9bd347cbb5aa90663295b367747aa0df75ce418c40b440d9c602d8f4063f5044",
+      "module.bin": "f267c1d487c955b841e35c1d1e051db23178cb388c404e5c4bb14f9f85b6790d",
+      "aes.bin": "c76c6be6b766c20ed1d6eb745b056e668a9239c45119940089bf5ad1aace2ea4",
+      "device-tree.bin": "8df5a525d15ec8cc45c05a6241dc6cebde81178ff506af5bea956fabaed9c917",
+      "policy.bin": "958be2883c97f71363b55121edb63f8b3ac71c373d74c2e6bcf63f8a4126f80c",
+      "qemu-image.bin": "42f88052eb5e8b6980bf9d1ae18fadcaef0cd86e99f43b8d5006556bf1afed14"
+    },
+    "capture": "work/iphone313-qemu-20261002-001/stage4-combined-owner1/qemu-profile/run3-home",
+    "elapsed_seconds": 120.431,
+    "native_buttons_published": true,
+    "synthetic_home_down_and_up_observed": true,
+    "wake_after_idle_blank_observed": true,
+    "diagnostic_variable_restored_to_zero": true,
+    "guest_code_modified_by_replay": false,
+    "physical_device_accessed": false,
+    "card_unchanged": true,
+    "backend_readonly": true,
+    "physical_media_writes": false,
+    "touch_delivery": false,
+    "native_battery": false,
+    "usb_input_source_ma": 0,
+    "sealed_recovery_preserved": true,
+    "replay": {
+      "events": [
+        {
+          "seconds": 46.24,
+          "physical": "0x50809940",
+          "expected": 0,
+          "value": 2
+        },
+        {
+          "seconds": 46.641,
+          "physical": "0x50809940",
+          "expected": 2,
+          "value": 0
+        }
+      ],
+      "frames": [
+        {
+          "label": "before",
+          "seconds": 11.406,
+          "sha256": "b4beb814fcd1c42a7aadbf264641d190bbc4a106209973c4df929307f3d62328"
+        },
+        {
+          "label": "after",
+          "seconds": 50.703,
+          "sha256": "fa563e5db9ac09fae2609df02a948a04800fc3f9516d818c93a80788b167ba57"
+        }
+      ],
+      "error": null,
+      "physical_device_accessed": false,
+      "guest_code_changed": false,
+      "native_diagnostic_variable_only": true,
+      "physical_media_writes": false,
+      "synthetic_home_tap_requested": true,
+      "diagnostic_input_written": true,
+      "input_returned_to_zero": true
+    }
+  },
+  "verification": {
+    "make_test": {
+      "exit_code": 0,
+      "c_tests": 48,
+      "python_tests": 532,
+      "python_seconds": 79.369,
+      "log": "work/continue-7e18-stage4-20261003-001/make-test-stage4.log",
+      "log_sha256": "b3e624c7c66004f78daedf9a58fef0c7d3b887bfadcbab1111f09d266e85948f",
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=0",
+        "GIT_CONFIG_COUNT": "1",
+        "GIT_CONFIG_KEY_0": "commit.gpgsign",
+        "GIT_CONFIG_VALUE_0": "false"
+      }
+    },
+    "repository_audit": "pass",
+    "diff_check": "pass",
+    "display_metadata_guard_tests": 5,
+    "display_build_and_layout_tests": 5,
+    "scope": "Shared display source and both layouts verified; ongoing native input/power edits are not accepted as physical execution by this record."
+  }
+}

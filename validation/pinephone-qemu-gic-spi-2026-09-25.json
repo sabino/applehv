@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "kind": "private-4a102-a64-gic-mmc2-single-spi",
+  "execution": "bounded-direct-aarch32-qemu-handoff",
+  "duration_seconds": 4.09,
+  "qemu_binary_sha256": "69ba7669288efe375038ce385bbd2371e385bad11fbb1ccaf879645f43165e1c",
+  "original_kernel_sha256": "eefaf867988cdae261f14690651d409990418034e69e64248a65de706fafb41a",
+  "named_gic_controller_published": true,
+  "mmc2_nub": "0xc0a6d800",
+  "registered_vector": 94,
+  "registered_consumer_matches_mmc2_nub": true,
+  "gicd_enable_bank2": "0x40000000",
+  "modeled_mmc2_command": "CMD0",
+  "irq_callbacks": 1,
+  "mmc2_raw_status_at_callback": "0x4",
+  "mmc2_raw_status_after_w1c": "0x0",
+  "provider_delivered": 1,
+  "last_full_iar": 94,
+  "gicc_running_priority_after_eoi": "0xff",
+  "returned_to_nonsecure_svc32": true,
+  "secure_group1_handoff_required": true,
+  "unsupported_vectors_remain_unsupported": true,
+  "next_legacy_fault": "AppleS5L8900XEdgeIC MMIO",
+  "root_mount_observed": false,
+  "physical_phone_accessed": false,
+  "durable_module_split_integrated": false,
+  "limitations": "One modeled MMC2 command-complete interrupt in a single-CPU QEMU GICv2. The secure Group1 handoff, consumer nub, 4A102 bindings and IRQ branch were private diagnostics. This does not establish data transfer, sector I/O, physical multicore targeting, other SPIs, root boot or phone behavior.",
+  "evidence": [
+    {
+      "path": "work/native-xnu-gic-spi-043/report.md",
+      "sha256": "917b68e5df2b4579de09f4ac80f6bc6d6c4ecc7db91336a61f05a72514395fb2"
+    },
+    {
+      "path": "work/native-xnu-gic-spi-043/qemu-3/report.json",
+      "sha256": "e063ddc0c0d8cff10feb933246703a018020a07cda5bd622286f62955f4ebd9c"
+    },
+    {
+      "path": "work/native-xnu-gic-spi-043/qemu-3/input-hashes.json",
+      "sha256": "9c80beaa328d434ea84ad490552cc7022c2446f48a466e6679b3ef20a2cf964b"
+    },
+    {
+      "path": "work/native-xnu-gic-spi-build-004/report.json",
+      "sha256": "2329edac7324372e41de109285cefe1b2a73a6935ebee3dbe264a1e7f8d226fd"
+    }
+  ]
+}

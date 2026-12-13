@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-020",
+  "scope": "fixed guest RAM scanout; not A64 display-engine emulation",
+  "qemu_commit": "497e1f81f860cdfee308f72e0814231aa62d0180",
+  "qemu_tree": "49cb0b850ca5e004dc4439915f9e9346d2694cbb",
+  "qemu_sha256": "8116e007c2fae9b524882ed6f0e7f749500c933fb90813c1baa4688160cef0eb",
+  "geometry": {
+    "physical_base": "0x57e00000",
+    "width": 320,
+    "height": 480,
+    "pitch": 1280,
+    "format": "little-endian XRGB8888",
+    "bytes": 614400
+  },
+  "default_enabled": false,
+  "physical_hardware_executed": false,
+  "native_runs": {
+    "001": {
+      "inputs_before": {
+        "qemu": "8116e007c2fae9b524882ed6f0e7f749500c933fb90813c1baa4688160cef0eb",
+        "image": "4bd7645d7c337fa33da73cd31a86d179790a74e79a2c2ecb7ced8569efc16793",
+        "kernel": "a63f0b41086189952ffbca284a83ab111068abccca1f20b27e45b955d63f64fd",
+        "module": "f851912f1e7ca4164e7af7540ecc33b859d2a4a47c6c28c87593c71dd04d82ec",
+        "bootargs": "f8280c071342bc15a5ac07b0498730476c867c1f3e9b70fa1757c0a6478510b7",
+        "tree": "5b2f12baca7b9c90a0c90006f6dce7e5ff877de4a5d20819720b2ac30ffbce9e",
+        "dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6"
+      },
+      "inputs_after": {
+        "qemu": "8116e007c2fae9b524882ed6f0e7f749500c933fb90813c1baa4688160cef0eb",
+        "image": "4bd7645d7c337fa33da73cd31a86d179790a74e79a2c2ecb7ced8569efc16793",
+        "kernel": "a63f0b41086189952ffbca284a83ab111068abccca1f20b27e45b955d63f64fd",
+        "module": "f851912f1e7ca4164e7af7540ecc33b859d2a4a47c6c28c87593c71dd04d82ec",
+        "bootargs": "f8280c071342bc15a5ac07b0498730476c867c1f3e9b70fa1757c0a6478510b7",
+        "tree": "5b2f12baca7b9c90a0c90006f6dce7e5ff877de4a5d20819720b2ac30ffbce9e",
+        "dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6"
+      },
+      "card_before": "678fed28339aac1d7c9322b4b1816f6e42272002d6155534068c8938b22d486e",
+      "card_after": "678fed28339aac1d7c9322b4b1816f6e42272002d6155534068c8938b22d486e",
+      "elapsed_seconds": 92.61691400798736,
+      "stop_reason": "QMP stop at complete log boundary",
+      "exit_code": 0,
+      "uart_sha256": "6bbbf28113bfe69ba5af5f5d560bf32465ac150e2ed28fdc4f7f034d7a509f15",
+      "uart_bytes": 4369123,
+      "write_records": 370,
+      "screen_sha256": "fd57e5de91d9694d8590c88c7383220f44ff3ad5d0260fe71e8e1cc9ebf7628c",
+      "nonblack_pixel_bytes": 0,
+      "scope": "headless native guest screen capture; no touchscreen or graphical session claim",
+      "result": "serial=1, display=1: framebuffer remained black; launchd still reached"
+    },
+    "002": {
+      "inputs_before": {
+        "qemu": "8116e007c2fae9b524882ed6f0e7f749500c933fb90813c1baa4688160cef0eb",
+        "image": "4bd7645d7c337fa33da73cd31a86d179790a74e79a2c2ecb7ced8569efc16793",
+        "kernel": "a63f0b41086189952ffbca284a83ab111068abccca1f20b27e45b955d63f64fd",
+        "module": "f851912f1e7ca4164e7af7540ecc33b859d2a4a47c6c28c87593c71dd04d82ec",
+        "bootargs": "489f8bdb09096aca945cd0149cf2b70b010ab6db725c0d535eb0e9c66481b1c6",
+        "tree": "5b2f12baca7b9c90a0c90006f6dce7e5ff877de4a5d20819720b2ac30ffbce9e",
+        "dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6"
+      },
+      "inputs_after": {
+        "qemu": "8116e007c2fae9b524882ed6f0e7f749500c933fb90813c1baa4688160cef0eb",
+        "image": "4bd7645d7c337fa33da73cd31a86d179790a74e79a2c2ecb7ced8569efc16793",
+        "kernel": "a63f0b41086189952ffbca284a83ab111068abccca1f20b27e45b955d63f64fd",
+        "module": "f851912f1e7ca4164e7af7540ecc33b859d2a4a47c6c28c87593c71dd04d82ec",
+        "bootargs": "489f8bdb09096aca945cd0149cf2b70b010ab6db725c0d535eb0e9c66481b1c6",
+        "tree": "5b2f12baca7b9c90a0c90006f6dce7e5ff877de4a5d20819720b2ac30ffbce9e",
+        "dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6"
+      },
+      "card_before": "678fed28339aac1d7c9322b4b1816f6e42272002d6155534068c8938b22d486e",
+      "card_after": "678fed28339aac1d7c9322b4b1816f6e42272002d6155534068c8938b22d486e",
+      "elapsed_seconds": 15.952936974994373,
+      "stop_reason": "timeout",
+      "exit_code": 0,
+      "uart_sha256": "8bcd391ef9d012af938a724b8036f9d13decceb5e89d01db3595111fc622841e",
+      "uart_bytes": 1636,
+      "write_records": 0,
+      "screen_sha256": "19fd0d6f3bedcd6f4b6dc217cec1e4561a3b3f75fa26827612bb19104a763c0f",
+      "nonblack_pixel_bytes": 63567,
+      "scope": "headless native guest screen capture; no touchscreen or graphical session claim",
+      "result": "serial=0, display=0, -v: actual XNU video console shows MMC request text; serial is no longer the primary printf console",
+      "stop_limit": "storage-log boundary not found because storage text now goes to video; screenshot taken while guest running; quit then stopped QEMU; no persistence claim"
+    }
+  },
+  "synthetic": {
+    "passed": true,
+    "synthetic_inputs": true,
+    "cpu_executed": false,
+    "observations": [
+      {
+        "phase": "guest-ram-pixels",
+        "resolution": [
+          320,
+          480
+        ],
+        "colors": [
+          "red",
+          "green",
+          "blue",
+          "white",
+          "black"
+        ],
+        "dirty_refresh": true,
+        "late_property_change_rejected": true
+      },
+      {
+        "phase": "default-off",
+        "ram_mb": 128
+      },
+      {
+        "phase": "insufficient-ram-rejected",
+        "ram_mb": 128
+      }
+    ]
+  },
+  "original_source_tests": {
+    "ctest": 6,
+    "python": 185,
+    "passed": true,
+    "log_sha256": "ee2660c5a4c0ec67b0e95b65b21c2f15e1a78808ccbd99df34c19cd080d1a3e4"
+  },
+  "quiet_mmc": {
+    "trace_transfers": false,
+    "build_report_sha256": "a2d9df6c802b588b3f7eacbeb6fb012d4fe25dced538556951a24297e6f2b0dd",
+    "module_object_sha256": "f0207ab695bfe4870933b0b2fec51de692bd56f6f97a7183f0895ca6b62da7e8",
+    "preserves_binding_abi": true,
+    "failure_logs_retained": true,
+    "storage_persistence_checker_applicable": false
+  },
+  "native_visible_run": {
+    "private_directory": "work/native-xnu-console-visible-001",
+    "running_at_capture": true,
+    "physical_executed": false,
+    "mode": "snapshot",
+    "console": "serial=0, display=0, -v; primary printf to video, separate kprintf serial diagnostics",
+    "stage_report_sha256": "a8b90158706600340acad21fb7b9b28a5e2ffd53c1851cb3e60905209f0a5ac6",
+    "observed_on_screen": [
+      "original driver and IOKit output",
+      "/dev/disk0s1 mounted at /",
+      "/dev/disk0s2 mounted at /private/var",
+      "launchd BOOT_TIME",
+      "mDNSResponder startup",
+      "crashreporterd log-directory error"
+    ],
+    "captures": {
+      "screen-001.ppm": "b9f14cc3f2a4ed0473886372dea92daa51a5994ff9900f55ec8896d3212a5edf",
+      "screen-002.ppm": "720b786bd1f9fac29fb280eb66560292f19a5a75fcd17e5422b45d5c9d942af7"
+    },
+    "does_not_prove": [
+      "SpringBoard",
+      "touch",
+      "full graphics stack",
+      "physical display hardware",
+      "all services healthy"
+    ]
+  },
+  "source_sha256": {
+    "scripts/check_pinephone_framebuffer.py": "e020a09215820070e900c2e1d89c660158396847d431df6438711813b3fcf4c2",
+    "scripts/build_pinephone_xnu_mmc.py": "5637b26aca3b38dc2ba4d02a6936cff8dc1c00855e593ef7606b6e9d7a0e0b7c",
+    "platform/native/pinephone-xnu-storage/nub.c": "39e849b3f576049e7be3786f0c26f7f43825826bd042c8faa88c107995adcca1",
+    "integrations/qemu-ios/patches/0021-Expose-opt-in-PinePhone-guest-RAM-framebuffer-scanou.patch": "ba554bf5fdc8f6fa7a12a92dc7f6242142d6461364aab9bc2ba4d88157d3076a"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "private_stage_report": "work/native-xnu-pmap-clean-continue-006/stage-report.json",
+  "private_qemu_report": "work/native-xnu-pmap-clean-continue-run-006/report.json",
+  "private_physical_observation": "work/native-xnu-pmap-clean-continue-physical-006/observation.json",
+  "diagnostic": {
+    "kernel_sha256": "258db7744770c337071983d262c6cf9e3d484d69e1bb4c54705d652a39ada330",
+    "console_module_sha256": "dbf67bfc76a6c4a68f199ba6aaf20411d6d0a28da734184c4afb43888aab7cc7",
+    "stage_report_sha256": "e0095c583d1fe6d96e417b97ed85037863e719a47d5710685e268f0cdf4e421a",
+    "qemu_report_sha256": "2ad3bdf3e538722671f6fbac7c7bd7dfcac91dbcf7feeb9ab157e8ae392dd2b0",
+    "qemu_original_console_line_bytes": 111,
+    "qemu_byte_progress_pixels": 7104,
+    "qemu_original_console_line_rendered": true
+  },
+  "physical_observation": {
+    "camera_frame_30_sha256": "6cb712dcb96761cb81ceec2e4eddef0743fd5fde4d4f26afb570d766d55e7259",
+    "camera_frame_35_sha256": "0ac3ff4a52f853a34f2a8285643d1daad5bfb2b6f48a412bcb6b6b021cc503a3",
+    "observation_sha256": "f36fa1523f592d06610281923492f6245f852026bc3a0c304e84aeb5ad46c841",
+    "outer_return_markers_visible": true,
+    "original_serial_callback_entry_marker_visible": true,
+    "gray_byte_progress_bar_visible": true,
+    "camera_estimated_byte_count": 32,
+    "camera_estimate_is_exact": false,
+    "complete_111_byte_line_visible": false,
+    "usb_export_first_absent_sample": 16,
+    "usb_export_returned_sample": 47
+  },
+  "restoration": {
+    "selector_after": "D",
+    "original_kernel_sha256": "5b8e93c1df8573fa2029ac7aba7dca17a9a94b983c0e598b9693e9b223a3ab29",
+    "original_console_module_sha256": "30bd43589eda33ffb7702ad9c85d82a8045e6dd02a6189f3b4ed4b4e727a4411",
+    "restoration_record_sha256": "d79f46ed42c222dfcdbd6272e4bd5f330fa4359aeee47a43600fc4597c4e1a23",
+    "all_host_partitions_unmounted": true
+  },
+  "interpretation": "Physical XNU delivered multiple original serial callback characters. A camera-calibrated progress band suggests about 32 characters and remained stationary during observed frames 25-35. This does not identify the next failing instruction or prove a completed verbose line."
+}

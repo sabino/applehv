@@ -1,0 +1,194 @@
+{
+  "date": "2026-10-07",
+  "issue": "AHV-038",
+  "classification": "Passing optional retained trial-parent software; sensor profile not staged",
+  "receipt": "work/input-trial-admission-20261007-001/receipt.json",
+  "receipt_sha256": "f1cac8946d1404c3070bd03a3d0e469ff13cbe2d52cc9c228e167773ecec032c",
+  "source_files": {
+    "platform/native/pinephone-xnu-input/native_buttons.c": {
+      "bytes": 71802,
+      "sha256": "9b38100d3580149cf26e81a8a18498ea3a9becd0597ff2f914a1e604361c4eea"
+    },
+    "platform/native/pinephone-xnu-input/trial_admission.c": {
+      "bytes": 9844,
+      "sha256": "3be9518075a9cb99d0db43fb941034d25df1e165aeaa466b7622f004c9604591"
+    },
+    "platform/native/pinephone-xnu-input/trial_admission.h": {
+      "bytes": 2108,
+      "sha256": "9472fa79762df48bb6a523a492084563ba5327e65b34ea215b5c8cb42fac4196"
+    },
+    "tests/input_trial_admission_test.c": {
+      "bytes": 9762,
+      "sha256": "c349ee0330051d13d13b0910d205fc786a1026179fcbebcd61e00db3d2a72dd2"
+    },
+    "tests/test_input_trial_admission.py": {
+      "bytes": 7475,
+      "sha256": "269b9cd693fda03f136712b419c8e33ae62bfccbfa77cb9ee6e226bd4d07465a"
+    },
+    "docs/drafts/7e18-input-trial-admission-progress.md": {
+      "bytes": 7603,
+      "sha256": "f7237c12fa0631929bf6eb9b90f14026e165cadde5e7f05f9c80ae57f5a3629e"
+    }
+  },
+  "original_kernel": {
+    "path": "work/iphone1,1-3.1.3-7E18-20261002-001/decoded/kernel.independent.macho",
+    "bytes": 7942144,
+    "sha256": "f36a88d611d3b906ae858f377e21853b40b214b2bea99cb2f988e380698e6ce9"
+  },
+  "focused_checks": {
+    "command": [
+      "python",
+      "-m",
+      "unittest",
+      "tests.test_input_trial_admission",
+      "-v"
+    ],
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "work/emmc-boot-20261006-001/handoff-testdeps2"
+    },
+    "passed": true,
+    "python_tests": 2,
+    "ubsan_scenarios": [
+      "identity",
+      "hash",
+      "irq",
+      "mode",
+      "cpu",
+      "interrupt",
+      "null-service",
+      "ready-race",
+      "late-worker",
+      "in-flight",
+      "self-stop",
+      "rearm-race",
+      "ready-overlap",
+      "repeat-ready",
+      "overflow-active",
+      "overflow-admitted",
+      "underflow",
+      "wrong-leave",
+      "cleanup-failure",
+      "unclean-report",
+      "operation-error",
+      "poll-retry",
+      "masked-report",
+      "bad-cancel",
+      "no-cleanup",
+      "guard-0",
+      "guard-1",
+      "guard-2",
+      "guard-3",
+      "guard-4",
+      "guard-5",
+      "word-1",
+      "word-2",
+      "word-3",
+      "word-4",
+      "word-5",
+      "word-6"
+    ],
+    "ubsan_scenario_count": 37,
+    "compiled_real_arm_context_cases": 4,
+    "arm_cases": "IRQ-enabled SVC; masked IRQ; synthetic interrupt-stack rejection; non-SVC",
+    "arm_state_and_predicate_are_synthetic_not_firmware_or_hardware": true,
+    "no_undefined_arm_imports": true,
+    "log_path": "work/input-trial-admission-20261007-001/focused-tests.log",
+    "log_sha256": "080ea4b6c0d98a18852fe4d2bef436e1434e288b89ede34b3e1caa0802c0609d"
+  },
+  "default_byte_identity": {
+    "4a102-correct-minimal": {
+      "bytes": 4424,
+      "sha256": "25bcc3a342327b5768b57206b1ba53c1cd9a2504d08351c76a12a10f18246d4e",
+      "byte_identical": true
+    },
+    "4a102-correct-battery-touch": {
+      "bytes": 26940,
+      "sha256": "02a0cf2ff1f6e71e2b5bf48880a1387803716213023848308eec34a96d2dc3a1",
+      "byte_identical": true
+    },
+    "7e18-accepted-camera-default": {
+      "bytes": 29648,
+      "sha256": "797968a259c57d608b93d1835d1c4674e79a378cc9321e1e0a77c4362e51a0ca",
+      "byte_identical": true
+    },
+    "7e18-full-linked-accepted-input": {
+      "bytes": 27304,
+      "sha256": "c87a9c4d532d7238496e5be4ab4c87d16c446eaec96541543b7ad6e7ccc867d5",
+      "byte_identical": true
+    }
+  },
+  "synthetic_parent_closure": {
+    "kind": "synthetic-optin-parent-link-no-profile",
+    "hardware": false,
+    "staged": false,
+    "clean_status_is_compile_fixture_only_no_real_sensor_wrapper": true,
+    "bytes": 32112,
+    "sha256": "7493288f4657adc31b7ee0891e919c462deb630e637b1cae8621f100253553f8",
+    "undefined_symbols": [],
+    "negative_compile": {
+      "wrong-4a102": {
+        "rejected": true,
+        "error_log": "work/input-trial-admission-20261007-001/negative2-wrong-4a102.log",
+        "error_sha256": "394177361a836ba55f7be8e41db613b437a858335dc689a411f2d48164e1b104"
+      },
+      "missing-clean-status": {
+        "rejected": true,
+        "error_log": "work/input-trial-admission-20261007-001/negative2-missing-clean-status.log",
+        "error_sha256": "60300dfc9912f1408d3085ac9c05138d12211d06d8269e24be1e84bab5dc6b89"
+      },
+      "outside-clean-status": {
+        "rejected": true,
+        "error_log": "work/input-trial-admission-20261007-001/negative2-outside-clean-status.log",
+        "error_sha256": "4f8498a6eca79035a3fcb109722896953dd59ff7e07cce2b3d599a6b15cfa793"
+      },
+      "not-sensor-only": {
+        "rejected": true,
+        "error_log": "work/input-trial-admission-20261007-001/negative2-not-sensor-only.log",
+        "error_sha256": "c59e6f7f0be8cc2b6d58b11dcfd88567934e61e8ba86495bf2cfb33e668936bc"
+      }
+    }
+  },
+  "accepted_daily_files_verified": 54,
+  "parent_contract": {
+    "count_includes_initial_ready_and_callback_through_queue_rearm": true,
+    "closes_before_cleanup": true,
+    "active_or_self_stop_returns_busy": true,
+    "final_cancel_only_after_count_zero": true,
+    "late_worker_denied_before_hardware_or_service": true,
+    "explicit_service_retain_once": true,
+    "no_call_free_release_reopen_or_bss_reset": true,
+    "dependencies_retained_until_whole_watchdog_reset": true,
+    "zero_count_is_not_join": true,
+    "clean_status_and_cleanup_success_both_required_for_halt": true,
+    "hard_operation_errors_preserved_separately": true,
+    "separate_usb_camera_lifetimes_not_drained_by_this_gate": true
+  },
+  "pending": [
+    "Root combined full suite and repository audit",
+    "Actual original sensor-only wrapper/clean-status export/module and fresh slot/hook guards",
+    "Root guarded profile/dry-run and finite120 RAM-COW RTC/earlyWDOG staging/recovery",
+    "No physical callback, sample, rotation, or shutdown acceptance supplied here"
+  ],
+  "combined_checks": {
+    "ctests": 65,
+    "python_tests": 748,
+    "skips": 0,
+    "elapsed_python_seconds": 136.523,
+    "make_test_log": "work/usb-device-unattended-20261007-001/make-test-flush-admission-pmgr2.log",
+    "make_test_log_sha256": "36b80d08a0c2474813c488ed3327d2b5b76c028ee73817c161c1aa6ca18a1ab5",
+    "audit": "work/usb-device-unattended-20261007-001/audit-flush-admission-pmgr2.json",
+    "audit_sha256": "930d8097209eda83702ff92ce76c7cf380f5e81f9b7dba41b4cf257f48f92abc",
+    "earlier_sandbox_run": {
+      "log": "work/usb-device-unattended-20261007-001/make-test-flush-admission-pmgr1.log",
+      "sha256": "bb48b5efb7833e0677c5da7dfeb47e64cf73e37e6d3edb8433a1228acfa158c4",
+      "classification": "environmental QEMU socket/sanitizer/synthetic-git restrictions; no test skip or disabled checks; rerun all in authorized local environment"
+    }
+  },
+  "physical_executed": false,
+  "production_behavior_changed": false,
+  "sensor_stream_accepted": false,
+  "stock_rotation_accepted": false,
+  "report": "docs/drafts/7e18-input-trial-admission-progress.md",
+  "read_only_admission_doc": "docs/drafts/7e18-input-trial-quiescence.md"
+}

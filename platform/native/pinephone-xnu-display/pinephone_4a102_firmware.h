@@ -1,0 +1,65 @@
+/* Original ABI metadata, selected by exact kernel SHA-256. */
+#include "service.h"
+#define AHV_DISPLAY_IO_MAP 0xc0060ddfu
+#define AHV_DISPLAY_MAP_DEVICE 0xc0059569u
+#define AHV_DISPLAY_LOG 0xc0020307u
+#define AHV_DISPLAY_PANIC 0xc0019791u
+#define AHV_DISPLAY_TIMER_CREATE 0xc0141fb9u
+#define AHV_DISPLAY_TIMER_CANCEL 0xc0142029u
+#define AHV_DISPLAY_TIMER_ARM 0xc01420fdu
+#define AHV_DISPLAY_DICTIONARY_CREATE 0xc0124c41u
+#define AHV_DISPLAY_PHYSICAL_DESCRIPTOR 0xc0146691u
+#define AHV_DISPLAY_DESCRIPTOR_LENGTH 0xc0146ab5u
+#define AHV_DISPLAY_DESCRIPTOR_MAP 0xc014839bu
+#define AHV_DISPLAY_MAPPING_ADDRESS 0xc01480d1u
+#define AHV_DISPLAY_COMPLETE_SWAP 0xc037c950u
+#define AHV_DISPLAY_FRAME_TICK 0xc037cef8u
+#define AHV_DISPLAY_FRAME_NOTIFY 0xc037cce8u
+#define AHV_DISPLAY_CONSOLE 0xc016029du
+#define AHV_DISPLAY_META_CAST 0xc0121f0bu
+#define AHV_DISPLAY_DICTIONARY_GET 0xc0125137u
+#define AHV_DISPLAY_DICTIONARY_PUT 0xc01250e3u
+#define AHV_DISPLAY_NUMBER_CREATE 0xc0125935u
+#define AHV_DISPLAY_PROPERTY_OBJECT 0xc0130de7u
+#define AHV_DISPLAY_PROPERTY_BOOLEAN 0xc0130e51u
+#define AHV_DISPLAY_REGISTER_SERVICE 0xc01339f9u
+#define AHV_DISPLAY_DICTIONARY_META 0xc01cf094u
+#define AHV_DISPLAY_NUMBER_META 0xc01cf0c4u
+#define AHV_DISPLAY_NUMBER_U32 0xc01259c1u
+#define AHV_DISPLAY_NUMBER_SET 0xc0125a1fu
+#define AHV_DISPLAY_LEGACY_SET_PROPERTIES 0xc037c8a0u
+#define AHV_DISPLAY_GLOBAL_TRUE_SLOT 0xc01cd8d0u
+#define AHV_DISPLAY_DISPLAY_VTABLE 0xc038512cu
+#define AHV_DISPLAY_SLOT_WORK_LOOP 0x34cu
+#define AHV_DISPLAY_SLOT_ADD_EVENT 0x68u
+#define AHV_DISPLAY_SLOT_REMOVE_EVENT 0x6cu
+#define AHV_DISPLAY_SLOT_ENABLE_EVENT 0x70u
+#define AHV_DISPLAY_SLOT_RELEASE 0x1cu
+#define AHV_DISPLAY_SLOT_DICTIONARY_SET 0x98u
+#define AHV_DISPLAY_SLOT_CREATE_SURFACE 0x358u
+#define AHV_DISPLAY_SLOT_SURFACE_DESCRIPTOR 0x78u
+#define AHV_DISPLAY_USES_IOSURFACE 0
+static const AhvDisplayServiceLayout ahv_display_firmware_layout = {
+    .power_requested = 0x1c0u,
+    .power_visible = 0x1c4u,
+    .power_active = 0x1c8u,
+    .power_scanout = 0x1ccu,
+    .default_surface = 0x180u,
+    .current_swap = 0x160u,
+    .swap_queue = 0x164u,
+    .previous_surface = 0xf0u,
+    .background_color = 0x15cu,
+    .frame_listeners = 0x174u,
+    .frame_times = 0x198u,
+    .surface_allocated = 0x15u,
+    .surface_width = 0x38u,
+    .surface_height = 0x3cu,
+    .surface_stride = 0x40u,
+    .surface_format = 0x48u,
+    .surface_length = 0x50u,
+    .surface_descriptor = 0x20u,
+    .setup_source_rect = 0x0u,
+    .global_surface_property = "IOCSBufferGlobal",
+};
+
+#define AHV_DISPLAY_LAYOUT (&ahv_display_firmware_layout)

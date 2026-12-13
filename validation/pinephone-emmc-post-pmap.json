@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "private_qemu_report": "work/native-xnu-vm-post-pmap-run-001/report.json",
+  "private_physical_frames": "work/native-xnu-post-pmap-physical-001/observation.json",
+  "diagnostic": {
+    "kernel_sha256": "0362327553f28776da1f0a1dff4c19a1a428fd9a021fba654163cb53790cdf3c",
+    "console_module_sha256": "f4be63b2f8a258daf565cbd3c564883dfa0374eb31e202bb204e1c4affbaa514",
+    "original_pmap_call_retained": true,
+    "terminal_after_pmap_return": true,
+    "terminal_before_printf_init": true,
+    "scanout_color": "0xff00ff00",
+    "painted_bytes": 524288,
+    "qemu_passed": true
+  },
+  "physical_observation": {
+    "camera_frame_20_sha256": "2ad03fd64e400b868353b4d210f581ff4bfb7fba90bf5d4316cdd096bedebf05",
+    "green_band_first_sample_utc": "2026-09-25T04:09:36Z",
+    "green_band_last_sample_utc": "2026-09-25T04:09:46Z",
+    "green_edged_band_observed": true,
+    "camera_center_overexposed": true,
+    "usb_export_absent_from_sample": 11,
+    "usb_export_returned_at_sample": 42,
+    "selector_marker_after": "D",
+    "pmap_return_supported": true,
+    "original_xnu_console_observed": false,
+    "springboard_observed": false
+  },
+  "restoration": {
+    "kernel_sha256": "5b8e93c1df8573fa2029ac7aba7dca17a9a94b983c0e598b9693e9b223a3ab29",
+    "console_module_sha256": "30bd43589eda33ffb7702ad9c85d82a8045e6dd02a6189f3b4ed4b4e727a4411",
+    "all_host_partitions_unmounted": true,
+    "jumpdrive_returned": true
+  },
+  "interpretation": "The terminal green marker supports return from original pmap bootstrap on the physical phone. The diagnostic parks before original console initialization."
+}

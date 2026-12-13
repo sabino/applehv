@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "private_stage_report": "work/native-xnu-pmap-clean-a53-001/stage-report.json",
+  "private_qemu_report": "work/native-xnu-pmap-clean-a53-run-001/report.json",
+  "private_physical_observation": "work/native-xnu-pmap-clean-a53-physical-001/observation.json",
+  "diagnostic": {
+    "kernel_sha256": "c4f7359c6205930c79c29cf031edd2f235d9c3ff17001a1feb19560ebff16569",
+    "console_module_sha256": "62917185af6a7e6347911cb43edd642f3b593ea50a8f22adbdeadeb2f9af5fd8",
+    "a53_range_clean_replaced_original": true,
+    "progress_rows": {
+      "cache_clean_entry": [144, 159],
+      "cache_clean_return": [176, 191],
+      "tlb_flush_entry": [208, 223],
+      "tlb_flush_return": [240, 255],
+      "pmap_return": [336, 351]
+    },
+    "qemu_all_markers": true,
+    "qemu_report_sha256": "a9f2c697565669abe2b6e4b06b30632a40b8420bb684caf2e7a2f19e6b",
+    "stage_report_sha256": "40013f972295cbd53b198f52d8010726d8c39315026e1a276f1434e9d24fc10f"
+  },
+  "physical_observation": {
+    "camera_progress_frame_24_sha256": "6b54c58715ed2fb2098f2fe512677d1606eb886eb1e546280f13cdf7ad12ceef",
+    "camera_progress_frame_26_sha256": "23aeb21b09e30be193821080a77e89a3c28d19d004461481e09ef8991abaadbc",
+    "all_nine_markers_observed": true,
+    "a53_range_clean_return_supported": true,
+    "original_pmap_map_bd_return_supported": true,
+    "original_console_text_observed": false,
+    "usb_export_absent_at_sample": 16,
+    "usb_export_returned_at_sample": 49,
+    "selector_marker_after": "D",
+    "observation_sha256": "777cdddfbff2da1aa7701e2626f553149a8902f0fb17daa29d08bb9bce849426"
+  },
+  "restoration": {
+    "first_pass_partial_restore_detected": true,
+    "second_pass_restored_console_module": true,
+    "kernel_sha256": "5b8e93c1df8573fa2029ac7aba7dca17a9a94b983c0e598b9693e9b223a3ab29",
+    "console_module_sha256": "30bd43589eda33ffb7702ad9c85d82a8045e6dd02a6189f3b4ed4b4e727a4411",
+    "all_host_partitions_unmounted": true,
+    "jumpdrive_returned": true
+  },
+  "interpretation": "A53 range clean let original pmap_map_bd complete on physical PinePhone. This terminal probe parks before outer console initialization continues; original verbose text remains unobserved."
+}

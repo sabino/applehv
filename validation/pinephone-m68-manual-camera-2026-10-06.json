@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "kind": "m68-manual-camera",
+  "software_checks_passed": true,
+  "scope": {
+    "cause": "Persisted profile29 module22 contains diagnostic UI replay timer",
+    "accepted_original_fresh_source_rebuild_identical": true,
+    "new_module_bytes": 30328,
+    "new_module_sha256": "8cd20bd5afc618e09cfa827c56b98c8265992e903ee54079073bdd0b0c83eebc",
+    "kernel_and_timer_identical_before_independent_halt_change": true,
+    "ui_replay_linked": false,
+    "installed": false,
+    "qemu_regression_passed": true
+  },
+  "records": {
+    "camera-source-provenance.json": {
+      "path": "work/owner-feedback-20261005-001/camera-source-provenance.json",
+      "sha256": "3cd7caac7cc2bc731775f632414ace8b6983adffb34fbe5ebe3bec75dfa0da2b"
+    },
+    "camera-extra-header-provenance.json": {
+      "path": "work/owner-feedback-20261005-001/camera-extra-header-provenance.json",
+      "sha256": "6c915144e43e252e662c6549b19e1e580bf70a33bb914873f320d037813e592b"
+    },
+    "camera-manual-fresh2/report.json": {
+      "path": "work/owner-feedback-20261005-001/camera-manual-fresh2/report.json",
+      "sha256": "57f1c744886d4aaa99fc590520dc4f47ed28d537d66d7537c89e281fdb2077b0"
+    },
+    "legacy-normal-qemu-scoped2.json": {
+      "path": "work/owner-feedback-20261005-001/legacy-normal-qemu-scoped2.json",
+      "sha256": "efad25be29181bc7d2fab1afd40526174db09fce505e119bfd6361236824cf86"
+    }
+  },
+  "required_checks": {
+    "make_test": {
+      "path": "work/owner-feedback-20261005-001/make-test-005.log",
+      "sha256": "1177c4db9059ad0a9a12d6ebd216b13e97404388d73a741a9a43b88b0c19c322"
+    },
+    "ctest_passed": 64,
+    "python_tests": 654,
+    "optional_python_class_skipped": 1,
+    "unicorn_halt_tests_passed": 8,
+    "audit": {
+      "path": "work/owner-feedback-20261005-001/audit-003.json",
+      "sha256": "fe007b64513c0a6ae5a791c91eccf4d9873783c655d78a36ca0ac6f563c3390f"
+    }
+  },
+  "hardware_acceptance_pending": true
+}

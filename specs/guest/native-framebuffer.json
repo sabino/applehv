@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-020",
+  "machine": "applehv-pinephone-contract",
+  "property": "framebuffer=on",
+  "default": false,
+  "physical_address": "0x57e00000",
+  "width": 320,
+  "height": 480,
+  "pitch_bytes": 1280,
+  "length_bytes": 614400,
+  "format": "little-endian XRGB8888",
+  "ram_bound": "entire range must lie in modeled virt RAM; reject otherwise",
+  "model": "scanout of guest RAM through QEMU dirty tracking; no A64 DE/DSI/panel registers",
+  "lifecycle": "machine-creation only; reset invalidates display; finalize releases VGA logging and region reference",
+  "guest_text_mode": "measured 4A102 bootargs display=0, serial=0, -v; screen rendered by original XNU console",
+  "quiet_mmc": "--quiet-transfers suppresses routine records and FNV work; keeps errors; default remains verbose; binding ABI unchanged",
+  "physical_validated": false,
+  "evidence": "validation/pinephone-native-framebuffer.json"
+}

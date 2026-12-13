@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "status": "pinned QEMU source patch 34",
+  "machine": "applehv-pinephone-contract",
+  "qemu_local_commit": "d9a1728d21d1119b6adee269481f499d03ccf20f",
+  "qemu_patch_sha256": "7bdf75a52834a8f6de3a807053521a5a28eadaa670d2da6dabb979cfbec5a5f1",
+  "qemu_sha256": "adfb1276f715055a1f8f3dcc7a84442c6494887ea4cf8de6318a8adcad44367e",
+  "dtb_sha256": "48067a76594bf8689d29af8e9ed2dbdab1308b19d8f8d0a190e4216d9171526a",
+  "nuttx_image_sha256": "ed981cbe557913c146b970978bed13e179170078eb930ae120825b52b3b925fb",
+  "secure_off_sequence_passed": true,
+  "secure_on_sequence_passed": true,
+  "readback_and_negative_controls_passed": true,
+  "pmic_analog_rail_model": false,
+  "next_abort_far": "0x01ca0000",
+  "next_abort_elr": "0x400bbbd4",
+  "next_register": "DSI controller",
+  "fb_register_completed": false,
+  "panel_output_observed": false,
+  "physical_device_used": false,
+  "private_probe_evidence": "work/qemu-axp803-evidence-001/report.json",
+  "private_initializer_evidence": "work/qemu-axp803-fel-001/fel"
+}

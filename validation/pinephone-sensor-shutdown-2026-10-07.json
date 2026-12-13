@@ -1,0 +1,440 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-07",
+  "issue": "AHV-038",
+  "classification": "physical PinePhone, finite raw accelerometer diagnostic followed by stock launchd shutdown; no owner hand test",
+  "passed": true,
+  "passing_scope": [
+    "five live sensor-slot pages admitted before hardware access and 100 successive actual samples",
+    "finite MPU/TWI restoration followed by parent explicit CLEANUP/CLEAN_STATUS on the pinned shutdown route",
+    "stock asynchronous launchd shutdown, sync/unmount return, zero busy buffers and zero native drain",
+    "qualified native EL2 reset request and automatic RTC Jumpdrive recovery",
+    "all immutable readback hashes and the complete staged boot-file tree match"
+  ],
+  "physical_pinephone_executed": true,
+  "owner_hand_test": false,
+  "profile": {
+    "path": "work/emmc-boot-20261006-001/iphone313-emmc-sensor-shutdown1",
+    "manifest_sha256": "9c3b652dd6ddbcf3b646107d04ed9771771144709ba3107cfeb74c0a04b39342",
+    "input_bytes": 33864,
+    "input_sha256": "c324c929f1028aec1a417c7f37368a07b1e4ccc1f8b9c0061a91c2c29385b9a9",
+    "input_crc32": "0b0e3eb3",
+    "input_end": "0xc0848448",
+    "kernel_sha256": "1d5cb75dbc0339e88ea0c1b4a4e13ae09a11997e918ab3a30877bd54b8cd7068",
+    "sensor_bytes": 16944,
+    "sensor_sha256": "a9bbc1bc60ef50c30fcfff2012869fb088f146a2f41fb638c01a553d6bf8823d",
+    "trace_bytes": 3900,
+    "trace_sha256": "e2b590a479b57c898b710ebb570570e5d11601e7868f243c3e6224072fc9fc17",
+    "trace_crc32": "ecd0330f",
+    "trace_entry": "0xc07dcb7d",
+    "trigger_polls": 550,
+    "trigger_is_elapsed_time": false,
+    "loaders_verified": 15,
+    "undefined_symbols": [],
+    "frozen_build": {
+      "path": "work/sensor-parent-wrapper-20261007-001/shutdown1/freeze.json",
+      "sha256": "3ef8709cb738237287e94380a9b335a6f56aa7859e8014e3824cb3883cc11d94"
+    },
+    "build_receipt": {
+      "path": "work/sensor-parent-wrapper-20261007-001/shutdown1/receipt.json",
+      "sha256": "06987946bb8e6106445ea832c21914e8ed9b02eb6d269c608da085fd0f76071d"
+    },
+    "builder": {
+      "path": "work/sensor-parent-wrapper-20261007-001/shutdown1/build.py",
+      "sha256": "0a527c18b9bc7c5a1ee523deb10ae8f38f568120031dbf908c0cde7d7ba53e4e"
+    },
+    "header": {
+      "path": "work/sensor-parent-wrapper-20261007-001/shutdown1/input/trial.h",
+      "sha256": "f3f8dae6c975e9986da940ff59829293a36977a79061f28ae5871baae7ad0a23"
+    },
+    "independent_root_reconstruction": {
+      "path": "work/usb-device-unattended-20261007-001/sensor-shutdown1-root-proof.json",
+      "sha256": "b6f79b2df28dfc39ce2f3b3ee5039170da65336969d433f0fb577faebe7f1e6d"
+    },
+    "changed_payloads": [
+      "kernel.bin",
+      "input.bin",
+      "policy.bin",
+      "trace.bin"
+    ],
+    "unchanged_payload_count": 11,
+    "shared_source_changes": false
+  },
+  "span": {
+    "admitted": true,
+    "pages": [
+      {
+        "va": 3230138368,
+        "pa": 1351090176,
+        "par": 1342177918,
+        "l1": 1342440462,
+        "l2": 0
+      },
+      {
+        "va": 3230142464,
+        "pa": 1351094272,
+        "par": 1342177918,
+        "l1": 1342440462,
+        "l2": 0
+      },
+      {
+        "va": 3230146560,
+        "pa": 1351098368,
+        "par": 1342177918,
+        "l1": 1342440462,
+        "l2": 0
+      },
+      {
+        "va": 3230150656,
+        "pa": 1351102464,
+        "par": 1342177918,
+        "l1": 1342440462,
+        "l2": 0
+      },
+      {
+        "va": 3230154752,
+        "pa": 1351106560,
+        "par": 1342177918,
+        "l1": 1342440462,
+        "l2": 0
+      }
+    ],
+    "guard_before_run": true,
+    "scope": "current kernel stage-1 sensor slot and table aliases only; not complete alias audit"
+  },
+  "samples": {
+    "count": 100,
+    "sequence_1_through_100": true,
+    "ticks_strictly_monotonic": true,
+    "units": "Q16 g",
+    "counter_hz": 24000000,
+    "first_to_last_seconds": 14.468132083333334,
+    "observed_diagnostic_interval_rate_hz": 6.842624841256719,
+    "sensor_output_data_rate_measured": false,
+    "orientation_changes_tested": false,
+    "calibration_proven": false
+  },
+  "finite_driver_restoration": {
+    "limits": [
+      {
+        "attempts": 100,
+        "samples": 100,
+        "ready_wait": 0,
+        "cleanup": 0
+      }
+    ],
+    "reports": [
+      {
+        "rc": 0,
+        "mpu_pending": 0,
+        "twi_pending": 0,
+        "stop_pending": 0,
+        "last": 0
+      }
+    ],
+    "accepted": true
+  },
+  "parent_shutdown_cleanup": {
+    "cleanup_hook_executed": true,
+    "clean_status_executed": true,
+    "clean_status_accepted_on_this_route": true,
+    "direct_success_marker": false,
+    "execution_inferred_from_pinned_success_continuation": true,
+    "proof": "Guarded RUN and LIMIT, frozen native_power_shutdown order, then its unique USB-end success continuation; failures return/panic before that continuation",
+    "success_continuation": {
+      "line": 913,
+      "start": 28026,
+      "end": 28100,
+      "host_receipt_seconds": 66.463,
+      "text": "AppleHV USB input: end error=0 was_active=1 active=0 pending=0 attempts=1"
+    },
+    "callback_join_proven": false,
+    "module_unload_proven": false,
+    "dependencies_retained_until_reset": true
+  },
+  "stock_shutdown": {
+    "launchd_sigterm_requested": true,
+    "sync_returned": true,
+    "unmount_returned": true,
+    "unmount_zero_return_claimed": false,
+    "unmount_return_register_a": "c0b8f790",
+    "busy_buffers_zero": true,
+    "native_drain_zero": true,
+    "final_post_drain_watchdog_armed": true,
+    "qualified_el2_reset_observed": true,
+    "mach_reboot_marker_present": false,
+    "rtc_recovery_record_cleared": false,
+    "events": {
+      "span": {
+        "line": 339,
+        "start": 11436,
+        "end": 11588,
+        "host_receipt_seconds": 33.018,
+        "text": "AppleHV sensor span rc=0 pages=5 ats=90 reads=85 table=5090703c cpsr=60000113 TTBR1=50904018 TTBCR=00000002 SCTLR=00c5383d DACR=00000001 MPIDR=80000000"
+      },
+      "run": {
+        "line": 359,
+        "start": 12340,
+        "end": 12382,
+        "host_receipt_seconds": 33.069,
+        "text": "AHV_MPU_TRIAL_START mode=1 limit=100 rc=0"
+      },
+      "limit": {
+        "line": 624,
+        "start": 21682,
+        "end": 21750,
+        "host_receipt_seconds": 47.647,
+        "text": "AHV_MPU_TRIAL_LIMIT attempts=100 samples=100 ready_wait=0 cleanup=0"
+      },
+      "request": {
+        "line": 626,
+        "start": 21751,
+        "end": 21843,
+        "host_receipt_seconds": 48.331,
+        "text": "AHV_RESTART stage=request edge=0 seq=1 thread=e0658220 irq=00 mode=13 a=00000001 b=00000000"
+      },
+      "request_init": {
+        "line": 630,
+        "start": 21906,
+        "end": 22003,
+        "host_receipt_seconds": 48.345,
+        "text": "AHV_RESTART stage=request_init edge=1 seq=2 thread=e0658220 irq=00 mode=13 a=e06b5d68 b=0000000f"
+      },
+      "parent_success_continuation": {
+        "line": 913,
+        "start": 28026,
+        "end": 28100,
+        "host_receipt_seconds": 66.463,
+        "text": "AppleHV USB input: end error=0 was_active=1 active=0 pending=0 attempts=1"
+      },
+      "sync_begin": {
+        "line": 975,
+        "start": 30974,
+        "end": 31064,
+        "host_receipt_seconds": 67.316,
+        "text": "AHV_RESTART stage=sync edge=0 seq=33 thread=e068f110 irq=00 mode=13 a=e06b5d68 b=00000000"
+      },
+      "sync_return": {
+        "line": 977,
+        "start": 31065,
+        "end": 31155,
+        "host_receipt_seconds": 67.328,
+        "text": "AHV_RESTART stage=sync edge=1 seq=34 thread=e068f110 irq=00 mode=13 a=00000000 b=00000000"
+      },
+      "unmount_begin": {
+        "line": 979,
+        "start": 31156,
+        "end": 31249,
+        "host_receipt_seconds": 67.328,
+        "text": "AHV_RESTART stage=unmount edge=0 seq=35 thread=e068f110 irq=00 mode=13 a=e06b5d68 b=0000000d"
+      },
+      "unmount_return": {
+        "line": 983,
+        "start": 31308,
+        "end": 31401,
+        "host_receipt_seconds": 67.381,
+        "text": "AHV_RESTART stage=unmount edge=1 seq=36 thread=e068f110 irq=00 mode=13 a=c0b8f790 b=00000000"
+      },
+      "busy_buffers_zero": {
+        "line": 987,
+        "start": 31501,
+        "end": 31599,
+        "host_receipt_seconds": 67.403,
+        "text": "AHV_RESTART stage=busy_buffers edge=1 seq=38 thread=e068f110 irq=00 mode=13 a=00000000 b=00000000"
+      },
+      "native_drain_begin": {
+        "line": 999,
+        "start": 32071,
+        "end": 32169,
+        "host_receipt_seconds": 67.425,
+        "text": "AHV_RESTART stage=native_drain edge=0 seq=43 thread=e068f110 irq=00 mode=13 a=00000000 b=00000001"
+      },
+      "native_drain_zero": {
+        "line": 1003,
+        "start": 32248,
+        "end": 32346,
+        "host_receipt_seconds": 67.436,
+        "text": "AHV_RESTART stage=native_drain edge=1 seq=44 thread=e068f110 irq=00 mode=13 a=00000000 b=00000000"
+      },
+      "final_net": {
+        "line": 1007,
+        "start": 32448,
+        "end": 32576,
+        "host_receipt_seconds": 67.46,
+        "text": "AHV_RESTART_NET armed=1 drain=0 timeout_ms=2000 va=ea8f9c00 sctlr=00c5383d ttbcr=00000002 ttbr=50c9b018/50904018 mpidr=80000000"
+      },
+      "el2_reset": {
+        "line": 1009,
+        "start": 32577,
+        "end": 32676,
+        "host_receipt_seconds": 67.494,
+        "text": "AHV_EL2_RESET esr=4a005253 spsr=60000013 request=41485652 hcr=00000002 vbar=40083000 elr=c0834c20"
+      },
+      "post_reset_spl": {
+        "line": 1011,
+        "start": 32716,
+        "end": 32738,
+        "host_receipt_seconds": 69.265,
+        "text": "Tow-Boot SPL 2023.07"
+      },
+      "jumpdrive_selection": {
+        "line": 1044,
+        "start": 33734,
+        "end": 33772,
+        "host_receipt_seconds": 74.96,
+        "text": "AppleHV selector: starting Jumpdrive"
+      }
+    },
+    "host_timing_scope": "First host capture chunk containing the complete line; UART/transport included, not isolated CPU time"
+  },
+  "unaccepted_gates": [
+    "six-face signed-axis calibration and orientation transitions",
+    "stock PM/client lifetime and motion IOHID publication",
+    "stock app rotation",
+    "callback join and module unload"
+  ],
+  "native_hid_publication_enabled": false,
+  "stock_rotation_proven": false,
+  "uart_gates": {
+    "launchd_started": true,
+    "display_presented": true,
+    "battery_published": true,
+    "touch_client_opened": false
+  },
+  "touch_limit": "This finite shutdown sibling ends before a touch-client open; it does not repeat the daily-profile touch acceptance.",
+  "run_report": {
+    "path": "work/emmc-boot-20261006-001/sensor-shutdown1-run1/report.json",
+    "sha256": "2d3fd1855b3217fef140c393863b2ff7b271638708f716e3f97286d77c4f52a5"
+  },
+  "uart": {
+    "path": "work/emmc-boot-20261006-001/sensor-shutdown1-run1/uart-live.raw",
+    "sha256": "cbbd7185ab5e532e071d7d75e4068ea33d1940e5a3ce384a9d04c2597c19213f"
+  },
+  "timeline": {
+    "path": "work/emmc-boot-20261006-001/sensor-shutdown1-run1/timeline.jsonl",
+    "sha256": "b6809080c5a238f02b8f6729c73ac3a1079115d98f37ec9f226fbf2d81a3d979"
+  },
+  "capture_cleanup": {
+    "stdin_eof_sent": true,
+    "remote_closed_acknowledged": true,
+    "stdout_eof_observed": true,
+    "ssh_exit_code": 0,
+    "uart_reader_released": true,
+    "forced_local_termination": false,
+    "errors": []
+  },
+  "analysis_receipt": {
+    "path": "work/sensor-parent-wrapper-20261007-001/shutdown-physical1/receipt.json",
+    "sha256": "b36405e470a2de6a8daaa0b7a9dd268631463a7a95e5f05bfc29be37cce5dc0a"
+  },
+  "analysis": {
+    "path": "work/sensor-parent-wrapper-20261007-001/shutdown-physical1/analysis.json",
+    "sha256": "d9f08b7ceb5ef119df90861143d0b58f99caafaffd12b40ac5812c2ffb5d5bcc"
+  },
+  "physical_analysis": {
+    "path": "docs/drafts/7e18-sensor-shutdown-physical.md",
+    "sha256": "102c26b2b5e6509666501696e9fed4671573c0ee46e7a254ffe5c89f64ad56ab"
+  },
+  "safety": {
+    "early_watchdog_seconds": 16,
+    "finite_pet_lease_seconds": 120,
+    "rtc_recovery": "T/F",
+    "ram_only_guest_writes": true,
+    "automatic_jumpdrive_recovery": true,
+    "recovery_seconds": 78.21,
+    "panic": false,
+    "uart_reader_released": true,
+    "automount_resumed": true,
+    "sd_present": false,
+    "physical_os_writes": false,
+    "partition_table_changed": false,
+    "bootloader_changed": false,
+    "sd_changed": false,
+    "new_pmic_policy": false,
+    "apple_userland_text_changed": false,
+    "cpu_clock_changed": false,
+    "daily_profiles_changed": false
+  },
+  "stage": {
+    "path": "work/emmc-boot-20261006-001/stage-sensor-shutdown1/report.json",
+    "sha256": "cabd2c76d94848317c67ec0bf8fd734e3d7409b5b2b0ac02a0d84cb5fac14a8a"
+  },
+  "router_dry_run": {
+    "path": "work/usb-device-unattended-20261007-001/sensor-shutdown1-router2.json",
+    "sha256": "3226b1f7c5e967a311be15fa3b6cc019408ca1e105c383773c9eb55c5cd9bf96"
+  },
+  "recovery": {
+    "report": {
+      "path": "work/emmc-boot-20261006-001/recovery-sensor-shutdown1/report.json",
+      "sha256": "354bce43be07b1c137803e3667d2cfbff478396e090c73c669b7201b5b4a3902"
+    },
+    "passed": true,
+    "checked_intervals": 12,
+    "immutable_interval_count": 11,
+    "immutable_intervals_sha256": {
+      "n45_root": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+      "n45_data": "2e8660cc0e9d6117db7ae29454cbf7b05ddf04bd85283e0776a8a0efc8891f45",
+      "physical_gpt_primary": "4b5cf65a49474bb12aaca92d697ad75eb05a4d1261998ba534b4fc9c51e8b76f",
+      "physical_gpt_backup": "380943922bd15859a3608e7de15d91b4177d6e66c155339e73557275415b5a04",
+      "m68_root": "14fbd2206049e6d48a17791a92c1ddda0ff82a71638f0b9bfdb4107dcc576b90",
+      "m68_data": "d89824ceb725656c71b40f60ce91617850834bea0bd6bb826443c025185bed2f",
+      "m68_gpt_primary": "a80e517d7bab6a4dc7a31e7dfdc4cbbaeaabc80f621a258ae489b51d525ef67a",
+      "m68_gpt_backup": "128750904c5a72b8f335110f511fb71631dd38df91532443211177463ea3679b",
+      "emmc_boot_prefix": "d9baf1b590dca91e4b09d1ce215143d0ba4049db5e84195c25ce19eaab7dead9",
+      "m68_full_window": "ca1ad8eff281435a0779ad4e3461afb0b0a309befa685f6c927b0ac7529c1888",
+      "proposed_313_window": "102fa845204385c8fd11029ad2e05d416947fba7f8990de229c52423acf305e9"
+    },
+    "immutable_intervals_byte_identical": true,
+    "staged_boot_files": 593,
+    "staged_file_tree_verified": true,
+    "ahvboot_sha256": "597016a18883043c84ac3699505e39cc3587b7bcb9fea49c75958323de48dea1",
+    "ahvboot_delta": "approved diagnostic sibling and RTC T router only; normal 3/M/N entries unchanged",
+    "fat_fsck_exit": 0,
+    "7e18_root_data_fsck_exit": {
+      "root": 0,
+      "data": 0
+    },
+    "7e18_root_data_clean_bits": {
+      "root": true,
+      "data": true
+    },
+    "hfs_header_scope": "N45/M68 headers unchanged, including the existing N45 read-only root clean-bit baseline",
+    "reserved_regions_ignored": true
+  },
+  "final_host_state": {
+    "report": {
+      "path": "work/usb-device-unattended-20261007-001/sensor-shutdown1-final-host-state.json",
+      "sha256": "5d3f6e11c9cb7230f53084c83232c7a010153e1b934531277f60e97f6d7be45e"
+    },
+    "daily_files_verified": 54,
+    "source_pins_verified": 19,
+    "artifact_pins_verified": 31,
+    "rollback_sha256": "6cdcddd2b5cf25d23568824fec94eefd907c47a5eeef92749e5f5f2bb9596624",
+    "disk_free_bytes": 189752168448
+  },
+  "checks": {
+    "combined_source_suite": "65 CTests and 757 Python tests, zero skips; unchanged since the previous passing suite",
+    "suite_log": {
+      "path": "work/usb-device-unattended-20261007-001/make-test-sensor-span1.log",
+      "sha256": "c4d28df97e2274e940db83b4e5fa4e51bbb760b5924234f367e57ed02e48382c"
+    },
+    "focused_profile_methods": 17,
+    "focused_profile_result": "PASS",
+    "focused_profile_log": {
+      "path": "work/sensor-parent-wrapper-20261007-001/shutdown1/focused-tests-with-existing-deps.log",
+      "sha256": "b405c2670b697c27c8abfad6e96f52fec9472ce1a5950869c5880a7d6709dff6"
+    },
+    "fresh_1_1_4_strict_regression": "FAIL: BOOT_TIME absent; accepted payloads and backing window unchanged"
+  },
+  "references": [
+    "validation/pinephone-sensor-physical-stream-2026-10-07.json",
+    "validation/pinephone-sensor-parent-wrapper-2026-10-07.json",
+    "validation/pinephone-sensor-span-guard-2026-10-07.json",
+    "docs/OWNER-TODO.md"
+  ],
+  "integration_audit": {
+    "path": "work/usb-device-unattended-20261007-001/audit-sensor-shutdown1.json",
+    "sha256": "bb62cc3cfcce53f5cb659ee29365fb7d97112d44c599bb3b781d769fe20e5ed6",
+    "result": "PASS"
+  }
+}

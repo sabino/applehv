@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-020",
+  "status": "portable source mapper and measured 4A102 HID dispatch adapter; no live guest input delivery",
+  "implementation": [
+    "platform/native/pinephone-xnu-input/buttons.c",
+    "platform/native/pinephone-xnu-input/hid.c"
+  ],
+  "profiles": {
+    "N45": {
+      "button_names": ["hold", "menu"],
+      "consumer_page": "0x0c",
+      "usages": {"power": "0x30", "home": "0x40"}
+    },
+    "M68": {
+      "button_names": ["hold", "menu", "volup", "voldown", "ringerab"],
+      "consumer_page": "0x0c",
+      "usages": {
+        "power": "0x30", "home": "0x40",
+        "volume_up": "0xe9", "volume_down": "0xea"
+      }
+    }
+  },
+  "binding_contract": "caller supplies original HID service instance, XNU uptime timestamp, and a dispatchKeyboardEvent bridge; failed calls leave the source edge pending",
+  "verified_scope": [
+    "original 4A102 prelinked AppleM68Buttons startup selects two N45 names and five M68 names",
+    "original driver sends the listed page/usages through inherited HID dispatch",
+    "synthetic host tests cover press/release, retry and unsupported N45 volume",
+    "adapter cross-builds as ARM32 Thumb, soft float, fixed r9 relocatable object"
+  ],
+  "unverified_scope": [
+    "live binding to AppleM68Buttons and its work loop",
+    "QEMU host key to native guest event transport",
+    "guest wake request and nonblack frame after an input",
+    "physical PinePhone Power/volume reads and interrupts",
+    "touch input and original iPhone profile"
+  ],
+  "documentation": "docs/57-native-hid-startup-and-sensor.md"
+}

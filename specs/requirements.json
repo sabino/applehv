@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "area": "evidence",
+      "requirement": "All successful guest claims identify exact machine and build.",
+      "acceptance": "inspect accepted run record",
+      "status": "implemented-reviewed",
+      "evidence": "docs/19-validation-report.md"
+    },
+    {
+      "id": "REQ-002",
+      "area": "inputs",
+      "requirement": "Original firmware inputs are not mutated by tooling.",
+      "acceptance": "manifest and work-copy tests",
+      "status": "implemented-tested"
+    },
+    {
+      "id": "REQ-003",
+      "area": "inputs",
+      "requirement": "No firmware download or decryption happens implicitly.",
+      "acceptance": "review command dispatch and offline tests",
+      "status": "implemented-reviewed"
+    },
+    {
+      "id": "REQ-004",
+      "area": "inputs",
+      "requirement": "New evidence destinations refuse overwrite.",
+      "acceptance": "CLI/prepare-run tests",
+      "status": "implemented-tested"
+    },
+    {
+      "id": "REQ-005",
+      "area": "inputs",
+      "requirement": "ZIP inventory never extracts members.",
+      "acceptance": "no-extraction tests",
+      "status": "implemented-tested"
+    },
+    {
+      "id": "REQ-006",
+      "area": "inputs",
+      "requirement": "ZIP paths, symlinks, metadata size and types are bounded.",
+      "acceptance": "archive rejection tests",
+      "status": "implemented-partially-tested"
+    },
+    {
+      "id": "REQ-007",
+      "area": "inputs",
+      "requirement": "Raw Mach-O command and segment ranges are checked.",
+      "acceptance": "format tests",
+      "status": "implemented-tested"
+    },
+    {
+      "id": "REQ-008",
+      "area": "inputs",
+      "requirement": "Artifact verification distinguishes integrity from authenticity.",
+      "acceptance": "manifest output checks",
+      "status": "implemented-tested"
+    },
+    {
+      "id": "REQ-009",
+      "area": "core",
+      "requirement": "MMIO and RAM mappings cannot overlap.",
+      "acceptance": "bus contract test",
+      "status": "implemented-tested"
+    },
+    {
+      "id": "REQ-010",
+      "area": "core",
+      "requirement": "Arithmetic overflow, crossing ranges and invalid widths fail.",
+      "acceptance": "bus contract test",
+      "status": "implemented-tested"
+    },
+    {
+      "id": "REQ-011",
+      "area": "core",
+      "requirement": "Unknown accesses are explicit failures, not fabricated success.",
+      "acceptance": "unmapped access test",
+      "status": "implemented-tested"
+    },
+    {
+      "id": "REQ-012",
+      "area": "core",
+      "requirement": "Equal-time event order is deterministic.",
+      "acceptance": "event order test",
+      "status": "implemented-tested"
+    },
+    {
+      "id": "REQ-013",
+      "area": "core",
+      "requirement": "Synthetic output is clearly labeled.",
+      "acceptance": "lab marker test",
+      "status": "implemented-tested"
+    },
+    {
+      "id": "REQ-014",
+      "area": "execution",
+      "requirement": "CPU semantics are independently specified and compared.",
+      "acceptance": "original supervisor guest suite",
+      "status": "implemented-partially-tested",
+      "evidence": "docs/23-aarch32-cpu-tests.md",
+      "scope_note": "Selected original CPU/MMU/exception controls; exhaustive CPU equivalence remains open."
+    },
+    {
+      "id": "REQ-015",
+      "area": "execution",
+      "requirement": "Guest AArch32 EL1 capability is measured on target.",
+      "acceptance": "physical host report",
+      "status": "physical-native-execution-verified",
+      "evidence": "docs/51-project-status.md",
+      "scope_note": "Native AArch32 XNU and userspace executed; this is not a measured KVM capability or acceleration result."
+    },
+    {
+      "id": "REQ-016",
+      "area": "execution",
+      "requirement": "Acceleration is never silently substituted or claimed.",
+      "acceptance": "future backend selection tests",
+      "status": "designed"
+    },
+    {
+      "id": "REQ-017",
+      "area": "execution",
+      "requirement": "CPU state transitions preserve hidden architectural state.",
+      "acceptance": "future differential state suite",
+      "status": "not-implemented"
+    },
+    {
+      "id": "REQ-018",
+      "area": "storage",
+      "requirement": "External emulator runs use isolated work copies.",
+      "acceptance": "fake executable launch-plan tests",
+      "status": "implemented-tested"
+    },
+    {
+      "id": "REQ-019",
+      "area": "storage",
+      "requirement": "Snapshot state includes CPU, devices and storage generation.",
+      "acceptance": "future interrupted snapshot tests",
+      "status": "not-implemented"
+    },
+    {
+      "id": "REQ-020",
+      "area": "display",
+      "requirement": "Accepted pixels originate in the actual guest.",
+      "acceptance": "framebuffer provenance experiment",
+      "status": "physical-guest-frames-verified",
+      "evidence": "docs/89-pinephone-screenshots.md"
+    },
+    {
+      "id": "REQ-021",
+      "area": "input",
+      "requirement": "Focus loss releases active contacts.",
+      "acceptance": "future frontend lifecycle tests",
+      "status": "not-implemented"
+    },
+    {
+      "id": "REQ-022",
+      "area": "host",
+      "requirement": "Guest cannot access host firmware or hypervisor memory.",
+      "acceptance": "future exception/isolation tests",
+      "status": "not-implemented"
+    },
+    {
+      "id": "REQ-023",
+      "area": "host",
+      "requirement": "Guest power controls do not directly write physical PMIC.",
+      "acceptance": "reviewed power policy test",
+      "status": "designed"
+    },
+    {
+      "id": "REQ-024",
+      "area": "host",
+      "requirement": "Bare-metal path has a documented physical recovery test.",
+      "acceptance": "B0 run record",
+      "status": "implemented-physically-tested",
+      "evidence": "docs/83-pinephone-uart-clean-reboot.md"
+    },
+    {
+      "id": "REQ-025",
+      "area": "network",
+      "requirement": "No guest network interface is enabled by the launch plan.",
+      "acceptance": "argv inspection test and future runtime audit",
+      "status": "implemented-partially-tested"
+    },
+    {
+      "id": "REQ-026",
+      "area": "distribution",
+      "requirement": "No Apple artifacts appear in distributable history.",
+      "acceptance": "source audit and manual review",
+      "status": "implemented-reviewed"
+    },
+    {
+      "id": "REQ-027",
+      "area": "evidence",
+      "requirement": "Compiled and executed results are separate.",
+      "acceptance": "validation report review",
+      "status": "implemented-reviewed"
+    },
+    {
+      "id": "REQ-028",
+      "area": "evidence",
+      "requirement": "Reference dependency is pinned to a source revision.",
+      "acceptance": "lock-file test",
+      "status": "implemented-tested"
+    },
+    {
+      "id": "REQ-029",
+      "area": "evidence",
+      "requirement": "Later firmware cannot auto-inherit passed status.",
+      "acceptance": "environment-specific build matrix and review; new builds retain unrun status",
+      "status": "implemented-reviewed"
+    },
+    {
+      "id": "REQ-030",
+      "area": "evidence",
+      "requirement": "Physical hardware results cannot be inferred from QEMU virt.",
+      "acceptance": "milestone review",
+      "status": "implemented-reviewed",
+      "evidence": "docs/51-project-status.md"
+    },
+    {
+      "id": "REQ-031",
+      "area": "native-port",
+      "requirement": "The requested PinePhone delivery boots a native XNU port and original iPhone OS userspace; Linux-hosted and bare-metal virtual machines remain separately labeled reference or optional routes.",
+      "acceptance": "N0-N6 evidence with actual native kernel execution and all modifications recorded",
+      "status": "partially-implemented-physically-tested",
+      "evidence": "docs/51-project-status.md",
+      "scope_note": "N45AP physical interaction and selected clean-reboot persistence; complete N6 durability, drivers and M68AP remain open."
+    }
+  ],
+  "updated": "2026-09-30",
+  "scope_note": "Native execution and dated experiments are separate from optional hypervisor/frontend requirements; status does not imply complete platform support."
+}

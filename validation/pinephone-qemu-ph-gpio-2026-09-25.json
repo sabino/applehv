@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "status": "pinned QEMU source patch 38",
+  "machine": "applehv-pinephone-contract",
+  "qemu_local_commit": "5a13e9b99616624a07456468d24b0a3fe7164823",
+  "qemu_tree": "abcba415aaaac6b859b59520251602a2c20a1fa0",
+  "qemu_patch_sha256": "6a5a69883434a48d24e5da5b69d8a2d35fb82bc402f7ef0eb4bfd8f34b7ba95b",
+  "qemu_sha256": "db3ffc837b58e45784ab0f344f812c6d1551fe66c62dff8e01371dea4e1d9f92",
+  "dtb_sha256": "48067a76594bf8689d29af8e9ed2dbdab1308b19d8f8d0a190e4216d9171526a",
+  "nuttx_image_sha256": "ed981cbe557913c146b970978bed13e179170078eb930ae120825b52b3b925fb",
+  "guest_modes_passed": 16,
+  "secure_off_modes_passed": 8,
+  "secure_on_modes_passed": 8,
+  "ph4_external_input_tested": "QMP ph4-input-high off/on/off; guest cannot set it through PH_DATA",
+  "ph11_output_tested": "latch before output mux, then high/low readback",
+  "neighbor_pin_negative_controls": [
+    "PB_CFG1 non-PB8/9",
+    "PD_PULL1 non-PD18-20/23",
+    "PH_CFG0 non-PH4",
+    "PH_CFG0 invalid PH4 mode",
+    "PH_CFG1 invalid PH11 mode",
+    "PH_DRV1 unsupported word"
+  ],
+  "untouched_earlier_fields": [
+    "PC MMC fields",
+    "PD_CFG2/DATA"
+  ],
+  "full_nuttx_earlier_regression": "first strict candidate returned MEMTX_ERROR on PD_PULL1 read at physical 0x01c2088c, ELR 0x400827f0; traced in work/qemu-ph-gpio-fel-001/first-fault.json",
+  "full_nuttx_after_narrow_pb_pd_ph10_model": "unchanged Image reaches original ERROR: fb_register() failed: -1; no PIO errors in bounded secure run",
+  "full_nuttx_uart_sha256": "9d321753a30169d51a93c206826b8f4cb6ae2299354cd03ff85b6fc61426808b",
+  "full_nuttx_qemu_log_sha256": "a4c09b59a458da7ab8cae53834819cbb930365b0d99ae535891c0d4ce919fbe4",
+  "panel_output_observed": false,
+  "goodix_controller_model": false,
+  "physical_device_used": false,
+  "primary_register_reference": "https://linux-sunxi.org/images/b/b4/Allwinner_A64_User_Manual_V1.1.pdf, section 3.21.2, pages 378-403",
+  "pinned_nuttx_reference": "work/nuttx-pinephone-lcd-trace-001/nuttx/arch/arm64/src/a64/a64_pio.c and boards/arm64/a64/pinephone/src/pinephone_lcd.c",
+  "private_probe_evidence": "work/qemu-pinephone-ph-gpio-002/report.json",
+  "private_initializer_evidence": "work/qemu-ph-gpio-fel-003/fel"
+}

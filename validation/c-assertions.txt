@@ -1,0 +1,4 @@
+$ ./build/applehv-core-tests
+365 C contract assertions passed; no Apple firmware executed.
+
+Exit code: 0

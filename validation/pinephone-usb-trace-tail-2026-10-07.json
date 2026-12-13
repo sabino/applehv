@@ -1,0 +1,127 @@
+{
+  "date": "2026-10-07",
+  "issue": "AHV-036",
+  "kind": "Opt-in first-fault and final-event trace retention",
+  "passed": true,
+  "hardware_executed": true,
+  "hardware_acceptance_complete": false,
+  "physical_result_pending": false,
+  "profile": "iphone313-emmc-usb-tail1",
+  "trace": {
+    "original_abi": 1,
+    "record_bytes": 80,
+    "head_capacity": 512,
+    "head_bytes": 40992,
+    "supplemental_bytes": 5224,
+    "tail_capacity": 64,
+    "first_error_independent": true,
+    "sequence_gaps_reported": true,
+    "no_claim_middle_overflow_captured": true,
+    "dump_only_after_gated_freeze": true,
+    "new_protocol_or_mmio_operations": 0
+  },
+  "tests": {
+    "ctests": 65,
+    "python_tests": 763,
+    "skips": 0,
+    "full_make_test_passed": true,
+    "focused_methods": 4,
+    "gated_dump_scenarios": 14,
+    "asan_ubsan": true,
+    "pre_edit_default_objects_byte_identical": 6,
+    "capture_runner_mocked_tests": 34,
+    "repository_audit_passed": true
+  },
+  "build": {
+    "manifest_sha256": "7463fb35d5e2a4ceddab90ab5c62e93b965d7eb33fb1015cf35d1aebf3cac46b",
+    "usb_bytes": 113113,
+    "usb_sha256": "2fd461ec51080b6fb8fb0b5944d6beca3d08ca5f35a72d633b3824fe593b3932",
+    "usb_slot_bytes": 131072,
+    "usb_slot_headroom": 17956,
+    "accepted_input_rebuilt_identically": true,
+    "kernel_delta_bytes_from_old_trace": 0,
+    "apple_userland_text_changes": 0
+  },
+  "trial_safety": {
+    "early_watchdog_seconds": 16,
+    "finite_pet_seconds": 120,
+    "transport_cutoff_seconds": 80,
+    "rtc_T_F": true,
+    "RAM_only_guest_writes": true,
+    "production_watchdogs_unchanged": true
+  },
+  "staging": {
+    "offline_dry_publish_restore_pass": true,
+    "physical_stage_pass": true,
+    "read_only_exports_restored": true,
+    "automount_resumed_after_stage": true
+  },
+  "source_sha256": {
+    "platform/native/pinephone-xnu-usb/musb_pio.c": "ddb9993cb7554b905c30d70d23325a65c6e0734dd40573226284d9443fa350ca",
+    "platform/native/pinephone-xnu-usb/musb_pio.h": "81ac3a217723d14cd318774715190a10fa5543f65b7b41967f538cb33fe66734",
+    "platform/native/pinephone-xnu-usb/native_transport_trial.c": "899987ae007054beb684eb19a0cc8d9b71f320fb0388b1c2bb73abfc1f1732f9"
+  },
+  "evidence": {
+    "work/usb-tail-20261007-001/build-receipt.json": "5880be20c81590429f0d28757b98b1ac39ddb17415dd51e24dba48ed9e73e9bf",
+    "work/usb-tail-20261007-001/profile-build-receipt.json": "b1ebc5f5377b40987a6209f4647e03f8350b2a367aff12e0c9ac47cb7a4f0daf",
+    "work/usb-tail-20261007-001/usb-tail1-router1.json": "10bd36c58ebbfe568004f30a44fc5c13c3ada25d775b6b7316de1d813c26dd82",
+    "work/usb-tail-20261007-001/make-test-host2.log": "e47d50720972a7c407170893b4eb730385948b62cfc1912d9025f9a6aff405df",
+    "work/usb-tail-20261007-001/audit.json": "118e40c512d8d854898e83855c5fd999ccfd6cf8108403c04cfb116536d6039e",
+    "work/usb-tail-20261007-001/runner-tests2.log": "ecc942f9ed7e78eba5bbef677f4465fefed3dc77b114e491b7f923e5148e2fb4",
+    "work/usb-tail-20261007-001/admission1/report.json": "67aeb549c80958ef485f6f2ef3d59cb923ff72678a1c1444b2db7e0f2492b5ea",
+    "work/usb-trace-tail-20261007-001/receipt.json": "ae3b8653fa78ffbfc57a5ff1553b276a870d6591901ede2aaea939d174e709f3",
+    "work/usb-trace-tail-20261007-001/identity-receipt.json": "8af68d8e7524cd8c453cf3c63dfab618f99bc94236ccf4cbfc4391134028eab8",
+    "work/usb-stall-20261007-001/host-journal-run1/receipt.json": "453e1c25bf162129670ae25a10394fe537dcd2aa8b668df2ee40db38fe9ba379",
+    "work/emmc-boot-20261006-001/stage-usb-tail1/report.json": "bbcffb3399baa22a39fd78e7b0af6b5a805439f7c96b61e907148c17c0317bb5",
+    "work/usb-tail-20261007-001/run1-analysis.json": "d229097955d399f2a804e66226b56130d2bd4976e97b22295ddf8737b8184c30",
+    "work/usb-tail-20261007-001/run1-analysis.md": "d8d76e9260631dcaf0a61de994ee458f06f7065acf0797de4c81a3bfc4b4acba",
+    "work/emmc-boot-20261006-001/usb-tail-run1/report.json": "38ddbab53e708a5565f4f98df01b354d6c2b7c63e5825e270deb4d1e8db688ab",
+    "work/emmc-boot-20261006-001/recovery-usb-tail1/report.json": "45f55bb0c4244ac9dbe59ac663df3383ccb544ce90e7a2cb7e54779dded86c48"
+  },
+  "verification_environment": "Absolute existing work/emmc-boot-20261006-001/handoff-testdeps2 PYTHONPATH; ASAN leak-only checks disabled because unsupported under tool ptrace. Earlier sandbox/missing-dependency runs retained separately.",
+  "diagnostic_hardware_passed": true,
+  "physical_result": {
+    "exact_first_error_sequence": 915,
+    "pio_poll": 130,
+    "operation": "RXCSR WRITE16",
+    "register": "0x86",
+    "attempted_value": "0x0046",
+    "error": -1,
+    "strict_native_allow_mask": "0x11fd",
+    "forbidden_bits": "0x0002 FIFOFull read-only",
+    "backend_rejected_before_mmio": true,
+    "fresh_RXCSR_not_directly_traced": true,
+    "head_count": 512,
+    "attempted_count": 915,
+    "tail_count": 64,
+    "tail_first_sequence": 852,
+    "tail_last_sequence": 915,
+    "head_gap": 339,
+    "first_error_independent_retained": true,
+    "host_completed_control_transfers": 17,
+    "config_lengths": [
+      9,
+      62
+    ],
+    "set_configuration_sequence": [
+      1,
+      0,
+      1
+    ],
+    "automatic_jumpdrive_recovery": true,
+    "uart_reader_released": true,
+    "ordinary_user_capture_complete": true,
+    "stable_connection": false,
+    "pairing_services_passed": false
+  },
+  "post_run_integrity": {
+    "passed": true,
+    "region_count": 12,
+    "file_count": 665,
+    "protected_regions_byte_identical": true,
+    "staged_file_tree_verified": true,
+    "fat_fsck_exit": 0,
+    "reserved_ignored": true,
+    "automount_resumed": true
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "date_utc": "2026-09-29",
+  "change": "50-step quadratic backlight ramp over 60 nominal 60 Hz timer ticks",
+  "reason": "the prior 10-step fade was difficult to perceive on the phone",
+  "host_sequence_test": "pass",
+  "qemu": {
+    "private_artifacts": "work/native-display-perf-20260929-001/qemu-fade/",
+    "original_framebuffer_client": true,
+    "blank_reached": true,
+    "panic": false,
+    "observed_backlight_levels_between_begin_and_off": 50,
+    "first_levels_permille": [480, 460, 441, 423],
+    "last_levels_permille": [3, 1, 1, 1, 0]
+  },
+  "phone_trial": "pending first touch-phase bundle; no extra display-only phone boot",
+  "repository_checks": ["make test", "python3 scripts/audit_repo.py", "git diff --check"]
+}

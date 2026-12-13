@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-24",
+  "issue": "AHV-020",
+  "machine": "applehv-pinephone-contract",
+  "complete_pinephone_emulation": false,
+  "physical_pinephone_executed": false,
+  "apple_kernel_executed": true,
+  "native_xnu_port": false,
+  "iphone_os_booted": false,
+  "tree_diagnostic": {
+    "source_sha256": "79677294f45ddf2da40fcadf8935fed1df8407a4c38deab17b1e777b515af9eb",
+    "derived_sha256": "43bfe0f0da086e48ed24fe484ee7b12b64bc104581505f5ccebf0b0d0e112966",
+    "bytes": 32040,
+    "changed_byte_offsets": [
+      3412,
+      3413,
+      3414,
+      3415,
+      4450,
+      4451,
+      22673,
+      22674,
+      22675
+    ],
+    "counter_frequency_hz_in_qemu": 62500000,
+    "complete_pinephone_tree": false,
+    "private_evidence": "work/pinephone-apple-tree-003/report.json"
+  },
+  "unchanged_kernel_entry": {
+    "input_sha256": "82e538d71c8d867566f26678f08e8ecf27b74eab8e6a9e2ec30608ebbbcf2b5f",
+    "ppmr_undefined": true,
+    "kernel_booted": false,
+    "private_evidence": "work/native-kernel-entry-019/report.json"
+  },
+  "private_console_diagnostic": {
+    "staged_memory_sha256": "9ab3b8b6ab840502dd336e40649cc631aca7bf078782ae4544eed4da9246f148",
+    "firmware_derived_patch_committed": false,
+    "uart_mmio_width_bytes": 4,
+    "qemu_sha256": "13cd54468828691f912f0b4fe628db2099f2e8f79ac34bc00ddc7853bd0b736d",
+    "uart_bytes": 239,
+    "uart_sha256": "ec2958bcb0a93a0d55b5d20666077b6541487641b42faa7db8a81b8ea17b39cf",
+    "darwin_banner_seen": true,
+    "vm_page_bootstrap_seen": true,
+    "exceptions_in_trace": 0,
+    "twelve_second_byte_write_run_same_uart_bytes": true,
+    "scheduler_register_samples_after_output": 3,
+    "private_evidence": "work/native-kernel-frontier-023/report.json"
+  },
+  "xnu_timer_irq_observed": false,
+  "launchd_reached": false,
+  "display_touch_wifi_modem_tested_on_pinephone_qemu": false,
+  "bootable_pinephone_image_built": false,
+  "emmc_written": false
+}

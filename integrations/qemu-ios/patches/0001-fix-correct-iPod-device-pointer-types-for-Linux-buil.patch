@@ -1,0 +1,39 @@
+From ce946700ac6abf92ce2b07bb741cfdecc042e1fa Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Wed, 23 Sep 2026 16:32:27 -0300
+Subject: [PATCH 01/11] fix: correct iPod device pointer types for Linux build
+
+
+diff --git a/hw/arm/ipod_touch.c b/hw/arm/ipod_touch.c
+index cbfe127..be8813f 100644
+--- a/hw/arm/ipod_touch.c
++++ b/hw/arm/ipod_touch.c
+@@ -502,7 +502,7 @@ static void ipod_touch_machine_init(MachineState *machine)
+     // init NAND flash
+     dev = qdev_new("itnand");
+     ITNandState *nand_state = ITNAND(dev);
+-    nand_state->nand_path = &nms->nand_path;
++    nand_state->nand_path = nms->nand_path;
+     nms->nand_state = nand_state;
+     memory_region_add_subregion(sysmem, NAND_MEM_BASE, &nand_state->iomem);
+ 
+diff --git a/hw/arm/ipod_touch_sha1.c b/hw/arm/ipod_touch_sha1.c
+index 09e8d6e..8607b7f 100644
+--- a/hw/arm/ipod_touch_sha1.c
++++ b/hw/arm/ipod_touch_sha1.c
+@@ -1,7 +1,6 @@
+ #include "hw/arm/ipod_touch_sha1.h"
+ 
+-static uint64_t swapLong(void *X) {
+-    uint64_t x = (uint64_t) X;
++static uint64_t swapLong(uint64_t x) {
+     x = (x & 0x00000000FFFFFFFF) << 32 | (x & 0xFFFFFFFF00000000) >> 32;
+     x = (x & 0x0000FFFF0000FFFF) << 16 | (x & 0xFFFF0000FFFF0000) >> 16;
+     x = (x & 0x00FF00FF00FF00FF) << 8  | (x & 0xFF00FF00FF00FF00) >> 8;
+@@ -150,4 +149,4 @@ static void ipod_touch_machine_types(void)
+     type_register_static(&ipod_touch_sha1_info);
+ }
+ 
+-type_init(ipod_touch_machine_types)
+\ No newline at end of file
++type_init(ipod_touch_machine_types)

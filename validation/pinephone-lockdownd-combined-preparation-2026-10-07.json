@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "scope": "offline exact 7E18 lockdownd/CommCenter diagnostic preparation; hardware pending",
+  "physical_executed": false,
+  "profile": "iphone313-emmc-usb-lockdown-diagnostic1",
+  "inputs": [
+    {
+      "path": "work/usb-mux-handshake-20261007-001/lockdown-observer1/receipt.json",
+      "sha256": "a950809e8b1b9e6deb93730c80eac42fdd749b703f907575265241a95947671e",
+      "bytes": 63489
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/lockdown-usb1/build-receipt.json",
+      "sha256": "93264ff59f2ea854aee74a79b29029d9824a7f6beccc0444d8a27b80d4820537",
+      "bytes": 25476
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/lockdown-usb1/profile-build-receipt1.json",
+      "sha256": "001b9bc7d6243038cbc8ec07afa79f14d4a9af59381c1efa2a84a089e6dd1313",
+      "bytes": 7485
+    },
+    {
+      "path": "work/emmc-boot-20261006-001/iphone313-emmc-usb-lockdown-diagnostic1/manifest.json",
+      "sha256": "4fea2e8d2b495b904fc59b9535bb45cb011e5022b2a13c46557ce1c68de432ce",
+      "bytes": 14582
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/lockdown-usb1/usb-lockdown-diagnostic1-router1.json",
+      "sha256": "026f832248d611c155548e43087948f48e53bc690238166ba70001b78196627e",
+      "bytes": 229
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/lockdown-combined-make2.log",
+      "sha256": "99a85dd4694376ab4f296059ef9aee063b36e7b9e565f2a22b506e606b656634",
+      "bytes": 163116
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/lockdown-combined114-regression1/receipt.json",
+      "sha256": "eae736486d6a0ef4c1c847f351c447cf6b9f4a0f1a9e8c5e1667ebd2feae01d1",
+      "bytes": 4780
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/kernel-thread-research/receipt2.json",
+      "sha256": "8e04c8f27724c062c5624ea4aa94e5419cdf0f3b2c9a4c9f7f6ec4e9462257c5",
+      "bytes": 2890
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/diagnostic-recovery1/focused-receipt.json",
+      "sha256": "14ddeaa348e2da63029260f189e78687821b4252b9a3f7bfa5851cfe64258bb9",
+      "bytes": 1311
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/kernel-log-research/receipt.json",
+      "sha256": "461690e4b5a88ac8e54798a0e2592458a61b6df816ab97f6e73f8bc8e881fb93",
+      "bytes": 8871
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/kernel-identity-research/identity-tree1/receipt.json",
+      "sha256": "49a973a1905ea5a9fdbc5f5d3a545afbaa744a0821534dd82b4d9c07e841f65a",
+      "bytes": 2024
+    },
+    {
+      "path": "work/usb-mux-handshake-20261007-001/lockdown-combined-audit2.json",
+      "sha256": "3cbd02760d1a4503d0b0cc22301ffaff2903b5deb9dd7d79d57cf8db7f465037",
+      "bytes": 201
+    }
+  ],
+  "source_sha256": {
+    "platform/native/pinephone-xnu-usb/transfers.h": "1e70f0b73fbe1e26e87d36a9caf793a66196cb8822d63628205ca7e7eed18460",
+    "platform/native/pinephone-xnu-usb/transfers.c": "a55e69a95185c226c551649ca704f8991e6552990d5a2de7782701d4b2b3b299",
+    "platform/native/pinephone-xnu-usb/lifecycle.h": "34f0317b71ed4350bb4ac708c5d27016b8ea1758d87de8b1ff3ff374a658a3b7",
+    "platform/native/pinephone-xnu-usb/lifecycle.c": "cc0263b29178abd01cfadd8710db02eaa1acc789ba30b5464e9badc2eedb1d9d",
+    "platform/native/pinephone-xnu-usb/native_probe.h": "f064b59c58153d61a8923217300ba67fa733f8901f7edb48a6bb9af8561e87f5",
+    "platform/native/pinephone-xnu-usb/native_probe.c": "ea1948958541d75209c73a47f964c17010a6dc1419cfeba917153bc89310fef3",
+    "platform/native/pinephone-xnu-usb/usb_mem.c": "1d2d3b6c49e8c9c5e8eb072df7f25e5edd7570dba24205ace3cd962876719a44",
+    "platform/native/pinephone-xnu-usb/native_trial.c": "bed3517f4d8baafb61595095b927a6f4db9c2a414a1aea5d721f0197e0817da8",
+    "platform/native/pinephone-xnu-usb/musb_observe.c": "e6c9ac4bdff72d6b86c2909518963a37dfac40d65ef7cabae93b705df7eef907",
+    "platform/native/pinephone-xnu-usb/clock_lease.h": "aa2749936307e55548448d82b90045490eabfe84aba651e41ad493094a8d4481",
+    "platform/native/pinephone-xnu-usb/clock_lease.c": "16e0bf18ac43d7c1cd36795ae40da7e4603389764e267db65357d14fd4b66d72",
+    "platform/native/pinephone-xnu-usb/clock_native.h": "f4d0a9afbdccbbaf8b6ed278c91b4a57c524478c4c419de9f95ac3276bb132b7",
+    "platform/native/pinephone-xnu-usb/clock_native.c": "0ff316e5218956aacb70cc4cd973b8b1021ddbf9091742cc598da5abbe581e4d",
+    "platform/native/pinephone-xnu-usb/native_clock_trial.c": "e29fbefc5f32305bfc7373b3f4214fe9acfa5ee18a5d20ae7c5e37c2630a9f37",
+    "platform/native/pinephone-xnu-usb/native_controller.h": "eb5e2d7de1a804bd95498855bafd07b5303e49a2bafd6fe2b3ca39f5bc5dfa57",
+    "platform/native/pinephone-xnu-usb/native_controller.c": "242f2789365503993a7a7fedb636314be3be6dac3543000722739665386dd162",
+    "platform/native/pinephone-xnu-usb/native_publication.h": "687f0e207eca9c7f79cd9e1bda753d2cdd79c0ac6b4f5bfb409a83b91bb53ac9",
+    "platform/native/pinephone-xnu-usb/native_publication.c": "65b346269b7972fe3a43210c93802e70b24d3113b1794acce3f8b2848d36a2e0",
+    "platform/native/pinephone-xnu-usb/native_publication_trial.c": "d9dacb12b1a9fddafe2c9eccd0434139e13bed2bef877d02f7a083bf7496e88d",
+    "platform/native/pinephone-xnu-usb/phy_lease.h": "8a2029b18fe95f6f5ef27f1722f94bdfaf7a5129680e98c3bcf3425e1b49bf97",
+    "platform/native/pinephone-xnu-usb/phy_lease.c": "4afa2097b8b41561c07633bd3f9c2229793e95c8e855ce5ff275ef98fcef450e",
+    "platform/native/pinephone-xnu-usb/musb_pio.h": "b894e450ea4f69eb6e22b479382b6da3ec4e31f229680eed9e7883fc7d19db33",
+    "platform/native/pinephone-xnu-usb/musb_pio.c": "7a18f0708860986849ccd085fca74cd8da7527cc8e6ff3c6a7935689e04f3213",
+    "platform/native/pinephone-xnu-usb/phy_native.h": "3d3c2d799e1b36feb0d05a73edf34f567d79dbb539fdffc9b8cc84a055bc5485",
+    "platform/native/pinephone-xnu-usb/phy_native.c": "10526055ce4d11a85356d7515bc66512702417b91f4b05c24868f0433c7871ed",
+    "platform/native/pinephone-xnu-usb/native_transport.h": "d727a7a19771959e7c91e128c7f0c482c6da11e71213036e1f4ab30af6a1e5f1",
+    "platform/native/pinephone-xnu-usb/native_transport.c": "2c01fa6bd813e3b9e333f92e0f960bfe0f734b649c15d73e40c375589c3b58dc",
+    "platform/native/pinephone-xnu-usb/native_transport_trial.c": "1367907c67c71cd824dbcc14c657e0eef665e3ecfc5f2a62e6da3e61ecf5be6c",
+    "platform/native/pinephone-xnu-usb/native_timer.h": "c156df742ac04e3d430e8e0de25948fd35c64ef3632a4d4dfac8c05be68f7361",
+    "platform/native/pinephone-xnu-usb/native_timer.c": "116129bce0b4a327fdf4b4e7788b14dec030d6031527dfcc4160c4c619bb53b4",
+    "platform/native/pinephone-xnu-usb/phy_serial.h": "0c868c9918c43e861e2309ec6aae15baa7a9ad6983cfb4f73f8d0f559e6193fb",
+    "platform/native/pinephone-xnu-usb/phy_serial.c": "6dcca9d05733804294b7d815df8e5579c78cf3f19489dbbe9cedbd16246a821c",
+    "platform/native/pinephone-xnu-usb/stock_status.h": "a63d5cde17947501c22e7da5ff8ab09bafa7c0d6bd8d5985e66cea3b00419f0f",
+    "platform/native/pinephone-xnu-usb/native_snapshot.h": "bfe2e316ed0e90d1169e48ee002990a05cfac8a0e41ea7b7629366bfc49e25e2",
+    "platform/native/pinephone-xnu-usb/native_snapshot.c": "ef24bd1ec564e0501b08852fd9df4219ba3d7cab4c658a17fedd4d3e0bdb95c6",
+    "platform/native/pinephone-xnu-usb/process_observer.h": "80de9cab451ac069f139fcb8d011272c8b5e46b3d5ecce40e83bc6e8a5178e07",
+    "platform/native/pinephone-xnu-usb/process_observer.c": "69d454c3e11f50fccf960e00e7364125e7b25b4225bfedb4b555b8ff2a950694",
+    "platform/native/pinephone-xnu-usb/native_log_capture.h": "31d70cdcdd2d4423a8f86eecaaea2b4642751b8431da13280fcd8e87a99f460f",
+    "platform/native/pinephone-xnu-usb/native_log_capture.c": "ba72b7114db3b0c965bb9183d2de82f2d275625783759aa7ed8bcc82735dd16c",
+    "platform/native/pinephone-xnu-usb/diagnostic_recovery.h": "109c40ab74497e71f8f5b15dcc93620206ad3dca79eee24ffa71efa055b2154f",
+    "platform/native/pinephone-xnu-usb/diagnostic_recovery.c": "c0c4e8eedeefc443a26205c919018389c69a13b75f5c44cfc0d12a5d9d41f5d8",
+    "platform/native/pinephone-xnu-usb/snapshot_periodic.h": "44bf3d7e7089b7cafd2162cce4a1e5c3342a1de6754115c559415ea5bc262db8",
+    "platform/native/pinephone-xnu-usb/snapshot_periodic.c": "79ab619e84259a0876a8e67fbe8b4343c9def76bc37610043a0c280e905a1891",
+    "platform/native/pinephone-xnu-usb/native_thread_capture.h": "78a6057db58cad4c93ce74deed8d6f5ac6bf78e6d88862808c2ad0edf9f0c01e",
+    "platform/native/pinephone-xnu-usb/native_thread_capture.c": "daba685355166a80819b6923bde2e213d84bda1d678bc35657ef7381a7a14ef5",
+    "platform/native/pinephone-xnu-usb/diagnostic_session.h": "a34e676fd8c2907fcd796c568646d6aed64b28f59471ab45d3777bc3c8235c0d",
+    "platform/native/pinephone-xnu-usb/diagnostic_session.c": "be9f7b01dc460f498f84faaaf4605167b62128c9d10b6582b690707f69feeb8d",
+    "platform/native/pinephone-xnu-usb/native_bootstrap_observer.h": "194e4398629c9640f123083e59e23ee35fe28a55e5395322368c1b92ef4a03b4",
+    "platform/native/pinephone-xnu-usb/native_bootstrap_observer.c": "ab393f3de82e82831ce6f1affe692b759ace9aa6cda365bab248ad0a19bf1e20",
+    "platform/native/pinephone-xnu-usb/diagnostic_runtime.c": "e1ef2549c19323a11830a0b61b9cad03f22fbb76f5a84c1f6a116f1e22e707c8"
+  },
+  "tests": {
+    "ctest_passed": 65,
+    "python_passed": 799,
+    "skipped": 0,
+    "strict_4a102_qemu_boot_reboot": true
+  },
+  "limits": [
+    "predicted synthetic UDID not yet stock GetValue accepted",
+    "saved user PCs and r7 frame candidates only; remote worker localized by own log",
+    "independent WDOG0 reset and RTC recovery not yet physically accepted",
+    "no new phone boot; production and protected regions unchanged"
+  ],
+  "apple_userland_text_changes": 0,
+  "signature_policy_changes": 0,
+  "fairplay_changes": 0,
+  "external_services": false,
+  "synthetic_identity": {
+    "serial": "SYN00001AHV-PINE0001",
+    "wifi": "02:50:49:4e:45:01",
+    "bluetooth": "02:50:49:4e:45:02",
+    "imei": null,
+    "predicted_udid": "eb258025e5eabddb4c43488dfe899b14eb3842de",
+    "stable_across_boots": false
+  },
+  "recovery": {
+    "early_seconds": 16,
+    "finite_pet_seconds": 300,
+    "predump_seconds": 16,
+    "pets_permanently_inhibited": true,
+    "lease_acceptance_pending": true
+  },
+  "static_analysis": "docs/drafts/7e18-lockdownd-startup-static.md"
+}

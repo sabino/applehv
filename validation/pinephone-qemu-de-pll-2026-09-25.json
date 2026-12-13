@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "machine": "applehv-pinephone-contract",
+  "qemu_local_commit": "6ee3a6831f980624bffc771758e70b5503e641be",
+  "qemu_sha256": "e1043ca4fc99e305ce6b204a33985c6bc7e4e20b89efae8a5c3a76e395036adc",
+  "dtb_sha256": "48067a76594bf8689d29af8e9ed2dbdab1308b19d8f8d0a190e4216d9171526a",
+  "probe_sha256": "93a1d6cffd2f1b1f8e0afb1b5bb5da180d8653c9a2b5d2e1f7a0196693d7ca0d",
+  "secure_off_passed": true,
+  "secure_on_passed": true,
+  "observed_words_hex": [
+    "0x03006207",
+    "0x81001701",
+    "0x91001701",
+    "0x01001701",
+    "0x8100000f",
+    "0x504c4c44"
+  ],
+  "existing_qemu_contract_passed": true,
+  "complete_display_emulation": false,
+  "nuttx_fb_register_completed": false,
+  "nuttx_current_frontier": "unsupported UART0 +0x7c before framebuffer initialization",
+  "physical_device_used": false,
+  "private_evidence": "work/qemu-a64-display-review-001/pll-evidence-001/report.json"
+}

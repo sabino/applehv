@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "kind": "iphone-os-1-1-4-touch-delivery-static-abi",
+  "kernel_sha256": "82e538d71c8d867566f26678f08e8ecf27b74eab8e6a9e2ec30608ebbbcf2b5f",
+  "iohidfamily_sha256": "2ec5f3253dde219838c3d745333e69d9d2859aabd01951e012f00cbef3966948",
+  "multitouch_hid_plugin_sha256": "7b3eede1f9cf2601d6e6a6e444085610cafa942df6ecaf0ee7150e085bb2b0f4",
+  "multitouch_support_framework_sha256": "12114048c79b989a0d36777febffca1fc5d7f8b5fd200d61e7eae3243c3bfe6f",
+  "apple_multitouch_z2_superclass": "AppleMultitouchSPI",
+  "apple_multitouch_spi_superclass": "IOService",
+  "absolute_pointer_convenience_dispatch": {
+    "kernel_address": "0xc0367e52",
+    "instruction": "bx lr",
+    "touch_delivery_proven": false
+  },
+  "original_multitouch_user_client_memory_types_seen": [0, 16],
+  "original_touch_userland_consumer_identified": true,
+  "original_user_client_queue_boundary_mapped": true,
+  "original_user_client_queue_type": 0,
+  "original_user_client_queue_descriptor_offset": "0x8c",
+  "original_user_client_queue_object_offset": "0x88",
+  "original_provider_client_registration_vtable_offset": "0x3f8",
+  "original_provider_max_packet_vtable_offset": "0x3c0",
+  "original_touch_userland_path": [
+    "AppleMultitouchSPI IOService",
+    "MultitouchDriverUserClient memory type 0 IODataQueue",
+    "MultitouchSupport raw packet parser and contact callback",
+    "MultitouchHID.plugin digitizer HID event conversion"
+  ],
+  "raw_contact_packet_fields_fully_mapped": false,
+  "ipod_qemu_binary_path_packet_static_parser_match": true,
+  "ipod_qemu_one_contact_header_bytes": 24,
+  "ipod_qemu_one_contact_record_bytes": 28,
+  "ipod_qemu_down_and_release_vectors_constructed": true,
+  "ipod_qemu_down_and_release_vectors_dynamically_observed": false,
+  "source_mt44_payload_encoder": "platform/native/pinephone-xnu-input/mt44.c",
+  "source_mt44_reference_vector_host_test_passed": true,
+  "source_mt44_cortex_a53_freestanding_compiled": true,
+  "goodix_event_lifetime_adapter_implemented": false,
+  "original_touch_pipeline_dynamically_verified": false,
+  "goodix_to_xnu_touch_delivery_implemented": false,
+  "qemu_touch_event_executed": false,
+  "physical_phone_accessed": false,
+  "private_evidence": {
+    "path": "work/native-touch-abi-001/report.md",
+    "sha256": "7ba8ce3f878c55636e78d57ca5d7b463b3688d4b3a343258556fc34d58da7f17"
+  },
+  "private_packet_evidence": {
+    "path": "work/native-touch-packet-001/report.md",
+    "sha256": "aaaf3f80a94d9e00fd3728c79586ef57947c3aa426a05c64a6c1a7a345cc8715"
+  },
+  "private_producer_evidence": {
+    "path": "work/native-touch-producer-001/report.md",
+    "sha256": "48e9205f10d19c15e622c4b16db44ff26064f5e3c42bee544d59fbbbbb69decf"
+  }
+}

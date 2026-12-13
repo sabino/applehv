@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "goal": "AHV-024",
+  "phone_root_writes_enabled": false,
+  "postcontrol_phone": {
+    "manual_reset": true,
+    "boot_time_seconds": 423.7,
+    "heartbeats": 89,
+    "wfi_residency_guest_counter_estimate": 0.005033235,
+    "battery_percent_before": 45,
+    "battery_percent_after": 33,
+    "root_hash_unchanged": true,
+    "postrun_data_fsck_exit": 0,
+    "watchdog_reboot_exercised": false,
+    "private_evidence": "work/native-xnu-physical-validated-bundle-20260927-001"
+  },
+  "data_repair": {
+    "full_backup_before_write": true,
+    "sector_written": 2,
+    "full_partition_readback_sha256": "557ac3a1b7e1ce36055651fddf4493d98b489787c6f10b03811360323db80f97",
+    "root_written": false,
+    "private_evidence": "work/native-xnu-data-clean-20260928-001/receipt.json"
+  },
+  "qemu_24mhz_gate": {
+    "sector_read_hash_at_400khz": "8e6d10d6c91dba67b2876ec3c81ffd7ff76ad09ccabf8cf79cb41d879b0ed226",
+    "sector_read_hash_at_24mhz": "8e6d10d6c91dba67b2876ec3c81ffd7ff76ad09ccabf8cf79cb41d879b0ed226",
+    "control_boot_time_seconds": 18.0184,
+    "first_fast_run_boot_time_reached": false,
+    "first_fast_run_observation_seconds": 94.47,
+    "second_fast_run_boot_time_seconds": 14.2645,
+    "qemu_mmc2_card_clock_affects_transfer_timing": false,
+    "qemu_boot_time_delta_proves_physical_speedup": false,
+    "fast_clock_marker_seen": true,
+    "fallback_seen": false,
+    "root_hash_unchanged": true,
+    "repeatability_established": false,
+    "private_evidence": "work/native-xnu-fastclock-20260928-002"
+  },
+  "physical_preflight": {
+    "time_utc": "2026-09-28T04:09:13.983106+00:00",
+    "battery_percent": 35,
+    "battery_voltage_uv": 3768000,
+    "battery_status": "Charging",
+    "root_sha256": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+    "data_and_backup_sha256": "557ac3a1b7e1ce36055651fddf4493d98b489787c6f10b03811360323db80f97",
+    "data_hfs_volume_attributes": "0x80000900",
+    "data_clean_unmount_bit": true,
+    "data_backup_read_only_fsck_exit": 0,
+    "all_staged_and_rollback_hashes_verified": true,
+    "selector_remained_recovery_mode": true,
+    "phone_media_written": false,
+    "private_evidence": "work/native-xnu-fastclock-20260928-002/preflight-report.json"
+  },
+  "physical_fast_clock_boot_executed": true,
+  "physical_fast_clock_boot": {
+    "actual_reboot_command_utc": "2026-09-28T04:13:11.000819+00:00",
+    "first_trigger_did_not_reboot": true,
+    "boot_time_seconds_from_actual_reboot": 25.43,
+    "previous_400khz_boot_time_seconds": 423.7,
+    "boot_speedup_ratio": 16.66,
+    "fast_clock_marker_seen": true,
+    "heartbeat_count_until_manual_reset": 34,
+    "post_boot_wfi_residency_guest_counter_estimate": 0.9003,
+    "last_10_intervals_wfi_residency_guest_counter_estimate": 0.9841,
+    "post_boot_busy_window_seconds_approx": "40-60",
+    "early_busy_pc_samples": [
+      "MMC2 module:issue+0x90, pid 0",
+      "A53 cache hook:ahv_a53_clean_invalidate_all_enabled+0x170, pid 0"
+    ],
+    "later_idle_pc_samples": 30,
+    "last_timer_irq_count": 103219,
+    "fallback_seen": false,
+    "panic_seen": false,
+    "guest_reboot_seen": false,
+    "manual_reset": true,
+    "watchdog_reboot_exercised": false,
+    "battery_percent_before": 35,
+    "battery_voltage_uv_before": 3768000,
+    "battery_percent_after": 29,
+    "battery_voltage_uv_after": 3744000,
+    "battery_readings_include_jumpdrive_time": true,
+    "root_hash_unchanged": true,
+    "full_data_copy_matches_phone_sha256": "cf564834da74c1094b05142a97face401a37d9c968e39d9c4410ae36c23378b8",
+    "postrun_data_fsck_exit": 0,
+    "postrun_data_clean_unmount_bit": false,
+    "private_evidence": "work/native-xnu-fastclock-20260928-002"
+  },
+  "postrun_data_repair": {
+    "full_backup_before_write": true,
+    "only_sector_written": 2,
+    "repaired_sha256_verified_from_phone": "fab1e11c07704d12cedbaeb3c925f738f913bfd9f3854aee80a4e81ddfe31e57",
+    "root_hash_unchanged": true,
+    "private_evidence": "work/native-xnu-fastclock-20260928-002/repair-postrun/receipt.json"
+  },
+  "repository_checks": {
+    "make_test": "pass: 24 CTest cases, 391 Python tests",
+    "audit_repo": "pass"
+  }
+}

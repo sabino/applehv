@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-024",
+  "scope": "PinePhone original XNU diagnostic idle-sleep gate and UART heartbeat",
+  "input_policy": "private input kernel and timer are hash checked; all patch-site bytes and original clock branch target must match",
+  "output_policy": "new isolated directory only; original input bytes remain unchanged; no block device or phone access",
+  "idle_sleep": "branch from the automatic IOPM root-domain sleep timer callback to a one-time UART marker, then return to its original caller before it requests system sleep",
+  "deep_sleep_entry": "print a one-time UART marker, replay the displaced instruction, and continue into the original low-level sleep routine",
+  "deep_sleep_return_prohibited": "a direct return from the CPU-off entry produced a zombie-processor kernel panic in QEMU",
+  "heartbeat": {
+    "source": "original clock interrupt call site",
+    "period_counter_ticks": 480000000,
+    "counter_frequency_hz": 24000000,
+    "nominal_period_seconds": 20,
+    "console_precondition": "wait for the existing console-ready word before invoking the original serial putc"
+  },
+  "bootstrap_exclusion": "timer offset 0x4000..0x4fff is reserved for the bootstrap MMU page table",
+  "not_established": [
+    "suspend/resume or wake sources",
+    "deep sleep on the physical phone",
+    "idle sleep timer marker on the physical phone",
+    "long-term battery and thermal behavior",
+    "graphical user session"
+  ],
+  "evidence": "validation/pinephone-power-storage-2026-09-27.json"
+}

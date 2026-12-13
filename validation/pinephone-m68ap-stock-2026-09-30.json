@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-026",
+  "date": "2026-09-30",
+  "profile": "iPhone1,1 M68AP 4A102 with implemented PinePhone hardware subtrees",
+  "scope": "stock activation-screen integration; home/Camera Roll unaccepted",
+  "isolation": {
+    "n45_native_files_unchanged": true,
+    "n45_root_data_and_physical_gpt_unchanged_after_install": true,
+    "separate_boot_directory": "/profiles/m68ap",
+    "selector_m68": "M",
+    "selector_n45": "N",
+    "selector_default": "D",
+    "marker_consumed_before_native_entry": true,
+    "logical_disk_bytes": 1073741824,
+    "logical_disk_first_physical_block": 4194304,
+    "logical_disk_blocks": 2097152,
+    "physical_gpt_repartitioned": false,
+    "full_range_rollback_verified_before_write": true,
+    "root_write_permission": false,
+    "data_write_permission": "only logical data interval",
+    "bindings_binary_compatibility": "recompile all bindings for appended window fields; exported completion counter"
+  },
+  "source_checks": {
+    "ctests": 35,
+    "python_tests": 458,
+    "make_test_passed": true,
+    "audit": {
+      "result": "pass",
+      "source_files": 874,
+      "json_files": 171,
+      "markdown_files": 132
+    },
+    "whitespace_check": "pass"
+  },
+  "qemu": {
+    "private_run": "work/m68ap-native-20260930-001/qemu-window6",
+    "original_stock_activation_screen_rendered": true,
+    "markers_seconds": {
+      "armed": 0.6,
+      "installed": 2.81,
+      "boot_time": 15.03,
+      "client": 26.66,
+      "token_sent": 120.09,
+      "reboot": 121.7
+    },
+    "panic_count": 0,
+    "data_fsck_exit": 0,
+    "root_unchanged": true,
+    "physical_touch_proven": false,
+    "spi2_disabled": true,
+    "root_sha256": "14fbd2206049e6d48a17791a92c1ddda0ff82a71638f0b9bfdb4107dcc576b90"
+  },
+  "physical": {
+    "private_run": "work/m68ap-native-20260930-001/phone-stock1",
+    "stock_activation_screen_confirmed_by_user": true,
+    "emergency_slider_and_information_panel_touch_confirmed_by_user": true,
+    "markers_seconds": {
+      "watchdog_arm": 7.5,
+      "z2_ack": 11.0,
+      "z2_device_info": 11.0,
+      "z2_table3": 11.0,
+      "memread": 11.0,
+      "raw_bootload": 11.0,
+      "gt_config": 11.0,
+      "z2_source": 11.0,
+      "short_ack": 11.0,
+      "battery": 11.0,
+      "battery_service": 11.0,
+      "spinlock_enabled": 11.0,
+      "spinlock_installed": 11.0,
+      "touch_gate": 17.5,
+      "client": 35.1,
+      "client_gate": 56.1,
+      "brightness": 58.7,
+      "blank": 64.2,
+      "queue_enqueue": 67.7,
+      "dispatch": 67.7,
+      "touch_frame": 67.7,
+      "touch_down": 67.7,
+      "atn_signal": 67.7,
+      "frame_length": 67.7,
+      "frame_read": 67.7,
+      "encoded": 67.7,
+      "screenshot_chord": 112.8,
+      "reboot_started": 317.0,
+      "mach_reboot": 318.0,
+      "jumpdrive": 339.0
+    },
+    "clean_reboot_token_seconds": [
+      314.6
+    ],
+    "touch_frames": 384,
+    "first_touch_sequence": 1,
+    "last_touch_sequence": 384,
+    "active_two_contact_frames": 0,
+    "screenshot_button_presses": 6,
+    "screenshot_visible_effect_reported_by_user": false,
+    "screenshots_saved": 0,
+    "unknown_spi_wrappers_or_core_commands": 0,
+    "panic_count": 0,
+    "queue_full": 0,
+    "storage_request_failed": 0,
+    "post_run_integrity": {
+      "private_report": "work/m68ap-native-20260930-001/post-phone-stock1/integrity.json",
+      "full_root_bytes": 279535616,
+      "root_sha256": "14fbd2206049e6d48a17791a92c1ddda0ff82a71638f0b9bfdb4107dcc576b90",
+      "full_data_bytes": 536870912,
+      "data_sha256": "f54931c8779e0ef232216e5428fd0cbe24524ec3879d0c8b90d3191bedde5607",
+      "data_attributes": "0x80000100",
+      "data_fsck_exit": 0,
+      "data_clean_bit": true,
+      "n45_root_data_and_gpt_unchanged": true,
+      "n45_and_m68_boot_manifests_match": true,
+      "selector_D_confirmed": true,
+      "data_repaired_after_physical_run": false
+    },
+    "touch_sequence_monotonic": true,
+    "touch_sequence_contiguous": true
+  },
+  "peripherals": {
+    "commcenter_process_started": true,
+    "observed_serial_and_sdio_start_failures": true,
+    "bluetooth_missing_service_and_zero_address_reported": true,
+    "baseband_proximity_als_vibrator_audio_routing": "not accepted; no new success MMIO invented",
+    "battery_publication": true
+  },
+  "activation_research": {
+    "method": "read-only Ghidra; hash-matched stock binaries; historical/current primary webpages",
+    "stock_state_modified_by_agent": false,
+    "verification_disabled": false,
+    "activation_record_fabricated_or_reused": false,
+    "apple_or_carrier_activation_traffic": false,
+    "real_identity_used": false,
+    "server_shutdown_claim_verified": false
+  },
+  "acceptance": {
+    "stock_screen_with_physical_touch": true,
+    "clean_reboot": true,
+    "data_fsck_0": true,
+    "root_unchanged": true,
+    "n45_preserved": true,
+    "home_screen": false,
+    "camera_roll_visible": false
+  },
+  "limitations": [
+    "Home screen and Camera Roll not reached; activation state unchanged.",
+    "Six screenshot button presses reached the guest, but no TIFFs or DCIM directory were saved; cause unproven.",
+    "No native telephony, audio routing, proximity/ALS, vibrator, Wi-Fi or GPU acceptance.",
+    "Root baseline has legacy host-fsck folder-count warnings; root is checked by full hash separately from data fsck.",
+    "No unexpected-power-loss durability claim."
+  ],
+  "references": [
+    "docs/91-pinephone-m68ap-profile.md",
+    "docs/92-iphone-offline-preservation-research.md",
+    "specs/guest/native-writable-storage.json"
+  ]
+}

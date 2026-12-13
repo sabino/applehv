@@ -1,0 +1,273 @@
+{
+  "version": 1,
+  "build": "7E18",
+  "kernel_sha256": "f36a88d611d3b906ae858f377e21853b40b214b2bea99cb2f988e380698e6ce9",
+  "cache_sha256": "62e822c1744745e99636f038c51bbe4dd3ac7165ded54a469f5dd248964e3046",
+  "policy": "owned-cache-prefix-guards-stock-imageio-encoder",
+  "images": {
+    "IOSurface": {
+      "symbols": {
+        "IOSurfaceGetAllocSize": {
+          "address": "0x30880bd8",
+          "state": "arm",
+          "prefix_bytes": 16,
+          "prefix_sha256": "0e6f8bd4dc0f565da2f30f6aa746c3c8e8e3c739fbc9d53103a4c9dcee126087"
+        },
+        "IOSurfaceGetBaseAddress": {
+          "address": "0x30880b14",
+          "state": "arm",
+          "prefix_bytes": 16,
+          "prefix_sha256": "0e6f8bd4dc0f565da2f30f6aa746c3c8e8e3c739fbc9d53103a4c9dcee126087"
+        },
+        "IOSurfaceGetBytesPerRow": {
+          "address": "0x30880b84",
+          "state": "arm",
+          "prefix_bytes": 16,
+          "prefix_sha256": "0e6f8bd4dc0f565da2f30f6aa746c3c8e8e3c739fbc9d53103a4c9dcee126087"
+        },
+        "IOSurfaceGetHeight": {
+          "address": "0x30880ba0",
+          "state": "arm",
+          "prefix_bytes": 16,
+          "prefix_sha256": "0e6f8bd4dc0f565da2f30f6aa746c3c8e8e3c739fbc9d53103a4c9dcee126087"
+        },
+        "IOSurfaceGetPixelFormat": {
+          "address": "0x30880b30",
+          "state": "arm",
+          "prefix_bytes": 16,
+          "prefix_sha256": "0e6f8bd4dc0f565da2f30f6aa746c3c8e8e3c739fbc9d53103a4c9dcee126087"
+        },
+        "IOSurfaceGetWidth": {
+          "address": "0x30880bbc",
+          "state": "arm",
+          "prefix_bytes": 16,
+          "prefix_sha256": "0e6f8bd4dc0f565da2f30f6aa746c3c8e8e3c739fbc9d53103a4c9dcee126087"
+        },
+        "IOSurfaceLock": {
+          "address": "0x30880c18",
+          "state": "arm",
+          "prefix_bytes": 16,
+          "prefix_sha256": "218e40a84cb7d54f232fb9e02c742d87a7177f07c4bebedfa28ad1aa3fed50aa"
+        },
+        "IOSurfaceUnlock": {
+          "address": "0x30880bf4",
+          "state": "arm",
+          "prefix_bytes": 16,
+          "prefix_sha256": "218e40a84cb7d54f232fb9e02c742d87a7177f07c4bebedfa28ad1aa3fed50aa"
+        }
+      }
+    },
+    "CoreGraphics": {
+      "symbols": {
+        "CGColorSpaceCreateDeviceRGB": {
+          "address": "0x338d15c8",
+          "state": "arm",
+          "prefix_bytes": 16,
+          "prefix_sha256": "ab2c29794df716afc143a4d30e22d127de767a46fcd65f28b12fb9dd32045f2e"
+        },
+        "CGColorSpaceRelease": {
+          "address": "0x338d1f78",
+          "state": "arm",
+          "prefix_bytes": 16,
+          "prefix_sha256": "0e6f8bd4dc0f565da2f30f6aa746c3c8e8e3c739fbc9d53103a4c9dcee126087"
+        },
+        "CGDataProviderCreateWithData": {
+          "address": "0x338d6204",
+          "state": "arm",
+          "prefix_bytes": 16,
+          "prefix_sha256": "30c907a8c941cd1d04bad205ee2cb0454a198fc2d20369ab7638d090349945f0"
+        },
+        "CGDataProviderRelease": {
+          "address": "0x338d6768",
+          "state": "arm",
+          "prefix_bytes": 16,
+          "prefix_sha256": "0e6f8bd4dc0f565da2f30f6aa746c3c8e8e3c739fbc9d53103a4c9dcee126087"
+        },
+        "CGImageCreate": {
+          "address": "0x338d63a8",
+          "state": "arm",
+          "prefix_bytes": 16,
+          "prefix_sha256": "31864a5c6e52b53be364da763a14ce327cedc81cd21d05758d3f0e7083766c6a"
+        },
+        "CGImageRelease": {
+          "address": "0x338d6780",
+          "state": "arm",
+          "prefix_bytes": 16,
+          "prefix_sha256": "0e6f8bd4dc0f565da2f30f6aa746c3c8e8e3c739fbc9d53103a4c9dcee126087"
+        }
+      }
+    },
+    "CoreFoundation": {
+      "symbols": {
+        "CFDataCreateMutable": {
+          "address": "0x323f151b",
+          "state": "thumb",
+          "prefix_bytes": 16,
+          "prefix_sha256": "7ea84fe50372003e01b75a03efcdfa231fc8e6e65377b3a88ec4153d00c2c408"
+        },
+        "CFDataGetBytePtr": {
+          "address": "0x323da465",
+          "state": "thumb",
+          "prefix_bytes": 16,
+          "prefix_sha256": "55592e5ada43304ea28eacb4d3a1050aaf72d8181992e9f195ebfc58bedb3f41"
+        },
+        "CFDataGetLength": {
+          "address": "0x323e56e9",
+          "state": "thumb",
+          "prefix_bytes": 16,
+          "prefix_sha256": "55592e5ada43304ea28eacb4d3a1050aaf72d8181992e9f195ebfc58bedb3f41"
+        },
+        "CFRelease": {
+          "address": "0x323d6985",
+          "state": "thumb",
+          "prefix_bytes": 16,
+          "prefix_sha256": "83ee3af45bac808399d8f2d739902492e890a2e1898aaefa9c8565bfd52f9fdc"
+        },
+        "CFStringCreateWithCString": {
+          "address": "0x323d4b35",
+          "state": "thumb",
+          "prefix_bytes": 16,
+          "prefix_sha256": "e8f61eec6f6d230bd3ee30ddccb60fa8bebc3cbbaeaf28f76ee25fa0c08b14b4"
+        }
+      }
+    },
+    "ImageIO": {
+      "symbols": {
+        "CGImageDestinationAddImage": {
+          "address": "0x3093a434",
+          "state": "arm",
+          "prefix_bytes": 16,
+          "prefix_sha256": "5345aab1520704694a857f9dcbff5ac34aac1c69b90327368b727cce694ea792"
+        },
+        "CGImageDestinationCreateWithData": {
+          "address": "0x309528e0",
+          "state": "arm",
+          "prefix_bytes": 16,
+          "prefix_sha256": "71a1b5f1aa646cee5e5b768421d9f4c0914b4b06c354e647c0e9287fa1b4bb99"
+        },
+        "CGImageDestinationFinalize": {
+          "address": "0x3093bd80",
+          "state": "arm",
+          "prefix_bytes": 16,
+          "prefix_sha256": "681859d7d0a0d7a8513e78b8d1560fee17b65cfd8389714aab656736fd96bf02"
+        }
+      }
+    },
+    "libSystem.B.dylib": {
+      "symbols": {
+        "free": {
+          "address": "0x33aaf8d9",
+          "state": "thumb",
+          "prefix_bytes": 16,
+          "prefix_sha256": "8afcfaac64390d8824796dea224a06993c65d48560d748b4de4bf7464ef9fb4d"
+        },
+        "malloc": {
+          "address": "0x33aaf41d",
+          "state": "thumb",
+          "prefix_bytes": 16,
+          "prefix_sha256": "6588da73fea9c893edd527af4a994a6c9047fb62cab03217454a5335579c9d06"
+        }
+      }
+    }
+  },
+  "runtime_guards": [
+    {
+      "name": "create",
+      "address": "0x33e07df4",
+      "bytes": 64,
+      "sha256": "78201abce13418b1d21a562f5b357895a6834ff01adf243a8a1ec44e949912ed"
+    },
+    {
+      "name": "still_surface",
+      "address": "0x33e07344",
+      "bytes": 96,
+      "sha256": "8f5b8a2fde1a44e83d0cb57251d41a552bb6eca79771d7044f50d788b0b74470"
+    },
+    {
+      "name": "still_request",
+      "address": "0x33e07414",
+      "bytes": 80,
+      "sha256": "3b6826dbeadd542fdd5348cd5c7e0eaad7bc30ddf6cf376c51c51e10cf28f9d0"
+    },
+    {
+      "name": "still_allocation",
+      "address": "0x33e074f0",
+      "bytes": 32,
+      "sha256": "cfe3b4f275c0c40cea4341c844ec573bb51b4290a9d5db5cbd3225698f4a527e"
+    },
+    {
+      "name": "queue_capacity",
+      "address": "0x33e0816c",
+      "bytes": 32,
+      "sha256": "56471b5a45fd5227f8a170e8ef29740b1a3ba5a9a61f1127377429a028491c1b"
+    },
+    {
+      "name": "jpeg",
+      "address": "0x33e083f4",
+      "bytes": 32,
+      "sha256": "50a8c39359d45d3e9f6792d62efa77e47e4771dd5a7760d50f3168378b9f9473"
+    }
+  ],
+  "runtime_words": [
+    {
+      "name": "still_stride",
+      "address": "0x33e07350",
+      "replacement": "0xe3a02c05"
+    },
+    {
+      "name": "still_width",
+      "address": "0x33e07368",
+      "replacement": "0xe3a02d0a"
+    },
+    {
+      "name": "still_height",
+      "address": "0x33e07380",
+      "replacement": "0xe3a02e1e"
+    },
+    {
+      "name": "request_height",
+      "address": "0x33e07418",
+      "replacement": "0xe3a03e1e"
+    },
+    {
+      "name": "request_width",
+      "address": "0x33e07428",
+      "replacement": "0xe3a02d0a"
+    },
+    {
+      "name": "still_bytes",
+      "address": "0x33e07500",
+      "replacement": "0x96000"
+    },
+    {
+      "name": "still_property_height",
+      "address": "0x33e07e04",
+      "replacement": "0xe3a02e1e"
+    },
+    {
+      "name": "still_property_width",
+      "address": "0x33e07e14",
+      "replacement": "0xe3a03d0a"
+    },
+    {
+      "name": "queue_capacity",
+      "address": "0x33e08174",
+      "replacement": "0xe3a02006"
+    },
+    {
+      "name": "jpeg_redirect",
+      "address": "0x33e083f4",
+      "replacement": "0xe51ff004"
+    },
+    {
+      "name": "jpeg_helper",
+      "address": "0x33e083f8",
+      "replacement": "encode_entry"
+    }
+  ],
+  "diagnostic_only": true,
+  "status": "diagnostic-text-installer-excluded-from-clean-camera-profile",
+  "notes": [
+    "The owner requires stock Apple userland for the final 7E18 camera. This text installer is diagnostic only; signing checks remain active and cs_invalid_page is checked first on failure."
+  ]
+}

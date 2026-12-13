@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "private_qemu_report": "work/native-xnu-vm-physical-visual-run-003/report.json",
+  "private_physical_frames": "work/native-xnu-vm-visual-physical-001/forced-observation.json",
+  "diagnostic": {
+    "kernel_sha256": "6d4b047f0a349e31bb3036f01b453809285afcad007bbfbc945f54838f58d312",
+    "console_module_sha256": "452204ea1e1cf3a4ae6e9cdd1d9f13216fa7efbbc077e40540d82b3d696ce7d0",
+    "qemu_latest_stage": 120,
+    "scanout_start": "0x47c00000",
+    "painted_bytes": 262144,
+    "color": "0xffff00ff",
+    "terminal_before_cache_helper_return": true
+  },
+  "physical_observation": {
+    "camera_frame_15_sha256": "afd2633eff0283a2ea98cbbdf9c69ccb74c6352a790a1756fd4a8fedc193a535",
+    "camera_marker_first_sample_utc": "2026-09-25T03:54:34Z",
+    "camera_marker_last_sample_utc": "2026-09-25T03:54:45Z",
+    "magenta_edged_bright_band_observed": true,
+    "camera_center_overexposed": true,
+    "usb_export_absent_from_sample": 5,
+    "usb_export_returned_at_sample": 36,
+    "selector_marker_after": "D",
+    "original_xnu_console_observed": false,
+    "vm_initializer_return_observed": false,
+    "springboard_observed": false
+  },
+  "restoration": {
+    "kernel_sha256": "5b8e93c1df8573fa2029ac7aba7dca17a9a94b983c0e598b9693e9b223a3ab29",
+    "console_module_sha256": "30bd43589eda33ffb7702ad9c85d82a8045e6dd02a6189f3b4ed4b4e727a4411",
+    "all_host_partitions_unmounted": true,
+    "jumpdrive_returned": true
+  },
+  "interpretation": "The unique visible marker supports physical entry to the VM cache-helper call and live scanout writes. It does not demonstrate helper return, pmap, original console or userspace."
+}

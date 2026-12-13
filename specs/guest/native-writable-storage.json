@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-020",
+  "scope": "original native MMC provider write and admission contract",
+  "direction": {
+    "1": "read media into descriptor",
+    "2": "write descriptor to media"
+  },
+  "sector_bytes": 512,
+  "transfer_max_sectors": 128,
+  "provider_advertised_max_sectors": 1,
+  "queue_capacity": 128,
+  "admission": "copy request under IOLock; full returns explicit error",
+  "completion": "one callback per accepted request; worker drains FIFO; no callback or PIO under queue mutex",
+  "write_policy": "opt-in logical interval; empty interval denies all writes; validate logical media and interval bounds first",
+  "logical_window": {
+    "bindings": ["logical_first_block", "logical_block_count"],
+    "legacy_default": "zero first/count exposes the full physical medium after recompiling bindings",
+    "validation": "physical medium nonzero; interval nonempty and contained without arithmetic overflow; nonzero first with zero count rejected",
+    "capacity": "advertise window block count; retain actual physical capacity validation",
+    "transport": "reject logical LBA outside window before translating to physical LBA for MMC0 or MMC2",
+    "write_interval": "remains logical; translation does not expand admission or write permission",
+    "completion_counter": "ahv_mmc_completion_counter exported independently of private state layout"
+  },
+  "descriptor_policy": "short read/write copies fail; no protection bypass",
+  "partial_failure": "earlier sectors may remain changed; no rollback",
+  "sync_cache": "synchronous modeled controller only; no physical durability assertion",
+  "bindings": "version-specific private addresses; queue lock callbacks required; old binding layout is not binary compatible",
+  "evidence": "validation/pinephone-writable-storage.json"
+}

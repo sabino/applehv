@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-24",
+  "issue": "AHV-020",
+  "goal_stage": "prepared-apple-tree-captured",
+  "iphone_os_booted_on_pinephone_qemu": false,
+  "physical_pinephone_executed": false,
+  "emmc_written": false,
+  "archived_n45ap": {
+    "sha256": "9e31efa6aeec93bb5b94d1a2e61d354803e3f184d34978be3de244a28040a585",
+    "nodes": 73,
+    "cpu_timebase_hz": 0
+  },
+  "live_n45ap": {
+    "sha256": "79677294f45ddf2da40fcadf8935fed1df8407a4c38deab17b1e777b515af9eb",
+    "nodes": 73,
+    "cpu_timebase_hz": 6000000,
+    "cpu_fixed_hz": 24000000,
+    "cpu_clock_hz": 412000000,
+    "cpu_bus_hz": 103000000,
+    "cpu_peripheral_hz": 51500000,
+    "cpu_memory_hz": 137333333,
+    "capture_passed": true,
+    "private_evidence": "work/native-handoff-010/report.json"
+  },
+  "archived_m68ap": {
+    "sha256": "ab3726ebc273c2a3e83290a6cff7082efb050e2c6ae6d5e064ac496629f0073e",
+    "nodes": 77,
+    "cpu_timebase_hz": 0,
+    "live_tree_captured": false
+  },
+  "unchanged_kernel_entry": {
+    "live_n45ap_tree_diagnostic_passed": true,
+    "live_n45ap_tree_ppmr_undefined": true,
+    "live_n45ap_evidence": "work/native-kernel-entry-016/report.json",
+    "archived_m68ap_tree_diagnostic_passed": true,
+    "archived_m68ap_tree_ppmr_undefined": true,
+    "archived_m68ap_evidence": "work/native-kernel-entry-017/report.json",
+    "kernel_booted": false
+  },
+  "private_exploration": {
+    "staged_kernel_instruction_substitution": true,
+    "native_a53_replacement": false,
+    "source_kernel_modified": false,
+    "source_tracked_patch": false,
+    "archived_m68ap_zero_timebase_panic_observed": true,
+    "archived_m68ap_evidence": "work/native-kernel-frontier-006/qemu.log",
+    "live_n45ap_zero_timebase_panic_observed": false,
+    "live_n45ap_machine_startup_reached": true,
+    "live_n45ap_machine_startup_evidence": "work/native-kernel-frontier-007/report.json",
+    "live_n45ap_exceptions_in_2_5s_sample": 0,
+    "live_n45ap_uart_bytes": 0,
+    "live_n45ap_monitor_evidence": "work/native-kernel-frontier-013/report.json"
+  },
+  "apple_bytes_in_git": false
+}

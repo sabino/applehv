@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-057",
+  "date": "2026-10-07",
+  "environment": "Offline actual official firmware inspection and existing original repository tests only",
+  "study": "docs/121-next-ios-target-feasibility.md",
+  "ranking": [
+    "B: iPhone2,1 iOS 6.1.6 / 10B500",
+    "A: iPhone5,1/5,2 iOS 10.3.4 / 14G61",
+    "C: iPhone 5s or 6 iOS 12.5.7 / 16H81"
+  ],
+  "recommendation": {
+    "target": "iPhone2,1",
+    "version": "6.1.6",
+    "build": "10B500",
+    "conditional": true,
+    "first_future_acceptance": "Stock kernel with declared original CPU/UART adapters prints its actual banner in QEMU, advances timer/scheduler and drains/resets cleanly. Fresh-keybag persistence and real CPU framebuffer follow.",
+    "estimated_engineer_weeks_to_current_accepted_hardware_parity": [
+      17,
+      34
+    ],
+    "estimate_is_measured": false
+  },
+  "archives": [
+    {
+      "target": "B-3GS",
+      "official_url": "https://secure-appldnld.apple.com/iOS6.1/091-3457.20140221.Btt3e/iPhone2,1_6.1.6_10B500_Restore.ipsw",
+      "bytes": 822970962,
+      "sha256": "37a4b3bb0cbc0cc4c94f4ec2987f23c9207644c2669084084c4a78e8325e6b91",
+      "receipt": "work/next-ios-feasibility-20261007-001/B/iPhone2,1-download-report.json",
+      "private_file": "work/next-ios-feasibility-20261007-001/B/iPhone2,1_6.1.6_10B500_Restore.ipsw",
+      "original_mode": "0o444",
+      "original_read_only": true
+    },
+    {
+      "target": "B-iPhone4",
+      "official_url": "https://secure-appldnld.apple.com/iOS6.1/091-2610.20130319.Bedr4/iPhone3,1_6.1.3_10B329_Restore.ipsw",
+      "bytes": 938891219,
+      "sha256": "6bcce44ca93851cecfc87e932f6272ff84bf73b9bab0c2f0c8aeb30eedfda6fa",
+      "receipt": "work/next-ios-feasibility-20261007-001/B/iPhone3,1-download-report.json",
+      "private_file": "work/next-ios-feasibility-20261007-001/B/iPhone3,1_6.1.3_10B329_Restore.ipsw",
+      "original_mode": "0o444",
+      "original_read_only": true
+    },
+    {
+      "target": "A",
+      "official_url": "https://updates.cdn-apple.com/2019/ios/091-25277-20190722-0C1B94DE-992C-11E9-A2EE-E2C9A77C2E40/iPhone_4.0_32bit_10.3.4_14G61_Restore.ipsw",
+      "bytes": 2000796302,
+      "sha256": "31b4e67cdeae511bd27ff8a2a285753f7ac9608b8d848e1dec68efc980108695",
+      "receipt": "work/next-ios-feasibility-20261007-001/A/firmware-metadata.json",
+      "private_file": "work/next-ios-feasibility-20261007-001/A/iPhone_4.0_32bit_10.3.4_14G61_Restore.ipsw",
+      "original_mode": "0o444",
+      "original_read_only": true
+    },
+    {
+      "target": "C-5s",
+      "official_url": "https://updates.cdn-apple.com/2023FCSWinter/fullrestores/032-14411/390C166E-349A-452E-ADFE-0CF3895F6070/iPhone_4.0_64bit_12.5.7_16H81_Restore.ipsw",
+      "bytes": 3014914207,
+      "sha256": "294f0eb47b5d9692e46039484be27638869647596e3101edbcb7281eb3f883c2",
+      "receipt": "work/next-ios-feasibility-20261007-001/C/iphone5s-16H81.ipsw.receipt.json",
+      "private_file": "work/next-ios-feasibility-20261007-001/C/iphone5s-16H81.ipsw",
+      "original_mode": "0o444",
+      "original_read_only": true
+    },
+    {
+      "target": "C-iPhone6",
+      "official_url": "https://updates.cdn-apple.com/2023FCSWinter/fullrestores/032-14159/3DCCA12B-087F-438C-B69D-B6316C46910F/iPhone_4.7_12.5.7_16H81_Restore.ipsw",
+      "bytes": 3031150892,
+      "sha256": "7c10ff0e4cdbe24f33012e47e8458a8ae8c858f2e3dbfce766c196f5d229cadb",
+      "receipt": "work/next-ios-feasibility-20261007-001/C/iphone6-16H81.ipsw.receipt.json",
+      "private_file": "work/next-ios-feasibility-20261007-001/C/iphone6-16H81.ipsw",
+      "original_mode": "0o444",
+      "original_read_only": true
+    }
+  ],
+  "kernels": [
+    {
+      "target": "B-3GS",
+      "build": "10B500",
+      "kernel_sha256": "ec4787ac012567f9c10ba2d5ab611058545bce7e17cd95ef310eba94bfca9b78",
+      "architecture": "AArch32 ARMv7",
+      "xnu": "2107.7.55.2.2",
+      "page_bytes": 4096,
+      "page_proof": "_page_size 0x802d4564=4096; _page_shift 0x802d456c=12"
+    },
+    {
+      "target": "B-iPhone4",
+      "build": "10B329",
+      "kernel_sha256": "82127c1ea84dbc1b55f423a4d60cdfe6a3baaabc117d4a891af0b502e57a2c47",
+      "architecture": "AArch32 ARMv7",
+      "xnu": "2107.7.55.2.2",
+      "page_bytes": 4096,
+      "page_proof": "_page_size 0x802d4564=4096; _page_shift 0x802d456c=12"
+    },
+    {
+      "target": "A",
+      "build": "14G61",
+      "kernel_sha256": "bbc90ec2bd9ce1cc43c6a98b47d39348d63443b5d6c22293f23a1f43bebe4b46",
+      "architecture": "AArch32 ARMv7s",
+      "xnu": "3789.70.16~21/RELEASE_ARM_S5L8950X",
+      "page_bytes": 4096,
+      "page_proof": "_arm_hardware_page_size 0x8037de98 = 4096; startup TTBR0/TTBR1/TTBCR/DACR"
+    },
+    {
+      "target": "C-5s",
+      "build": "16H81",
+      "kernel_sha256": "981d1b230a946991bd8ae723d719d0d8ec93bf5b7aa6f9189c52f9fcfeaf0e96",
+      "architecture": "AArch64",
+      "xnu": "4903.272.5~1/RELEASE_ARM64_S5L8960X",
+      "page_bytes": 4096,
+      "page_proof": "Independent complete TCR immediate 0x22a51a251a; TG0=0, TG1=2; 4 KB table increments"
+    },
+    {
+      "target": "C-iPhone6",
+      "build": "16H81",
+      "kernel_sha256": "0fc2cd391596c37f3a584f845790014361320addff45d54fee931e102db86d2f",
+      "architecture": "AArch64",
+      "xnu": "4903.272.5~1/RELEASE_ARM64_T7000",
+      "page_bytes": 4096,
+      "page_proof": "Independent complete TCR immediate 0x22a51a251a; TG0=0, TG1=2; 4 KB table increments"
+    }
+  ],
+  "gpu": {
+    "B": {
+      "software_server_path_static": true,
+      "proof_scope": [
+        "10B500/3GS",
+        "10B329/iPhone3,1"
+      ],
+      "server_process": "backboardd",
+      "selection": "CA_ENABLE_OGL=0 before initialization",
+      "fallback": "EAGLServer::renderer (0x32da6964) -> null; render_update (0x32da6a78) -> Server::render_update (0x32daf124) -> Server::sw_renderer (0x32daf078) -> SWContext",
+      "independent_original_cache_and_section_hashes": [
+        {
+          "device": "iPhone2,1",
+          "cache_sha256": "ec8de93c20b9a3233070a78d7ce9e51b57c43467a94a6bbf03b569446f4d6476",
+          "inspection_copy_sha256": "2b408dda32b0356385209b1620cbb664958e2b4483af34386261934faaaab4c0",
+          "original_text_sections": [
+            {
+              "section": "__text",
+              "va": "0x32cdd770",
+              "bytes": 1011124,
+              "sha256": "ade1e2229730585ae9d1577eb79ed17048d07453c6a1298831df0d32dbe1bf05"
+            },
+            {
+              "section": "__picsymbolstub4",
+              "va": "0x32dd4524",
+              "bytes": 12448,
+              "sha256": "24f06ad9d9da3653e0ff654b02b063dfdae21f4bd7bfaac90204951b8eb1b1c8"
+            },
+            {
+              "section": "__stub_helper",
+              "va": "0x32dd75c4",
+              "bytes": 9372,
+              "sha256": "51ab479c908e1422b774325aacfc4fb8016c62361dc65d8a77357505b3a2afdb"
+            },
+            {
+              "section": "__cstring",
+              "va": "0x32dd9a60",
+              "bytes": 30308,
+              "sha256": "d0651a2d20d304500df2ab4e1ca11750780e5596021ed89720f3c30a268c0b8b"
+            },
+            {
+              "section": "__objc_methname",
+              "va": "0x32de10c4",
+              "bytes": 19556,
+              "sha256": "510fe4c3a382c2d3067f068dd691da74bb810ecc533e0d1c44be1ea1504315cf"
+            },
+            {
+              "section": "__objc_classname",
+              "va": "0x32de5d28",
+              "bytes": 1768,
+              "sha256": "f38d88104fbac014c98368c54e9ea8f801eb1396a479d1452603fb54332b8fee"
+            },
+            {
+              "section": "__objc_methtype",
+              "va": "0x32de6410",
+              "bytes": 7330,
+              "sha256": "564574bb1235c40c2abc9fc03d4ce98ffa5dd1394fd922a7eef391335e290f13"
+            },
+            {
+              "section": "__gcc_except_tab",
+              "va": "0x32de80b4",
+              "bytes": 3512,
+              "sha256": "63e315b47b7c4dfa33bf00ba50dd15bf0507a81548a9b2060059707453c8a2c3"
+            },
+            {
+              "section": "__const",
+              "va": "0x32de8e70",
+              "bytes": 37264,
+              "sha256": "e06b26e279254d5339f9dea16477fe03b2e965bb9117a01544946b257d514778"
+            }
+          ]
+        },
+        {
+          "device": "iPhone3,1",
+          "cache_sha256": "51a73fb0d39f2d7689641a1572f7895105902f5dd1792c2fc9d96eb6d74506dc",
+          "inspection_copy_sha256": "f95f4964829398d42b4c41a35ae8768b60321b5106e45b1639c875c67b0a82dc",
+          "original_text_sections": [
+            {
+              "section": "__text",
+              "va": "0x32cdd770",
+              "bytes": 1011124,
+              "sha256": "41c7c4a6f7e2be8c839890ad33d1d25038991cffefac702382a83933997427d8"
+            },
+            {
+              "section": "__picsymbolstub4",
+              "va": "0x32dd4524",
+              "bytes": 12448,
+              "sha256": "119b1aa6c6f7817260a92d04e11d96533990ad9b4c03ae9c63c7d04551af6029"
+            },
+            {
+              "section": "__stub_helper",
+              "va": "0x32dd75c4",
+              "bytes": 9372,
+              "sha256": "13e9babab5680e8342988b10f19b277e183faadbf4c5af668e41dd6c1ce304bf"
+            },
+            {
+              "section": "__cstring",
+              "va": "0x32dd9a60",
+              "bytes": 30308,
+              "sha256": "d0651a2d20d304500df2ab4e1ca11750780e5596021ed89720f3c30a268c0b8b"
+            },
+            {
+              "section": "__objc_methname",
+              "va": "0x32de10c4",
+              "bytes": 19556,
+              "sha256": "510fe4c3a382c2d3067f068dd691da74bb810ecc533e0d1c44be1ea1504315cf"
+            },
+            {
+              "section": "__objc_classname",
+              "va": "0x32de5d28",
+              "bytes": 1768,
+              "sha256": "f38d88104fbac014c98368c54e9ea8f801eb1396a479d1452603fb54332b8fee"
+            },
+            {
+              "section": "__objc_methtype",
+              "va": "0x32de6410",
+              "bytes": 7330,
+              "sha256": "564574bb1235c40c2abc9fc03d4ce98ffa5dd1394fd922a7eef391335e290f13"
+            },
+            {
+              "section": "__gcc_except_tab",
+              "va": "0x32de80b4",
+              "bytes": 3512,
+              "sha256": "20503b20084dbb6268a8720d0701ac1530fc07e17186132a8ff83e01ed5d2874"
+            },
+            {
+              "section": "__const",
+              "va": "0x32de8e70",
+              "bytes": 37264,
+              "sha256": "e06b26e279254d5339f9dea16477fe03b2e965bb9117a01544946b257d514778"
+            }
+          ]
+        }
+      ],
+      "runtime_ui_executed": false
+    },
+    "A": {
+      "software_server_path_static": true,
+      "proof_scope": "14G61 shared N41/N42 root",
+      "server_process": "backboardd",
+      "selection": "CA_ENABLE_OGL=0 with Metal disabled or Display::metal_device absent; CA_ENABLE_METAL=0 may be capability-overridden",
+      "fallback": "EAGLServer::renderer (0x1dbcf828) -> null; render_update (0x1dbcf98a) -> Server::render_update (0x1dcc2c4c) -> Server::sw_renderer (0x1dcc2b04) -> SWContext",
+      "runtime_ui_executed": false
+    },
+    "C": {
+      "software_server_path_static": true,
+      "proof_scope": "5s 16H81 userland only; iPhone 6 userland not fully inspected",
+      "server_process": "backboardd",
+      "selection": "MTLCreateSystemDefaultDevice == NULL and CA_ENABLE_OGL=0; nonnull Metal device/context failure is unproven",
+      "fallback": "EAGLServer::renderer (0x18530bdac) -> null; render_update (0x18530bbf0) -> Server::render_update (0x185447e2c) -> Server::sw_renderer (0x185447f90) -> SWContext",
+      "simulated_crash": "Diagnostic call returns normally to initialized software renderer; no executed result",
+      "runtime_ui_executed": false
+    }
+  },
+  "security": {
+    "current_aes": "Explicit-key CBC only; nonzero UID/GID selectors reject; 32-bit service pointer assertion. Current acceptance is not a modern keybag implementation.",
+    "A_B": "No SEP provider; crypto/effaceable/credential/keybag ABI still needs new work. Fresh synthetic device keys are plausible but untested; they cannot decrypt real UID-bound data.",
+    "C": "Stock SEP keystore requires nonnull SEP endpoint before IODeviceTree:/defaults/no-effaceable-storage property; fake wrapping key path is not a SEP replacement. MobileKeyBag has an actual client-open and 30-second service wait.",
+    "keybag_runtime_executed": false,
+    "earliest_missing_sep_boot_failure": "Not executed / not established",
+    "signature_and_fairplay_bypass_performed": false,
+    "new_activation_scope_authorized": false
+  },
+  "capacity": {
+    "3GS_root_hfsx_bytes": 1420832768,
+    "iPhone4_root_hfsx_bytes": 1271173120,
+    "A_restore_hfs_bytes": 2917838848,
+    "C_5s_restore_apfs_physical_bytes": 5384499200,
+    "accepted_7e18_window_bytes": 1073741824,
+    "new_isolated_layout_review_required_before_physical_install": true,
+    "partition_writes": false
+  },
+  "carryover_limits": {
+    "hardware_algorithms": "MMC2, DE2/TCON/panel, GT917S/buttons, OV5640/CSI/DMA/JPEG, AXP803 RSB, MUSB foundation",
+    "all_new_kernel_bindings_required": true,
+    "current_7e18_usb_enumeration_accepted": false,
+    "C_requires_original_aarch64_initializer_and_service_abis": true,
+    "public_xnu_reference": "4903.270.47 arm64 sources; actual C kernel 4903.272.5 is not an exact source match"
+  },
+  "source_checks": {
+    "make_test_exit": 0,
+    "ctests": 65,
+    "python_tests": 700,
+    "optional_skips": 0,
+    "log": "work/next-ios-feasibility-20261007-001/shared/make-test.log",
+    "log_sha256": "9232983dafc70bb46910fd61b44e54efd34a3e612d85f695da848cc31134c630",
+    "audit": "pass",
+    "whitespace": "pass",
+    "audit_receipt": "work/next-ios-feasibility-20261007-001/shared/audit-final.json",
+    "audit_receipt_sha256": "cab3fcd20de0f62f87b0e82936ede301110eae4f7645456cb6e1e1c3e99ace22",
+    "documentation_links": "repository audit pass"
+  },
+  "executed": [
+    "Official archive download/hash",
+    "Offline container/filesystem decoding and validation",
+    "Focused actual kernel/DeviceTree/prelink/dyld static inspection",
+    "Independent C kernel hash/TCR immediate recheck",
+    "Existing original repository tests"
+  ],
+  "not_executed": [
+    "New-target port/build/QEMU boot",
+    "Phone/UART/staging/profile/hardware/PMIC access",
+    "Keybag creation/unlock/crypto persistence",
+    "Apple/carrier activation services",
+    "Signature/FairPlay bypass",
+    "Production promotion/partition change"
+  ],
+  "private_artifacts": "work/next-ios-feasibility-20261007-001",
+  "distribution": "Original analysis/documentation/metadata only; firmware, keys, code and tools remain ignored",
+  "analysis_sha256": {
+    "docs/121-next-ios-target-feasibility.md": "d1d55420f5a900a00772879bf537b68cc032de9fcb064fc8aa8017904833f69b",
+    "docs/drafts/next-ios-A-feasibility.md": "4b9834b5461dd1c4d1d693fae9bb6a273c56089371c6b065b207ab42d5f9d250",
+    "docs/drafts/next-ios-B-feasibility.md": "3e44f03183fff4f0324c6f8d15df4366e63d5d2aeffc9aec5907dd1b70262834",
+    "docs/drafts/next-ios-C-feasibility.md": "afc6dace1c663d313ead258f6b6473b0fb744964e3aaed0f5734f1c9f3f6e9fc"
+  }
+}

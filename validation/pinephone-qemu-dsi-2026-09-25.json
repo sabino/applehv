@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "status": "pinned QEMU source patch 35",
+  "machine": "applehv-pinephone-contract",
+  "qemu_local_commit": "5e3e42aeee55cc35aa31ed6c4e54c17f2d3f45a7",
+  "qemu_patch_sha256": "b48f3bb10020366f6dac028fef161008cdd49a32d3abb6c718150dc7d7fea18b",
+  "qemu_sha256": "0793771f5a79187c6d611b89c48a5f8804842a5b581195803d794d0d7cc2ffb6",
+  "dtb_sha256": "48067a76594bf8689d29af8e9ed2dbdab1308b19d8f8d0a190e4216d9171526a",
+  "nuttx_image_sha256": "ed981cbe557913c146b970978bed13e179170078eb930ae120825b52b3b925fb",
+  "secure_off_probe_modes_passed": 5,
+  "secure_on_probe_modes_passed": 5,
+  "dsi_packet_transmission": false,
+  "next_abort_far": "0x01ca1004",
+  "next_abort_elr": "0x400bc4f4",
+  "next_register": "DSI-PHY register",
+  "fb_register_completed": false,
+  "panel_output_observed": false,
+  "physical_device_used": false,
+  "private_probe_evidence": "work/qemu-dsi-evidence-002/report.json",
+  "private_initializer_evidence": "work/qemu-dsi-fel-002/fel"
+}

@@ -1,0 +1,383 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-029",
+  "result": "physical_stock_screenshot_accepted",
+  "date": "2026-10-01",
+  "board": "original PinePhone A64",
+  "profile": "separate M68AP 4A102 original HOME profile; no boot-profile changes",
+  "stock_preference": {
+    "key": "SBMobileScreenshotr",
+    "domain": "com.apple.springboard",
+    "path": "mobile/Library/Preferences/com.apple.springboard.plist",
+    "value": true,
+    "format": "binary",
+    "uid": 501,
+    "gid": 501,
+    "mode": "0600",
+    "before_key": "absent",
+    "unrelated_preferences_preserved": true,
+    "persisted_after_reboot": true
+  },
+  "ghidra": {
+    "springboard_sha256": "d78174c08b6dbdd0638b6a3e01774c13f1a2f9087176bd1c1212e14ae1fcabed",
+    "userDefaultsDidChange_address": "00006a58",
+    "boolean_reader": "CFPreferencesGetAppBooleanValue",
+    "initial_reader_address": "00005edc",
+    "cached_boolean_address": "000aa02b",
+    "ringerChanged_address": "0000ba14",
+    "stock_format": "public.tiff",
+    "stock_destination": "NSHomeDirectory()/Media/DCIM/999APPLE/IMG_####.TIF",
+    "poster_destination": "/var/root/Media/DCIM/.MISC/PosterImage.jpg",
+    "decompilation_and_binaries_committed": false
+  },
+  "comparison": {
+    "n45_binary_preference_enabled": true,
+    "m68_binary_preference_missing_before_fix": true,
+    "root_media_absent_on_both_before_fix": true,
+    "n45_has_mobile_999APPLE_tiffs": 16,
+    "m68_missing_mobile_999APPLE_before_fix": true
+  },
+  "preparation": {
+    "source_sha256": "93c4dea01614b188171e15528463639023d9fba30c70856dc8926a4808fb6993",
+    "rollback_sha256": "93c4dea01614b188171e15528463639023d9fba30c70856dc8926a4808fb6993",
+    "seed_sha256": "c172e2d5884c355cdc31d976c109b0bf4a5981785b9103a30a557f65e67af283",
+    "full_rollback_kept": true,
+    "source_unchanged": true,
+    "fsck_before_exit": 0,
+    "fsck_after_exit": 0,
+    "directories_created": [
+      {
+        "path": "root/Media",
+        "mode": "0o755"
+      },
+      {
+        "path": "root/Media/DCIM",
+        "mode": "0o755"
+      },
+      {
+        "path": "root/Media/DCIM/.MISC",
+        "mode": "0o700"
+      },
+      {
+        "path": "root/Media/DCIM/999APPLE",
+        "mode": "0o755"
+      },
+      {
+        "path": "mobile/Media/DCIM/999APPLE",
+        "mode": "0o755"
+      }
+    ],
+    "directories_verified_post_run": [
+      {
+        "path": "root/Media",
+        "mode": "0o755",
+        "uid": 501,
+        "gid": 501
+      },
+      {
+        "path": "root/Media/DCIM",
+        "mode": "0o755",
+        "uid": 501,
+        "gid": 501
+      },
+      {
+        "path": "root/Media/DCIM/.MISC",
+        "mode": "0o700",
+        "uid": 501,
+        "gid": 501
+      },
+      {
+        "path": "root/Media/DCIM/999APPLE",
+        "mode": "0o755",
+        "uid": 501,
+        "gid": 501
+      },
+      {
+        "path": "mobile/Media",
+        "mode": "0o755",
+        "uid": 501,
+        "gid": 501
+      },
+      {
+        "path": "mobile/Media/DCIM",
+        "mode": "0o700",
+        "uid": 501,
+        "gid": 501
+      },
+      {
+        "path": "mobile/Media/DCIM/999APPLE",
+        "mode": "0o755",
+        "uid": 501,
+        "gid": 501
+      }
+    ],
+    "existing_directory_permissions_preserved": true
+  },
+  "staging": {
+    "only_m68_data_written": true,
+    "data_first_sector": 4743168,
+    "data_sector_count": 1048576,
+    "changed_chunks": 4,
+    "chunk_bytes": 16777216,
+    "bytes_written": 67108864,
+    "all_chunk_original_upload_and_readback_hashes_passed": true,
+    "full_target_hash_matches_seed": true,
+    "boot_files_modified": false,
+    "first_upload_retry": "First RAM upload stalled before any device write; corrected socket EOF and listener stdin; retry passed."
+  },
+  "physical": {
+    "utc": "2026-10-01T10:57:38.835025+00:00",
+    "elapsed_seconds": 114.93,
+    "markers": {
+      "uboot": 2.77,
+      "prompt": 3.37,
+      "booted": 8.17,
+      "armed": 8.87,
+      "spinlock": 12.88,
+      "activation": 21.12,
+      "client": 37.89,
+      "screenshot_chord": 71.54,
+      "reboot_started": 93.15,
+      "mach_reboot": 97.17,
+      "jumpdrive": 110.72
+    },
+    "token_sent_seconds": [
+      91.63
+    ],
+    "uboot_spaces_sent_by_host": 0,
+    "uboot_interrupt_adapter_timed": true,
+    "read_only_uart_boot_command_sent": true,
+    "ahvonce_modified": false,
+    "button_lines": [
+      "AppleHV button: native start original=0 rsb=1 lradc=1 poll=1",
+      "AppleHV button: usage=30 down=1 page=0c",
+      "AppleHV button: usage=30 down=0 page=0c",
+      "AppleHV button: usage=40 down=1 page=0c",
+      "AppleHV button: usage=2e down=1 page=0b",
+      "AppleHV button: usage=40 down=0 page=0c",
+      "AppleHV button: usage=2e down=0 page=0b"
+    ],
+    "reboot_lines": [
+      "AppleHV: UART clean-reboot listener ready",
+      "AppleHV: UART reboot command accepted",
+      "AppleHV: clean reboot thread call fired",
+      "AppleHV watchdog recovery: BSD reboot started; IRQ petting stopped",
+      "MACH Reboot"
+    ],
+    "panic_count": 0,
+    "write_opt_in_count": 1,
+    "physical_executed": true,
+    "guest_writes_enabled": true,
+    "write_scope": "M68 data only; bounded owned window",
+    "button_code_changed": false,
+    "physical_run_number": 1,
+    "uart_sha256": "bb76f9830707cc205969589cfa025d76233ed8475d43590f05b19f74e2a08267"
+  },
+  "interaction": {
+    "observation": "Pressed once; it froze for a while, then came back, then I unlocked it and pressed again, it rebooted (not sure if you did or automatically)",
+    "reported_key_presses": 2,
+    "uart_complete_screenshot_chords": 1,
+    "reboot_cause": "Host clean-reboot token 20.09 seconds after first recorded chord",
+    "flash_confirmed": false,
+    "pause_reported": true,
+    "pause_duration_measured": false,
+    "saved_image": "lock screen with charging battery",
+    "reported_second_press_saved": false,
+    "reboot_was_host_requested": true,
+    "capture_latency_measured": false
+  },
+  "screenshots": [
+    {
+      "guest_path": "mobile/Media/DCIM/999APPLE/IMG_0001.TIF",
+      "tiff": "mobile-IMG_0001.tif",
+      "png": "mobile-IMG_0001.png",
+      "width": 320,
+      "height": 480,
+      "tiff_sha256": "e2b7b8a6a1e0df17c4a1285460f0fc8421ca771f1fc1d15b2a1c955bcd35e580",
+      "png_sha256": "08882b534d21cb9a4c4007dbc7a0be50372d2374922548842de9ec90562b0d02"
+    }
+  ],
+  "screenshot_pixel_checks": [
+    {
+      "guest_path": "mobile/Media/DCIM/999APPLE/IMG_0001.TIF",
+      "rgb_sha256": "944c16048f6473ec0c301f062693773cbd1a44790cbb25634e6b6ce16503f102",
+      "png_matches_tiff_pixels": true,
+      "nonflat": true
+    }
+  ],
+  "valid_saved_tiff_count": 1,
+  "automatic_png_extraction_passed": true,
+  "image_visually_checked": true,
+  "storage": {
+    "regions": {
+      "n45_root": {
+        "before_seed_sha256": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+        "before_phone_sha256": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+        "after_phone_sha256": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+        "unchanged": true
+      },
+      "n45_data": {
+        "before_seed_sha256": "2e8660cc0e9d6117db7ae29454cbf7b05ddf04bd85283e0776a8a0efc8891f45",
+        "before_phone_sha256": "2e8660cc0e9d6117db7ae29454cbf7b05ddf04bd85283e0776a8a0efc8891f45",
+        "after_phone_sha256": "2e8660cc0e9d6117db7ae29454cbf7b05ddf04bd85283e0776a8a0efc8891f45",
+        "unchanged": true
+      },
+      "physical_gpt_primary": {
+        "before_seed_sha256": "5645540a4a99ba391d85717f7b2f4202943dda4f0b6438daba301e90c38367a8",
+        "before_phone_sha256": "5645540a4a99ba391d85717f7b2f4202943dda4f0b6438daba301e90c38367a8",
+        "after_phone_sha256": "5645540a4a99ba391d85717f7b2f4202943dda4f0b6438daba301e90c38367a8",
+        "unchanged": true
+      },
+      "physical_gpt_backup": {
+        "before_seed_sha256": "23d1d3601e730a7203d2658106473e3840d4063b2b14dcfa99fb829b2d65d36c",
+        "before_phone_sha256": "23d1d3601e730a7203d2658106473e3840d4063b2b14dcfa99fb829b2d65d36c",
+        "after_phone_sha256": "23d1d3601e730a7203d2658106473e3840d4063b2b14dcfa99fb829b2d65d36c",
+        "unchanged": true
+      },
+      "m68_root": {
+        "before_seed_sha256": "14fbd2206049e6d48a17791a92c1ddda0ff82a71638f0b9bfdb4107dcc576b90",
+        "before_phone_sha256": "14fbd2206049e6d48a17791a92c1ddda0ff82a71638f0b9bfdb4107dcc576b90",
+        "after_phone_sha256": "14fbd2206049e6d48a17791a92c1ddda0ff82a71638f0b9bfdb4107dcc576b90",
+        "unchanged": true
+      },
+      "m68_data": {
+        "before_seed_sha256": "93c4dea01614b188171e15528463639023d9fba30c70856dc8926a4808fb6993",
+        "before_phone_sha256": "c172e2d5884c355cdc31d976c109b0bf4a5981785b9103a30a557f65e67af283",
+        "after_phone_sha256": "324a907c74745fabdbb5cbce1b8b010263ca2d211912df52b4411e60d0a0f7e3",
+        "unchanged": false
+      },
+      "sd_boot": {
+        "before_seed_sha256": "be1845a48f48c5846b128972ccbcd21598dc62ed58b48d010bf577ed58815e03",
+        "before_phone_sha256": "be1845a48f48c5846b128972ccbcd21598dc62ed58b48d010bf577ed58815e03",
+        "after_phone_sha256": "be1845a48f48c5846b128972ccbcd21598dc62ed58b48d010bf577ed58815e03",
+        "unchanged": true
+      },
+      "ahvboot": {
+        "before_seed_sha256": "6f0a12dcdfd3bc8435fa5ff2ec6424fd52d4a64b2ebb6a05ef89d83baeff450a",
+        "before_phone_sha256": "6f0a12dcdfd3bc8435fa5ff2ec6424fd52d4a64b2ebb6a05ef89d83baeff450a",
+        "after_phone_sha256": "6f0a12dcdfd3bc8435fa5ff2ec6424fd52d4a64b2ebb6a05ef89d83baeff450a",
+        "unchanged": true
+      },
+      "logical_gpt_primary": {
+        "before_seed_sha256": "a80e517d7bab6a4dc7a31e7dfdc4cbbaeaabc80f621a258ae489b51d525ef67a",
+        "before_phone_sha256": "a80e517d7bab6a4dc7a31e7dfdc4cbbaeaabc80f621a258ae489b51d525ef67a",
+        "after_phone_sha256": "a80e517d7bab6a4dc7a31e7dfdc4cbbaeaabc80f621a258ae489b51d525ef67a",
+        "unchanged": true
+      },
+      "logical_gpt_backup": {
+        "before_seed_sha256": "128750904c5a72b8f335110f511fb71631dd38df91532443211177463ea3679b",
+        "before_phone_sha256": "128750904c5a72b8f335110f511fb71631dd38df91532443211177463ea3679b",
+        "after_phone_sha256": "128750904c5a72b8f335110f511fb71631dd38df91532443211177463ea3679b",
+        "unchanged": true
+      }
+    },
+    "all_nine_protected_regions_unchanged": true,
+    "m68_data_changed_intentionally": true,
+    "post_run_data_sha256": "324a907c74745fabdbb5cbce1b8b010263ca2d211912df52b4411e60d0a0f7e3",
+    "complete_512MiB_read_only_data_copy": true,
+    "copy_matches_phone_sha256": true,
+    "data_copy_fsck_exit": 0,
+    "data_hfs_attributes": "0x80000100",
+    "m68_home_files_verified": 14,
+    "n45_boot_files_verified": 13,
+    "n45_default_preserved": true,
+    "selector_default": "D",
+    "selector_unchanged": true,
+    "phone_left": "Jumpdrive recovery",
+    "gadget_luns_read_only": true,
+    "host_disks_unmounted": true,
+    "data_restored_after_screenshot": false
+  },
+  "checks": {
+    "make_test": {
+      "passed": true,
+      "ctest_count": 38,
+      "python_test_count": 465,
+      "python_elapsed_seconds": 57.719,
+      "log_sha256": "cfc70d4b891ff2f5a393b6ae3df97807757e3c28ed893b3ccaaa3c93b2273e99"
+    },
+    "qemu_gate": {
+      "elapsed_seconds": 68.17,
+      "markers": {
+        "armed": 0.8,
+        "spinlock_installed": 3.0,
+        "activation_installed": 12.42,
+        "boot_time": 20.64,
+        "client": 28.86,
+        "token_sent": 48.92,
+        "reboot": 54.14
+      },
+      "exit_code": 0,
+      "data_clean": true,
+      "data_attributes": "0x80000100",
+      "source_stat_unchanged": true,
+      "runtime_activation_patch": true,
+      "apple_binary_on_disk_modified": false,
+      "physical_executed": false,
+      "captures": [
+        10
+      ],
+      "panic_count": 0,
+      "activation_lines": [
+        "AppleHV activation: pid=16 name=SpringBoard event=1 syscall=0 result=1 words=1 suspended=0 stage=2 error=0 installed=1 inherited=0 rejected=0 failed=0",
+        "AppleHV activation: pid=21 name=lockdownd event=1 syscall=0 result=1 words=2 suspended=0 stage=2 error=0 installed=2 inherited=5 rejected=0 failed=0"
+      ],
+      "passed": true,
+      "seed_source_sha256": "c172e2d5884c355cdc31d976c109b0bf4a5981785b9103a30a557f65e67af283",
+      "seed_source_unchanged": true,
+      "root_sha256": "14fbd2206049e6d48a17791a92c1ddda0ff82a71638f0b9bfdb4107dcc576b90",
+      "root_unchanged": true,
+      "data_fsck_exit": 0,
+      "logical_gpt_before_sha256": [
+        "a80e517d7bab6a4dc7a31e7dfdc4cbbaeaabc80f621a258ae489b51d525ef67a",
+        "128750904c5a72b8f335110f511fb71631dd38df91532443211177463ea3679b"
+      ],
+      "logical_gpt_after_sha256": [
+        "a80e517d7bab6a4dc7a31e7dfdc4cbbaeaabc80f621a258ae489b51d525ef67a",
+        "128750904c5a72b8f335110f511fb71631dd38df91532443211177463ea3679b"
+      ],
+      "logical_gpt_unchanged": true,
+      "screenshot_preference_persisted": true,
+      "physical_screenshot_proven": false,
+      "postprocess_recovered": "Guest boot/reboot passed; standalone verifier completed readback after runner package-import failure."
+    },
+    "repository_audit": {
+      "result": "pass",
+      "source_files": 905,
+      "json_files": 180,
+      "markdown_files": 138,
+      "report_sha256": "ea9faf159047bfa6cf008109d42e7a9ed14b53fd92f88a2df6ac92428dea931e"
+    }
+  },
+  "button_code_changed": false,
+  "apple_binaries_on_disk_changed": false,
+  "private_evidence_root": "work/m68ap-screenshot-20261001-001",
+  "private_reports_sha256": {
+    "ghidra-trace.json": "06f946f55ac68d1ede116b1be78db7b9f3759dc0f9ee95609dcb6718fe075089",
+    "data-comparison.json": "3ae5fd02ba20419384834f84f404103a56e448f382e1a7312646afab8c558fe4",
+    "seed1/report.json": "e364386109fd0c2ba4af56b07ce02239ff50a1f426d4c6113f54f53ff5997840",
+    "seed1/fsck-before.txt": "db8c5820298b0c5367b519110542e6d954ca4185f7c36cc8310f4d289e01dd6f",
+    "seed1/fsck-after.txt": "d2acdd9c903d19173f7d36c0a9722a062c0e9e862c5df5045047538a6769c992",
+    "data-stage-plan1/plan.json": "5dfcb1c03396f2d61764cc95dca167acc1ad044fce4436889e730a210b8d360b",
+    "stage-data1/chunks.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stage-data2/report.json": "5ec4a2a684b7daea57cd2b60606b56e6b4a4d08d70a29c6029c927fba04cd396",
+    "stage-data2/chunks.jsonl": "7a0c868249db3ed9996a1df6227e901b7d04e2f4b5724b240bfac0f01bbf168e",
+    "qemu1/validation.json": "a09b594abbf0853ccce00beb07b4660b3adcfbae3b91752da018dfbc893a2724",
+    "phone1/report.json": "3ed0a460a92ce9c5b82887e3e9cff5f24e43db6bdcb13360739a0030b96d5f33",
+    "phone1/user-observation.json": "76eab3dba4a8717bbd98b095d1c0490651e438a439fad645bd0e36e9bce03081",
+    "post-phone1/integrity.json": "5de36f5763ecec7083ef22bcc4a2b145e6fb27de1c00a65a26c70533fd4aa625",
+    "post-phone1/data-fsck.txt": "ef1fc81f6e07f027587840948cb326da73432f71aadf8f909fd58d1f4f44a6ad",
+    "post-phone1/chunks.jsonl": "bfd7f42b185903d819b9a95fd34dd847cfe7cab32c14208d75078e85c3179479",
+    "post-phone1/screenshot-acceptance.json": "21cdaf5215e711401caf3f3a2176b2fc9beed762d6876de47892c38ee79d6134",
+    "post-phone1/directory-verification.json": "d0d0e91a6f0fecd78d7cc4e5b0fab7dd7f6a926cd51758bd1b200884527685fc",
+    "boot-profile-final.json": "c189f9877355df244625f1628ae82dc8dc271117ae48eb35edb8eaf0816b592b",
+    "final-recovery.json": "93ca999d7945e71558f34f1d08a04623c58e7095a1a0c01a599fbbb7acc69b65",
+    "audit-final.json": "ea9faf159047bfa6cf008109d42e7a9ed14b53fd92f88a2df6ac92428dea931e"
+  },
+  "limitations": [
+    "User reported a temporary pause after the first press; its duration and cause were not measured.",
+    "One physical boot and one saved lock-screen TIFF; no unlocked-home capture or gallery visibility acceptance.",
+    "Camera app frame bridge remains separate work."
+  ],
+  "documentation": "docs/97-m68ap-screenshot-preference.md"
+}

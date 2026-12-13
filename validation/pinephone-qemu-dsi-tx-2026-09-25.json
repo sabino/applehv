@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "kind": "pinephone-a64-bounded-dsi-dcs-tx-completion",
+  "vendor_commit": "ac485502f2278d9f7c23307d6ac8c04c24471a73",
+  "vendor_tree": "37353213545a990ef1f9e5a63da62f0ee0f9412d",
+  "patch_sha256": "709a39b323ef6e2ad3076164d40e7993aae10f87ef1804cbb3aba8a724ee4cf4",
+  "guest_probe_modes_passed": 18,
+  "guest_probe_modes_total": 18,
+  "secure_and_nonsecure_views_checked": true,
+  "source_lock_verify_passed": true,
+  "repository_audit_passed": true,
+  "full_python_tests_passed": 365,
+  "ctest_cases_passed": 23,
+  "virtual_delay_policy": "100 microseconds plus 1 microsecond per queued byte; not measured hardware latency",
+  "validated_packet_types": ["DCS short 0x05", "DCS short with parameter 0x15", "DCS long 0x39"],
+  "dsi_ecc_and_crc_checked": true,
+  "panel_response_modeled": false,
+  "analog_phy_or_pixel_output_modeled": false,
+  "unchanged_nuttx_image_sha256": "ed981cbe557913c146b970978bed13e179170078eb930ae120825b52b3b925fb",
+  "unchanged_nuttx_panel_init_status": 0,
+  "next_first_fatal": "synchronous external abort on DE setup write to SRAM_CTRL_REG1 PA 0x01c00004, ELR 0x400bc694",
+  "physical_phone_accessed": false,
+  "private_evidence": [
+    {
+      "path": "work/qemu-dsi-tx-probe-005/report.json",
+      "sha256": "e110151c694474f95cdcdc4f6f2b7b13982c5c76640d9d3719fff9e6902a7bcd"
+    },
+    {
+      "path": "work/qemu-dsi-tx-fel-002/fel/journal-head.json",
+      "sha256": "474ac63ef50c1ae3ddea8b5d04ec80496f7d4d71e291579ca51c8323e05b9839"
+    },
+    {
+      "path": "work/qemu-dsi-tx-fel-002/fel/uart0.txt",
+      "sha256": "8ff4fa69050876365499184372456dfafc426fcb3c1842156c5e8efe4dd72fd3"
+    },
+    {
+      "path": "work/qemu-dsi-tx-fel-002/fel/qemu.log",
+      "sha256": "d6e1521c0a245009f74a26ce42f5328fc0cda73c44ec042b93f83c3fe85cd0d1"
+    },
+    {
+      "path": "work/qemu-dsi-tx-review-002/report.md",
+      "sha256": "84ca8554e572f4b91d1334f5f13cef920bde12cded24aedbbb32907d169de559"
+    },
+    {
+      "path": "work/qemu-dsi-tx-review-002/make-test.log",
+      "sha256": "8fd1edd63f2de9336a5e4b44d4378007efb7b0a8224c5ebd44a820c459b103a0"
+    }
+  ]
+}

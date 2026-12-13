@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-020",
+  "scope": "original software IOAESAccelerator subclass for measured private 4A102 AArch32 ABI",
+  "class": "AppleHVSoftwareAES",
+  "cipher": "AES-CBC using injected existing kernel software routines",
+  "key_bits": [
+    128,
+    192,
+    256
+  ],
+  "explicit_key_selector": 0,
+  "nonzero_key_selectors": "rejected before buffer processing",
+  "apple_fused_keys_available": false,
+  "derived_device_key_records": false,
+  "max_request_bytes": 1048576,
+  "quantum_bytes": 4096,
+  "block_bytes": 16,
+  "base_lifecycle": [
+    "metaclass registration",
+    "IOService attach/start",
+    "IOAES SecureRootCallBack",
+    "workloop",
+    "command gate",
+    "command pool",
+    "queue/completion"
+  ],
+  "scheduler": "cap command quantum before delegating original gate action",
+  "descriptor_access": "actual readBytes/writeBytes; short copies return error; no protection flag bypass",
+  "completion": "synchronous below threshold; deferred thread_call for queued quanta; inherited progress/completion",
+  "cbc_iv": "private chaining state across quanta; separate stack IV for synchronous calls",
+  "failure_output": "earlier blocks may have been written; caller must reject failed request",
+  "abi": "32-bit pointers; fixed r9; soft-float C and aligned interworking veneers",
+  "firmware_bindings": "version-specific and private; no automatic profile promotion",
+  "service_probe": [
+    "NIST one-block encrypt",
+    "NIST one-block decrypt",
+    "read-only output rejected unchanged",
+    "UID unavailable unchanged",
+    "GID unavailable unchanged",
+    "8192-byte encrypt checksum",
+    "8192-byte decrypt full comparison"
+  ],
+  "userclient_coverage": "direct kernel service API only; real userclient descriptor contracts still unverified",
+  "physical_validated": false,
+  "evidence": "docs/48-pinephone-native-software-aes.md"
+}

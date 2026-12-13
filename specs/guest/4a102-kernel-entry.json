@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "target": "iPhone1,1-1.1.4-4A102",
+  "status": "shared-kernel-entry-executed-on-partial-pinephone-qemu",
+  "kernel_sha256": "82e538d71c8d867566f26678f08e8ecf27b74eab8e6a9e2ec30608ebbbcf2b5f",
+  "kernel_executed": true,
+  "kernel_executed_context": "Shared 4A102 Mach-O with N45AP live or archived M68AP Apple tree in partial PinePhone QEMU; no iPhone board or userspace boot",
+  "kernel_booted": false,
+  "private_pinephone_console_diagnostic": {
+    "early_xnu_text_observed": true,
+    "uart_bytes": 239,
+    "tree_prepared_from_live_n45ap_work_copy": true,
+    "staged_memory_substitutions_required": [
+      "unsupported ARM1176 PPMR read",
+      "Samsung UART transmit routine"
+    ],
+    "native_port": false,
+    "userspace_reached": false,
+    "evidence": "docs/31-pinephone-xnu-console-diagnostic.md"
+  },
+  "ipod_iboot_handoff_captured": true,
+  "iphone_iboot_handoff_captured": false,
+  "live_ipod_tree_captured": true,
+  "live_iphone_tree_captured": false,
+  "physical_handoff_validated": false,
+  "declared_entry": {
+    "load_command": "LC_UNIXTHREAD",
+    "command_file_offset": "0x8bc",
+    "state_flavor": 1,
+    "state_word_count": 17,
+    "virtual_pc": "0xc00607ec",
+    "instruction_file_offset": "0x587ec",
+    "other_registers_zero_in_file": true,
+    "file_registers_are_runtime_handoff": false
+  },
+  "initial_argument": {
+    "register": "r0",
+    "role": "pointer to boot arguments inferred from entry accesses",
+    "layout_complete": false,
+    "observed_fields": [
+      {"offset": "0x04", "width_bytes": 4, "inferred_role": "virtual base"},
+      {"offset": "0x08", "width_bytes": 4, "inferred_role": "physical base"},
+      {"offset": "0x0c", "width_bytes": 4, "inferred_role": "memory span"},
+      {"offset": "0x10", "width_bytes": 4, "inferred_role": "initial translation-table region"}
+    ]
+  },
+  "observed_bootstrap": {
+    "translation_table_zeroing_bytes": 20480,
+    "mapping_loop_step_bytes": 1048576,
+    "stack_literal_virtual": "0xc0004000",
+    "initial_stack_subtraction_bytes": 80,
+    "next_initialization_virtual": "0xc01a27bc",
+    "cpu_specific_read_requiring_review": {
+      "code_address": "0xc01a2a04",
+      "coprocessor": 15,
+      "opc1": 0,
+      "crn": 15,
+      "crm": 2,
+      "opc2": 4,
+      "arm1176_register": "Peripheral Port Memory Remap Register (PPMR)",
+      "source_id": "S24",
+      "saved_global_virtual": "0xc01d8808",
+      "reset_copy_virtual": "0xc005e030",
+      "reset_write_instruction_virtual": "0xc005e050",
+      "a53_behavior": "Undefined exception observed in original test on QEMU 11.1.1 cortex-a53; physical hardware untested"
+    }
+  },
+  "vm_initialization_followup": {
+    "function_virtual": "0xc005afc4",
+    "additional_table_allocations": 8,
+    "allocation_bytes": 4096,
+    "virtual_range_start": "0xe0000000",
+    "virtual_range_end_exclusive": "0xe0800000",
+    "complete_reservation_budget": false,
+    "pmap_bootstrap_precedes_printf_init": true
+  },
+  "interrupt_initialization_followup": {
+    "function_virtual": "0xc0160110",
+    "required_platform_string": "s5l8900x-io",
+    "timer_write_offsets": ["0x88", "0xa8", "0xac", "0xa0", "0xa4", "0xf4"],
+    "irq_read_modify_write_offsets": ["0x0c", "0x10"],
+    "irq_or_mask": "0x80",
+    "native_replacement_required": true
+  },
+  "remaining": [
+    "Actual M68AP/iPhone loader PC, arguments and prepared tree",
+    "Native PinePhone physical load and reservation map",
+    "Complete boot-argument layout and PinePhone Apple tree contract",
+    "A53 replacement for PPMR-dependent initialization and reset",
+    "Translation descriptor and CP15/cache/VFP compatibility review",
+    "Continue memory/platform tracing beyond the initial functions",
+    "Extend original CPU tests and choose native kernel adaptation approach"
+  ],
+  "original_cpu_test_evidence": "docs/23-aarch32-cpu-tests.md",
+  "static_evidence": "docs/22-kernel-entry-contract.md",
+  "runtime_evidence": "docs/28-pinephone-xnu-entry.md",
+  "tree_evidence": "docs/29-live-apple-device-tree.md"
+}

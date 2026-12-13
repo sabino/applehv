@@ -1,0 +1,147 @@
+{
+  "date": "2026-10-07",
+  "issue": "AHV-036",
+  "status": "physical disconnected stock PTP+Mux descriptor admission passes; real PHY/PIO enumeration pending",
+  "environment": "synthetic C/ARM tests and physical PinePhone/eMMC trial",
+  "source_tests": {
+    "ctests": 65,
+    "python_tests": 718,
+    "skips": 0,
+    "make_test": {
+      "path": "work/usb-device-unattended-20261007-001/make-test-publication-empty1.log",
+      "sha256": "6c23f23b933e67c1c16d179e766f60ea8df0a98bf5a703c52822772dfef3529f"
+    },
+    "audit": {
+      "path": "work/usb-device-unattended-20261007-001/audit-publication-empty1.json",
+      "sha256": "ebfbc4b2432be0d3eb6f9f0371e6ca04b11e03a202352f115014fda2fc0dcea1"
+    },
+    "focused_budget": {
+      "path": "work/usb-device-unattended-20261007-001/publication-budget-tests1.log",
+      "sha256": "2264a6b63537947090f8eefbcba86df8b13666b0d01eb71a821ec6169ec9695b"
+    },
+    "scope": "Combined workspace includes separate offline PHY/PIO fixtures; their silicon execution is unproven."
+  },
+  "native_contract": {
+    "guarded_symbol_count": 53,
+    "native_publication_ready": false,
+    "request_completion_inline": false,
+    "full_speed_only": true,
+    "configuration": "PTP+Mux",
+    "pipes": [
+      "01",
+      "81",
+      "82",
+      "02",
+      "83"
+    ],
+    "nonzero_timeouts_supported": false,
+    "published_child_teardown_proven": false
+  },
+  "physical_diagnostic": {
+    "profile": "iphone313-emmc-usb-publish8",
+    "report": {
+      "path": "work/emmc-boot-20261006-001/usb-publish-run3/report.json",
+      "sha256": "17ee00490060eb5f8408302c88e75dcf7197192b5d2e370e7f51e8ae7c2b949f"
+    },
+    "uart": {
+      "path": "work/emmc-boot-20261006-001/usb-publish-run3/uart-live.raw",
+      "sha256": "039f20121276961a7bec868a4fb460132e1b5355093c2a30e39b3161a08fc736"
+    },
+    "stock_controller_started": true,
+    "stock_mux_registered": true,
+    "stock_ptp_registered": true,
+    "descriptor_admission": true,
+    "local_poll_seconds": 80,
+    "unattended_pet_seconds": 120,
+    "automatic_jumpdrive_recovery": true,
+    "recovery_elapsed_seconds": 154.033,
+    "soft_connect": false,
+    "phy_changes": false,
+    "physical_writes": false,
+    "apple_userland_text_changes": 0,
+    "synthetic_serial_matches_lockdownd": false,
+    "post_recovery_pending": false,
+    "passed": true,
+    "descriptor_bytes": 62,
+    "pipe_count": 5,
+    "plan_hook_observed": true,
+    "empty_ep0_abort_observed": true,
+    "limitation": "Disconnected diagnostic only; no PHY, physical bus, host enumeration or pairing."
+  },
+  "next_acceptance": "Bind independently measured VBUS, verified clock/PHY and real finite PIO transport; capture laptop enumeration before ordinary pairing.",
+  "protected_recovery": {
+    "report": {
+      "path": "work/emmc-boot-20261006-001/recovery-usb-publish8/report.json",
+      "sha256": "b06f56d96718cc99d19f1f9b054ce4dd8df5b39a9951c89773826e19f2095537"
+    },
+    "passed": true,
+    "regions": 12,
+    "boot_files": 337,
+    "protected_byte_identical": true,
+    "whole_7e18_sha256": "102fa845204385c8fd11029ad2e05d416947fba7f8990de229c52423acf305e9",
+    "automount_resumed": true
+  },
+  "prior_diagnostics": [
+    {
+      "profile": "iphone313-emmc-usb-publish4",
+      "report": {
+        "path": "work/emmc-boot-20261006-001/usb-publish-run1/report.json",
+        "sha256": "4cda8fc86725cf5b9f18c95c14fab82a9b32f65aa044a2964005a0afb0e0c66d"
+      },
+      "uart": {
+        "path": "work/emmc-boot-20261006-001/usb-publish-run1/uart-live.raw",
+        "sha256": "a2e60e5f1fe21a5b6d36dc79073c97f8236e82c639c745163f12ff076b654f7d"
+      },
+      "stock_controller_started": true,
+      "stock_mux_registered": true,
+      "stock_ptp_registered": true,
+      "descriptor_admission": false,
+      "local_poll_seconds": 30,
+      "limitation": "PTP registered after the local poll window. A separate 80-second candidate remains inside the outer recovery lease.",
+      "unattended_pet_seconds": 120,
+      "automatic_jumpdrive_recovery": true,
+      "recovery_elapsed_seconds": 153.99,
+      "watchdog_expiry_recovery_observed": true,
+      "soft_connect": false,
+      "phy_changes": false,
+      "physical_writes": false,
+      "apple_userland_text_changes": 0,
+      "synthetic_serial_matches_lockdownd": false,
+      "post_recovery_pending": false
+    },
+    {
+      "profile": "iphone313-emmc-usb-publish6",
+      "report": {
+        "path": "work/emmc-boot-20261006-001/usb-publish-run2/report.json",
+        "sha256": "0847c90e3cd0a9b0711ed544f6147b502c90894d6f97e1df07edd90edb30d2a7"
+      },
+      "uart": {
+        "path": "work/emmc-boot-20261006-001/usb-publish-run2/uart-live.raw",
+        "sha256": "44d2c35ddf4b7e4697d1d16769e63560e4d1283592698dcb8a0d15c1af234d2a"
+      },
+      "stock_controller_started": true,
+      "stock_mux_registered": true,
+      "stock_ptp_registered": true,
+      "descriptor_admission": false,
+      "local_poll_seconds": 80,
+      "unattended_pet_seconds": 120,
+      "automatic_jumpdrive_recovery": true,
+      "recovery_elapsed_seconds": 154.025,
+      "soft_connect": false,
+      "phy_changes": false,
+      "physical_writes": false,
+      "apple_userland_text_changes": 0,
+      "synthetic_serial_matches_lockdownd": false,
+      "post_recovery_pending": false,
+      "limitation": "Plan succeeded but the subsequent stock speed=-1 disconnect aborted empty EP0 through unavailable diagnostic flush, invalidating the plan.",
+      "protected_recovery": {
+        "path": "work/emmc-boot-20261006-001/recovery-usb-publish6/report.json",
+        "sha256": "c6925f466d32b145dab3b570c9a7e2846efcd8830ad6b5e1b26dba7cda21278d"
+      }
+    }
+  ],
+  "registration_order": {
+    "path": "work/usb-device-unattended-20261007-001/abi/registration-order-receipt.json",
+    "sha256": "aae8aff1b1af463d1b41b589049bc3fe19c1ecf26577fb70ddc2bd85dfb475dc"
+  }
+}

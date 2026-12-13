@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "status": "pinned QEMU source patch 33",
+  "machine": "applehv-pinephone-contract",
+  "qemu_local_commit": "e8dd5e536384713a9ad528aa7e24e4f16d60dbb1",
+  "qemu_patch_sha256": "8df24bcec00e18c91617fed54a2148b0af7bf438e8ac8200339015acd981f860",
+  "qemu_sha256": "4a1122042947462b986396cf87ef2acd10fddfcbcdafd25f1f8fe09f0dcf9cc0",
+  "dtb_sha256": "48067a76594bf8689d29af8e9ed2dbdab1308b19d8f8d0a190e4216d9171526a",
+  "nuttx_image_sha256": "ed981cbe557913c146b970978bed13e179170078eb930ae120825b52b3b925fb",
+  "secure_off_modes_passed": 4,
+  "secure_on_modes_passed": 4,
+  "first_unsupported_axp803_write": {"register": "0x15", "value": "0x1a", "rsb_status": 2},
+  "axp803_regulator_emulation": false,
+  "full_nuttx_next_frontier": "fb_register() failed: -1 after AXP803 regulator transaction error",
+  "fb_register_completed": false,
+  "panel_output_observed": false,
+  "physical_device_used": false,
+  "private_probe_evidence": "work/qemu-rsb-evidence-003/report.json",
+  "private_initializer_evidence": "work/qemu-rsb-fel-002/fel"
+}

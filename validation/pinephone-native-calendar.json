@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "diagnostic_only": true,
+  "complete_pinephone_machine": false,
+  "physical_pinephone_executed": false,
+  "xnu_root_mounted": false,
+  "iortc_service_implemented": false,
+  "qemu_commit": "b897d9977118385786e7626cd25220af31f8c7a1",
+  "source_sha256": {
+    "platform/native/pinephone-xnu-a64-rtc/rtc.c": "cd4ffc25b05074a3914370f9744f8cb5e557f8e2ba768e03b08978c0c4f06b3e",
+    "platform/native/pinephone-xnu-a64-rtc/rtc.h": "a3b82869f5b1da0705818a7b4e881acf88acbe520d061d27e25b9898b1718bfc",
+    "platform/native/pinephone-xnu-a64-rtc/adapter.c": "8cc9822e10c2f28f7d493ac6c73403b3b48e7bea9ede4d8b81cb8ef2b18d8222"
+  },
+  "relocatable_module_sha256": "e5b60d09077214ab07772a71139825659695e85fcca8e47fc577ce0d1cad8186",
+  "private_stage": {
+    "source_sha256": "ba894fab59fba1c4ac2a0b2f46bd3bd886490d4252ce25005a1e00dc24292277",
+    "source_preserved": true,
+    "shim_sha256": "5d5b00ce5c7bf35e1abc7259d8a5cc202d6995102557e1e514a43197443db79b",
+    "shim_bytes": 1236,
+    "derived_kernel_sha256": "c2a0d5dde77cfb583851b4103c20c50c0e4a304b430bdc0d689f686b5392cd22",
+    "within_existing_top_of_kernel_data": true,
+    "synthetic_native_calendar_substitution": true,
+    "iortc_service_implemented": false
+  },
+  "baseline": {
+    "evidence_directory": "work/mbx-frontier-review-006",
+    "report_sha256": "705c8f6cfd6168688bc0b07423fb0053c0584503d480cf522449338c85e73c8f",
+    "elapsed_seconds": 71.57211472201743,
+    "finite_iortc_waits_seconds": [
+      30,
+      30
+    ],
+    "root_wait_observed": true
+  },
+  "positive": {
+    "evidence_directory": "work/native-xnu-rtc-run-003",
+    "report_sha256": "8f48fd7f85ae1eaf465f6a2c74718f7d919c92438652f7517ce0e1ed83e32ea3",
+    "input_sha256": {
+      "qemu": "e4003566144420b8d54348a13a164921cd2b198b0ab806f2bc1ab1ccd2d239ce",
+      "image": "136e502f6f38dcea5483e2f51ed1cac24b5cebdf9871caf6322d174cfcf5cb35",
+      "dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+      "kernel": "c2a0d5dde77cfb583851b4103c20c50c0e4a304b430bdc0d689f686b5392cd22",
+      "tree": "2a2618b2d28f9f4e54e80f6c212d33fee62ea0c6e5f0d1a8e2a6913ced71a7cf",
+      "bootargs": "12973af9c17d92ea8e0847f566457b40bd4e5cc8c367684154a16dc73e40f1a6",
+      "card": "571663b106e2ef3ea4324a8e4b2bc5bc95ed7bd30fc35bc5d684e838a8297e78"
+    },
+    "timeout_seconds": 5,
+    "rtc_base_utc": "2024-02-29T12:34:56",
+    "uart_sha256": "7b0bf491fb1783588673a3d5034eb6f4d8bc2390c2265f6b2b738b6ef5809e08",
+    "uart_bytes": 20930,
+    "exception_counts": {
+      "6 [FIQ]": 576,
+      "5 [IRQ]": 131,
+      "4 [Data Abort]": 98,
+      "1 [Undefined Instruction]": 0
+    },
+    "root_mount_marker_seen": false,
+    "launchd_observed": false,
+    "calendar_initialized": true,
+    "utc_seconds": [
+      1709210096
+    ],
+    "waiting_for_disk0s1": true,
+    "invalid_calendar_panic": false
+  },
+  "negative": {
+    "evidence_directory": "work/native-xnu-rtc-invalid-001",
+    "report_sha256": "3b3ecfbbe4ab0678b98631b41b669c12d5529b9b09e74282ad7ff4f37f1933ae",
+    "input_sha256": {
+      "qemu": "e4003566144420b8d54348a13a164921cd2b198b0ab806f2bc1ab1ccd2d239ce",
+      "image": "136e502f6f38dcea5483e2f51ed1cac24b5cebdf9871caf6322d174cfcf5cb35",
+      "dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6",
+      "kernel": "c2a0d5dde77cfb583851b4103c20c50c0e4a304b430bdc0d689f686b5392cd22",
+      "tree": "2a2618b2d28f9f4e54e80f6c212d33fee62ea0c6e5f0d1a8e2a6913ced71a7cf",
+      "bootargs": "12973af9c17d92ea8e0847f566457b40bd4e5cc8c367684154a16dc73e40f1a6"
+    },
+    "timeout_seconds": 3,
+    "rtc_base_utc": "2040-01-01T00:00:00",
+    "uart_sha256": "cb15637dda0a90c609d153b1854b8ac6fec38fda013739d49f754abcfe9680c1",
+    "uart_bytes": 2114,
+    "exception_counts": {
+      "6 [FIQ]": 2,
+      "5 [IRQ]": 1,
+      "4 [Data Abort]": 0,
+      "1 [Undefined Instruction]": 0
+    },
+    "root_mount_marker_seen": false,
+    "launchd_observed": false,
+    "calendar_initialized": false,
+    "utc_seconds": [],
+    "waiting_for_disk0s1": false,
+    "invalid_calendar_panic": true
+  },
+  "limitations": [
+    "Read-only calendar; no alarms, setting or backup persistence",
+    "Private staged-memory platform substitutions, not an IOKit RTC subclass",
+    "98 page-stepping Data Aborts remain unresolved",
+    "No root filesystem, userspace, display, touch, network or modem"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-07",
+  "issue": "AHV-036",
+  "classification": "original bounded analog serial initialization and native ownership checks; software only",
+  "physical_executed": false,
+  "enumeration_proven": false,
+  "pairing_proven": false,
+  "kernel_sha256": "f36a88d611d3b906ae858f377e21853b40b214b2bea99cb2f988e380698e6ce9",
+  "command_port": "0x01c19410",
+  "transactions": [
+    {
+      "address": "0x0c",
+      "value": 1,
+      "bits": 1,
+      "scope": "common calibration"
+    },
+    {
+      "address": "0x20",
+      "value": "0x14",
+      "bits": 5,
+      "scope": "PHY0"
+    },
+    {
+      "address": "0x2a",
+      "value": 3,
+      "bits": 2,
+      "scope": "PHY0"
+    }
+  ],
+  "pulse_count": 8,
+  "command_writes": 35,
+  "hidden_analog_readback_available": false,
+  "exclusive_clock_masks": {
+    "host_gates_resets": "0x33000000",
+    "other_phy_hsic_ohci": "0x00030e06"
+  },
+  "cleanup": "Actual PIO disconnect/drain, retain PHY and clock lifetime claims after any pulse attempt, including unowned publication failure; whole-system reset exit",
+  "sources": {
+    "platform/native/pinephone-xnu-usb/clock_native.c": "0ff316e5218956aacb70cc4cd973b8b1021ddbf9091742cc598da5abbe581e4d",
+    "platform/native/pinephone-xnu-usb/clock_native.h": "f4d0a9afbdccbbaf8b6ed278c91b4a57c524478c4c419de9f95ac3276bb132b7",
+    "platform/native/pinephone-xnu-usb/phy_serial.c": "6dcca9d05733804294b7d815df8e5579c78cf3f19489dbbe9cedbd16246a821c",
+    "platform/native/pinephone-xnu-usb/phy_serial.h": "0c868c9918c43e861e2309ec6aae15baa7a9ad6983cfb4f73f8d0f559e6193fb",
+    "platform/native/pinephone-xnu-usb/native_transport.c": "2c01fa6bd813e3b9e333f92e0f960bfe0f734b649c15d73e40c375589c3b58dc",
+    "platform/native/pinephone-xnu-usb/native_transport.h": "d727a7a19771959e7c91e128c7f0c482c6da11e71213036e1f4ab30af6a1e5f1",
+    "platform/native/pinephone-xnu-usb/native_transport_trial.c": "1523b408c00f8958fe9df189ad245228f24f63f1ab77391c1274e3341269c061"
+  },
+  "primary_receipt": {
+    "path": "work/usb-phy-diagnosis-20261007-001/diagnosis.json",
+    "sha256": "30ce9ca89e3dbd164fc1cb65920aa9f758f29f774baf27e8410f6b0afb63cd1b"
+  },
+  "checks": {
+    "ctests": 65,
+    "python_tests": 731,
+    "skips": 0,
+    "log": "work/usb-device-unattended-20261007-001/make-test-phy-serial3.log",
+    "log_sha256": "fa36cce47a53409497f88016b37b2e1115118ea26a182e7de8c98b1458a6ca38",
+    "audit": "pass",
+    "audit_path": "work/usb-device-unattended-20261007-001/audit-phy-serial2.json",
+    "native_parent_ubsan_scenarios": 23
+  },
+  "candidate": {
+    "profile": "iphone313-emmc-usb-transport8",
+    "manifest_sha256": "f727f5f557400177bf2e148c6a86850a433832a99cfb524694831e4c2af47ca3",
+    "usb_bytes": 58236,
+    "usb_slot_bytes": 131072,
+    "accepted_input_rebuilt_identically": true,
+    "apple_userland_text_changes": 0,
+    "unattended_seconds": 120,
+    "boot_watchdog_seconds": 16,
+    "physical_writes_enabled": false
+  },
+  "environment_retries": [
+    "make-test-phy-serial1.log lacked existing Unicorn dependency",
+    "make-test-phy-serial2.log had denied QEMU sockets/synthetic Git capability; corrected authorized execution passes"
+  ],
+  "not_executed": [
+    "physical calibration/host enumeration",
+    "ordinary lockdownd pairing/ideviceinfo/syslog/AFC",
+    "hidden analog readback or tuning",
+    "PHY1/HCI/PMIC changes",
+    "new production profile boot"
+  ]
+}

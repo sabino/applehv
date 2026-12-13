@@ -1,0 +1,69 @@
+From fbd4d743a9acd2b2e0f2f27fb044456533a3c211 Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Thu, 24 Sep 2026 06:01:35 -0300
+Subject: [PATCH] Expose A64 MMC0 SD host on PinePhone contract machine
+
+---
+ hw/arm/virt.c | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+
+diff --git a/hw/arm/virt.c b/hw/arm/virt.c
+index 364727e..2b82183 100644
+--- a/hw/arm/virt.c
++++ b/hw/arm/virt.c
+@@ -79,6 +79,9 @@
+ #include "hw/virtio/virtio-iommu.h"
+ #include "hw/char/pl011.h"
+ #include "hw/char/serial.h"
++#include "hw/sd/allwinner-sdhost.h"
++#include "hw/sd/sd.h"
++#include "sysemu/blockdev.h"
+ #include "qemu/guest-random.h"
+ 
+ #define DEFINE_VIRT_MACHINE_LATEST(major, minor, latest) \
+@@ -2875,6 +2878,7 @@ typedef struct PinephoneContractMachineState {
+     MemoryRegion uart_space;
+     MemoryRegion gic_dist_alias;
+     MemoryRegion gic_cpu_alias;
++    AwSdHostState *mmc0;
+     uint32_t pd_cfg2;
+     uint32_t pd_data;
+ } PinephoneContractMachineState;
+@@ -2962,6 +2966,7 @@ static void pinephone_contract_init(MachineState *machine)
+                      TYPE_APPLEHV_PINEPHONE_CONTRACT);
+     VirtMachineState *vms = VIRT_MACHINE(machine);
+     SysBusDevice *gic;
++    DriveInfo *sd_drive;
+ 
+     if (!machine->dtb) {
+         error_report("applehv-pinephone-contract requires -dtb with a reviewed PinePhone FDT");
+@@ -3003,6 +3008,26 @@ static void pinephone_contract_init(MachineState *machine)
+                    serial_hd(1), DEVICE_NATIVE_ENDIAN);
+     memory_region_add_subregion_overlap(get_system_memory(), 0x01c28000,
+                                         &s->uart_space, 1);
++    /* PinePhone microSD is A64 MMC0 at 0x01c0f000, SPI 60. Reuse QEMU's
++     * sun5i-family SD host model as an initial register/SD-bus contract;
++     * A64-specific timing and clock/reset integration remain unvalidated.
++     * Keep it above virt's low pflash window, like the GIC/UART aliases.
++     */
++    s->mmc0 = AW_SDHOST(qdev_new(TYPE_AW_SDHOST_SUN5I));
++    object_property_set_link(OBJECT(s->mmc0), "dma-memory",
++                             OBJECT(get_system_memory()), &error_fatal);
++    sysbus_realize_and_unref(SYS_BUS_DEVICE(s->mmc0), &error_fatal);
++    sysbus_mmio_map_overlap(SYS_BUS_DEVICE(s->mmc0), 0, 0x01c0f000, 1);
++    sysbus_connect_irq(SYS_BUS_DEVICE(s->mmc0), 0,
++                       qdev_get_gpio_in(vms->gic, 60));
++    sd_drive = drive_get(IF_SD, 0, 0);
++    if (sd_drive) {
++        DeviceState *card = qdev_new(TYPE_SD_CARD);
++        qdev_prop_set_drive_err(card, "drive",
++                                blk_by_legacy_dinfo(sd_drive), &error_fatal);
++        qdev_realize_and_unref(card,
++            qdev_get_child_bus(DEVICE(s->mmc0), "sd-bus"), &error_fatal);
++    }
+     qemu_register_reset(pinephone_contract_reset, s);
+ }
+ 
+-- 
+2.55.0
+

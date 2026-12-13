@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "build": "7E18",
+  "kernel_sha256": "f36a88d611d3b906ae858f377e21853b40b214b2bea99cb2f988e380698e6ce9",
+  "physical_base": 1342177280,
+  "virtual_base": 3221225472,
+  "arena_bytes": 121634816,
+  "old_first_free": 1350828032,
+  "first_free": 1351614464,
+  "slots": {
+    "input": {
+      "physical": 1350828032,
+      "bytes": 65536
+    },
+    "camera": {
+      "physical": 1350893568,
+      "bytes": 65536
+    },
+    "usb": {
+      "physical": 1350959104,
+      "bytes": 131072
+    },
+    "sensors": {
+      "physical": 1351090176,
+      "bytes": 65536
+    },
+    "spare": {
+      "physical": 1351155712,
+      "bytes": 458752
+    }
+  },
+  "cpu_table_guard": {
+    "policy_bytes": 65536,
+    "policy_sha256": "65020b81091d2c58908997868c1c3355e93a5f8dd222454012e61887326712d4",
+    "offset": 18008,
+    "prefix_sha256": "ca92d579d8ddb843f3aac2cca58b9865939586aeb6258b193d7b6ee9f60e3f81"
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-07",
+  "issue": "AHV-045",
+  "scope": "7E18 animation/display baseline elapsed-time diagnostic; Camera still-speed work remains paused",
+  "physical_executed": true,
+  "cache_policy_ported": false,
+  "Apple_userland_text_changes": 0,
+  "cpu_clock_changed": false,
+  "firmware_sha256": "f36a88d611d3b906ae858f377e21853b40b214b2bea99cb2f988e380698e6ce9",
+  "diagnosis_doc": "docs/drafts/7e18-graphics-cache-policy.md",
+  "source_sha256": {
+    "platform/native/pinephone-xnu-display/service.c": "6a8d0a14d16e71d9a8ddcab13bd5cf0ab9b5d7b195fe78aabde436ccd1501e3f",
+    "platform/native/pinephone-xnu-display/perf.h": "f090f3cb6e855b5ca3309f63d3d16536e04ca72132d87569061eed35ba50e8e7",
+    "tests/native_display_timing_test.c": "90e02cc757b186d0367e86c837b88f3b1f4acdd177e91897e28f914dbf13184b",
+    "tests/test_pinephone_xnu_display_timing.py": "6f0b5c30d0c75e669d9af1339d9fad1b5172a2e2ee532fc178e5cab2be781854"
+  },
+  "default_bound_objects_byte_identical": {
+    "7e18": {
+      "service.c.o": "0c014a6e0abb206f8a9bf62c0d6b900ac134f088e926d4ee9fa6d8fdd9fb6d2f",
+      "display-service.o": "d2fa31c567d12ec24b0aca88fb9b71b64cdf91e50c1fa84e540acf3570548dbc"
+    },
+    "4a102": {
+      "service.c.o": "0c014a6e0abb206f8a9bf62c0d6b900ac134f088e926d4ee9fa6d8fdd9fb6d2f",
+      "display-service.o": "b4d5099aa4df6a5e08218f38d55c036fb7efa0a57c0cb26e6d3d29d00689cdce"
+    }
+  },
+  "enabled_build": {
+    "path": "work/graphics-cache-20261007-001/enabled2-7e18",
+    "object_sha256": "20943fd3a94e77ffb55d0cb64c0aa54569a6278efe51511a240cf1026645f279",
+    "object_bytes": 21844,
+    "unresolved_symbols": [],
+    "compile_command": [
+      "/usr/bin/clang",
+      "-DAHV_DISPLAY_PERF=1",
+      "--target=armv8a-none-eabi",
+      "-mcpu=cortex-a53",
+      "-mthumb",
+      "-mfloat-abi=soft",
+      "-mfpu=none",
+      "-ffixed-r9",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-stack-protector",
+      "-fno-pic",
+      "-fno-vectorize",
+      "-fno-slp-vectorize",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I",
+      "./platform/native/pinephone-xnu-display",
+      "-c",
+      "./platform/native/pinephone-xnu-display/service.c",
+      "-o",
+      "./work/graphics-cache-20261007-001/enabled2-7e18/service.c.o"
+    ]
+  },
+  "private_profile": {
+    "passed": true,
+    "profile": "work/emmc-boot-20261006-001/iphone313-emmc-display-timing2",
+    "manifest_sha256": "c081cefaa8ff5d65c3aab81d3b2a8088168c43d110f01766b9176095763bbc5d",
+    "display_bytes": 12237,
+    "display_hook_count": 12,
+    "freeze_sha256": "c87f31add2d510b6f5bbc5da171343fcb1330f5b80263d53e946b7fd02a4cb78",
+    "cache_policy_changed": false,
+    "cpu_clock_changed": false,
+    "usb_started": false,
+    "early_watchdog_seconds": 16,
+    "runtime_cutoff_seconds": 120,
+    "physical_os_writes": false,
+    "Apple_userland_text_changes": 0
+  },
+  "staging_host_checks": {
+    "passed": true,
+    "dry_run": true,
+    "publish": true,
+    "restore": true,
+    "original_tree_restored": true,
+    "router_sha256": "66dd7a60ab437214d3eb1de916ede21b36389c4a0ff8e15fccb8bbfd8bc8d61b",
+    "physical_executed": false
+  },
+  "receipts": {
+    "work/graphics-cache-20261007-001/timing-freeze2.json": "c87f31add2d510b6f5bbc5da171343fcb1330f5b80263d53e946b7fd02a4cb78",
+    "work/graphics-cache-20261007-001/default-accepted-link1/report.json": "a30e4a1ee1ea777728bc49f50b42ec4ad55321d6ad157b4d3c9539979da527fb",
+    "work/graphics-cache-20261007-001/timing-profile2-report.json": "47b10e6e7d45a3b898f1533dc3dc5655a7af7b595c8714325f82e8ffd21d06b2",
+    "work/graphics-cache-20261007-001/timing-router2.json": "e5a408e63b90bb524b650e12bd3f0401583b96fd05db293c81e4d8a9deba590a",
+    "work/graphics-cache-20261007-001/focused-tests2.log": "68a5c1030abdb8a0eb05c60c0bd543d5da5f43a7863a7e5949616b0f70bc8c71",
+    "work/graphics-cache-20261007-001/static-receipt.json": "f6f19f5382efda5fcc0961461363980782a7a632ae548d899b54ef1e4ac20879"
+  },
+  "checks": {
+    "ctests": 65,
+    "python_tests": 741,
+    "skips": 0,
+    "make_test_log": "work/usb-device-unattended-20261007-001/make-test-status-timing1.log",
+    "make_test_log_sha256": "f15ab98bbe4f86436470186a3a4dcd0f09dbe247706532d7097ccbf5ca07ebb0",
+    "audit": "work/graphics-cache-20261007-001/audit-software1.json",
+    "audit_sha256": "b7b35c2a0e1a273896980e9cab864c673dafb5817f7e545d0a935a203c00ecb9"
+  },
+  "remaining": [
+    "fresh presented IOSurface PA and complete producer/reader alias proof before cache-policy adaptation",
+    "matched moving workload and owner visual smoothness acceptance"
+  ],
+  "physical_followup": {
+    "run_report": "work/emmc-boot-20261006-001/display-timing-run2/report.json",
+    "run_sha256": "f7124cf74914990ef7e90c07ce2bb55dbc9f371fb3638bc13cdb9157187fdcba",
+    "uart_sha256": "29aeb9234256b21aaf1a11db8eec3614b43fd86a625af940a88d35c241a9bd89",
+    "passed": true,
+    "automatic_jumpdrive_seconds": 154.06,
+    "presentations_in_last_report": 128,
+    "total_sampled_changes": 1,
+    "later64_frame_interval": {
+      "from_frame_exclusive": 64,
+      "to_frame_inclusive": 128,
+      "source_frames": 64,
+      "sampled_changes": 0,
+      "metrics": {
+        "total": {
+          "samples": 64,
+          "sum_ticks": 19497559,
+          "mean_ms": 12.693723307291666
+        },
+        "source": {
+          "samples": 64,
+          "sum_ticks": 7361130,
+          "mean_ms": 4.79240234375
+        },
+        "expand": {
+          "samples": 64,
+          "sum_ticks": 12002657,
+          "mean_ms": 7.814229817708333
+        },
+        "sync": {
+          "samples": 64,
+          "sum_ticks": 632,
+          "mean_ms": 0.00041145833333333334
+        },
+        "complete": {
+          "samples": 64,
+          "sum_ticks": 58703,
+          "mean_ms": 0.038218098958333335
+        },
+        "gap": {
+          "samples": 64,
+          "sum_ticks": 19758738,
+          "mean_ms": 12.86376171875
+        },
+        "log": {
+          "samples": 1,
+          "sum_ticks": 1737533,
+          "mean_ms": 72.39720833333334
+        }
+      }
+    },
+    "measurement_report": "work/graphics-cache-20261007-001/timing-measurement2.json",
+    "measurement_sha256": "d61553797005e2ff9596c0e5aa286aee76a082e3fa023f53442ec86fed1ae74c",
+    "recovery_report": "work/emmc-boot-20261006-001/recovery-display-timing2/report.json",
+    "recovery_sha256": "0c8e68fc0c6be6d00a75d23975a47a5493ec848b10208e2d566df6ca285ab03d",
+    "protected_regions_byte_identical": true,
+    "available_regions": 12,
+    "boot_files": 503,
+    "automount_resumed": true,
+    "cache_policy_changed": false,
+    "cpu_clock_changed": false,
+    "owner_visual_acceptance": false,
+    "alias_census_complete": false
+  },
+  "mapping_plan": "docs/drafts/7e18-graphics-live-mapping-plan.md",
+  "retained_report_checkpoint": {
+    "path": "work/graphics-cache-20261007-001/unattended-report-before-condense1.md",
+    "sha256": "7c41b0942bbbe0bc6a04c2179ec61dd971d0f9df71d8ef3df217943463263d0b",
+    "committed_history_preserved": true
+  }
+}

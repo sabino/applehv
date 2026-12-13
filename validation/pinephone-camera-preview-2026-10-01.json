@@ -1,0 +1,502 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-030",
+  "date": "2026-10-01",
+  "result": "physical_exposure_and_diagnostic_preview_accepted_app_bridge_pending",
+  "board": "original PinePhone A64 rear OV5640",
+  "execution": "single-core native XNU; separate bounded M68 read-only diagnostic",
+  "mode": {
+    "width": 640,
+    "height": 480,
+    "format": "UYVY",
+    "mclk_hz": 24000000,
+    "provenance": {
+      "linux": "v6.12",
+      "ov5640_sha256": "a991af015db5ce528c3d29d27c21a9071d5f9db9bf0ad861d8280a76268fb605",
+      "table_counts": {
+        "ov5640_init_setting": 219,
+        "ov5640_setting_low_res": 28
+      },
+      "tables_license": "GPL-2.0; extracted tables only in ignored private work input",
+      "functions": [
+        "ov5640_load_regs (skip DVP power-up entry)",
+        "ov5640_restore_mode",
+        "ov5640_set_mode_direct",
+        "ov5640_set_dvp_pclk",
+        "ov5640_set_timings",
+        "ov5640_set_binning",
+        "ov5640_set_ae_target",
+        "ov5640_set_bandingfilter",
+        "ov5640_set_framefmt",
+        "ov5640_set_power_dvp"
+      ],
+      "endpoint": "hash-pinned Jumpdrive FDT: HREF high, VSYNC low, rising PCLK, parallel bus-width 8",
+      "requested_byte_pclk_hz": 122860800,
+      "rounded_byte_pclk_hz": 123000000,
+      "pll_vco_hz": 984000000,
+      "sysclk_10khz": 6150
+    },
+    "setting_count": 303,
+    "sensor_orientation": {
+      "flip": true,
+      "mirror": false
+    },
+    "plan_sha256": "78cd2a3516849d7186aca45ef0784ff847c66ab8bc1a43aa694f3f791a3b6787",
+    "scratch_first": "0x59000000",
+    "scratch_end": "0x59100000",
+    "dma_physical": "0x59001000",
+    "dma_bus": "0x19001000",
+    "dma_fifo_word": "0x06400400",
+    "stream": {
+      "warmup_ms": 500,
+      "samples": 160,
+      "period_ms": 50
+    },
+    "diagnostics_period": 16,
+    "diagnostic_preview": true,
+    "diagnostic_thumbnail": false,
+    "preview_scratch": {
+      "first": "0x59100000",
+      "end": "0x59300000",
+      "bgra_physical": "0x59101000",
+      "backup_physical": "0x59240000",
+      "scanout_physical": "0x47c00000",
+      "rectangle": [
+        270,
+        1200,
+        180,
+        240
+      ],
+      "rotation_degrees": 270,
+      "guest_framebuffer_written": false,
+      "matrix": "BT.601 full-range"
+    }
+  },
+  "build": {
+    "entry": "0xc06b5020",
+    "base": "0xc06b4000",
+    "limit": "0xc06bc000",
+    "bytes": 22356,
+    "sha256": "833e7eb4e9f552f7d8665b34b83db7d225979d1bc3845ceb6f4682dee1f32a89",
+    "source_sha256": {
+      "camera_gate0.c": "f7b0ef0c3a049ebac8d97da78513ef93ac915d61d361708b705dd8838af6455a",
+      "camera_gate0.h": "fdf53d94f3977b040efaece8de801e53f99834cffcc5484eec1eef4dd26de2bb",
+      "camera_native.c": "342fe2066e8cf1995d57fd292bd916332ee2344b379803fe28a68b81a7b94831",
+      "camera_counter.c": "4e21654868cfb9270663db6d0cc8557fd60b8f01e2cc3d1d75ce90e24011bfa3",
+      "camera_counter.h": "b9d5e9631346ba9ecae6832fef677c434000ea8c29cf1944e9566e36b53f6da1",
+      "camera_crc32.h": "08b8a8fab2b1ba698ad2c1494b53dcbc999bcc3631ba4c505706051a8cb4d718",
+      "camera_capture.c": "26cc9ff8b44228e2c018d877428ebbcf0dcb0c0d47893a17b5dd4830398efcc0",
+      "camera_capture.h": "5a1fe562ce2e6da4440a47827e765ff070f14440cf5857055922439c73052c5d",
+      "camera_preview.c": "7dab7afc7e683615080dbef8fe9f765f83883bcac77cd5511e6811d614134249",
+      "camera_preview.h": "42ec3201be9b502b07b4b2d8019370a500e6c66ed5c826b37e8a9330b5c523c0",
+      "camera_preview_native.c": "d43be74bd353db64d1b94f0892e3e6481da1e01b722b4df2e7519148104e66d6",
+      "camera_preview_native.h": "ed25b44767c1aa59fc17ae69c286b521d9c87dfd513fd13351ba36ae188a5366"
+    },
+    "unresolved": []
+  },
+  "static_exposure": {
+    "run": "phone1",
+    "uart_sha256": "1483795978a5d9b6c463a15509b0bf4f6951f017973bbbd1562d8ba34f4b6eb8",
+    "samples": 64,
+    "first": {
+      "n": 0,
+      "ticks": 4887583,
+      "warm": 0,
+      "min": 3,
+      "max": 6,
+      "mean_milli": 4104,
+      "crc32": 2876908075,
+      "shutter_lines": 972,
+      "gain16": 204,
+      "manual": 0,
+      "ae_average": 8,
+      "vts": 1080,
+      "flat": 0
+    },
+    "first_warmed": {
+      "n": 1,
+      "ticks": 18470789,
+      "warm": 1,
+      "min": 6,
+      "max": 234,
+      "mean_milli": 120545,
+      "crc32": 114174359,
+      "shutter_lines": 972,
+      "gain16": 248,
+      "manual": 0,
+      "ae_average": 43,
+      "vts": 1080,
+      "flat": 0
+    },
+    "warmed_sample_count": 63,
+    "warmed_mean_luma_range": [
+      120.545,
+      121.371
+    ],
+    "first_warmed_seconds": 0.7696162083333333,
+    "restored": true,
+    "clean_reboot": true
+  },
+  "scene_response": {
+    "passed": true,
+    "sensor_continuous": true,
+    "receiver_paused_between_samples": true,
+    "every_sensor_frame_claimed": false,
+    "sensor_aec_agc_enabled": true,
+    "user_covered_rear_before_boot": true,
+    "covered_sample_range": [
+      1,
+      39
+    ],
+    "covered_mean_range": [
+      3.559,
+      4.539
+    ],
+    "uncovered_sample_range": [
+      40,
+      59
+    ],
+    "uncovered_mean_range": [
+      39.595,
+      118.803
+    ],
+    "scene_moving_after_uncover": true,
+    "static_scene_stability_proven_by": "phone1 warmed samples 1..63 mean ~121",
+    "restored": true,
+    "clean_reboot": true,
+    "uart_sha256": "23df672a6d90fe5c0c1347c6b64835dc4cbf8e534655eee4950a039118252c02"
+  },
+  "physical": {
+    "run": "phone8",
+    "utc": "2026-10-01T13:56:00.093731+00:00",
+    "elapsed_seconds": 96.72,
+    "markers": {
+      "uboot": 2.82,
+      "prompt": 3.42,
+      "booted": 8.31,
+      "armed": 9.02,
+      "capture": 69.79,
+      "frame": 69.79,
+      "accepted": 69.79,
+      "restore": 69.89,
+      "mach_reboot": 75.52,
+      "jumpdrive": 92.4
+    },
+    "uart_sha256": "d6a58d4112129f5c966abbc6e357e41740f325198678b0a2c128cc8cde76783b",
+    "sensor_id": "0x5640",
+    "accepted_captures": 160,
+    "presented_frames": 159,
+    "diagnostic_samples": [
+      {
+        "n": 0,
+        "ticks": 4319884,
+        "warm": 0,
+        "min": 3,
+        "max": 6,
+        "mean_milli": 4105,
+        "crc32": 3578333035,
+        "shutter_lines": 972,
+        "gain16": 116,
+        "manual": 0,
+        "ae_average": 14,
+        "vts": 1080,
+        "flat": 0
+      },
+      {
+        "n": 16,
+        "ticks": 109801522,
+        "warm": 1,
+        "min": 5,
+        "max": 255,
+        "mean_milli": 120467,
+        "crc32": 3823817646,
+        "shutter_lines": 972,
+        "gain16": 144,
+        "manual": 0,
+        "ae_average": 51,
+        "vts": 1080,
+        "flat": 0
+      },
+      {
+        "n": 32,
+        "ticks": 177724485,
+        "warm": 1,
+        "min": 6,
+        "max": 255,
+        "mean_milli": 120830,
+        "crc32": 3102644423,
+        "shutter_lines": 972,
+        "gain16": 144,
+        "manual": 0,
+        "ae_average": 52,
+        "vts": 1080,
+        "flat": 0
+      },
+      {
+        "n": 48,
+        "ticks": 248043958,
+        "warm": 1,
+        "min": 5,
+        "max": 255,
+        "mean_milli": 120732,
+        "crc32": 2400675187,
+        "shutter_lines": 972,
+        "gain16": 144,
+        "manual": 0,
+        "ae_average": 51,
+        "vts": 1080,
+        "flat": 0
+      },
+      {
+        "n": 64,
+        "ticks": 315966176,
+        "warm": 1,
+        "min": 4,
+        "max": 255,
+        "mean_milli": 120881,
+        "crc32": 3904710703,
+        "shutter_lines": 972,
+        "gain16": 144,
+        "manual": 0,
+        "ae_average": 52,
+        "vts": 1080,
+        "flat": 0
+      },
+      {
+        "n": 80,
+        "ticks": 386287277,
+        "warm": 1,
+        "min": 6,
+        "max": 255,
+        "mean_milli": 120962,
+        "crc32": 151736133,
+        "shutter_lines": 972,
+        "gain16": 144,
+        "manual": 0,
+        "ae_average": 52,
+        "vts": 1080,
+        "flat": 0
+      },
+      {
+        "n": 96,
+        "ticks": 454211869,
+        "warm": 1,
+        "min": 8,
+        "max": 255,
+        "mean_milli": 98854,
+        "crc32": 2578301043,
+        "shutter_lines": 972,
+        "gain16": 176,
+        "manual": 0,
+        "ae_average": 57,
+        "vts": 1080,
+        "flat": 0
+      },
+      {
+        "n": 112,
+        "ticks": 524531962,
+        "warm": 1,
+        "min": 5,
+        "max": 255,
+        "mean_milli": 131789,
+        "crc32": 4250718849,
+        "shutter_lines": 972,
+        "gain16": 136,
+        "manual": 0,
+        "ae_average": 46,
+        "vts": 1080,
+        "flat": 0
+      },
+      {
+        "n": 128,
+        "ticks": 593253824,
+        "warm": 1,
+        "min": 5,
+        "max": 255,
+        "mean_milli": 120451,
+        "crc32": 1914056418,
+        "shutter_lines": 972,
+        "gain16": 144,
+        "manual": 0,
+        "ae_average": 51,
+        "vts": 1080,
+        "flat": 0
+      },
+      {
+        "n": 144,
+        "ticks": 663572529,
+        "warm": 1,
+        "min": 4,
+        "max": 255,
+        "mean_milli": 120310,
+        "crc32": 993718966,
+        "shutter_lines": 972,
+        "gain16": 144,
+        "manual": 0,
+        "ae_average": 51,
+        "vts": 1080,
+        "flat": 0
+      },
+      {
+        "n": 159,
+        "ticks": 727499704,
+        "warm": 1,
+        "min": 6,
+        "max": 255,
+        "mean_milli": 119869,
+        "crc32": 282967160,
+        "shutter_lines": 972,
+        "gain16": 144,
+        "manual": 0,
+        "ae_average": 51,
+        "vts": 1080,
+        "flat": 0
+      }
+    ],
+    "present_interval_ticks": 683896737,
+    "counter_hz": 24000000,
+    "presentation_fps": 5.544696728096833,
+    "fps_formula": "(presented_frames - 1) * counter_hz / present_interval_ticks",
+    "orientation": {
+      "sensor_flip_3820": "0x47",
+      "sensor_mirror_3821": "0x01",
+      "verified_before_stream": true,
+      "remaining_rotation_clockwise_degrees": 270,
+      "physical_scene": "upright box on left, R2-D2 on right"
+    },
+    "counter_rejected": 903613,
+    "counter_exhausted": 0,
+    "sensor_standby": true,
+    "csi_idle": true,
+    "sensor_csi_clock_pads_power_restored": true,
+    "capture_and_preview_guards_intact": true,
+    "panel_roi_saved_and_restored_byte_exact": true,
+    "guest_crc32_before_after": "a78c04ad",
+    "scanout_crc32_before_after": "0fc06db7",
+    "backup_crc32": "a7cae61b",
+    "clean_bsd_mach_reboot": true,
+    "jumpdrive_recovery": true,
+    "panic_count": 0,
+    "write_opt_in_count": 0,
+    "guest_writes_enabled": false,
+    "ahvonce_modified": false
+  },
+  "thumbnail": {
+    "passed": true,
+    "width": 90,
+    "height": 120,
+    "valid_chunks": 719,
+    "distinct_chunks": 360,
+    "invalid_chunks": 0,
+    "missing_chunks": [],
+    "interpolated_pixels": false,
+    "uart_sha256": "d6a58d4112129f5c966abbc6e357e41740f325198678b0a2c128cc8cde76783b",
+    "png_sha256": "0635d7fa3ee036ca6bd61f2798c9793dbd211d2b3522049b7839c249c6819a0f"
+  },
+  "storage": {
+    "all_eight_hashes_unchanged": true,
+    "regions": {
+      "n45_root": {
+        "before_sha256": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+        "after_sha256": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c"
+      },
+      "n45_data": {
+        "before_sha256": "2e8660cc0e9d6117db7ae29454cbf7b05ddf04bd85283e0776a8a0efc8891f45",
+        "after_sha256": "2e8660cc0e9d6117db7ae29454cbf7b05ddf04bd85283e0776a8a0efc8891f45"
+      },
+      "gpt_primary": {
+        "before_sha256": "5645540a4a99ba391d85717f7b2f4202943dda4f0b6438daba301e90c38367a8",
+        "after_sha256": "5645540a4a99ba391d85717f7b2f4202943dda4f0b6438daba301e90c38367a8"
+      },
+      "gpt_backup": {
+        "before_sha256": "23d1d3601e730a7203d2658106473e3840d4063b2b14dcfa99fb829b2d65d36c",
+        "after_sha256": "23d1d3601e730a7203d2658106473e3840d4063b2b14dcfa99fb829b2d65d36c"
+      },
+      "m68_root": {
+        "before_sha256": "14fbd2206049e6d48a17791a92c1ddda0ff82a71638f0b9bfdb4107dcc576b90",
+        "after_sha256": "14fbd2206049e6d48a17791a92c1ddda0ff82a71638f0b9bfdb4107dcc576b90"
+      },
+      "m68_data": {
+        "before_sha256": "324a907c74745fabdbb5cbce1b8b010263ca2d211912df52b4411e60d0a0f7e3",
+        "after_sha256": "324a907c74745fabdbb5cbce1b8b010263ca2d211912df52b4411e60d0a0f7e3"
+      },
+      "sd_boot": {
+        "before_sha256": "be1845a48f48c5846b128972ccbcd21598dc62ed58b48d010bf577ed58815e03",
+        "after_sha256": "be1845a48f48c5846b128972ccbcd21598dc62ed58b48d010bf577ed58815e03"
+      },
+      "ahvboot": {
+        "before_sha256": "7506ed93c87c73949b3adf76d774fc1c9f23e176bc19f8959140f19fbb6052df",
+        "after_sha256": "7506ed93c87c73949b3adf76d774fc1c9f23e176bc19f8959140f19fbb6052df"
+      }
+    },
+    "all_volumes_read_only": true,
+    "hfs_clean_bits_ok": true,
+    "n45_data_hfs_attributes": "0x80000100",
+    "m68_data_hfs_attributes": "0x80000100",
+    "data_restored": false,
+    "post_run_fsck_executed": false,
+    "fsck_basis": "Full data hashes equal the previously fsck-checked clean baselines; no new fsck claimed."
+  },
+  "qemu": {
+    "qemu_exit_code": 0,
+    "passed": true,
+    "elapsed_seconds": 26.42,
+    "markers": {
+      "armed": 0.6,
+      "root_mount": 0.6,
+      "capture": 16.43,
+      "token_sent": 21.44,
+      "reboot": 23.05
+    },
+    "source_stat_unchanged": true,
+    "logical_window_before_sha256": "c6b2ecfc31b277373fbcb2bcdafe1e298e4fa501102cfd8829e25f84f8f73c32",
+    "logical_window_after_sha256": "c6b2ecfc31b277373fbcb2bcdafe1e298e4fa501102cfd8829e25f84f8f73c32",
+    "logical_window_unchanged": true,
+    "backend_readonly": true,
+    "guest_writes_enabled": false,
+    "sensor_and_csi_modeled": false,
+    "physical_capture_proven": false,
+    "panic_count": 0
+  },
+  "deferred_cpu1": {
+    "phone_run": 9,
+    "result": "stalled_then_watchdog_recovery",
+    "clean_reboot": false,
+    "cpu_on_success_proven": false,
+    "offload_conversion_implemented": false,
+    "uart_sha256": "9e2f397e84ea1a42d0025a0cbdc49ff6530d35e38578a9e2e3ef47587cf5aefb",
+    "all_eight_hashes_unchanged": true,
+    "hfs_clean_bits_ok": true,
+    "data_restored": false,
+    "active_build_experiment_removed": true,
+    "private_source_archive": "work/camera-viewfinder-20261001-001/offload-deferred-001",
+    "decision": "Owner requested single-core implementation after failed phone lifecycle trial."
+  },
+  "restored_single_core": {
+    "passed": true,
+    "restored_profile": "profile7",
+    "manifest_sha256": "a21f69f68a3a8b744ffa8ed785c48ef0115313d1dccbd1650cf9d7901c94007d",
+    "live_files_verified": true,
+    "added_agent_removed": true,
+    "protected_hashes_unchanged": true,
+    "boot_executed": false,
+    "gadget_readonly": true
+  },
+  "host": {
+    "ctest_passed": 39,
+    "python_tests_passed": 465,
+    "python_elapsed_seconds": 63.107,
+    "log_sha256": "23f3bb2927b28cc0b31cc26d3695203185c63774818ba712802d1a0793e094b4",
+    "repository_audit": "passed",
+    "scope": "Original synthetic conversion, bounds, rotation, restoration, counter, stream and builder checks; private GPL sensor tables and Apple resources excluded."
+  },
+  "limitations": [
+    "Diagnostic preview only; no Camera app or LKImageQueue bridge yet.",
+    "5.545 fps measured at 180x240; 15 fps at the 304x400 app destination is unproven.",
+    "CSI pauses during CPU ownership and discards a startup frame on every rearm; not every sensor frame is captured.",
+    "QEMU has no sensor or CSI model and proves no physical camera behavior.",
+    "No continuous DMA ring, sustained app responsiveness or still-photo saving established.",
+    "Failed CPU1 lifecycle trial remains failed; restored profile was hash-verified without another boot."
+  ],
+  "private_evidence_root": "work/camera-viewfinder-20261001-001"
+}

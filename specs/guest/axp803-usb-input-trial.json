@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-032",
+  "scope": "Explicit owner-reviewed same-source AXP803 500 to 900 mA USB input trial",
+  "implementation": "platform/native/pinephone-xnu-input/usb_input.c",
+  "ordinary_battery_sampler": "read-only; does not invoke this API",
+  "source_authority": "Caller supplies independently reviewed >=900 mA budget. Presence and usable VBUS bits are prerequisites, not negotiation.",
+  "start_preconditions": [
+    "zero-initialized inactive state",
+    "serialized PMIC callbacks",
+    "REG00 bits5:4 both set",
+    "REG01 mask0xb0 equals0x30",
+    "REG35 high nibble equals0x10 (500mA)",
+    "independent source budget >=900mA"
+  ],
+  "allowed_fields": [
+    {
+      "register": "0x35",
+      "mask": "0xf0",
+      "initial": "0x10",
+      "trial": "0x20",
+      "meaning": "500 to 900 mA input limit"
+    },
+    {
+      "register": "0x2c",
+      "mask": "0x01",
+      "trial": "0x00",
+      "meaning": "suspend BC detection while limit is explicitly set"
+    }
+  ],
+  "preserve": "All bits outside the two masks; no CPU PLL, CPU voltage, charger voltage or charge-current changes",
+  "monitor": "Two-second private work-loop timer; source, transport or field mismatch initiates restoration",
+  "restoration": "Restore and verify 500 mA first, then restore original BC bit. Failure retains active retry state. Do not automatically reapply after source loss.",
+  "shutdown": "Cancel monitoring and invoke restoration before BSD shutdown. Verify actual restoration in the physical log.",
+  "sources": [
+    "https://files.pine64.org/doc/datasheet/pine64/AXP803_Datasheet_V1.0.pdf",
+    "https://github.com/torvalds/linux/blob/v6.12/drivers/power/supply/axp20x_usb_power.c"
+  ],
+  "acceptance": [
+    "host fault and field-preservation tests",
+    "actual compiled ARM callback execution",
+    "exact QEMU clean reboot and data-only writes",
+    "physical 900mA readback and net battery current during Camera preview",
+    "500mA restoration before clean reboot",
+    "full post-run data copy, all nine protected hashes, clean bit, fsck0, all prior photos retained"
+  ]
+}

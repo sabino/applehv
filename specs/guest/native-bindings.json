@@ -1,0 +1,3302 @@
+{
+  "schema_version": 1,
+  "scope": "Reviewed adapter ABI metadata; firmware content is selected by exact hash. No Apple code or firmware patches.",
+  "profiles": {
+    "4A102": {
+      "kernel_sha256": "82e538d71c8d867566f26678f08e8ecf27b74eab8e6a9e2ec30608ebbbcf2b5f",
+      "partition_policy": {
+        "instruction_state": "thumb",
+        "instantiate_media_address": "0xc045a644",
+        "hook_address": "0xc045a7a8",
+        "resume_address": "0xc045a7ac",
+        "displaced_bytes": 4,
+        "displaced_sha256": "403575072615b10f4170a4c18c8ccc3ecd8af3bb24c1dca3096a79e00bad92bf",
+        "media_init_call_address": "0xc045a7ac",
+        "media_init_register": "r8",
+        "media_init_slot": 908,
+        "provider_writable_slot": 896,
+        "partition_id_stack_offset": 40,
+        "writable_stack_offset": 20,
+        "writable_register": "r0",
+        "replay_assignment": {
+          "destination": "r0",
+          "source": "r4",
+          "sets_flags": true
+        }
+      },
+      "storage_layout": {
+        "object_bytes": 84,
+        "object_table_bytes": 940,
+        "meta_bytes": 24,
+        "meta_table_bytes": 80,
+        "meta_parent_offset": 8,
+        "meta_count_offset": 20,
+        "object_slots": {
+          "destruct": 8,
+          "delete": 12,
+          "get_meta": 36,
+          "read32": 844,
+          "eject": 852,
+          "format": 856,
+          "capacities": 860,
+          "lock_media": 864,
+          "sync": 868,
+          "vendor": 872,
+          "product": 876,
+          "revision": 880,
+          "info": 884,
+          "block_size": 888,
+          "ejectable": 892,
+          "lockable": 896,
+          "max_read": 900,
+          "max_write": 904,
+          "max_block": 908,
+          "media": 912,
+          "poll": 916,
+          "removable": 920,
+          "write_protected": 924
+        },
+        "meta_slots": {
+          "destruct": 8,
+          "delete": 12,
+          "alloc": 76
+        }
+      },
+      "storage_symbols": {
+        "symbol_create": {
+          "symbol": "__ZN8OSSymbol11withCStringEPKc",
+          "address": "0xc0128471",
+          "state": "thumb"
+        },
+        "meta_lookup": {
+          "symbol": "__ZN11OSMetaClass20getMetaClassWithNameEPK8OSSymbol",
+          "address": "0xc0122639",
+          "state": "thumb"
+        },
+        "object_release": {
+          "symbol": "__ZNK8OSObject7releaseEv",
+          "address": "0xc0122e8d",
+          "state": "thumb"
+        },
+        "pre_load": {
+          "symbol": "__ZN11OSMetaClass10preModLoadEPKc",
+          "address": "0xc0122117",
+          "state": "thumb"
+        },
+        "post_load": {
+          "symbol": "__ZN11OSMetaClass11postModLoadEPv",
+          "address": "0xc01221ad",
+          "state": "thumb"
+        },
+        "meta_construct": {
+          "symbol": "__ZN11OSMetaClassC2EPKcPKS_j",
+          "address": "0xc0121f87",
+          "state": "thumb"
+        },
+        "instance_constructed": {
+          "symbol": "__ZNK11OSMetaClass19instanceConstructedEv",
+          "address": "0xc0122381",
+          "state": "thumb"
+        },
+        "meta_destruct": {
+          "symbol": "__ZN11OSMetaClassD2Ev",
+          "address": "0xc012295d",
+          "state": "thumb"
+        },
+        "object_alloc": {
+          "symbol": "__ZN8OSObjectnwEm",
+          "address": "0xc0122f31",
+          "state": "thumb"
+        },
+        "object_delete": {
+          "symbol": "__ZN8OSObjectdlEPvm",
+          "address": "0xc0122f6d",
+          "state": "thumb"
+        },
+        "parent_service": {
+          "symbol": "__ZN9IOService14getServiceRootEv",
+          "address": "0xc01339ed",
+          "state": "thumb"
+        },
+        "attach": {
+          "symbol": "__ZN9IOService6attachEPS_",
+          "address": "0xc0133925",
+          "state": "thumb"
+        },
+        "register_service": {
+          "symbol": "__ZN9IOService15registerServiceEm",
+          "address": "0xc01339f9",
+          "state": "thumb"
+        },
+        "io_map": {
+          "symbol": "_ml_io_map",
+          "address": "0xc0060ddf",
+          "state": "thumb"
+        },
+        "map_device": {
+          "symbol": "_pmap_map_bd",
+          "address": "0xc0059569",
+          "state": "thumb"
+        },
+        "log": {
+          "symbol": "_printf",
+          "address": "0xc0020307",
+          "state": "thumb"
+        },
+        "panic": {
+          "symbol": "_panic",
+          "address": "0xc0019791",
+          "state": "thumb"
+        },
+        "call_allocate": {
+          "symbol": "_thread_call_allocate",
+          "address": "0xc0027c0f",
+          "state": "thumb"
+        },
+        "call_enter": {
+          "symbol": "_thread_call_enter",
+          "address": "0xc0028761",
+          "state": "thumb"
+        },
+        "call_free": {
+          "symbol": "_thread_call_free",
+          "address": "0xc0027c27",
+          "state": "thumb"
+        },
+        "delay_us": {
+          "symbol": "_IODelay",
+          "address": "0xc012dae9",
+          "state": "thumb"
+        },
+        "descriptor_length": {
+          "symbol": "__ZNK18IOMemoryDescriptor9getLengthEv",
+          "address": "0xc0146ab5",
+          "state": "thumb"
+        },
+        "descriptor_direction": {
+          "symbol": "__ZNK18IOMemoryDescriptor12getDirectionEv",
+          "address": "0xc0146ab1",
+          "state": "thumb"
+        },
+        "descriptor_write": {
+          "symbol": "__ZN18IOMemoryDescriptor10writeBytesEmPKvm",
+          "address": "0xc0146b87",
+          "state": "thumb"
+        },
+        "descriptor_read": {
+          "symbol": "__ZN18IOMemoryDescriptor9readBytesEmPvm",
+          "address": "0xc0146afb",
+          "state": "thumb"
+        },
+        "queue_lock_alloc": {
+          "symbol": "_IOLockAlloc",
+          "address": "0xc012e2bd",
+          "state": "thumb"
+        },
+        "queue_lock_free": {
+          "symbol": "_IOLockFree",
+          "address": "0xc012e2d1",
+          "state": "thumb"
+        },
+        "queue_lock": {
+          "symbol": "_lck_mtx_lock",
+          "address": "0xc005c800",
+          "state": "arm"
+        },
+        "queue_unlock": {
+          "symbol": "_lck_mtx_unlock",
+          "address": "0xc005c990",
+          "state": "arm"
+        },
+        "current_thread": {
+          "symbol": "_current_thread",
+          "address": "0xc0061020",
+          "state": "arm"
+        },
+        "assert_wait_timeout": {
+          "symbol": "_assert_wait_timeout",
+          "address": "0xc0021a9d",
+          "state": "thumb"
+        },
+        "thread_block": {
+          "symbol": "_thread_block",
+          "address": "0xc0022929",
+          "state": "thumb"
+        },
+        "load_storage": {
+          "symbol": "_kmod_load_request",
+          "address": "0xc013ea89",
+          "state": "thumb"
+        },
+        "object_vtable": {
+          "address": "0xc0461004",
+          "state": "data",
+          "basis": "IOBlockStorageDevice constructor and method inspection"
+        },
+        "meta_vtable": {
+          "address": "0xc04613b4",
+          "state": "data",
+          "basis": "IOBlockStorageDevice constructor and method inspection"
+        },
+        "parent_meta": {
+          "address": "0xc04638d4",
+          "state": "data",
+          "basis": "IOBlockStorageDevice constructor and method inspection"
+        },
+        "object_construct": {
+          "address": "0xc0455715",
+          "state": "thumb",
+          "basis": "IOBlockStorageDevice constructor and method inspection"
+        },
+        "object_destruct": {
+          "address": "0xc0455745",
+          "state": "thumb",
+          "basis": "IOBlockStorageDevice constructor and method inspection"
+        },
+        "object_init": {
+          "address": "0xc04557f5",
+          "state": "thumb",
+          "basis": "IOBlockStorageDevice constructor and method inspection"
+        },
+        "unserialize_xml": {
+          "address": "0x0",
+          "state": "absent",
+          "basis": "This build does not require an OSKext registry record for metaclass registration"
+        },
+        "register_kext": {
+          "address": "0x0",
+          "state": "absent",
+          "basis": "This build does not require an OSKext registry record for metaclass registration"
+        },
+        "service_matching": {
+          "symbol": "__ZN9IOService15serviceMatchingEPKcP12OSDictionary",
+          "address": "0xc01354f9",
+          "state": "thumb"
+        },
+        "wait_for_service": {
+          "symbol": "__ZN9IOService14waitForServiceEP12OSDictionaryP13mach_timespec",
+          "address": "0xc01351df",
+          "state": "thumb"
+        },
+        "get_platform": {
+          "symbol": "__ZN9IOService11getPlatformEv",
+          "address": "0xc0133dd9",
+          "state": "thumb"
+        },
+        "get_power_root": {
+          "symbol": "__ZN9IOService15getPMRootDomainEv",
+          "address": "0xc0133de5",
+          "state": "thumb"
+        }
+      },
+      "storage_registration": {
+        "requires_kext_record": false,
+        "module_identifier": "org.applehv.A64MMC"
+      },
+      "aes_layout": {
+        "meta_bytes": 24,
+        "meta_table_bytes": 80,
+        "meta_parent_offset": 8,
+        "meta_count_offset": 20,
+        "object_bytes": 160,
+        "object_table_bytes": 884,
+        "object_slots": {
+          "destruct": 8,
+          "delete": 12,
+          "get_meta": 36,
+          "start": 372,
+          "async": 856,
+          "sync": 864,
+          "schedule": 872
+        },
+        "meta_slots": {
+          "destruct": 8,
+          "delete": 12,
+          "alloc": 76
+        },
+        "sync_limit_offset": 108,
+        "max_bytes_offset": 120,
+        "physical_alignment_offset": 0,
+        "progress_slot": 860,
+        "perform_slot": 852,
+        "descriptor_read_slot": 144,
+        "descriptor_write_slot": 148,
+        "descriptor_release_slot": 28,
+        "command_bytes": 72,
+        "command_fields": {
+          "input": 16,
+          "output": 20,
+          "bytes": 24,
+          "iv": 28,
+          "decrypt": 32,
+          "key_spec": 36,
+          "input_offset": 40,
+          "output_offset": 44,
+          "quantum_max": 48,
+          "completed": 52,
+          "quantum": 56,
+          "status": 60,
+          "callback": 64,
+          "refcon": 68
+        }
+      },
+      "aes_registration": {
+        "requires_kext_record": false,
+        "module_identifier": "org.applehv.SoftwareAES"
+      },
+      "aes_symbols": {
+        "object_vtable": {
+          "address": "0xc039b7c0",
+          "state": "data",
+          "basis": "IOAESAccelerator class and method inspection"
+        },
+        "meta_vtable": {
+          "address": "0xc039bb38",
+          "state": "data",
+          "basis": "IOAESAccelerator class and method inspection"
+        },
+        "parent_meta": {
+          "address": "0xc039d71c",
+          "state": "data",
+          "basis": "IOAESAccelerator class and method inspection"
+        },
+        "object_construct": {
+          "address": "0xc0398bb4",
+          "state": "arm",
+          "basis": "IOAESAccelerator class and method inspection"
+        },
+        "object_destruct": {
+          "address": "0xc0398c04",
+          "state": "arm",
+          "basis": "IOAESAccelerator class and method inspection"
+        },
+        "base_start": {
+          "address": "0xc039891c",
+          "state": "arm",
+          "basis": "IOAESAccelerator class and method inspection"
+        },
+        "object_init": {
+          "symbol": "__ZN15IORegistryEntry4initEP12OSDictionary",
+          "address": "0xc013093f",
+          "state": "thumb"
+        },
+        "parent_service": {
+          "symbol": "__ZN9IOService11getPlatformEv",
+          "address": "0xc0133dd9",
+          "state": "thumb"
+        },
+        "descriptor_allocate": {
+          "symbol": "__ZN24IOBufferMemoryDescriptor11withOptionsEmjj",
+          "address": "0xc0142a75",
+          "state": "thumb"
+        },
+        "encrypt_key": {
+          "symbol": "_aes_encrypt_key",
+          "address": "0xc00c4bc9",
+          "state": "thumb"
+        },
+        "decrypt_key": {
+          "symbol": "_aes_decrypt_key",
+          "address": "0xc00c6899",
+          "state": "thumb"
+        },
+        "encrypt_cbc": {
+          "symbol": "_aes_encrypt_cbc",
+          "address": "0xc00c236d",
+          "state": "thumb"
+        },
+        "decrypt_cbc": {
+          "symbol": "_aes_decrypt_cbc",
+          "address": "0xc00c3041",
+          "state": "thumb"
+        }
+      },
+      "cpu_lifecycle": {
+        "version": 1,
+        "policy": "cold-entry-one-cpu-native-idle-drained-reset-no-legacy-resume",
+        "symbols": {
+          "__start": {
+            "address": "0xc00607ec",
+            "state": "arm"
+          },
+          "_arm_init": {
+            "address": "0xc01a27bc",
+            "state": "arm"
+          },
+          "_arm_vm_init": {
+            "address": "0xc005afc5",
+            "state": "thumb"
+          },
+          "_ExceptionLowVectorsBase": {
+            "address": "0xc005e000",
+            "state": "arm"
+          },
+          "_ResetHandler": {
+            "address": "0xc005e020",
+            "state": "data"
+          },
+          "_Reset_low_ppmr": {
+            "address": "0xc005e030",
+            "state": "data"
+          },
+          "_ppmr_reg": {
+            "address": "0xc01d8808",
+            "state": "data"
+          },
+          "_start_cpu": {
+            "address": "0xc00607b8",
+            "state": "arm"
+          },
+          "_resume_idle_cpu": {
+            "address": "0xc00607b0",
+            "state": "arm"
+          },
+          "_arm_init_cpu": {
+            "address": "0xc005aec8",
+            "state": "arm"
+          },
+          "_arm_init_idle_cpu": {
+            "address": "0xc005af94",
+            "state": "arm"
+          },
+          "_cpu_sleep": {
+            "address": "0xc005a7f4",
+            "state": "arm"
+          },
+          "_cpu_idle": {
+            "address": "0xc005a948",
+            "state": "arm"
+          },
+          "_clean_mmu_dcache": {
+            "address": "0xc0061168",
+            "state": "arm"
+          },
+          "_clean_mmu_dcache_idle": {
+            "state": "absent"
+          },
+          "_cleanflush_mmu_dcache": {
+            "address": "0xc00611e0",
+            "state": "arm"
+          },
+          "_clean_mmu_dcache_region": {
+            "address": "0xc00611b0",
+            "state": "arm"
+          },
+          "_cleanflush_mmu_dcache_region": {
+            "address": "0xc0061228",
+            "state": "arm"
+          },
+          "_invalidate_mmu_dcache_region": {
+            "address": "0xc00610f4",
+            "state": "arm"
+          },
+          "_flush_mmu_tlb": {
+            "address": "0xc00612b0",
+            "state": "arm"
+          },
+          "_flush_mmu_tlb_entry": {
+            "address": "0xc00612bc",
+            "state": "arm"
+          },
+          "_flush_mmu_tlb_asid": {
+            "address": "0xc00612c4",
+            "state": "arm"
+          },
+          "_set_mmu_ttb": {
+            "address": "0xc00612cc",
+            "state": "arm"
+          },
+          "_set_mmu_ttb_alternate": {
+            "state": "absent"
+          },
+          "_set_mmu_control": {
+            "address": "0xc00612ec",
+            "state": "arm"
+          },
+          "_PEHaltRestart": {
+            "address": "0xc014b8b1",
+            "state": "thumb"
+          },
+          "_PE_cpu_machine_quiesce": {
+            "address": "0xc014c93d",
+            "state": "thumb"
+          },
+          "_sleep_enable": {
+            "address": "0xc01a6168",
+            "state": "data"
+          },
+          "_reboot_start": {
+            "address": "0xc0060984",
+            "state": "arm"
+          },
+          "_reset_jmp": {
+            "address": "0xc0060740",
+            "state": "arm"
+          }
+        },
+        "sites": {
+          "ppmr_capture": {
+            "address": "0xc01a2a04",
+            "length": 4,
+            "expected_bytes_sha256": "ec2f2dbf1653943c4886ff1b7785cf656bf642ca428ba77c8333c0c50d1d3ea2"
+          },
+          "ppmr_restore": {
+            "address": "0xc005e050",
+            "length": 4,
+            "expected_bytes_sha256": "28235aceab77c69db978b222a4a0e5e220a68c278c1549965feb1e9d48cb476b"
+          },
+          "entry_cache_loop": {
+            "address": "0xc00608f8",
+            "length": 32,
+            "expected_bytes_sha256": "931b074695e427d856f0709277ce52ef5b808d9d68a9f790ba9a6f3bf7e40d18"
+          },
+          "entry_translation_begin": {
+            "address": "0xc0060918",
+            "length": 4,
+            "expected_bytes_sha256": "7de181596577655786597eb8d8435ad8f32519ea2f6c5407791e11749dc467f2"
+          },
+          "entry_sctlr_write": {
+            "address": "0xc0060948",
+            "length": 4,
+            "expected_bytes_sha256": "b9eaccd969e7d9ddf995e1b6c94da10f8e921d38c5d7d96636c519adedf3ec6b"
+          },
+          "after_vm": {
+            "address": "0xc01a28d4",
+            "length": 4,
+            "expected_bytes_sha256": "6e0a61e15208e7391582cd9d74e0c18b06d11d9e0664f9e8c4dc09b819af034c"
+          }
+        },
+        "thread_cpu_data": {
+          "source": "r9",
+          "offset": 672,
+          "idle_callback_offset": 140
+        }
+      },
+      "swp_binding": {
+        "version": 1,
+        "policy": "user-arm-swp-a53-bounded-atomic",
+        "symbols": {
+          "current_thread": {
+            "symbol": "_current_thread",
+            "address": "0xc0061020",
+            "state": "arm"
+          },
+          "copyin": {
+            "symbol": "_copyin",
+            "address": "0xc0061348",
+            "state": "arm"
+          },
+          "stock_undef": {
+            "symbol": "_sleh_undef",
+            "address": "0xc0063384",
+            "state": "arm"
+          },
+          "stock_abort": {
+            "symbol": "_sleh_abort",
+            "address": "0xc0063620",
+            "state": "arm"
+          }
+        },
+        "saved_state": {
+          "bytes": 80,
+          "register_count": 15,
+          "register_stride": 4,
+          "pc_offset": 60,
+          "cpsr_offset": 64,
+          "dfsr_offset": 68,
+          "dfar_offset": 72,
+          "spare_offset": 76
+        },
+        "entry": {
+          "instruction_state": "arm",
+          "saved_argument": "r0",
+          "preserve_argument": "r1",
+          "current_thread_source": "r9",
+          "data_abort_type": 4,
+          "c_stack_alignment": 8,
+          "restore_original_sp": true,
+          "fixed_register": "r9"
+        },
+        "allowed_hook": "user_undef_call",
+        "sites": {
+          "user_frame_save": {
+            "address": "0xc006001c",
+            "length": 40,
+            "expected_bytes_sha256": "dc1470b0c205150edf47d672d3c4d1127cdd0d6dd79c64b19358177e26469ff1"
+          },
+          "user_undef_call": {
+            "address": "0xc0060044",
+            "length": 4,
+            "expected_bytes_sha256": "7a4d81ac3850b37b787316de28551412b4a7c048adb0712859030bfa98a6baca"
+          },
+          "kernel_undef_call": {
+            "address": "0xc0060084",
+            "length": 4,
+            "expected_bytes_sha256": "dff59865b34c6ab7fa7c8a27df72d2a13b436da21f61f302f1432e7a20496fea"
+          },
+          "data_abort_call": {
+            "address": "0xc006034c",
+            "length": 8,
+            "expected_bytes_sha256": "ae2b92ecf1e740dd1898460641dafa039d10ed483000bb8caeb926bde6559263"
+          }
+        }
+      },
+      "display": {
+        "version": 1,
+        "layout": {
+          "power_requested": 448,
+          "power_visible": 452,
+          "power_active": 456,
+          "power_scanout": 460,
+          "default_surface": 384,
+          "current_swap": 352,
+          "swap_queue": 356,
+          "previous_surface": 240,
+          "background_color": 348,
+          "frame_listeners": 372,
+          "frame_times": 408,
+          "surface_allocated": 21,
+          "surface_width": 56,
+          "surface_height": 60,
+          "surface_stride": 64,
+          "surface_format": 72,
+          "surface_length": 80,
+          "surface_descriptor": 32,
+          "setup_source_rect": 0,
+          "global_surface_property": "IOCSBufferGlobal"
+        },
+        "symbols": {
+          "io_map": {
+            "address": "0xc0060ddf",
+            "state": "thumb"
+          },
+          "map_device": {
+            "address": "0xc0059569",
+            "state": "thumb"
+          },
+          "log": {
+            "address": "0xc0020307",
+            "state": "thumb"
+          },
+          "panic": {
+            "address": "0xc0019791",
+            "state": "thumb"
+          },
+          "timer_create": {
+            "address": "0xc0141fb9",
+            "state": "thumb"
+          },
+          "timer_cancel": {
+            "address": "0xc0142029",
+            "state": "thumb"
+          },
+          "timer_arm": {
+            "address": "0xc01420fd",
+            "state": "thumb"
+          },
+          "dictionary_create": {
+            "address": "0xc0124c41",
+            "state": "thumb"
+          },
+          "physical_descriptor": {
+            "address": "0xc0146691",
+            "state": "thumb"
+          },
+          "descriptor_length": {
+            "address": "0xc0146ab5",
+            "state": "thumb"
+          },
+          "descriptor_map": {
+            "address": "0xc014839b",
+            "state": "thumb"
+          },
+          "mapping_address": {
+            "address": "0xc01480d1",
+            "state": "thumb"
+          },
+          "complete_swap": {
+            "address": "0xc037c950",
+            "state": "arm"
+          },
+          "frame_tick": {
+            "address": "0xc037cef8",
+            "state": "arm"
+          },
+          "frame_notify": {
+            "address": "0xc037cce8",
+            "state": "arm"
+          },
+          "console": {
+            "address": "0xc016029d",
+            "state": "thumb"
+          },
+          "meta_cast": {
+            "address": "0xc0121f0b",
+            "state": "thumb"
+          },
+          "dictionary_get": {
+            "address": "0xc0125137",
+            "state": "thumb"
+          },
+          "dictionary_put": {
+            "address": "0xc01250e3",
+            "state": "thumb"
+          },
+          "number_create": {
+            "address": "0xc0125935",
+            "state": "thumb"
+          },
+          "property_object": {
+            "address": "0xc0130de7",
+            "state": "thumb"
+          },
+          "property_boolean": {
+            "address": "0xc0130e51",
+            "state": "thumb"
+          },
+          "register_service": {
+            "address": "0xc01339f9",
+            "state": "thumb"
+          },
+          "dictionary_meta": {
+            "address": "0xc01cf094",
+            "state": "data"
+          },
+          "number_meta": {
+            "address": "0xc01cf0c4",
+            "state": "data"
+          },
+          "number_u32": {
+            "address": "0xc01259c1",
+            "state": "thumb"
+          },
+          "number_set": {
+            "address": "0xc0125a1f",
+            "state": "thumb"
+          },
+          "legacy_set_properties": {
+            "address": "0xc037c8a0",
+            "state": "arm"
+          },
+          "global_true_slot": {
+            "address": "0xc01cd8d0",
+            "state": "data"
+          },
+          "display_vtable": {
+            "address": "0xc038512c",
+            "state": "data"
+          }
+        },
+        "slots": {
+          "work_loop": 844,
+          "add_event": 104,
+          "remove_event": 108,
+          "enable_event": 112,
+          "release": 28,
+          "dictionary_set": 152,
+          "create_surface": 856,
+          "surface_descriptor": 120
+        },
+        "methods": {
+          "start": {
+            "slot": 848,
+            "original": {
+              "address": "0xc0381ca8",
+              "state": "arm"
+            }
+          },
+          "stop": {
+            "slot": 852,
+            "original": {
+              "address": "0xc0380430",
+              "state": "arm"
+            }
+          },
+          "setup": {
+            "slot": 856,
+            "original": {
+              "address": "0xc03807c4",
+              "state": "arm"
+            }
+          },
+          "kick": {
+            "slot": 860,
+            "original": {
+              "address": "0xc0381b84",
+              "state": "arm"
+            }
+          },
+          "validate": {
+            "slot": 868,
+            "original": {
+              "address": "0xc0380338",
+              "state": "arm"
+            }
+          },
+          "power": {
+            "slot": 872,
+            "original": {
+              "address": "0xc03820c4",
+              "state": "arm"
+            }
+          },
+          "default": {
+            "slot": 904,
+            "original": {
+              "address": "0xc037c128",
+              "state": "arm"
+            }
+          },
+          "register_write": {
+            "slot": 952,
+            "original": {
+              "address": "0xc0381c60",
+              "state": "arm"
+            }
+          },
+          "register_read": {
+            "slot": 956,
+            "original": {
+              "address": "0xc03803f8",
+              "state": "arm"
+            }
+          },
+          "set_properties": {
+            "slot": 200,
+            "original": {
+              "address": "0xc037c8a0",
+              "state": "arm"
+            }
+          }
+        },
+        "renderer_environment": {}
+      },
+      "input": {
+        "version": 1,
+        "policy": "a64-polled-hid-exact-kernel-abi",
+        "symbols": {
+          "allocate_call": {
+            "address": "0xc0027c0f",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "4123afc0b099709c28f43a5b78657354a4b02e39de35b60334353e9671d24bf0"
+          },
+          "interval_deadline": {
+            "address": "0xc0018f75",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "4eb13dd1ae4fc51852b82857879ac3d770127620300252b4dd28195a2a1b14b3"
+          },
+          "enter_delayed": {
+            "address": "0xc0028445",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "022ad613f9c0a442123baec4100d719a334a248f1d36883462e059e13a9d6b04"
+          },
+          "map_io": {
+            "address": "0xc0060ddf",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "850b3e94b0cbcb31b4d730f1f30287536e839ef0bc977345428061a4030b83ae"
+          },
+          "map_device": {
+            "address": "0xc0059569",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "29523540792c0d04c240295bb945263836af4c649a5fee53d2d966467f54daa9"
+          },
+          "uptime": {
+            "address": "0xc0018fdd",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "7e12b79effd28451fc7fe9cf71350a1ed067577631f918c98c744504b1d97d98"
+          },
+          "log": {
+            "address": "0xc0020307",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "842f0c1031ab9543c3a859d14e34f633614b7fd7101a54e68bc1c6492fa82dc7"
+          },
+          "panic": {
+            "address": "0xc0019791",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "41b043dad49bf046024048b19a20c2d64d96f9da7ee7b7749025ec54fa02b3a4"
+          },
+          "hid_event": {
+            "address": "0xc0367cf5",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "429a04dc18a3a29ea25c00967e21caa9aff47c3854cfbd49f9db0dc56e2231c2"
+          },
+          "button_vtable": {
+            "address": "0xc03ac158",
+            "state": "data",
+            "prefix_bytes": 16,
+            "prefix_sha256": "e31ad53641ef12ff4b5ee6734b4343c4c51f3992f384ee83a8411db8506059cd"
+          }
+        },
+        "layout": {
+          "button_object_bytes": 184,
+          "button_count_offset": 172,
+          "button_event_slot": 904
+        },
+        "hooks": {
+          "button_start": {
+            "slot": 844,
+            "original": {
+              "address": "0xc03ab800",
+              "state": "arm",
+              "prefix_bytes": 16,
+              "prefix_sha256": "b762c67788c98f24796eed1725f574b0b5458a8c2113d18d88baad08aa6268cb"
+            }
+          },
+          "button_state": {
+            "slot": 956,
+            "original": {
+              "address": "0xc03ab38c",
+              "state": "arm",
+              "prefix_bytes": 16,
+              "prefix_sha256": "3bace47eaed231944ff126331891be4ba174f85cfa47f5c0754262bfc9813ac8"
+            }
+          }
+        },
+        "touch": {
+          "version": 1,
+          "policy": "z2-metadata-native-contact-frames",
+          "symbols": {
+            "normal_interrupt": {
+              "address": "0xc014068f",
+              "state": "thumb",
+              "prefix_bytes": 16,
+              "prefix_sha256": "2d472c2680b776920e28eb7f258004168bf0ac9d4a2821a2d6ad74255758d5e5"
+            },
+            "create_interrupt": {
+              "address": "0xc01405b5",
+              "state": "thumb",
+              "prefix_bytes": 16,
+              "prefix_sha256": "97a5d808ae07ad8c1c8d28781c74b377eecc584b9a943e9914efad6e53a2d1c8"
+            },
+            "user_client_method": {
+              "address": "0xc0447d5c",
+              "state": "arm",
+              "prefix_bytes": 16,
+              "prefix_sha256": "61ad6cbe8c60259ab1fd8fe21a61b2fe2bd2ac7ee4165c59653d0844410e13ee"
+            },
+            "frame_consume": {
+              "address": "0xc044546c",
+              "state": "arm",
+              "prefix_bytes": 16,
+              "prefix_sha256": "2c4306884980648a6e0b8b897ecb3d7d1bc232072ab8d7b50847d88dac778bdd"
+            },
+            "client_enqueue": {
+              "address": "0xc04476d4",
+              "state": "arm",
+              "prefix_bytes": 16,
+              "prefix_sha256": "9b8bd0fd1ddeccd825ea42245952e7c06fd25a008d02a312d134611b0581870d"
+            }
+          },
+          "layout": {
+            "source_offset": 96,
+            "source_owner_offset": 12,
+            "ready_offset": 105,
+            "state_offset": 104,
+            "workloop_offset": 88,
+            "client_lock_offset": 120,
+            "clients_offset": 124,
+            "client_stride": 8,
+            "client_count": 32,
+            "client_queue_offset": 136,
+            "callback_slot": 1032,
+            "enable_slot": 984,
+            "workloop_add_slot": 104,
+            "reset_offset": 2008
+          },
+          "callers": {
+            "ack": [
+              {
+                "return_address": "0xc044b05c",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              },
+              {
+                "return_address": "0xc044b89c",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "short_ack": [
+              {
+                "return_address": "0xc044b988",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "register_write": [
+              {
+                "return_address": "0xc044bd14",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "calibrate": [
+              {
+                "return_address": "0xc044deac",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "execute": [
+              {
+                "return_address": "0xc044e89c",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "device_info": [
+              {
+                "return_address": "0xc044bed4",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              },
+              {
+                "return_address": "0xc044bf50",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "report_info": [
+              {
+                "return_address": "0xc044c294",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              },
+              {
+                "return_address": "0xc044c31c",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "report_short": [
+              {
+                "return_address": "0xc044c848",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              },
+              {
+                "return_address": "0xc044c908",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "command_status": [
+              {
+                "return_address": "0xc044d6c8",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "memread": [
+              {
+                "return_address": "0xc044bbc0",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "long_ack": [
+              {
+                "return_address": "0xc044ba8c",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "short_write": [
+              {
+                "return_address": "0xc044d27c",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "small_result": [
+              {
+                "return_address": "0xc0445190",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "frame_length": [
+              {
+                "return_address": "0xc044b384",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "frame_data": [
+              {
+                "return_address": "0xc044b580",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "raw_pio": [],
+            "data_pio": [],
+            "raw_descriptor": [],
+            "data_descriptor": [],
+            "descriptor_core": [
+              {
+                "return_address": "0xc015b93b",
+                "prefix_sha256": "4add68e78587b1d88d1ac43f332091fde9da29d2c589b19f848aca9b5b72b32a"
+              }
+            ]
+          },
+          "transport": {
+            "text_begin": 3225681920,
+            "text_end": 3225780224,
+            "raw_min": 49128,
+            "raw_max": 49128,
+            "minimum_acks": 4,
+            "upper_stack_word": 10,
+            "exact_payload_callers": false
+          },
+          "entry_hooks": [
+            {
+              "original": {
+                "address": "0xc015b7ed",
+                "state": "thumb",
+                "prefix_bytes": 16,
+                "prefix_sha256": "f4097b3504dfa7f524ff54448ab417daf34d23a3c51b4f99a8569423125de0f1"
+              },
+              "target": "ahv_touch_spi_transfer_entry",
+              "kind": "thumb-observer"
+            },
+            {
+              "original": {
+                "address": "0xc015b971",
+                "state": "thumb",
+                "prefix_bytes": 16,
+                "prefix_sha256": "a6f2566c1368f28f75f84506d475d92726db49e54f49536a6011572c4f04f93e"
+              },
+              "target": "ahv_touch_spi_wrapper_entry",
+              "kind": "thumb-observer"
+            },
+            {
+              "original": {
+                "address": "0xc015b32f",
+                "state": "thumb",
+                "prefix_bytes": 16,
+                "prefix_sha256": "e8c077f9a3b4b47906674f57d85e53a5eccb04a65bc8a42fd2c8b7381b3d5d1b"
+              },
+              "target": "ahv_touch_spi_enqueue_entry",
+              "kind": "thumb-observer"
+            },
+            {
+              "original": {
+                "address": "0xc044677c",
+                "state": "arm",
+                "prefix_bytes": 16,
+                "prefix_sha256": "7a19d7c0cbafbb00eb1c72a9ac4a92e353c5c2f48019b798b2c44383d21ffd68"
+              },
+              "target": "ahv_z2_driver_setup_entry",
+              "kind": "arm-observer"
+            }
+          ],
+          "logical_spi": null,
+          "personality": {
+            "compatible": "multi-touch,z2",
+            "family_id": 81,
+            "firmware_key": "Z2F51,1"
+          },
+          "pointer_hooks": [
+            {
+              "address": "0xc0451cb0",
+              "original": {
+                "address": "0xc0447d5c",
+                "state": "arm",
+                "prefix_bytes": 16,
+                "prefix_sha256": "61ad6cbe8c60259ab1fd8fe21a61b2fe2bd2ac7ee4165c59653d0844410e13ee"
+              },
+              "target": "ahv_z2_user_client_method_probe"
+            },
+            {
+              "address": "0xc04522b0",
+              "original": {
+                "address": "0xc044546c",
+                "state": "arm",
+                "prefix_bytes": 16,
+                "prefix_sha256": "2c4306884980648a6e0b8b897ecb3d7d1bc232072ab8d7b50847d88dac778bdd"
+              },
+              "target": "ahv_z2_frame_consume_probe"
+            },
+            {
+              "address": "0xc0442f34",
+              "original": {
+                "address": "0xc04476d4",
+                "state": "arm",
+                "prefix_bytes": 16,
+                "prefix_sha256": "9b8bd0fd1ddeccd825ea42245952e7c06fd25a008d02a312d134611b0581870d"
+              },
+              "target": "ahv_z2_client_enqueue_probe"
+            }
+          ]
+        },
+        "image_prefixes": {
+          "7e4c7cc2f82f3abb7370c150a1c04b956a11a6aabc6e620f00503afc323970d3": {
+            "map_io": "5927b1327ad3e307c7063d1b9a630d4f7b81c27daee080f8ca867337425d7894"
+          },
+          "33f0920434172757aee01337f6dc0b95700dcacbd637752ff36c1296f96587ed": {
+            "map_io": "5927b1327ad3e307c7063d1b9a630d4f7b81c27daee080f8ca867337425d7894"
+          }
+        },
+        "screenshot_chord": "home-ringer"
+      },
+      "power": {
+        "version": 1,
+        "policy": "iopm-percent-source-guarded-900ma",
+        "symbols": {
+          "factory": {
+            "address": "0xc013ee75",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "69be77575708d03177824b3f747fdfe6141574e0c020b59680ae46fb717ebd31"
+          },
+          "start": {
+            "address": "0xc0133925",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "d5a6da154336e55a9d84b4549693fd96e1347d0a51986292947ece0b7b4536c3"
+          },
+          "set_name": {
+            "address": "0xc01310b9",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "0e8070b0f71e5d68ad498c5ab404b07f0375719a55b8c270bcb12c29b2de6c8e"
+          },
+          "symbol_create": {
+            "address": "0xc0128471",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "dd9c156aa065d1459ec4621d80fb3c439b1fdb50d0c54d514e1217b9133f5815"
+          },
+          "set_property": {
+            "address": "0xc013f151",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "0e97556083e360f53261d69e4df85298a5028f8d73dea3c1f7f491c9383853d1"
+          },
+          "boolean_false": {
+            "address": "0xc01cd8cc",
+            "state": "data",
+            "prefix_bytes": 16,
+            "prefix_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+          },
+          "external_connected": {
+            "address": "0xc013f1b5",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "9c3198a4114e661315211696c146ceb0f5820b0c559a0bb030253a6c7450876f"
+          },
+          "external_capable": {
+            "address": "0xc013f1e1",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "c01e7b3367c088a1a84728ffedc9e3fb64ec98a6d876eda611672b54be2da2b7"
+          },
+          "battery_present": {
+            "address": "0xc013f20d",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "23024082496973044edee2fe0e54743b1dd1c72cab241326b5e0bb592c477779"
+          },
+          "is_charging": {
+            "address": "0xc013f239",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "5e8234195040920af448ab5b5cca9b6e377aed9bbfc2a7e3ac2f96ba6012f017"
+          },
+          "at_warning": {
+            "address": "0xc013f265",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "8ed7739fdfbe4c3735ce8fed154b1c50e1e94141ed50322604fd79353f8bcd7a"
+          },
+          "at_critical": {
+            "address": "0xc013f291",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "6c2721c80d25d89ebf7d05ae091e453756e5d84a95dd8b84e4cc38f8258f5da5"
+          },
+          "current_capacity": {
+            "address": "0xc013f2bd",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "c22d625e4128a38172724798aac46e00de53cf656b63289ab20f3272ca676aae"
+          },
+          "max_capacity": {
+            "address": "0xc013f2e5",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "c22d625e4128a38172724798aac46e00de53cf656b63289ab20f3272ca676aae"
+          },
+          "amperage": {
+            "address": "0xc013f335",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "974997b6f31d37886138a7419f9790ccf2160e58abe51444fdc79b02adafc7b2"
+          },
+          "voltage": {
+            "address": "0xc013f35d",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "c22d625e4128a38172724798aac46e00de53cf656b63289ab20f3272ca676aae"
+          },
+          "update_status": {
+            "address": "0xc013f0cf",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "7516173c23bdfe2d07faa5bc51a085a73e5a1f0eab82a27485979df4e40af90a"
+          },
+          "register_service": {
+            "address": "0xc01339f9",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "6bfaed4dc32965fd6e4979b95a207c86a221a4ad72bc021fe7d1e9e4e31e797a"
+          },
+          "shutdown": {
+            "address": "0xc00fd58d",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "48af1cb7aca70f5e872cc6827344b7bb6076a913e19550e9ec262415d9c9335a"
+          }
+        },
+        "release_slot": 28,
+        "capacity_scale": 100,
+        "units": {
+          "current_capacity": "percent",
+          "max_capacity": "100",
+          "voltage": "mV",
+          "amperage": "signed-mA"
+        },
+        "usb_input": {
+          "source_budget": "explicit-owner-reviewed",
+          "limit_ma": 900,
+          "monitor_ms": 2000,
+          "current_register": 53,
+          "current_mask": 240,
+          "current_before": 16,
+          "current_after": 32,
+          "bc_register": 44,
+          "bc_mask": 1,
+          "bc_after": 0,
+          "restore_order": [
+            "current",
+            "bc"
+          ],
+          "retry_restore": true,
+          "reapply_after_failure": false
+        },
+        "shutdown_saved_register": 8
+      },
+      "camera": {
+        "version": 1,
+        "policy": "native-ov5640-h1-guarded-surfaces",
+        "symbols": {
+          "matching": {
+            "address": "0xc0135551",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "831a10840e64175984a268e632936c5398a72306053c560ff6deafe5aebf199e"
+          },
+          "wait_service": {
+            "address": "0xc01351df",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "14c6a15a26cc584120ec641dacff183d4cf5942009cb97592d6128b2a5913b26"
+          },
+          "load_kext": {
+            "address": "0xc013ea89",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "baace337b562b7d28e69f39625eee387e4ee9fe13b070e098f63cea8f745bb81"
+          },
+          "allocate_class": {
+            "address": "0xc01227a1",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "6c07b8846c52b0bab505b8896d6b5a2961665ea87dcca6f7ea71f021df60f63b"
+          },
+          "create_loop": {
+            "address": "0xc013fc0b",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "7605d48a55dbe040d38eabcf30f15676213daa6debed3e83da5b5809aea90138"
+          },
+          "create_gate": {
+            "address": "0xc01409b1",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "b0f90f15620a9ecedbb2050084083ba9e53db1f41dc7958b9074fab0e3ea7cec"
+          },
+          "platform": {
+            "address": "0xc01339ed",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "30e9e6d1d562f31eeae8679d1a63c6049af1758d1dd636bde1656f103bb91b57"
+          },
+          "set_property": {
+            "address": "0xc0130e11",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "141da9b9d23c8f373897748534971364a49f9bae0370c399c6575457c5a7fdb7"
+          },
+          "create_timer": {
+            "address": "0xc0141fb9",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "36b8102c48427b44d396c68558d2535d034d310a434515552e58188eaae3ab82"
+          },
+          "cancel_timer": {
+            "address": "0xc0142029",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "46513061cb3715b5feea0bafa3023962bcd65bad294a7f050d7cce3b2521f7c4"
+          },
+          "set_timer": {
+            "address": "0xc01420fd",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "e53a12d6bba3cc5ee4d69009a2be7321c9a95dd2a84676d600d49195baeffaf9"
+          },
+          "descriptor_length": {
+            "address": "0xc0146ab5",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "9be041d431d81b34a9771ea9906c1f8cb257ec8417747cb14043ca6281aef6d6"
+          },
+          "descriptor_map": {
+            "address": "0xc014839b",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "6f360f20fe19e87f554380d2b5145df97481db70c260632a8fdb860100e516fc"
+          },
+          "mapping_address": {
+            "address": "0xc01480d1",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "f63b1e52b85fda66cdd19b351c46ba4a064500a487df876f129c37faf0a6de92"
+          },
+          "current_task": {
+            "address": "0xc0026055",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "472f2d99a4b533cae92a9d9b15c3aa53d0881d594c47931c7c549e3df13ad3a0"
+          },
+          "async_reference": {
+            "address": "0xc01508d9",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "6627e49596d244c4f50c94d7580ad739a1c428b4aca3de62483b84e125e094a5"
+          },
+          "async_result": {
+            "address": "0xc0150c13",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "390b84a3ab20c5064f2d81e1eabec463e525a8cf58fd7b5bd04e7892ff4c0af9"
+          },
+          "provider_vtable": {
+            "address": "0xc038db94",
+            "state": "data",
+            "prefix_bytes": 16,
+            "prefix_sha256": "acc25128514a462c854d3274370796d969b856b3b64ec2098421c7c07070baaf"
+          }
+        },
+        "layout": {
+          "lookup_slot": 860,
+          "descriptor_slot": 120,
+          "iosurface": 0,
+          "retain_slot": 24,
+          "release_slot": 28,
+          "surface_release_slot": 88,
+          "lock_slot": 104,
+          "unlock_slot": 108,
+          "prepare_slot": 160,
+          "complete_slot": 164,
+          "direction": 1,
+          "lock_flags": 1,
+          "format_offset": 72,
+          "bytes_offset": 80,
+          "width_offset": 56,
+          "height_offset": 60,
+          "stride_offset": 64,
+          "run_action_slot": 140,
+          "add_event_slot": 104,
+          "remove_event_slot": 108,
+          "init_slot": 108,
+          "stream_profile": 0,
+          "frame_quarter_turns": 3
+        },
+        "hooks": {
+          "capture": {
+            "address": "0xc038e3ac",
+            "original": {
+              "address": "0xc038d274",
+              "state": "arm",
+              "prefix_bytes": 16,
+              "prefix_sha256": "d318307603f4c536b89da8ee04ae339073484b7eb9076c80e75280e5daea3891"
+            }
+          },
+          "transfer": {
+            "address": "0xc038e394",
+            "original": {
+              "address": "0xc038d224",
+              "state": "arm",
+              "prefix_bytes": 16,
+              "prefix_sha256": "bf357afc22c1907ce8f83169e630e91cd8df40feb295b163abc6031499b14203"
+            }
+          },
+          "abort": {
+            "address": "0xc038e3dc",
+            "original": {
+              "address": "0xc038d2a4",
+              "state": "arm",
+              "prefix_bytes": 16,
+              "prefix_sha256": "4c4aa68ec90d31029ddd74404c4ef825c85101e7f141c0f466120227cd5f8793"
+            }
+          },
+          "unsupported": {
+            "address": "0xc038e3c4",
+            "original": {
+              "address": "0xc038d254",
+              "state": "arm",
+              "prefix_bytes": 16,
+              "prefix_sha256": "4c4aa68ec90d31029ddd74404c4ef825c85101e7f141c0f466120227cd5f8793"
+            }
+          },
+          "close": {
+            "address": "0xc038e2ec",
+            "original": {
+              "address": "0xc038d100",
+              "state": "arm",
+              "prefix_bytes": 16,
+              "prefix_sha256": "b572c240df204e20f7037026df008a7ae3307844bca1af92e8a8a0acad87b4b5"
+            }
+          }
+        }
+      }
+    },
+    "7E18": {
+      "kernel_sha256": "f36a88d611d3b906ae858f377e21853b40b214b2bea99cb2f988e380698e6ce9",
+      "partition_policy": {
+        "instruction_state": "thumb",
+        "instantiate_media_address": "0xc03d5db8",
+        "hook_address": "0xc03d5f22",
+        "resume_address": "0xc03d5f26",
+        "displaced_bytes": 4,
+        "displaced_sha256": "f3b7fe89c21e1e0e902fde452193355b72ed78276f1daa478c3de7e6894cdb39",
+        "media_init_call_address": "0xc03d5f36",
+        "media_init_register": "r11",
+        "media_init_slot": 920,
+        "provider_writable_slot": 908,
+        "partition_id_stack_offset": 52,
+        "writable_stack_offset": 20,
+        "writable_register": "r8",
+        "replay_assignment": {
+          "destination": "r2",
+          "source": "r8",
+          "sets_flags": false
+        }
+      },
+      "storage_layout": {
+        "object_bytes": 84,
+        "object_table_bytes": 952,
+        "meta_bytes": 24,
+        "meta_table_bytes": 72,
+        "meta_parent_offset": 8,
+        "meta_count_offset": 20,
+        "object_slots": {
+          "destruct": 0,
+          "delete": 4,
+          "get_meta": 28,
+          "read32": 844,
+          "eject": 852,
+          "format": 856,
+          "capacities": 860,
+          "lock_media": 864,
+          "sync": 868,
+          "vendor": 872,
+          "product": 876,
+          "revision": 880,
+          "info": 884,
+          "block_size": 888,
+          "ejectable": 892,
+          "lockable": 896,
+          "max_read": 900,
+          "max_write": 904,
+          "max_block": 908,
+          "media": 912,
+          "poll": 916,
+          "removable": 920,
+          "write_protected": 924
+        },
+        "meta_slots": {
+          "destruct": 0,
+          "delete": 4,
+          "alloc": 68
+        }
+      },
+      "storage_symbols": {
+        "symbol_create": {
+          "symbol": "__ZN8OSSymbol11withCStringEPKc",
+          "address": "0xc0165789",
+          "state": "thumb"
+        },
+        "meta_lookup": {
+          "symbol": "__ZN11OSMetaClass20getMetaClassWithNameEPK8OSSymbol",
+          "address": "0xc0159945",
+          "state": "thumb"
+        },
+        "object_release": {
+          "symbol": "__ZNK8OSObject7releaseEv",
+          "address": "0xc015a63f",
+          "state": "thumb"
+        },
+        "pre_load": {
+          "symbol": "__ZN11OSMetaClass10preModLoadEPKc",
+          "address": "0xc015a079",
+          "state": "thumb"
+        },
+        "post_load": {
+          "symbol": "__ZN11OSMetaClass11postModLoadEPv",
+          "address": "0xc0159e71",
+          "state": "thumb"
+        },
+        "meta_construct": {
+          "symbol": "__ZN11OSMetaClassC2EPKcPKS_j",
+          "address": "0xc015a1d1",
+          "state": "thumb"
+        },
+        "instance_constructed": {
+          "symbol": "__ZNK11OSMetaClass19instanceConstructedEv",
+          "address": "0xc0159e4d",
+          "state": "thumb"
+        },
+        "meta_destruct": {
+          "symbol": "__ZN11OSMetaClassD2Ev",
+          "address": "0xc015a44d",
+          "state": "thumb"
+        },
+        "object_alloc": {
+          "symbol": "__ZN8OSObjectnwEm",
+          "address": "0xc015a701",
+          "state": "thumb"
+        },
+        "object_delete": {
+          "symbol": "__ZN8OSObjectdlEPvm",
+          "address": "0xc015a681",
+          "state": "thumb"
+        },
+        "parent_service": {
+          "symbol": "__ZN9IOService14getServiceRootEv",
+          "address": "0xc017a01d",
+          "state": "thumb"
+        },
+        "attach": {
+          "symbol": "__ZN9IOService6attachEPS_",
+          "address": "0xc017b631",
+          "state": "thumb"
+        },
+        "register_service": {
+          "symbol": "__ZN9IOService15registerServiceEm",
+          "address": "0xc017e0f9",
+          "state": "thumb"
+        },
+        "io_map": {
+          "symbol": "_ml_io_map",
+          "address": "0xc006963d",
+          "state": "thumb"
+        },
+        "map_device": {
+          "symbol": "_pmap_map_bd",
+          "address": "0xc0060de5",
+          "state": "thumb"
+        },
+        "log": {
+          "symbol": "_IOLog",
+          "address": "0xc0174731",
+          "state": "thumb"
+        },
+        "panic": {
+          "symbol": "_panic",
+          "address": "0xc001c13d",
+          "state": "thumb"
+        },
+        "call_allocate": {
+          "symbol": "_thread_call_allocate",
+          "address": "0xc002aad1",
+          "state": "thumb"
+        },
+        "call_enter": {
+          "symbol": "_thread_call_enter",
+          "address": "0xc002b3bd",
+          "state": "thumb"
+        },
+        "call_free": {
+          "symbol": "_thread_call_free",
+          "address": "0xc002aa81",
+          "state": "thumb"
+        },
+        "delay_us": {
+          "symbol": "_IODelay",
+          "address": "0xc0174775",
+          "state": "thumb"
+        },
+        "descriptor_length": {
+          "symbol": "__ZNK18IOMemoryDescriptor9getLengthEv",
+          "address": "0xc01908b5",
+          "state": "thumb"
+        },
+        "descriptor_direction": {
+          "symbol": "__ZNK18IOMemoryDescriptor12getDirectionEv",
+          "address": "0xc01908a5",
+          "state": "thumb"
+        },
+        "descriptor_write": {
+          "symbol": "__ZN18IOMemoryDescriptor10writeBytesEmPKvm",
+          "address": "0xc0192c95",
+          "state": "thumb"
+        },
+        "descriptor_read": {
+          "symbol": "__ZN18IOMemoryDescriptor9readBytesEmPvm",
+          "address": "0xc0192d79",
+          "state": "thumb"
+        },
+        "queue_lock_alloc": {
+          "symbol": "_IOLockAlloc",
+          "address": "0xc01751f9",
+          "state": "thumb"
+        },
+        "queue_lock_free": {
+          "symbol": "_IOLockFree",
+          "address": "0xc0175161",
+          "state": "thumb"
+        },
+        "queue_lock": {
+          "symbol": "_lck_mtx_lock",
+          "address": "0xc0064810",
+          "state": "arm"
+        },
+        "queue_unlock": {
+          "symbol": "_lck_mtx_unlock",
+          "address": "0xc00649b0",
+          "state": "arm"
+        },
+        "current_thread": {
+          "symbol": "_current_thread",
+          "address": "0xc00698e0",
+          "state": "arm"
+        },
+        "assert_wait_timeout": {
+          "symbol": "_assert_wait_timeout",
+          "address": "0xc002510b",
+          "state": "thumb"
+        },
+        "thread_block": {
+          "symbol": "_thread_block",
+          "address": "0xc0024ead",
+          "state": "thumb"
+        },
+        "load_storage": {
+          "symbol": "_kmod_load_request",
+          "address": "0xc01874b5",
+          "state": "thumb"
+        },
+        "object_vtable": {
+          "address": "0xc03dc8d8",
+          "state": "data",
+          "basis": "IOBlockStorageDevice constructor and method inspection"
+        },
+        "meta_vtable": {
+          "address": "0xc03dc884",
+          "state": "data",
+          "basis": "IOBlockStorageDevice constructor and method inspection"
+        },
+        "parent_meta": {
+          "address": "0xc03e0118",
+          "state": "data",
+          "basis": "IOBlockStorageDevice constructor and method inspection"
+        },
+        "object_construct": {
+          "address": "0xc03d13a5",
+          "state": "thumb",
+          "basis": "IOBlockStorageDevice constructor and method inspection"
+        },
+        "object_destruct": {
+          "address": "0xc03d1375",
+          "state": "thumb",
+          "basis": "IOBlockStorageDevice constructor and method inspection"
+        },
+        "object_init": {
+          "address": "0xc03d100d",
+          "state": "thumb",
+          "basis": "IOBlockStorageDevice constructor and method inspection"
+        },
+        "unserialize_xml": {
+          "symbol": "__Z16OSUnserializeXMLPKcPP8OSString",
+          "address": "0xc01678cd",
+          "state": "thumb"
+        },
+        "register_kext": {
+          "symbol": "__ZN6OSKext19withInfoDictAndPathEP12OSDictionaryPKc",
+          "address": "0xc01620e1",
+          "state": "thumb"
+        },
+        "service_matching": {
+          "symbol": "__ZN9IOService15serviceMatchingEPKcP12OSDictionary",
+          "address": "0xc017ba69",
+          "state": "thumb"
+        },
+        "wait_for_service": {
+          "symbol": "__ZN9IOService14waitForServiceEP12OSDictionaryP13mach_timespec",
+          "address": "0xc017f1a5",
+          "state": "thumb"
+        },
+        "get_platform": {
+          "symbol": "__ZN9IOService11getPlatformEv",
+          "address": "0xc017a1c5",
+          "state": "thumb"
+        },
+        "get_power_root": {
+          "symbol": "__ZN9IOService15getPMRootDomainEv",
+          "address": "0xc017a1d1",
+          "state": "thumb"
+        }
+      },
+      "storage_registration": {
+        "requires_kext_record": true,
+        "module_identifier": "org.applehv.A64MMC"
+      },
+      "aes_layout": {
+        "meta_bytes": 24,
+        "meta_table_bytes": 72,
+        "meta_parent_offset": 8,
+        "meta_count_offset": 20,
+        "object_bytes": 172,
+        "object_table_bytes": 884,
+        "object_slots": {
+          "destruct": 0,
+          "delete": 4,
+          "get_meta": 28,
+          "start": 372,
+          "async": 856,
+          "sync": 864,
+          "schedule": 872
+        },
+        "meta_slots": {
+          "destruct": 0,
+          "delete": 4,
+          "alloc": 68
+        },
+        "sync_limit_offset": 108,
+        "max_bytes_offset": 124,
+        "physical_alignment_offset": 112,
+        "progress_slot": 860,
+        "perform_slot": 852,
+        "descriptor_read_slot": 140,
+        "descriptor_write_slot": 144,
+        "descriptor_release_slot": 20,
+        "command_bytes": 72,
+        "command_fields": {
+          "input": 16,
+          "output": 20,
+          "bytes": 24,
+          "iv": 28,
+          "decrypt": 32,
+          "key_spec": 36,
+          "input_offset": 40,
+          "output_offset": 44,
+          "quantum_max": 48,
+          "completed": 52,
+          "quantum": 56,
+          "status": 60,
+          "callback": 64,
+          "refcon": 68
+        }
+      },
+      "aes_registration": {
+        "requires_kext_record": true,
+        "module_identifier": "org.applehv.SoftwareAES"
+      },
+      "aes_symbols": {
+        "object_vtable": {
+          "address": "0xc03e6c3c",
+          "state": "data",
+          "basis": "IOAESAccelerator class and method inspection"
+        },
+        "meta_vtable": {
+          "address": "0xc03e6be8",
+          "state": "data",
+          "basis": "IOAESAccelerator class and method inspection"
+        },
+        "parent_meta": {
+          "address": "0xc03e9130",
+          "state": "data",
+          "basis": "IOAESAccelerator class and method inspection"
+        },
+        "object_construct": {
+          "address": "0xc03e333d",
+          "state": "thumb",
+          "basis": "IOAESAccelerator class and method inspection"
+        },
+        "object_destruct": {
+          "address": "0xc03e33a9",
+          "state": "thumb",
+          "basis": "IOAESAccelerator class and method inspection"
+        },
+        "base_start": {
+          "address": "0xc03e2f51",
+          "state": "thumb",
+          "basis": "IOAESAccelerator class and method inspection"
+        },
+        "object_init": {
+          "symbol": "__ZN15IORegistryEntry4initEP12OSDictionary",
+          "address": "0xc0179391",
+          "state": "thumb"
+        },
+        "parent_service": {
+          "symbol": "__ZN9IOService11getPlatformEv",
+          "address": "0xc017a1c5",
+          "state": "thumb"
+        },
+        "descriptor_allocate": {
+          "symbol": "__ZN24IOBufferMemoryDescriptor11withOptionsEmjj",
+          "address": "0xc018c91d",
+          "state": "thumb"
+        },
+        "encrypt_key": {
+          "symbol": "_aes_encrypt_key",
+          "address": "0xc0157511",
+          "state": "thumb"
+        },
+        "decrypt_key": {
+          "symbol": "_aes_decrypt_key",
+          "address": "0xc01591b5",
+          "state": "thumb"
+        },
+        "encrypt_cbc": {
+          "symbol": "_aes_encrypt_cbc",
+          "address": "0xc0154e29",
+          "state": "thumb"
+        },
+        "decrypt_cbc": {
+          "symbol": "_aes_decrypt_cbc",
+          "address": "0xc0155aa3",
+          "state": "thumb"
+        }
+      },
+      "cpu_lifecycle": {
+        "version": 1,
+        "policy": "cold-entry-one-cpu-native-idle-drained-reset-no-legacy-resume",
+        "symbols": {
+          "__start": {
+            "address": "0xc0069040",
+            "state": "arm"
+          },
+          "_arm_init": {
+            "address": "0xc02096ec",
+            "state": "arm"
+          },
+          "_arm_vm_init": {
+            "address": "0xc0062d61",
+            "state": "thumb"
+          },
+          "_ExceptionLowVectorsBase": {
+            "address": "0xc0066000",
+            "state": "arm"
+          },
+          "_ResetHandler": {
+            "address": "0xc0066020",
+            "state": "data"
+          },
+          "_Reset_low_ppmr": {
+            "address": "0xc0066030",
+            "state": "data"
+          },
+          "_ppmr_reg": {
+            "address": "0xc022d22c",
+            "state": "data"
+          },
+          "_start_cpu": {
+            "address": "0xc0069008",
+            "state": "arm"
+          },
+          "_resume_idle_cpu": {
+            "address": "0xc0069000",
+            "state": "arm"
+          },
+          "_arm_init_cpu": {
+            "address": "0xc0062c58",
+            "state": "arm"
+          },
+          "_arm_init_idle_cpu": {
+            "address": "0xc0062bdc",
+            "state": "arm"
+          },
+          "_cpu_sleep": {
+            "address": "0xc0062164",
+            "state": "arm"
+          },
+          "_cpu_idle": {
+            "address": "0xc0062244",
+            "state": "arm"
+          },
+          "_clean_mmu_dcache": {
+            "address": "0xc0069a38",
+            "state": "arm"
+          },
+          "_clean_mmu_dcache_idle": {
+            "address": "0xc0069a64",
+            "state": "arm"
+          },
+          "_cleanflush_mmu_dcache": {
+            "address": "0xc0069adc",
+            "state": "arm"
+          },
+          "_clean_mmu_dcache_region": {
+            "address": "0xc0069aac",
+            "state": "arm"
+          },
+          "_cleanflush_mmu_dcache_region": {
+            "address": "0xc0069b24",
+            "state": "arm"
+          },
+          "_invalidate_mmu_dcache_region": {
+            "address": "0xc00699c4",
+            "state": "arm"
+          },
+          "_flush_mmu_tlb": {
+            "address": "0xc0069bac",
+            "state": "arm"
+          },
+          "_flush_mmu_tlb_entry": {
+            "address": "0xc0069bb8",
+            "state": "arm"
+          },
+          "_flush_mmu_tlb_asid": {
+            "address": "0xc0069bc0",
+            "state": "arm"
+          },
+          "_set_mmu_ttb": {
+            "address": "0xc0069bc8",
+            "state": "arm"
+          },
+          "_set_mmu_ttb_alternate": {
+            "address": "0xc0069bd4",
+            "state": "arm"
+          },
+          "_set_mmu_control": {
+            "address": "0xc0069c08",
+            "state": "arm"
+          },
+          "_PEHaltRestart": {
+            "address": "0xc01967b9",
+            "state": "thumb"
+          },
+          "_PE_cpu_machine_quiesce": {
+            "address": "0xc01978d5",
+            "state": "thumb"
+          },
+          "_sleep_enable": {
+            "state": "absent"
+          },
+          "_reboot_start": {
+            "address": "0xc00691e8",
+            "state": "arm"
+          },
+          "_reset_jmp": {
+            "state": "absent"
+          }
+        },
+        "sites": {
+          "ppmr_capture": {
+            "address": "0xc0209938",
+            "length": 4,
+            "expected_bytes_sha256": "ec2f2dbf1653943c4886ff1b7785cf656bf642ca428ba77c8333c0c50d1d3ea2"
+          },
+          "ppmr_restore": {
+            "address": "0xc0066050",
+            "length": 4,
+            "expected_bytes_sha256": "28235aceab77c69db978b222a4a0e5e220a68c278c1549965feb1e9d48cb476b"
+          },
+          "entry_cache_loop": {
+            "address": "0xc006915c",
+            "length": 32,
+            "expected_bytes_sha256": "931b074695e427d856f0709277ce52ef5b808d9d68a9f790ba9a6f3bf7e40d18"
+          },
+          "entry_translation_begin": {
+            "address": "0xc006917c",
+            "length": 4,
+            "expected_bytes_sha256": "7de181596577655786597eb8d8435ad8f32519ea2f6c5407791e11749dc467f2"
+          },
+          "entry_sctlr_write": {
+            "address": "0xc00691ac",
+            "length": 4,
+            "expected_bytes_sha256": "b9eaccd969e7d9ddf995e1b6c94da10f8e921d38c5d7d96636c519adedf3ec6b"
+          },
+          "after_vm": {
+            "address": "0xc0209830",
+            "length": 4,
+            "expected_bytes_sha256": "e91a7b2f565eada0adc3286c31bdbff27c6444934b8e6ed31b89151edd780777"
+          }
+        },
+        "thread_cpu_data": {
+          "source": "tpidrprw",
+          "offset": 824,
+          "idle_callback_offset": 140
+        }
+      },
+      "swp_binding": {
+        "version": 1,
+        "policy": "user-arm-swp-a53-bounded-atomic",
+        "symbols": {
+          "current_thread": {
+            "symbol": "_current_thread",
+            "address": "0xc00698e0",
+            "state": "arm"
+          },
+          "copyin": {
+            "symbol": "_copyin",
+            "address": "0xc0069c78",
+            "state": "arm"
+          },
+          "stock_undef": {
+            "symbol": "_sleh_undef",
+            "address": "0xc006c184",
+            "state": "arm"
+          },
+          "stock_abort": {
+            "symbol": "_sleh_abort",
+            "address": "0xc006c538",
+            "state": "arm"
+          }
+        },
+        "saved_state": {
+          "bytes": 80,
+          "register_count": 15,
+          "register_stride": 4,
+          "pc_offset": 60,
+          "cpsr_offset": 64,
+          "dfsr_offset": 68,
+          "dfar_offset": 72,
+          "spare_offset": 76
+        },
+        "entry": {
+          "instruction_state": "arm",
+          "saved_argument": "r0",
+          "preserve_argument": "r1",
+          "current_thread_source": "tpidrprw",
+          "data_abort_type": 4,
+          "c_stack_alignment": 8,
+          "restore_original_sp": true,
+          "fixed_register": "r9"
+        },
+        "allowed_hook": "user_undef_call",
+        "sites": {
+          "user_frame_save": {
+            "address": "0xc0068018",
+            "length": 36,
+            "expected_bytes_sha256": "d3536143ec5cd6b01e90cb843af4517abaec2dd3487ddd658e0757d367280652"
+          },
+          "user_undef_call": {
+            "address": "0xc006803c",
+            "length": 4,
+            "expected_bytes_sha256": "deb572be0183edc139fca8ac82397c62dc7662697f4d8de549aa54d68ba323ed"
+          },
+          "kernel_undef_call": {
+            "address": "0xc006807c",
+            "length": 4,
+            "expected_bytes_sha256": "517c65ee8773eb188922b7126bb8abc32af8097b2d72f6dab705545ea053590b"
+          },
+          "data_abort_call": {
+            "address": "0xc0068384",
+            "length": 8,
+            "expected_bytes_sha256": "f0bf5c2ec4261321f8954b4cfd51e4f095c9b36a025cd849176501d44afb2b6b"
+          }
+        }
+      },
+      "display": {
+        "version": 1,
+        "layout": {
+          "power_requested": 460,
+          "power_visible": 464,
+          "power_active": 468,
+          "power_scanout": 472,
+          "default_surface": 396,
+          "current_swap": 364,
+          "swap_queue": 368,
+          "previous_surface": 252,
+          "background_color": 360,
+          "frame_listeners": 384,
+          "frame_times": 420,
+          "surface_allocated": 24,
+          "surface_width": 88,
+          "surface_height": 92,
+          "surface_stride": 96,
+          "surface_format": 108,
+          "surface_length": 116,
+          "surface_descriptor": 36,
+          "setup_source_rect": 124,
+          "global_surface_property": "IOSurfaceIsGlobal"
+        },
+        "symbols": {
+          "io_map": {
+            "address": "0xc006963d",
+            "state": "thumb"
+          },
+          "map_device": {
+            "address": "0xc0060de5",
+            "state": "thumb"
+          },
+          "log": {
+            "address": "0xc0022815",
+            "state": "thumb"
+          },
+          "panic": {
+            "address": "0xc001c13d",
+            "state": "thumb"
+          },
+          "timer_create": {
+            "address": "0xc018bc5d",
+            "state": "thumb"
+          },
+          "timer_cancel": {
+            "address": "0xc018bb5d",
+            "state": "thumb"
+          },
+          "timer_arm": {
+            "address": "0xc018ba79",
+            "state": "thumb"
+          },
+          "dictionary_create": {
+            "address": "0xc015d269",
+            "state": "thumb"
+          },
+          "physical_descriptor": {
+            "address": "0xc0192599",
+            "state": "thumb"
+          },
+          "descriptor_length": {
+            "address": "0xc01908b5",
+            "state": "thumb"
+          },
+          "descriptor_map": {
+            "address": "0xc019214d",
+            "state": "thumb"
+          },
+          "mapping_address": {
+            "address": "0xc0191495",
+            "state": "thumb"
+          },
+          "complete_swap": {
+            "address": "0xc0630064",
+            "state": "arm"
+          },
+          "frame_tick": {
+            "address": "0xc0630f94",
+            "state": "arm"
+          },
+          "frame_notify": {
+            "address": "0xc062ff5c",
+            "state": "arm"
+          },
+          "console": {
+            "address": "0xc01a85f1",
+            "state": "thumb"
+          },
+          "meta_cast": {
+            "address": "0xc015984d",
+            "state": "thumb"
+          },
+          "dictionary_get": {
+            "address": "0xc015cc01",
+            "state": "thumb"
+          },
+          "dictionary_put": {
+            "address": "0xc015cc2d",
+            "state": "thumb"
+          },
+          "number_create": {
+            "address": "0xc01629c5",
+            "state": "thumb"
+          },
+          "property_object": {
+            "address": "0xc0178ff9",
+            "state": "thumb"
+          },
+          "property_boolean": {
+            "address": "0xc0179201",
+            "state": "thumb"
+          },
+          "register_service": {
+            "address": "0xc017e0f9",
+            "state": "thumb"
+          },
+          "dictionary_meta": {
+            "address": "0xc023881c",
+            "state": "data"
+          },
+          "number_meta": {
+            "address": "0xc0238864",
+            "state": "data"
+          },
+          "number_u32": {
+            "address": "0xc0162759",
+            "state": "thumb"
+          },
+          "number_set": {
+            "address": "0xc01627ab",
+            "state": "thumb"
+          },
+          "legacy_set_properties": {
+            "address": "0xc062fe40",
+            "state": "arm"
+          },
+          "global_true_slot": {
+            "address": "0xc025eac4",
+            "state": "data"
+          },
+          "display_vtable": {
+            "address": "0xc070940c",
+            "state": "data"
+          }
+        },
+        "slots": {
+          "work_loop": 844,
+          "add_event": 96,
+          "remove_event": 100,
+          "enable_event": 104,
+          "release": 20,
+          "dictionary_set": 144,
+          "create_surface": 856,
+          "surface_descriptor": 120
+        },
+        "methods": {
+          "start": {
+            "slot": 848,
+            "original": {
+              "address": "0xc07059d8",
+              "state": "arm"
+            }
+          },
+          "stop": {
+            "slot": 852,
+            "original": {
+              "address": "0xc0705678",
+              "state": "arm"
+            }
+          },
+          "setup": {
+            "slot": 856,
+            "original": {
+              "address": "0xc0705f00",
+              "state": "arm"
+            }
+          },
+          "kick": {
+            "slot": 860,
+            "original": {
+              "address": "0xc0705c88",
+              "state": "arm"
+            }
+          },
+          "validate": {
+            "slot": 868,
+            "original": {
+              "address": "0xc070479c",
+              "state": "arm"
+            }
+          },
+          "validate_memory": {
+            "slot": 872,
+            "original": {
+              "address": "0xc0704864",
+              "state": "arm"
+            }
+          },
+          "power": {
+            "slot": 876,
+            "original": {
+              "address": "0xc070576c",
+              "state": "arm"
+            }
+          },
+          "default": {
+            "slot": 916,
+            "original": {
+              "address": "0xc062e9fc",
+              "state": "arm"
+            }
+          },
+          "register_write": {
+            "slot": 960,
+            "original": {
+              "address": "0xc062ed5c",
+              "state": "arm"
+            }
+          },
+          "register_read": {
+            "slot": 964,
+            "original": {
+              "address": "0xc062ed68",
+              "state": "arm"
+            }
+          },
+          "set_properties": {
+            "slot": 192,
+            "original": {
+              "address": "0xc062fe40",
+              "state": "arm"
+            }
+          },
+          "gamma": {
+            "slot": 972,
+            "original": {
+              "address": "0xc0705610",
+              "state": "arm"
+            }
+          }
+        },
+        "renderer_environment": {
+          "CA_ENABLE_MBX2D": "0",
+          "CA_ENABLE_OGL": "0",
+          "CA_AUTO_ENABLE_OGL": "0"
+        }
+      },
+      "input": {
+        "version": 1,
+        "policy": "a64-polled-hid-exact-kernel-abi",
+        "symbols": {
+          "allocate_call": {
+            "address": "0xc002aad1",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "efa5bebdc6f200bfbd129491e887142fcc5bb854ad70e9891026492394398837"
+          },
+          "interval_deadline": {
+            "address": "0xc001ac01",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "43848a3bd0270a90091d6d2f223a59115455b7ce50692a2727b0e5df3406f954"
+          },
+          "enter_delayed": {
+            "address": "0xc002ae39",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "a56ad72cb9056fd6e327fddbb631c3394becc419333b3f4ab2e4ed0ab2bb4841"
+          },
+          "map_io": {
+            "address": "0xc006963d",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "d3b1ceb4207c3dd5132bceed4c2855ecdc2102df8674959d98ece45e9b86871a"
+          },
+          "map_device": {
+            "address": "0xc0060de5",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "a08af5c73a606f489d00c2b7a18b5f1056f4f39bb66c1edb7c4c494361d17892"
+          },
+          "uptime": {
+            "address": "0xc001abd9",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "68caf3da190f6114bfa340531b9f8c7d3da6c9a5faa2432d082bd1fa3677aeb4"
+          },
+          "log": {
+            "address": "0xc0022815",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "842f0c1031ab9543c3a859d14e34f633614b7fd7101a54e68bc1c6492fa82dc7"
+          },
+          "panic": {
+            "address": "0xc001c13d",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "c0d5db5a9ecdb9ca1eecbf0e4223c9ce55d972d737641e9e3fc91c984edcb76e"
+          },
+          "hid_event": {
+            "address": "0xc03085ed",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "19bf13356193d89be971b2a00b17b0f2fd1e9caf4f3ab947e544009435ee6333"
+          },
+          "button_vtable": {
+            "address": "0xc065ad80",
+            "state": "data",
+            "prefix_bytes": 16,
+            "prefix_sha256": "eb634b12fd8584f2cc3716271b4caf9d4e86b7da7e4ff7317e4fb89753a797e5"
+          }
+        },
+        "layout": {
+          "button_object_bytes": 220,
+          "button_count_offset": 192,
+          "button_event_slot": 904
+        },
+        "hooks": {
+          "button_start": {
+            "slot": 844,
+            "original": {
+              "address": "0xc065a500",
+              "state": "arm",
+              "prefix_bytes": 16,
+              "prefix_sha256": "4a0b4267138133e0daa6ddeab6a7f51fccbbd9c66d3aeb824b9d13971f71f0ba"
+            }
+          },
+          "button_state": {
+            "slot": 956,
+            "original": {
+              "address": "0xc065a2a8",
+              "state": "arm",
+              "prefix_bytes": 16,
+              "prefix_sha256": "c6f078e69a90dd7cfd8035f17d94171e4ce314ce202235a8b8627b9abd1d8b16"
+            }
+          }
+        },
+        "touch": {
+          "version": 1,
+          "policy": "z2-metadata-native-contact-frames",
+          "symbols": {
+            "normal_interrupt": {
+              "address": "0xc0189e25",
+              "state": "thumb",
+              "prefix_bytes": 16,
+              "prefix_sha256": "352a0598523f2f9e71ba93ebb6321fdeba0175109a6dbe18c78940ecb4a1282e"
+            },
+            "create_interrupt": {
+              "address": "0xc0189e95",
+              "state": "thumb",
+              "prefix_bytes": 16,
+              "prefix_sha256": "6331e4b769bbe48ec3223c50f47681b10682c685c6c830053a3f124f3de46903"
+            },
+            "user_client_method": {
+              "address": "0xc043e0d4",
+              "state": "arm",
+              "prefix_bytes": 16,
+              "prefix_sha256": "3bace47eaed231944ff126331891be4ba174f85cfa47f5c0754262bfc9813ac8"
+            },
+            "frame_consume": {
+              "address": "0xc043c31c",
+              "state": "arm",
+              "prefix_bytes": 16,
+              "prefix_sha256": "ef9b78ee69388b401b00853f1b582a3c42258a345a42c435e6d88a436befba27"
+            },
+            "client_enqueue": {
+              "address": "0xc043d684",
+              "state": "arm",
+              "prefix_bytes": 16,
+              "prefix_sha256": "9b8bd0fd1ddeccd825ea42245952e7c06fd25a008d02a312d134611b0581870d"
+            }
+          },
+          "layout": {
+            "source_offset": 96,
+            "source_owner_offset": 12,
+            "ready_offset": 105,
+            "state_offset": 104,
+            "workloop_offset": 88,
+            "client_lock_offset": 120,
+            "clients_offset": 124,
+            "client_stride": 8,
+            "client_count": 32,
+            "client_queue_offset": 136,
+            "callback_slot": 1040,
+            "enable_slot": 992,
+            "workloop_add_slot": 96,
+            "reset_offset": 2024
+          },
+          "callers": {
+            "ack": [
+              {
+                "return_address": "0xc0440e08",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              },
+              {
+                "return_address": "0xc04410a8",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "short_ack": [
+              {
+                "return_address": "0xc0440d04",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "register_write": [
+              {
+                "return_address": "0xc0440f3c",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "calibrate": [
+              {
+                "return_address": "0xc0445774",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "execute": [
+              {
+                "return_address": "0xc04449c8",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "device_info": [
+              {
+                "return_address": "0xc0442208",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              },
+              {
+                "return_address": "0xc0442280",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "report_info": [
+              {
+                "return_address": "0xc04432f0",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              },
+              {
+                "return_address": "0xc044337c",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "report_short": [
+              {
+                "return_address": "0xc0441f78",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              },
+              {
+                "return_address": "0xc0442034",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "command_status": [
+              {
+                "return_address": "0xc044096c",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "memread": [
+              {
+                "return_address": "0xc0440b1c",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "long_ack": [
+              {
+                "return_address": "0xc0440c0c",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "short_write": [
+              {
+                "return_address": "0xc0441ad8",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "small_result": [
+              {
+                "return_address": "0xc043ad0c",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "frame_length": [
+              {
+                "return_address": "0xc04424ec",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "frame_data": [
+              {
+                "return_address": "0xc04412a4",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "raw_pio": [
+              {
+                "return_address": "0xc04454d4",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              },
+              {
+                "return_address": "0xc0445228",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "data_pio": [
+              {
+                "return_address": "0xc0444ca4",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              },
+              {
+                "return_address": "0xc0444ffc",
+                "prefix_sha256": "9fa68663b28ef8982d8491b8c5d1fbe9e9486d9bd34130951481c6159b0ab15d"
+              }
+            ],
+            "raw_descriptor": [
+              {
+                "return_address": "0xc04454ac",
+                "prefix_sha256": "7a65461030aa62d3ed4d40da63168ac96c1db5e7716381ef0d0263380984ac5f"
+              },
+              {
+                "return_address": "0xc04451f0",
+                "prefix_sha256": "7a65461030aa62d3ed4d40da63168ac96c1db5e7716381ef0d0263380984ac5f"
+              }
+            ],
+            "data_descriptor": [
+              {
+                "return_address": "0xc0444c7c",
+                "prefix_sha256": "7a65461030aa62d3ed4d40da63168ac96c1db5e7716381ef0d0263380984ac5f"
+              },
+              {
+                "return_address": "0xc0444fd4",
+                "prefix_sha256": "7a65461030aa62d3ed4d40da63168ac96c1db5e7716381ef0d0263380984ac5f"
+              }
+            ],
+            "descriptor_core": [
+              {
+                "return_address": "0xc031becf",
+                "prefix_sha256": "4add68e78587b1d88d1ac43f332091fde9da29d2c589b19f848aca9b5b72b32a"
+              }
+            ]
+          },
+          "transport": {
+            "text_begin": 3225649152,
+            "text_end": 3225707520,
+            "raw_min": 16,
+            "raw_max": 65536,
+            "minimum_acks": 1,
+            "upper_stack_word": 10,
+            "exact_payload_callers": true
+          },
+          "entry_hooks": [
+            {
+              "original": {
+                "address": "0xc0443c74",
+                "state": "arm",
+                "prefix_bytes": 16,
+                "prefix_sha256": "0a7292d0ed4fb8f6aa50991d73380402475bbd8b1f5d3148a711b2f7a03f871e"
+              },
+              "target": "ahv_z2_logical_reset",
+              "kind": "arm-replacement"
+            }
+          ],
+          "logical_spi": {
+            "controller_vtable": {
+              "address": "0xc05ae1fc",
+              "state": "data",
+              "prefix_bytes": 16,
+              "prefix_sha256": "cc96cbd11f41d536d4dd3d5f52f94aaa75e077f1b2e196b0a20c9d7dc32d6a66"
+            },
+            "nub_vtable": {
+              "address": "0xc0324f60",
+              "state": "data",
+              "prefix_bytes": 16,
+              "prefix_sha256": "72b3c2038cca030aa2ec09dac639c506a1e042e1a4be33c40006c5a0102a0a04"
+            },
+            "z2_vtable": {
+              "address": "0xc0449f40",
+              "state": "data",
+              "prefix_bytes": 16,
+              "prefix_sha256": "f4780005702ecd009756ac7eeee1a486f0ed84901d1d193ddf3b5156fa511208"
+            },
+            "publish": {
+              "address": "0xc031c6ed",
+              "state": "thumb",
+              "prefix_bytes": 16,
+              "prefix_sha256": "49be23cee27bc5a8be85ea1df13fefa9bf99823e6a4458ab88a68a16a94e71f8"
+            }
+          },
+          "personality": {
+            "compatible": "multi-touch,n82",
+            "family_id": 82,
+            "firmware_key": "Z2F52,1"
+          },
+          "pointer_hooks": [
+            {
+              "address": "0xc05ae370",
+              "original": {
+                "address": "0xc05a6f50",
+                "state": "arm",
+                "prefix_bytes": 16,
+                "prefix_sha256": "f9f9e4a5e359020176a98964dc9e740e4639657b6551f06fd4df89c79f9c29b1"
+              },
+              "target": "ahv_touch_spi_controller_start"
+            },
+            {
+              "address": "0xc05ae54c",
+              "original": {
+                "address": "0xc05a6e34",
+                "state": "arm",
+                "prefix_bytes": 16,
+                "prefix_sha256": "102505139324922bfe62c6969283dcffa731d605f7affc5997d4e4bae4345ab9"
+              },
+              "target": "ahv_touch_spi_check_config"
+            },
+            {
+              "address": "0xc03252b8",
+              "original": {
+                "address": "0xc031c361",
+                "state": "thumb",
+                "prefix_bytes": 16,
+                "prefix_sha256": "498a5d7d8f938486976917d41749b1df9c9fa13dbcc0eefeb7b4b46e6c93dd57"
+              },
+              "target": "ahv_touch_spi_transfer_entry"
+            },
+            {
+              "address": "0xc03252c8",
+              "original": {
+                "address": "0xc031bf05",
+                "state": "thumb",
+                "prefix_bytes": 16,
+                "prefix_sha256": "c2bd9d5ff6afb34635b9d0d1869e8af2a52706c958533bcca52534a6fc0c04d7"
+              },
+              "target": "ahv_touch_spi_wrapper_entry"
+            },
+            {
+              "address": "0xc044a318",
+              "original": {
+                "address": "0xc043c554",
+                "state": "arm",
+                "prefix_bytes": 16,
+                "prefix_sha256": "a7cb5b32f40b0516ec17bb8f52bc5d89a4a3340124fb3bfa1f9ad661df0b9288"
+              },
+              "target": "ahv_z2_logical_setup"
+            },
+            {
+              "address": "0xc044a360",
+              "original": {
+                "address": "0xc04394a4",
+                "state": "arm",
+                "prefix_bytes": 16,
+                "prefix_sha256": "0d7b370a5be286999b3b573208103743cd83a83c25575c4f2dac8650a0c65869"
+              },
+              "target": "ahv_z2_logical_supports_power"
+            },
+            {
+              "address": "0xc044a370",
+              "original": {
+                "address": "0xc044370c",
+                "state": "arm",
+                "prefix_bytes": 16,
+                "prefix_sha256": "9c211494078e3c7ca3218774e1263262d4eedbde365c77eec8fec39ddd72e73f"
+              },
+              "target": "ahv_z2_logical_power"
+            },
+            {
+              "address": "0xc044a3ec",
+              "original": {
+                "address": "0xc0443b5c",
+                "state": "arm",
+                "prefix_bytes": 16,
+                "prefix_sha256": "f786ae8599510951c593c8697b2b41a78883785d46c36939ddf9d6107f14b69b"
+              },
+              "target": "ahv_z2_logical_clock"
+            },
+            {
+              "address": "0xc044a3f0",
+              "original": {
+                "address": "0xc0443a30",
+                "state": "arm",
+                "prefix_bytes": 16,
+                "prefix_sha256": "0a4485abb3b1b225ea5e00a5a7e0e575b686816f825d260425f36a33b48d44d7"
+              },
+              "target": "ahv_z2_logical_select"
+            },
+            {
+              "address": "0xc044a3f4",
+              "original": {
+                "address": "0xc0443918",
+                "state": "arm",
+                "prefix_bytes": 16,
+                "prefix_sha256": "ca81d952b99f6b32fb7bd720d8d6a3b4b612b26a9d1c88ab2c95ef760dd9e263"
+              },
+              "target": "ahv_z2_logical_download"
+            },
+            {
+              "address": "0xc044981c",
+              "original": {
+                "address": "0xc043e0d4",
+                "state": "arm",
+                "prefix_bytes": 16,
+                "prefix_sha256": "3bace47eaed231944ff126331891be4ba174f85cfa47f5c0754262bfc9813ac8"
+              },
+              "target": "ahv_z2_user_client_method_probe"
+            },
+            {
+              "address": "0xc044a304",
+              "original": {
+                "address": "0xc043c31c",
+                "state": "arm",
+                "prefix_bytes": 16,
+                "prefix_sha256": "ef9b78ee69388b401b00853f1b582a3c42258a345a42c435e6d88a436befba27"
+              },
+              "target": "ahv_z2_frame_consume_probe"
+            },
+            {
+              "address": "0xc043c3d0",
+              "original": {
+                "address": "0xc043d684",
+                "state": "arm",
+                "prefix_bytes": 16,
+                "prefix_sha256": "9b8bd0fd1ddeccd825ea42245952e7c06fd25a008d02a312d134611b0581870d"
+              },
+              "target": "ahv_z2_client_enqueue_probe"
+            }
+          ]
+        },
+        "image_prefixes": {},
+        "screenshot_chord": "home-power"
+      },
+      "power": {
+        "version": 1,
+        "policy": "iopm-percent-source-guarded-900ma",
+        "symbols": {
+          "factory": {
+            "address": "0xc0188d95",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "0b218ee963e598a264aaf6496d22aa7aca3cd3f0c0f6958fffcb70be0d51cffe"
+          },
+          "start": {
+            "address": "0xc017a017",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "ad8c57c92a871a2d2d4d6e8b1f31a71e71d24a4b50ed8eeffa948316d94ff9c7"
+          },
+          "set_name": {
+            "address": "0xc0178f79",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "55ff53a5367967e4a344c2fe4916fef7181f332c6e1021f23df6fb8641721bff"
+          },
+          "symbol_create": {
+            "address": "0xc01656e1",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "47d5fcdeae9a5234a14876e2f95b9c7dbac37397c8c2443a1f45bb2c070ae5e7"
+          },
+          "set_property": {
+            "address": "0xc018884d",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "d1814e9703596757883ee4c227e31e287a79c751650d08b0885331c285a58fc7"
+          },
+          "boolean_false": {
+            "address": "0xc025eac8",
+            "state": "data",
+            "prefix_bytes": 16,
+            "prefix_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+          },
+          "external_connected": {
+            "address": "0xc01889f9",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "a37642e3ff254264b9a88ab8271a06e119f1f3dafc69278952f3048afdb1e847"
+          },
+          "external_capable": {
+            "address": "0xc01889c9",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "616c76250f85b734414de81de304dacff049ae5ab8b069f7063f22e7513cabd7"
+          },
+          "battery_present": {
+            "address": "0xc0188999",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "d28439e35807771728c3525f2866361011715211c53a34edb926053f7e2ea294"
+          },
+          "is_charging": {
+            "address": "0xc0188969",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "aa59d943e2b2b99d3ecaa2e5f339ab3b493ed9d006bddaeffd49704662c01256"
+          },
+          "at_warning": {
+            "address": "0xc0188939",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "c57518b4ee35781acff3ef0b9b91a30baa7cd49707bd5866264d58a16b4e55f6"
+          },
+          "at_critical": {
+            "address": "0xc0188909",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "48cc96fc383038c66903a766d3794e078ea65f398c3da742f5ca30a6fb7f0053"
+          },
+          "current_capacity": {
+            "address": "0xc0188b6d",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "c3240f2e0b1dadaebc67840dba204d17f95e1ef51e095b880c1c34daf771253b"
+          },
+          "max_capacity": {
+            "address": "0xc0188b41",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "c3240f2e0b1dadaebc67840dba204d17f95e1ef51e095b880c1c34daf771253b"
+          },
+          "amperage": {
+            "address": "0xc0188ae9",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "acf8ba740af242777cb4b2848c48871f08253b50d7113bec1472bf957ab9f964"
+          },
+          "voltage": {
+            "address": "0xc0188ab9",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "1b90b86f946e67faceb504b93bdc30e3701bfec169e3267fcab3c3b7de52f776"
+          },
+          "update_status": {
+            "address": "0xc0188b99",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "979347fe48f958abd1411242f5a449d96023f0b0cb4544eb54e51f6190be728a"
+          },
+          "register_service": {
+            "address": "0xc017e0f9",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "fed532d66b46b3003cd8aecc629c9c83137cbb8eeb39b16bd397066c615308d5"
+          },
+          "shutdown": {
+            "address": "0xc0125cd9",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "d749645cf894a4ae3ee6506d72bdb7b877aff2b3ae09815d4b4c1e6823c54dc8"
+          },
+          "attach": {
+            "address": "0xc017b631",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "14c3e936292553c13d35b13c1d736c82abe2cd89438e2c5a6298817979366b1a"
+          },
+          "detach": {
+            "address": "0xc017c925",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "9fbcbf0090864941e710b2402a28fcba9cd87346aca85ff13eb76d6eb66115cf"
+          }
+        },
+        "release_slot": 20,
+        "capacity_scale": 100,
+        "units": {
+          "current_capacity": "percent",
+          "max_capacity": "100",
+          "voltage": "mV",
+          "amperage": "signed-mA"
+        },
+        "usb_input": {
+          "source_budget": "explicit-owner-reviewed",
+          "limit_ma": 900,
+          "monitor_ms": 2000,
+          "current_register": 53,
+          "current_mask": 240,
+          "current_before": 16,
+          "current_after": 32,
+          "bc_register": 44,
+          "bc_mask": 1,
+          "bc_after": 0,
+          "restore_order": [
+            "current",
+            "bc"
+          ],
+          "retry_restore": true,
+          "reapply_after_failure": false
+        },
+        "shutdown_saved_register": 11
+      },
+      "camera": {
+        "version": 1,
+        "policy": "native-ov5640-h1-guarded-surfaces",
+        "symbols": {
+          "matching": {
+            "address": "0xc017ba39",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "6f32fc0ae908ebf0ea59a9db8dcec3c34775ef4bb58bf610a35dc078f4ca831d"
+          },
+          "wait_service": {
+            "address": "0xc017f1a5",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "182dfdb5f8afad8da569808bdd78031913b2ffb2d37e650ea57abacceb853d83"
+          },
+          "load_kext": {
+            "address": "0xc01874b5",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "6840d76d343e4393035caa8150fe864a501a68b7bffdca9a2c8eb4b0f64d4cad"
+          },
+          "allocate_class": {
+            "address": "0xc0159ca5",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "53092a8bf10f60308ee1f0c9d0da8e5b5f484fc00868b723b001ae7493dec9c0"
+          },
+          "create_loop": {
+            "address": "0xc0189491",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "501b75ab18a1da48e4c6ca76d445eca54752c7daf79340d0806f8d31749fdb95"
+          },
+          "create_gate": {
+            "address": "0xc018a441",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "b10ef3125ae5add9464f0d12b8d11f59844f992df81ae1ffd117996ed231a677"
+          },
+          "platform": {
+            "address": "0xc017a1c5",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "f6aa696619c627426993c63b83e3f469c7214560cea855ba7a45ca915c384755"
+          },
+          "set_property": {
+            "address": "0xc0178fa9",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "546d6d5e4c2c9a8d906b0d8e26b443fbc959dcde664f362177aa32e0a0b7cbbd"
+          },
+          "create_timer": {
+            "address": "0xc018bc5d",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "a6f28e4416eb271b6bf79ffd4290171ab15065eca3c8ba3b88e7a4da252cee0b"
+          },
+          "cancel_timer": {
+            "address": "0xc018bb5d",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "8597838610af7ea764a1972b6aaf118530d4d2831b7ad2b5903f3538fcdfff36"
+          },
+          "set_timer": {
+            "address": "0xc018ba79",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "619d6104f4c90782049fa69e09d0090bb04a8957baec1baf6386293a93017dfc"
+          },
+          "descriptor_length": {
+            "address": "0xc01908b5",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "e10f8e900a382340744741618f84ce0ac8d6c3df05a6c7397804d1e2a3a126dd"
+          },
+          "descriptor_map": {
+            "address": "0xc019214d",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "39fb9dd1e7f48a12dfc45349ec15cbe687ef87344e5dd5475b8f32f9c533f5c1"
+          },
+          "mapping_address": {
+            "address": "0xc0191495",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "66f8fcf64dab320d5c2aca642e8ddc72f7d7c957a785c66359d4accf15a5a7d4"
+          },
+          "current_task": {
+            "address": "0xc0027e37",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "8ce9fe55ac7f67f2bc32ab2293e782257912025e24f893592aaf06aca5080d95"
+          },
+          "async_reference": {
+            "address": "0xc019b1d5",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "a2e156f9b04edaaae95b304e72e7efb7143c1da84df918344cd70e39e4e0e985"
+          },
+          "async_result": {
+            "address": "0xc019e431",
+            "state": "thumb",
+            "prefix_bytes": 16,
+            "prefix_sha256": "6500f525d8ae4b3666a91999cd92896a8b302607269376709ac31c4620d4bcdd"
+          },
+          "provider_vtable": {
+            "address": "0xc064dbe0",
+            "state": "data",
+            "prefix_bytes": 16,
+            "prefix_sha256": "c7fbcfcfc75ea466aad2b0f88feb223cabae638a22d1fa6ac0746d1d506873b7"
+          }
+        },
+        "layout": {
+          "lookup_slot": 860,
+          "descriptor_slot": 120,
+          "iosurface": 1,
+          "retain_slot": 16,
+          "release_slot": 20,
+          "surface_release_slot": 80,
+          "lock_slot": 96,
+          "unlock_slot": 100,
+          "prepare_slot": 156,
+          "complete_slot": 160,
+          "direction": 3,
+          "lock_flags": 0,
+          "format_offset": 108,
+          "bytes_offset": 116,
+          "width_offset": 88,
+          "height_offset": 92,
+          "stride_offset": 96,
+          "run_action_slot": 132,
+          "add_event_slot": 96,
+          "remove_event_slot": 100,
+          "init_slot": 100,
+          "stream_profile": 1,
+          "frame_quarter_turns": 2
+        },
+        "hooks": {
+          "capture": {
+            "address": "0xc064e3a4",
+            "original": {
+              "address": "0xc064cffc",
+              "state": "arm",
+              "prefix_bytes": 16,
+              "prefix_sha256": "ae0e2ca5d58b7a21543c6ee3b3b896dbc8911689ce32d6a34ee4b46ef959b3a1"
+            }
+          },
+          "transfer": {
+            "address": "0xc064e38c",
+            "original": {
+              "address": "0xc064d04c",
+              "state": "arm",
+              "prefix_bytes": 16,
+              "prefix_sha256": "6693d2c9cb296969cb8de4f5571c3a98df5fe498fd126b808f0f893569b4ced6"
+            }
+          },
+          "abort": {
+            "address": "0xc064e3bc",
+            "original": {
+              "address": "0xc064d02c",
+              "state": "arm",
+              "prefix_bytes": 16,
+              "prefix_sha256": "2d29656f24ef01cc8a30f025817de000c75f08781a3e992b0ca0a6efd1b45407"
+            }
+          },
+          "unsupported": {
+            "address": "0xc064e3d4",
+            "original": {
+              "address": "0xc064cfdc",
+              "state": "arm",
+              "prefix_bytes": 16,
+              "prefix_sha256": "2d29656f24ef01cc8a30f025817de000c75f08781a3e992b0ca0a6efd1b45407"
+            }
+          },
+          "close": {
+            "address": "0xc064e344",
+            "original": {
+              "address": "0xc064d07c",
+              "state": "arm",
+              "prefix_bytes": 16,
+              "prefix_sha256": "225651135fa6fbf07bd475a92bd253ee2a5ee8e1bb92bf13f60c3eea8b4e8080"
+            }
+          },
+          "sensor_read": {
+            "address": "0xc067bd8c",
+            "original": {
+              "address": "0xc067b0fc",
+              "state": "arm",
+              "prefix_bytes": 16,
+              "prefix_sha256": "e609d6f228ffeb9eaf84df9117971b8dde332c28e1afcd40037995eca63756ba"
+            }
+          },
+          "sensor_write": {
+            "address": "0xc067bd90",
+            "original": {
+              "address": "0xc067b108",
+              "state": "arm",
+              "prefix_bytes": 16,
+              "prefix_sha256": "10c905a0ec2fbc35ece2fd63793ab9f79acb570eb4170bc1eb8930b9df1c53e3"
+            }
+          }
+        }
+      }
+    }
+  }
+}

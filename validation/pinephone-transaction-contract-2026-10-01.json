@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-01",
+  "issue": "AHV-026",
+  "scope": "original generic transaction and strict iPod setup-state input guard",
+  "host": {
+    "c_tests": 36,
+    "python_tests": 460,
+    "passed": true,
+    "log": "work/transaction-hardware-20261001-001/make-test.log",
+    "python_seconds": 55.453,
+    "audit": "pass",
+    "audit_source_files": 885,
+    "git_diff_check": "pass"
+  },
+  "cross_build": {
+    "arm32_soft_float_object": "scripts/build_pinephone_activation_patch.py",
+    "aarch64_synthetic_linux_probe": "work/transaction-hardware-20261001-001/build/report.json",
+    "arm32_object_sha256": "61ddb2269b89409c7924d082940d1e2c980f479f66ce1f5d8ee216161e84186b"
+  },
+  "physical": {
+    "executed": true,
+    "passed": true,
+    "architecture": "AArch64 Linux userspace",
+    "environment": "PinePhone Jumpdrive, Linux 5.7.0+",
+    "checkpoint_commit": "27520578098483debf8500ea8aca752471e01dfc",
+    "report": "work/transaction-hardware-20261001-002/reconciled-report.json",
+    "shell_log": "work/transaction-hardware-20261001-002/physical-shell.log",
+    "synthetic_vm_callbacks": true,
+    "native_xnu_vm_exercised": false,
+    "activated_ui_tested": false,
+    "guest_reboot_performed": false,
+    "temporary_probe_files_removed": true,
+    "gadget_read_only": true,
+    "protected_hashes_unchanged": true,
+    "protected_before_sha256": {
+      "n45_root": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+      "n45_data": "2e8660cc0e9d6117db7ae29454cbf7b05ddf04bd85283e0776a8a0efc8891f45",
+      "ahvboot": "b097cb424ffe5f8b946da24435b036e9c95b7bca54fddab14e65363597564181",
+      "sd_recovery_boot": "e8d3cb796ef076d50623f7164c7749997293b480167c9175264f0ddf234e094d",
+      "primary_gpt": "5645540a4a99ba391d85717f7b2f4202943dda4f0b6438daba301e90c38367a8",
+      "backup_gpt": "23d1d3601e730a7203d2658106473e3840d4063b2b14dcfa99fb829b2d65d36c",
+      "m68_full_logical_window": "2de132de02826d14deb6180745ec2035d9f1da6f6d0f9744393ecec5dd91110e"
+    },
+    "protected_after_sha256": {
+      "n45_root": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+      "n45_data": "2e8660cc0e9d6117db7ae29454cbf7b05ddf04bd85283e0776a8a0efc8891f45",
+      "ahvboot": "b097cb424ffe5f8b946da24435b036e9c95b7bca54fddab14e65363597564181",
+      "sd_recovery_boot": "e8d3cb796ef076d50623f7164c7749997293b480167c9175264f0ddf234e094d",
+      "primary_gpt": "5645540a4a99ba391d85717f7b2f4202943dda4f0b6438daba301e90c38367a8",
+      "backup_gpt": "23d1d3601e730a7203d2658106473e3840d4063b2b14dcfa99fb829b2d65d36c",
+      "m68_full_logical_window": "2de132de02826d14deb6180745ec2035d9f1da6f6d0f9744393ecec5dd91110e"
+    },
+    "executions": {
+      "transaction-pass": {
+        "sha256": "436c23c849e9e9d6579b239ffdeb46d6c680c4b9c7543a053c22d142aa6ba7b2",
+        "exit": 0,
+        "seconds": 0.047,
+        "observed_marker": "ACTIVATION_PATCH_CONTRACT_PASS"
+      },
+      "transaction-negative": {
+        "sha256": "7cb0a3c9069fe8520e663e899771127d2a2724104287c387f630829340fa1194",
+        "exit": 1,
+        "seconds": 0.046,
+        "observed_marker": "TRANSACTION_PROBE_ASSERT_FAIL: intentional negative control"
+      }
+    },
+    "retained_diagnostics": [
+      "Attempt 001 stopped before execution because Jumpdrive has no /tmp; logs retained.",
+      "Attempt 002 executed both probes and read all hashes. A telnet prompt prefixed the first post-run SHA line; raw logs were independently reconciled and the original failed parser report retained."
+    ]
+  },
+  "limitations": [
+    "Synthetic callbacks do not validate native suspension, COW, mapping protections or cache operations.",
+    "One-shot forward fault injection and selected rollback failures are not exhaustive combined-failure coverage.",
+    "No private activation integration or activated UI is tested by this probe.",
+    "The positive HFS seeding path is not executed by the pure transformation tests."
+  ],
+  "reviewed_user_commit": "d2be29d",
+  "source_sha256": {
+    "tests/activation_patch_test.c": "6fc99be05eb7884f2db7b6ddf1074e4809380b6e1df0b0715a55a047d91a89d8",
+    "platform/native/pinephone-xnu-compat/activation_patch.c": "4c4128a21dd864c18ebb881e84025ea5340953ee0ca5902d33822f73288c15fb",
+    "platform/native/pinephone-xnu-compat/activation_patch.h": "cdeb177b917162e6bb9a4b3ad6c0ea558072b863b320f21346dc32da096450fc",
+    "scripts/build_transaction_linux_probe.py": "4e30a7cf9f1fcfca09d102fdb97e8087652ec0ee32959e9a5f6cd31819070ecc"
+  },
+  "compiled_sources_still_match": true
+}

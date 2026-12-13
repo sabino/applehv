@@ -1,0 +1,481 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-07",
+  "issue": "AHV-058",
+  "classification": "QEMU-only partial bring-up",
+  "physical_executed": false,
+  "iphone_os_booted": false,
+  "passing_scope": [
+    "exact kernel entry and VM initialization",
+    "genuine stock corecrypto output through original A64 UART adapter",
+    "architectural timer IRQ and stock clock handler return progress",
+    "observed changes in stock current-thread pointer",
+    "original A64 PH4/PH11 GPIO verification in QEMU",
+    "stock GPIO function-provider and named-controller publication with locked identity readback",
+    "QEMU-only original partial PMGR function-provider publication without Samsung management MMIO"
+  ],
+  "unaccepted_gates": [
+    "authentic Darwin banner",
+    "clean stock guest reset",
+    "read-only root mount",
+    "stock launchd"
+  ],
+  "report": "work/ios6-qemu-20261007-001/timer-007/report.json",
+  "report_sha256": "9cc1ea39184d3d1760abf92b712ebc62871c4d304f318e5da89a62948a55b5a6",
+  "input_sha256": {
+    "qemu": "fc5b34c3af2f48b774d5b683f0544dfad9469b58ec4b7b76972767a52f28c01c",
+    "kernel": "ec4787ac012567f9c10ba2d5ab611058545bce7e17cd95ef310eba94bfca9b78",
+    "tree": "6608eba10d4a1086a4d3f5d299b8b9582bcb27262206152ea4029ca1a25718ad",
+    "dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6"
+  },
+  "source_sha256": {
+    "scripts/run_ios6_10b500_qemu.py": "b1d1ed0424fbed8a616d3c9c448f799553fdc1ce58d7bdea0978507cc53a4e0f",
+    "applehv/ios6_10b500_qemu.py": "6c9e1ca4cf0a2ea43a1a1cd4e3e280c47f48e35ee9e7168e4ca3a41bdedf7b46",
+    "platform/baremetal/pinephone-kernel-entry/a32.S": "2c47f85030c6aa093ca7cc4d106c9ae6f806e57e97c444dab629daee82f0c637",
+    "platform/baremetal/pinephone-a32-irq-probe/a32.ld": "e69682794c2a462f457d2d70813cf931b158b15cde1cd1cc5a47dcf156ddaef1",
+    "platform/baremetal/pinephone-a32-irq-probe/start.S": "080670e84a52b4d151316040571e57514bd0a6b2c29ab8cf9236f51d67e33b35",
+    "platform/baremetal/pinephone-a32-irq-probe/link.ld": "7581f2c6a9c9c286f7a4e2e93297edaa66e6bc07422adddaf7fc8aa4db35f204",
+    "platform/native/ios6-10b500-qemu/console-entry.S": "e9ab568555cd701e341e0d8ec60ac7c195f03b4630b927e852f4d586cb9d24ee",
+    "platform/native/ios6-10b500-qemu/console.c": "fed1d8c3cce93e7a4a109755d46c745938de21af1d6928020bc6eb984184c145",
+    "platform/native/pinephone-xnu-console/early_uart.c": "92dd7bde84de039928e63d58bd2adec345edbbd1f8dfe65d4c66b48505663f73",
+    "platform/native/ios6-10b500-qemu/timer-entry.S": "b116f29a0fdaa66f3544218093802028381b76e36cf4459b39347ad030ba8ecd",
+    "platform/native/ios6-10b500-qemu/timer.c": "2bca39a6b481b8d5741af93b35da43ebfffcd5c03d4e40858db3bac9b31eda0a"
+  },
+  "staged_kernel_sha256": "5b641dc844928ddb4d1706acf9dc60ebd0b12cdd4c860b1baa28f0c61a3845ec",
+  "staged_tree_sha256": "bb293b7f6e1c6063d8458d5dcc5631359aa12c2d7dc094fa3ee2ec65bc3b1624",
+  "uart_sha256": "e48d38d6f9eb0aff8bf19dccb8e1c712ec35143943197e6405e54a625d9ee4dc",
+  "trace_sha256": "e7308c98bdad9cc903e3ac4ac167a66c476d18f4e347528ae999e0bb5c252466",
+  "timer_first": [
+    2150481920,
+    3221651456,
+    3221647360,
+    23,
+    23,
+    0,
+    1,
+    24000000,
+    2150639216,
+    3
+  ],
+  "timer_last": [
+    2150481920,
+    3221651456,
+    3221647360,
+    1002,
+    1002,
+    0,
+    1,
+    24000000,
+    3224875680,
+    15
+  ],
+  "frontier": {
+    "decoded_blocks": {
+      "physical_entry": true,
+      "arm_init": true,
+      "arm_vm_init": true
+    },
+    "unsupported_system_registers": [],
+    "exceptions": [
+      "5 [IRQ]",
+      "1 [Undefined Instruction]"
+    ],
+    "data_aborts": [],
+    "authentic_darwin_banner": false,
+    "launchd_observed": false,
+    "scheduler_progress_proven": true
+  },
+  "timer_irq_progress_proven": true,
+  "immutable_inputs_unchanged": true,
+  "storage_attached": false,
+  "network_attached": false,
+  "runner_termination_is_clean_guest_reset": false,
+  "checks": {
+    "synthetic_tests": 9,
+    "combined_ctests": 65,
+    "combined_python_tests": 715,
+    "combined_skips": 0,
+    "make_test_log": "work/usb-device-unattended-20261007-001/make-test-publication-budget1.log",
+    "audit": "work/usb-device-unattended-20261007-001/audit-publication-budget1.json"
+  },
+  "parked": "Partial PMGR publication passes. Timer IRQ/returns reach243/243 and thread changes57. Next genuine stock panic is AppleM68Buttons missing function-button_hold. CPUIdle setup/WFI, normal banner, clean reset, root and launchd remain unaccepted.",
+  "nvram_parser_localization": {
+    "read_only_capture": "work/ios6-qemu-20261007-001/platform-wait-capture-001",
+    "kernel_unchanged": true,
+    "archived_tree_unchanged": true,
+    "observed_parser_frame_chains": 3,
+    "blank_proxy_bytes": 8192,
+    "guarded_omission": "exact archived all-zero chosen/nvram-proxy-data property only; stock missing-property branch",
+    "unrelated_tree_records_preserved": true,
+    "trial": "work/ios6-qemu-20261007-001/nvram-omit-001/report.json",
+    "historical_trial_report_sha256": "518d5af33bea4b657db569b278fb951510ebcf43dddb00779e4fae4a6973724f",
+    "classification_correction": "work/ios6-qemu-20261007-001/nvram-omit-001/classification-correction.json",
+    "classification_correction_sha256": "1f760a79dc76238729fa04a68b81ccf20730a1fa44f4180ecb9e908f793eed74",
+    "corrected_frontier": {
+      "decoded_blocks": {
+        "physical_entry": true,
+        "arm_init": true,
+        "arm_vm_init": true
+      },
+      "unsupported_system_registers": [],
+      "exceptions": [
+        "5 [IRQ]",
+        "1 [Undefined Instruction]",
+        "4 [Data Abort]"
+      ],
+      "data_aborts": [
+        {
+          "dfsr": "0x8",
+          "dfar": "0xc4fad000"
+        }
+      ],
+      "authentic_darwin_banner": false,
+      "kernel_version_in_panic_metadata": true,
+      "launchd_observed": false,
+      "scheduler_progress_proven": true
+    },
+    "staged_kernel_sha256": "5b641dc844928ddb4d1706acf9dc60ebd0b12cdd4c860b1baa28f0c61a3845ec",
+    "staged_tree_sha256": "e77b8547ef362b779cf41b9bcd44f35a70a5c1d2b630322ea743cf6a0bc950cc",
+    "uart_sha256": "57c5ffb9a5a140453b4bb713cabb31a1542ef98b652ad5acc06ab89eee2f0db5",
+    "next_fault": {
+      "class": "AppleS5L8920XGPIOIC",
+      "pc": "0x807887ba",
+      "virtual_address": "0xc4fad000",
+      "physical_address": "0x83000000",
+      "dfsr": "0x8"
+    },
+    "normal_banner_observed": false,
+    "kernel_version_only_in_panic_metadata": true,
+    "stock_platform_startup_complete": false,
+    "source_sha256": {
+      "applehv/ios6_10b500_qemu.py": "83d7d5cf956717e35908ad9f53cfb7815cf86ec751aee28889928ca9ecc64d24",
+      "scripts/run_ios6_10b500_qemu.py": "be25c59cb4aa8db651c83a9d4d4ee65496c6fdca414cf155bd384ee05379dfee",
+      "tests/test_ios6_10b500_qemu.py": "2c263e63d86b9c837571bf564c85ff5d29490ca1133b5afb733a9aa75ce227a9"
+    },
+    "focused_synthetic_tests": 12,
+    "combined_checks": {
+      "ctests": 65,
+      "python_tests": 727,
+      "skips": 0,
+      "log": "work/usb-device-unattended-20261007-001/make-test-transport1.log",
+      "log_sha256": "47862e06f3bee63483d4e000bbb1522590c164bcea60146321ffce5b8dd5fd6f"
+    },
+    "gpio_frontier_doc": "docs/drafts/10b500-gpio-frontier.md",
+    "gpio_property_references": 58,
+    "gpio_only_omission_rejected_statically": true,
+    "storage_attached": false,
+    "network_attached": false,
+    "physical_executed": false
+  },
+  "gpio_publication": {
+    "schema_version": 1,
+    "scope": "AHV-058 QEMU-only GPIO publication",
+    "source_sha256": {
+      "platform/native/ios6-10b500-gpio/frontend.h": "e6cb44d31fb3cdce78336c448d5538d3fff7bd9c3044a629de21196dc764f7bd",
+      "platform/native/ios6-10b500-gpio/frontend.c": "e2fbee30c609a333e3a30e3ff7fd9f714d12ccb00865897bcfaa42ca8836b48b",
+      "platform/native/ios6-10b500-gpio/entry.S": "c7fa993d5eef16ef9d8b1ada858cde453c4f89e449dcfc9eca93144086819ebb",
+      "platform/native/ios6-10b500-gpio/native.c": "b8b5b3d687d0bbb227ea40cc50b5140f54633a23bfa51f51642f403257614a58",
+      "applehv/ios6_10b500_gpio.py": "7b98651de5bf3a1c06595f472f266aab9d28b26d9b88d43753faae1fcf24b83f",
+      "scripts/run_ios6_10b500_gpio_qemu.py": "fcdb9c43a55c69d65172bd4079e4bb83aa0b9a27820fea36c7766185c34e5482",
+      "tests/test_ios6_10b500_gpio.py": "2c05895276ac5bda4015f1e7e3bd64f2391628e518022ed0768dd29519cfd7a6",
+      "tests/ios6_gpio_frontend_test.c": "0b20aa075e9ef1315c5d6620d16466ea5138f9cbcd64b23698ccee7777f70ac0",
+      "docs/drafts/10b500-gpio-publication-progress.md": "8712c84f0cbfdeb997ee9f6c258a015662441e5271d6928c6e8ac3dcd97e1ba2"
+    },
+    "focused_tests": {
+      "command": "python3 -m unittest discover -s tests -p test_ios6_10b500_gpio.py -v",
+      "passed": 6,
+      "failed": 0
+    },
+    "guest_attempts": 3,
+    "passing_report": "work/ios6-qemu-20261007-001/gpio-publication-004/gpio-report.json",
+    "passing_report_sha256": "a92c9e8dc2961056eff2be8cab66d7250f94e0db9635e942eb7948c35df4f375",
+    "input_sha256": {
+      "qemu": "fc5b34c3af2f48b774d5b683f0544dfad9469b58ec4b7b76972767a52f28c01c",
+      "kernel": "ec4787ac012567f9c10ba2d5ab611058545bce7e17cd95ef310eba94bfca9b78",
+      "tree": "6608eba10d4a1086a4d3f5d299b8b9582bcb27262206152ea4029ca1a25718ad",
+      "dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6"
+    },
+    "immutable_inputs_unchanged": true,
+    "gpio_native_pio_verified": true,
+    "gpio_named_controller_published": true,
+    "gpio_legacy_clients_supported": [],
+    "eint_supported": false,
+    "timer_irq_progress_proven": true,
+    "frontier": {
+      "decoded_blocks": {
+        "physical_entry": true,
+        "arm_init": true,
+        "arm_vm_init": true
+      },
+      "unsupported_system_registers": [],
+      "exceptions": [
+        "5 [IRQ]",
+        "1 [Undefined Instruction]",
+        "4 [Data Abort]"
+      ],
+      "data_aborts": [
+        {
+          "dfsr": "0x8",
+          "dfar": "0xc517d010"
+        }
+      ],
+      "authentic_darwin_banner": false,
+      "kernel_version_in_panic_metadata": true,
+      "launchd_observed": false,
+      "scheduler_progress_proven": true
+    },
+    "next_fault": {
+      "stock_driver": "AppleS5L8920XPerformanceController",
+      "pc": "0x8078a08c",
+      "lr": "0x80788d69",
+      "physical_read": "0xbf100010",
+      "virtual_read": "0xc517d010",
+      "bytes": 4
+    },
+    "stock_restart_exercised": false,
+    "readonly_root_attached": false,
+    "physical_executed": false,
+    "external_qemu_modified": false,
+    "integration_receipt": "work/ios6-qemu-20261007-001/gpio-publication-004/integration-receipt.json",
+    "integration_receipt_sha256": "57c8c79f07de68f96650ff123e598276381a9e4ea65b95230e24ec4c5b6dd2ff",
+    "doc": "docs/drafts/10b500-gpio-publication-progress.md",
+    "combined_checks": {
+      "ctests": 65,
+      "python_tests": 737,
+      "skips": 0,
+      "make_test_log": "work/usb-device-unattended-20261007-001/make-test-ep0-gpio1.log",
+      "make_test_log_sha256": "646bf3ee19b91ef076263379c8be974c4b3e32bdaa823d865f52722a18ef98be",
+      "audit": "work/usb-device-unattended-20261007-001/audit-ep0-gpio1.json",
+      "audit_sha256": "8a2a63d481a14521d09bacaf5cd942e69cbd2faed1cc65456f2e3c9da3857a36"
+    }
+  },
+  "performance_followup": {
+    "read_only": true,
+    "new_guest_runs": 0,
+    "doc": "docs/drafts/10b500-performance-frontier.md",
+    "doc_sha256": "240bc258f3bd6a4ee0c3462df000ae531b54a98e991691757b1c6bd3a0786693",
+    "receipt": "work/ios6-qemu-20261007-001/performance-static-001/study-receipt.json",
+    "receipt_sha256": "53c66e912b53c2e450b7a762cedd1310b4567d4494d191a2892ae12b631de4aa",
+    "conclusion": "First fault is real clock/power initialization. Do not preserve Samsung management behind a fake register. Close stock CPUIdle/query function ABI for an original admitted fixed-clock provider.",
+    "cpu_clock_writes": 0
+  },
+  "cpu_idle_clock_abi_static": {
+    "passed": true,
+    "doc": "docs/drafts/10b500-cpu-idle-clock-abi.md",
+    "doc_sha256": "df763e8850843b6783a1bf4dbc882c3fe119e819d1575dd5d6de2872bd47c929",
+    "receipt": "work/ios6-qemu-20261007-001/cpu-idle-clock-abi-static-001/abi-receipt.json",
+    "receipt_sha256": "310e541c8418c031b6d5104f0e21d1aa3146e95a789aeddc9bb892cc399ad49d",
+    "new_guest_run": false,
+    "physical_executed": false,
+    "implementation_executed": false,
+    "findings": [
+      "stock XNU already owns WFI; callbacks may truthfully return zero additional deadline",
+      "reject unsupported CPU at function creation because start ignores setup status",
+      "rates/gates use separate AppleARMIO frontend and need actual source/name/ID admission"
+    ]
+  },
+  "pmgr_executable_span_static": {
+    "passed": true,
+    "doc": "docs/drafts/10b500-pmgr-executable-span.md",
+    "doc_sha256": "ab110bdbb44e4790b6f8a7c7dc2bb80dd8325474e9143bcccf27c8d07afdfde7",
+    "receipt": "work/ios6-qemu-20261007-001/pmgr-slot-static-001/span-receipt.json",
+    "receipt_sha256": "f0bb848b88ea38fa0d5cf94c337604d2efd3d4423b3bff5b6d230b869dab5c3c",
+    "new_guest_run": false,
+    "physical_executed": false,
+    "implementation_executed": false,
+    "findings": [
+      "5188-byte guarded existing method span candidate; constructors/meta/destructor excluded",
+      "existing GPIO code slot has16bytes free; data reserve stays XN",
+      "mandatory stock ARMIO clock-gate rejection reaches panic; CPUIdle alone does not complete startup",
+      "compiled fit and complete indirect reachability remain unproven"
+    ]
+  },
+  "pmgr_partial_publication": {
+    "classification": "Passing original partial provider publication; genuine stock Buttons panic remains",
+    "integration_receipt": "work/ios6-qemu-20261007-001/pmgr-publication-001/integration-receipt.json",
+    "integration_receipt_sha256": "30d7651739e87d4e0dcc38f117042fd1c5262b7fdd67be84f35981d35e285d57",
+    "source_sha256": {
+      "applehv/ios6_10b500_pmgr.py": "ff533f666731b09af8689a16a3b3297a9912a91803c1e326d3662bbb28bb954b",
+      "scripts/run_ios6_10b500_pmgr_qemu.py": "d0c816505941451bdce15fd5cae5fbdb0f6bdd4141b3cb8fa3899900f7b92155",
+      "tests/test_ios6_10b500_pmgr.py": "bdbca299abfdab85b1319c2c1954ef8217dac4e5c15dcfd9da5e661e4c59d1c6",
+      "tests/ios6_pmgr_frontend_test.c": "f9e5e4f4548510f4696660674713acb52830daca6b3b8f5e87bb1710623dc06c",
+      "docs/drafts/10b500-pmgr-publication-progress.md": "4d6b6d7f668624103dc23228921a01bf26b11581f7bbe74d2f277ccf08fedc83",
+      "platform/native/ios6-10b500-pmgr/entry.S": "28359e159982f34b7eb56437b78fcadf8ce31a13dbb25b38495810f8185bb628",
+      "platform/native/ios6-10b500-pmgr/frontend.c": "7d06678cbe2c20b5108b6144eabbf3f89519ccda110e0343e16efd35888cf5a6",
+      "platform/native/ios6-10b500-pmgr/frontend.h": "9df5754052985c3b8583156971a4c0fb8be069f2a100ff897cd316ba306e7e89",
+      "platform/native/ios6-10b500-pmgr/native.c": "ed128a501b0af9b8d08f644ab930dfa830aeaa6c45b114eea37100b555b4b5cc"
+    },
+    "focused_tests": {
+      "command": "rtk python3 -m unittest discover -s tests -p test_ios6_10b500_pmgr.py -v",
+      "exit_code": 0,
+      "passed": 5,
+      "observed_elapsed_seconds": 0.898,
+      "asan_ubsan": true,
+      "requires_Apple_inputs": false,
+      "full_suite_run_by_helper": false
+    },
+    "candidate": {
+      "code_bytes": 1646,
+      "code_capacity": 5188,
+      "code_sha256": "df64c7a9733e5b998f84e80f3d4d2076abf242236edaf2b2da21e500d1ad5db3",
+      "data_start": "0x81001000",
+      "data_end": "0x81001480",
+      "all70_extension_slots_closed_synthetically": true,
+      "unadmitted_creation_ERROR_plus_NULL": true,
+      "whole_kernel_original_guard": true,
+      "span_original_guard": true,
+      "vtable_original_guard": true,
+      "old_gpio004_kernel_identical_outside_PMGR_span": true,
+      "old_tree_Image_modulebin_identical": true,
+      "preflight_and_guest_code_byte_identical": true,
+      "preserves_XN_and_CPU_clock": true,
+      "hardware_management_admitted": [],
+      "clock_rate_supplied": false,
+      "extra_WFI": false,
+      "stock_CPUIdle_allocator_invoked_in_guest": false
+    },
+    "actual_single_run": {
+      "out": "work/ios6-qemu-20261007-001/pmgr-publication-001",
+      "guest_run_count": 1,
+      "stop_reason": "stock_panic",
+      "partial_PMGR_published": true,
+      "gpio_published": true,
+      "immutable_inputs_unchanged": true,
+      "input_sha256": {
+        "qemu": "fc5b34c3af2f48b774d5b683f0544dfad9469b58ec4b7b76972767a52f28c01c",
+        "kernel": "ec4787ac012567f9c10ba2d5ab611058545bce7e17cd95ef310eba94bfca9b78",
+        "tree": "6608eba10d4a1086a4d3f5d299b8b9582bcb27262206152ea4029ca1a25718ad",
+        "dtb": "01f56904c6435ac9e55915bf333161372fcba73f8ef2dd91aaa2c820202737e6"
+      },
+      "staged_kernel_sha256": "898f34c7546e6a60abc5727de569b3f5ba3563da553348c3a64745f200524734",
+      "staged_tree_sha256": "e77b8547ef362b779cf41b9bcd44f35a70a5c1d2b630322ea743cf6a0bc950cc",
+      "timer_irq_progress_proven": true,
+      "samples": [
+        {
+          "seconds": 1.023,
+          "timer_state": [
+            2150481920,
+            3221651456,
+            3221647360,
+            14,
+            14,
+            0,
+            1,
+            24000000,
+            2150639216,
+            5
+          ],
+          "snapshot_sha256": "c026ff55e8f659c93b120ca02aed4544e0e9aef6daa1070266b92a039f1edc7c"
+        },
+        {
+          "seconds": 2.026,
+          "timer_state": [
+            2150481920,
+            3221651456,
+            3221647360,
+            120,
+            120,
+            0,
+            1,
+            24000000,
+            3226025232,
+            8
+          ],
+          "snapshot_sha256": "dd032da34c082df6feb89acebd53388375e199ec54969c8468e8205ba6ce0612"
+        },
+        {
+          "seconds": 3.027,
+          "timer_state": [
+            2150481920,
+            3221651456,
+            3221647360,
+            243,
+            243,
+            0,
+            1,
+            24000000,
+            3225964000,
+            57
+          ],
+          "snapshot_sha256": "dfd03515a4588d58f3f74c27e2e5233731409b46f958cff1628511f1e72e7779"
+        }
+      ],
+      "final_stock_panic": "AppleM68Buttons::handleStart failed to instantiate function-button_hold",
+      "panic_caller": "0x80988673",
+      "CPUIdle_setup_or_new_WFI_wake_observed": false,
+      "normal_banner": false,
+      "kernel_version_only_in_panic_metadata": true,
+      "launchd": false,
+      "readonly_root_attached": false,
+      "stock_reset": false,
+      "trace_bytes": 7430018,
+      "uart_bytes": 3730,
+      "physical_access": false,
+      "storage_attached": false,
+      "network_attached": false
+    },
+    "report": "work/ios6-qemu-20261007-001/pmgr-publication-001/pmgr-report.json",
+    "report_sha256": "34fc827b33e52bf5aafb3d11b98277d1fbfbbe58a01909263566d3a2c3804e9c",
+    "next_gate": "exact stock button-hold function ABI and genuine modeled pin/interrupt admission; no guessed readiness or driver pruning",
+    "combined_checks_pending": false,
+    "combined_checks": {
+      "ctests": 65,
+      "python_tests": 748,
+      "skips": 0,
+      "elapsed_python_seconds": 136.523,
+      "make_test_log": "work/usb-device-unattended-20261007-001/make-test-flush-admission-pmgr2.log",
+      "make_test_log_sha256": "36b80d08a0c2474813c488ed3327d2b5b76c028ee73817c161c1aa6ca18a1ab5",
+      "audit": "work/usb-device-unattended-20261007-001/audit-flush-admission-pmgr2.json",
+      "audit_sha256": "930d8097209eda83702ff92ce76c7cf380f5e81f9b7dba41b4cf257f48f92abc",
+      "earlier_sandbox_run": {
+        "log": "work/usb-device-unattended-20261007-001/make-test-flush-admission-pmgr1.log",
+        "sha256": "bb48b5efb7833e0677c5da7dfeb47e64cf73e37e6d3edb8433a1228acfa158c4",
+        "classification": "environmental QEMU socket/sanitizer/synthetic-git restrictions; no test skip or disabled checks; rerun all in authorized local environment"
+      }
+    }
+  },
+  "buttons_frontier_static": {
+    "read_only": true,
+    "new_guest_runs": 0,
+    "doc": "docs/drafts/10b500-button-hold-frontier.md",
+    "doc_sha256": "e258bdd14d99fe503a0f124fdfc9cf8c771f9ca01f90e4c9d03b9e8c87893fac",
+    "receipt": "work/ios6-qemu-20261007-001/button-hold-static-001/receipt.json",
+    "receipt_sha256": "9048eb5bfa025397580df704c8e0b40a556d85357b66f03d7e6ffc24bfc548be",
+    "findings": [
+      "Holddescriptor0x1607 maps port22/pin7 tovector0xb7;0x716 is invalid",
+      "Allfive functions and normaltype0 IRQsources are mandatory for stockButtons startup",
+      "IRQ schedules14ms timer then reads allfive state functions; read has noerror channel so creation admission is mandatory",
+      "CurrentQEMUvirtualP/H inputs have state/sequence but noGPIO IRQ;PH4 belongs toGoodix",
+      "InspectedCamera clock/reset null branches warn and continue; actualterminalButtons panic remains"
+    ],
+    "next_gate": "Truthful modeled input/IRQ ownership or original two-input frontend with exact ABI/footprint before another QEMU run",
+    "physical_executed": false
+  },
+  "banner_frontier_static": {
+    "read_only": true,
+    "new_guest_runs": 0,
+    "new_builds": 0,
+    "physical_executed": false,
+    "doc": "docs/drafts/10b500-kernel-banner-frontier.md",
+    "doc_sha256": "21004903c5941ea016166cc40d130a15466424adf4c6691bad0c40a7bb73a140",
+    "receipt": "work/10b500-banner-static-20261007-001/receipt.json",
+    "receipt_sha256": "6aa602f870708ee2c0a5eeba67706c17e586e3f3397bce6a9688465943c29503",
+    "freeze": "work/10b500-banner-static-20261007-001/freeze.json",
+    "freeze_sha256": "14563bdbf151bea657cd99ff76fb66c420c58f2a73db9e8874040c8f9f137e88",
+    "original_equals_staged_spans": 7,
+    "existing_trace_reaches_startup_version_call": true,
+    "version_load": "0x802b7f1a",
+    "startup_call": "0x802b7f24",
+    "stock_noop_target": "0x8001ff08",
+    "inspected_startup_version_call_emits": false,
+    "debug_0x8_route_already_active": true,
+    "console_uart_route_already_active": true,
+    "normal_banner_accepted": false,
+    "guest_text_changed": false,
+    "unknown": [
+      "original linked/source contract of the private no-op",
+      "a separate active stock non-panic version emitter"
+    ],
+    "next_gate": "Identify the original private call contract or another active stock version-to-output call before any banner-specific boot; independent truthful Buttons provider gate remains open."
+  }
+}

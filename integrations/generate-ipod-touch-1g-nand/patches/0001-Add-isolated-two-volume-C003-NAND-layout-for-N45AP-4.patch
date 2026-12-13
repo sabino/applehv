@@ -1,0 +1,285 @@
+From e5cccc915ac2823b3fb8745c7eb4b0c53bf9eafa Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Wed, 23 Sep 2026 20:13:16 -0300
+Subject: [PATCH] Add isolated two-volume C003 NAND layout for N45AP 4A102
+
+
+diff --git a/generate_nand.c b/generate_nand.c
+index 609aaf6..e247ce0 100644
+--- a/generate_nand.c
++++ b/generate_nand.c
+@@ -81,18 +81,23 @@ void write_page(uint8_t *page, uint8_t *spare, int bank, int page_index) {
+ 
+ 	sprintf(filename, "nand/bank%d/%d.page", bank, page_index);
+ 	FILE *f = fopen(filename, "wb");
++	if (!f) { perror(filename); exit(1); }
+ 
+ 	if(!page) {
+ 		page = (uint8_t *)calloc(BYTES_PER_PAGE, sizeof(char));
+ 	}
+-	fwrite(page, sizeof(char), BYTES_PER_PAGE, f);
++	if (fwrite(page, sizeof(char), BYTES_PER_PAGE, f) != BYTES_PER_PAGE) {
++		perror("page write"); exit(1);
++	}
+ 
+ 	if(!spare) {
+ 		spare = (uint8_t *)calloc(BYTES_PER_SPARE, sizeof(char));
+ 	}
+-	fwrite(spare, sizeof(char), BYTES_PER_SPARE, f);
++	if (fwrite(spare, sizeof(char), BYTES_PER_SPARE, f) != BYTES_PER_SPARE) {
++		perror("spare write"); exit(1);
++	}
+ 
+-	fclose(f);
++	if (fclose(f)) { perror("page close"); exit(1); }
+ }
+ 
+ void write_fil_id() {
+@@ -282,7 +287,17 @@ void write_filesystem() {
+ 	write_mbr(pages_for_boot_partition);
+ }
+ 
++#include "two_volumes.h"
++
+ int main(int argc, char *argv[]) {
++	if (argc == 2 && strcmp(argv[1], "--two-volumes") == 0) {
++		two_volumes();
++		return 0;
++	}
++	if (argc != 1) {
++		fprintf(stderr, "Usage: %s [--two-volumes]\n", argv[0]);
++		return 1;
++	}
+ 
+ 	// create the output dir if it does not exist
+ 	struct stat st = {0};
+@@ -296,4 +311,4 @@ int main(int argc, char *argv[]) {
+ 	write_vfl_context();
+ 	write_ftl_context();
+ 	write_filesystem();
+-}
+\ No newline at end of file
++}
+diff --git a/test_two_volumes.py b/test_two_volumes.py
+new file mode 100644
+index 0000000..85cf7d1
+--- /dev/null
++++ b/test_two_volumes.py
+@@ -0,0 +1,89 @@
++"""Original synthetic layout checks; no firmware or mounted filesystems."""
++import pathlib
++import struct
++import subprocess
++import tempfile
++import unittest
++import zlib
++
++EXE = pathlib.Path(__file__).with_name('generate_nand').resolve()
++CAPACITY = 3964928
++
++
++def page(directory, lba):
++    vpn = 206848 + lba
++    bank = vpn % 8
++    physical = (vpn // 1024) * 128 + (vpn // 8) % 128
++    return (directory / 'nand' / f'bank{bank}' / f'{physical}.page').read_bytes()
++
++
++class LayoutTest(unittest.TestCase):
++    def inputs(self, directory, root=b'R' * 6144, data=b'D' * 4096):
++        (directory / 'filesystem-readonly.img').write_bytes(root)
++        (directory / 'filesystem-data.img').write_bytes(data)
++
++    def run_generator(self, directory):
++        return subprocess.run([str(EXE), '--two-volumes'], cwd=directory,
++                              capture_output=True)
++
++    def test_two_volumes_and_backup(self):
++        with tempfile.TemporaryDirectory() as temp:
++            directory = pathlib.Path(temp)
++            self.inputs(directory)
++            result = self.run_generator(directory)
++            self.assertEqual(result.returncode, 0, result.stderr)
++            self.assertEqual((directory/'nand/bank0/0.page').read_bytes()[:4],
++                             struct.pack('<I', 0x43303033))
++            mbr = page(directory, 0)
++            self.assertEqual(mbr[510:512], b'\x55\xaa')
++            self.assertEqual(mbr[450], 0xee)
++            self.assertEqual(struct.unpack_from('<II', mbr, 454), (10, 3))
++            self.assertEqual(mbr[462:510], bytes(48))
++            tables = []
++            for here, other, table_start in [(1, CAPACITY-1, 2),
++                                             (CAPACITY-1, 1, CAPACITY-9)]:
++                header = bytearray(page(directory, here)[:92])
++                self.assertEqual(header[:8], b'EFI PART')
++                self.assertEqual(struct.unpack_from('<QQQQ', header, 24),
++                                 (here, other, 10, CAPACITY-10))
++                recorded = struct.unpack_from('<I', header, 16)[0]
++                struct.pack_into('<I', header, 16, 0)
++                self.assertEqual(recorded, zlib.crc32(header))
++                self.assertEqual(struct.unpack_from('<QII', header, 72),
++                                 (table_start, 128, 128))
++                table = b''.join(page(directory, table_start+i)[:2048] for i in range(8))
++                self.assertEqual(struct.unpack_from('<I', header, 88)[0], zlib.crc32(table))
++                self.assertEqual(struct.unpack_from('<QQ', table, 32), (10, 12))
++                self.assertEqual(struct.unpack_from('<QQ', table, 160), (13, 14))
++                self.assertEqual(table[256:], bytes(len(table)-256))
++                tables.append(table)
++            self.assertEqual(tables[0], tables[1])
++            for lba, payload in [(10, b'R'), (11, b'R'), (12, b'R'), (13, b'D'), (14, b'D')]:
++                contents = page(directory, lba)
++                self.assertEqual(contents[:2048], payload*2048)
++                self.assertEqual(contents[2048:], bytes(10)+b'\xff'+bytes(53))
++            self.assertEqual((directory/'filesystem-readonly.img').read_bytes(), b'R'*6144)
++            before = page(directory, 10)
++            self.assertNotEqual(self.run_generator(directory).returncode, 0)
++            self.assertEqual(page(directory, 10), before)
++
++    def test_invalid_inputs_create_nothing(self):
++        for root, data in [(b'', bytes(2048)), (b'bad', bytes(2048)), (bytes(2048), b'bad')]:
++            with self.subTest(sizes=(len(root), len(data))), tempfile.TemporaryDirectory() as temp:
++                directory = pathlib.Path(temp)
++                self.inputs(directory, root, data)
++                self.assertNotEqual(self.run_generator(directory).returncode, 0)
++                self.assertFalse((directory/'nand').exists())
++
++    def test_capacity_creates_nothing(self):
++        with tempfile.TemporaryDirectory() as temp:
++            directory = pathlib.Path(temp)
++            self.inputs(directory)
++            with (directory/'filesystem-readonly.img').open('wb') as stream:
++                stream.truncate(CAPACITY * 2048)
++            self.assertNotEqual(self.run_generator(directory).returncode, 0)
++            self.assertFalse((directory/'nand').exists())
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/two_volumes.h b/two_volumes.h
+new file mode 100644
+index 0000000..d41c5ad
+--- /dev/null
++++ b/two_volumes.h
+@@ -0,0 +1,122 @@
++/* Local opt-in N45AP 4A102 layout. The original one-volume recipe is retained.
++ * Logical capacity is the 3872 * 1024 pages reported by this guest's FTL.
++ * This is a generated development image, not a physical NAND dump. */
++#define LOGICAL_PAGES (3872U * PAGES_PER_SUBLOCK)
++#define GPT_ENTRIES 128U
++#define TABLE_PAGES ((GPT_ENTRIES * 128U) / BYTES_PER_PAGE)
++#define ROOT_START (2U + TABLE_PAGES)
++
++static void layout_fail(const char *message) {
++    fprintf(stderr, "%s\n", message);
++    exit(1);
++}
++
++static uint32_t volume_pages(const char *path) {
++    struct stat st;
++    if (stat(path, &st) || !S_ISREG(st.st_mode) || st.st_size <= 0 ||
++        st.st_size % BYTES_PER_PAGE || st.st_size / BYTES_PER_PAGE > LOGICAL_PAGES)
++        layout_fail("Volumes must be nonempty, page-aligned regular files within capacity");
++    return st.st_size / BYTES_PER_PAGE;
++}
++
++static void logical_page(uint32_t lba, uint8_t *page) {
++    uint32_t bank, pn;
++    uint8_t spare[BYTES_PER_SPARE] = {0};
++    ((VFLSpare *)spare)->eccMarker = 0xff;
++    if (lba >= LOGICAL_PAGES) layout_fail("Logical page outside capacity");
++    get_physical_address((FTL_CXT_SECTION_START + 1) * PAGES_PER_SUBLOCK + lba,
++                         &bank, &pn);
++    write_page(page, spare, bank, pn);
++}
++
++static void checked_volume(const char *path, uint32_t start, uint32_t pages) {
++    FILE *input = fopen(path, "rb");
++    uint8_t page[BYTES_PER_PAGE];
++    if (!input) layout_fail("Cannot open volume");
++    for (uint32_t i = 0; i < pages; ++i) {
++        if (fread(page, 1, sizeof(page), input) != sizeof(page))
++            layout_fail("Short volume read");
++        logical_page(start + i, page);
++    }
++    if (fgetc(input) != EOF || ferror(input)) layout_fail("Volume changed during read");
++    fclose(input);
++}
++
++static void layout_header(uint32_t self, uint32_t alternate, uint32_t table,
++                          uint32_t table_crc) {
++    uint8_t page[BYTES_PER_PAGE] = {0};
++    gpt_hdr *header = (gpt_hdr *)page;
++    memcpy(header->hdr_sig, GPT_HDR_SIG, 8);
++    header->hdr_revision = GPT_HDR_REVISION;
++    header->hdr_size = 92;
++    header->hdr_lba_self = self;
++    header->hdr_lba_alt = alternate;
++    header->hdr_lba_start = ROOT_START;
++    header->hdr_lba_end = LOGICAL_PAGES - TABLE_PAGES - 2;
++    /* Original deterministic development identifiers, unrelated to device IDs. */
++    memcpy(header->hdr_uuid, "AppleHV-disk-001", 16);
++    header->hdr_lba_table = table;
++    header->hdr_entries = GPT_ENTRIES;
++    header->hdr_entsz = sizeof(gpt_ent);
++    header->hdr_crc_table = table_crc;
++    header->hdr_crc_self = crc32(page, header->hdr_size);
++    logical_page(self, page);
++}
++
++static void two_volumes(void) {
++    uint16_t endian = 1;
++    if (*(uint8_t *)&endian != 1 || sizeof(gpt_ent) != 128)
++        layout_fail("This generator requires a little-endian host and 128-byte GPT entries");
++    uint32_t root_pages = volume_pages("filesystem-readonly.img");
++    uint32_t data_pages = volume_pages("filesystem-data.img");
++    uint32_t data_start = ROOT_START + root_pages;
++    if ((uint64_t)data_start + data_pages > LOGICAL_PAGES - TABLE_PAGES - 1)
++        layout_fail("Volumes exceed usable disk capacity");
++    /* Reject an existing output before any writes. Inputs remain untouched. */
++    if (mkdir("nand", 0700)) layout_fail("Cannot create fresh nand directory");
++    uint8_t fil[BYTES_PER_PAGE] = {0};
++    uint32_t fil_id = 0x43303033;
++    memcpy(fil, &fil_id, sizeof(fil_id));
++    write_page(fil, NULL, 0, 0);
++    write_bbts();
++    write_vfl_context();
++    write_ftl_context();
++
++    uint8_t table[GPT_ENTRIES * 128] = {0};
++    for (unsigned i = 0; i < 2; ++i) {
++        gpt_ent *entry = (gpt_ent *)(table + i * sizeof(gpt_ent));
++        entry->ent_type[0] = 0x48465300;
++        entry->ent_type[1] = 0x11AA0000;
++        entry->ent_type[2] = 0x300011AA;
++        entry->ent_type[3] = 0xACEC4365;
++        memcpy(entry->ent_uuid, i ? "AppleHV-data-001" : "AppleHV-root-001", 16);
++        entry->ent_lba_start = i ? data_start : ROOT_START;
++        entry->ent_lba_end = entry->ent_lba_start + (i ? data_pages : root_pages) - 1;
++        const char *name = i ? "Data" : "Root";
++        for (unsigned j = 0; name[j]; ++j) entry->ent_name[j] = name[j];
++    }
++    uint32_t backup_table = LOGICAL_PAGES - TABLE_PAGES - 1;
++    for (uint32_t i = 0; i < TABLE_PAGES; ++i) {
++        logical_page(2 + i, table + i * BYTES_PER_PAGE);
++        logical_page(backup_table + i, table + i * BYTES_PER_PAGE);
++    }
++    uint32_t table_crc = crc32(table, sizeof(table));
++    layout_header(1, LOGICAL_PAGES - 1, 2, table_crc);
++    layout_header(LOGICAL_PAGES - 1, 1, backup_table, table_crc);
++    uint8_t mbr[BYTES_PER_PAGE] = {0};
++    struct mbr_partition *protective = (struct mbr_partition *)(mbr + MBR_ADDRESS);
++    protective->sysid = 0xee;
++    /* iBoot 204.3.14 takes the first MBR range as its HFS volume.
++     * A conventional protective MBR (LBA 1) reaches recovery, whereas this
++     * compatibility range boots and XNU still selects the valid GPT. This is
++     * intentionally NOT a conventional whole-disk protective MBR. */
++    protective->startlba = ROOT_START;
++    protective->size = root_pages;
++    mbr[510] = 0x55;
++    mbr[511] = 0xaa;
++    logical_page(0, mbr);
++    checked_volume("filesystem-readonly.img", ROOT_START, root_pages);
++    checked_volume("filesystem-data.img", data_start, data_pages);
++    printf("Two volumes: root LBA %u + %u, data LBA %u + %u; C003; GPT with backup\n",
++           ROOT_START, root_pages, data_start, data_pages);
++}

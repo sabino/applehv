@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-020",
+  "scope": "bounded native graphics dependency observations; no working graphical session",
+  "runs": [
+    {
+      "private_run": "native-graphics-debug-002",
+      "report_sha256": "447ab71e6c32776fb7fb8e8dc9b6baae67d2c96dfdfe02f7e86e311f3c0b42b0",
+      "elapsed_seconds": 44.49894493399188,
+      "inputs_unchanged": true,
+      "physical_pinephone_executed": false,
+      "qemu_exit_code": 0,
+      "stop_reason": "gdb_timeout_35s",
+      "processes.json_sha256": "76031e0d59ffa814fdfb5872d29acf92fb6d6bb043c37b597427fd4e869a3c1a",
+      "uart0.txt_sha256": "24f5dbbfd918d94b06661cf07e736c078f851ce9da4a73a7f6a870eba1188f1a"
+    },
+    {
+      "private_run": "native-xnu-console-run-003",
+      "report_sha256": "0245e927c4fa24aa39eb5fa8f97718a6078eaf45eefa4d43a6846f60e58de4c0",
+      "elapsed_seconds": 94.16509388299892,
+      "inputs_unchanged": true,
+      "physical_pinephone_executed": false,
+      "exit_code": 0,
+      "stop_reason": "QMP paused for framebuffer capture",
+      "processes.json_sha256": "e0732b841e238937e62654fc4c79bbe33402f9a240b9fee2dc8140e30db0a063",
+      "uart0.txt_sha256": "056656bbe35894f17b207d4d9dd0c1264a937a8413c47b44822c5b521312548b"
+    },
+    {
+      "private_run": "native-power-capability-run-001",
+      "report_sha256": "aecf797b767429e0f4473fed9d0c231cf8d31e5936a70ec2166d234ec4e69a4d",
+      "elapsed_seconds": 70.43067327298922,
+      "inputs_unchanged": true,
+      "physical_pinephone_executed": false,
+      "exit_code": 0,
+      "stop_reason": "QMP paused for framebuffer capture",
+      "processes.json_sha256": "502ca939d561421f95bc6407bbec9d5b1058eacdda49224671c520960ec74543",
+      "uart0.txt_sha256": "d7ed3776a79c180dcc650823efead9a8865489c5de21293a0a981fab09595713"
+    }
+  ],
+  "failed_control": "native-graphics-debug-001: overlapping debugger and QMP control; incomplete capture retained privately",
+  "source_tests": {
+    "ctest_passed": 7,
+    "python_passed": 191
+  },
+  "limitations": [
+    "snapshot runs do not establish application persistence",
+    "quiet storage logging cannot prove absence of writes",
+    "HID worker-to-sensor causality not yet established",
+    "no physical panel, Mali or touch execution"
+  ]
+}

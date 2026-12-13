@@ -1,0 +1,33 @@
+diff --git a/boards/arm64/a64/pinephone/src/pinephone_display.c b/boards/arm64/a64/pinephone/src/pinephone_display.c
+--- a/boards/arm64/a64/pinephone/src/pinephone_display.c
++++ b/boards/arm64/a64/pinephone/src/pinephone_display.c
+@@ -1083,18 +1083,28 @@
+   display_trace_word(70, g_pinephone_fb0[fb0_len - 1]);
+ }
+ 
++#ifndef AHV_BOOT_TEXT_FRAMES
++#  define AHV_BOOT_TEXT_FRAMES 8
++#endif
++
++#if AHV_BOOT_TEXT_FRAMES < 1 || AHV_BOOT_TEXT_FRAMES > 8
++#  error AHV_BOOT_TEXT_FRAMES must be between 1 and 8
++#endif
++
+ int pinephone_display_boot_text(void)
+ {
+   AhvFbConsole console;
+   char frame_line[] = " FRAME 0 / 8\n";
+   int frame;
+ 
++  frame_line[11] = (char)('0' + AHV_BOOT_TEXT_FRAMES);
++
+   /* Keep the proven color pattern visible briefly before the text pages. */
+ 
+   up_mdelay(700);
+   a64_boottrace_stage(71);
+ 
+-  for (frame = 1; frame <= 8; frame++)
++  for (frame = 1; frame <= AHV_BOOT_TEXT_FRAMES; frame++)
+     {
+       /* Both ARGB overlay channels must be transparent so the text in the
+        * base UI channel remains visible.

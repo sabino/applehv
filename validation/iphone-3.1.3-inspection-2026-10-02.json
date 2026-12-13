@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-02",
+  "task": "AHV-033",
+  "product": "iPhone1,1",
+  "board": "M68AP",
+  "version": "3.1.3",
+  "build": "7E18",
+  "scope": "offline full extraction/comparison and original boot-selector core preparation",
+  "archive": {
+    "source_url": "https://secure-appldnld.apple.com/iPhone/061-7481.20100202.4orot/iPhone1,1_3.1.3_7E18_Restore.ipsw",
+    "bytes": 238319275,
+    "sha256": "ae27cb853cb57ba679f576400bee71ffe689ccd55763383ec8b9c6f422874e4e",
+    "regular_zip_members": 26,
+    "all_member_crc_and_hashes_checked": true,
+    "original_unchanged": true,
+    "signature_authenticity": "not-verified"
+  },
+  "extraction": {
+    "img3_containers": 18,
+    "encrypted_img3_containers": 15,
+    "plaintext_8900_wtf_payloads": 2,
+    "iboot_images": 10,
+    "root_dmg_reproduction": {
+      "byte_identical": true,
+      "bytes": 208071227,
+      "sha256": "d682b5970cf883c6b41f8967d1b45563c82c7411e9a147a79d765874da7f1069",
+      "keys_emitted": false,
+      "original_unchanged": true
+    },
+    "root": {
+      "hfs_bytes": 433274880,
+      "hfs_sha256": "c3251e7f092c939d5818e92086cb47680981cfb03731de7b55d238c942eb5e82",
+      "files": 12141,
+      "directories": 3754,
+      "symlinks": 409,
+      "read_only_fsck_exit": 0
+    },
+    "update_ramdisk": {
+      "files": 84,
+      "directories": 53,
+      "symlinks": 7,
+      "read_only_fsck_exit": 0
+    },
+    "restore_ramdisk": {
+      "files": 84,
+      "directories": 53,
+      "symlinks": 7,
+      "read_only_fsck_exit": 0
+    },
+    "symlinks_stored_as_inert_files": true,
+    "all_3_1_3_filesystems_unchanged": true,
+    "keys_published": false,
+    "dyld_cache": {
+      "bytes": 96100617,
+      "image_records": 273,
+      "unique_header_addresses": 231,
+      "all_headers_arm32": true
+    }
+  },
+  "kernel": {
+    "declared_bytes": 7942144,
+    "actual_bytes": 7942144,
+    "compressed_bytes": 4074857,
+    "consumed_bytes": 4074857,
+    "declared_adler32": "2671cd74",
+    "actual_adler32": "2671cd74",
+    "size_matches": true,
+    "checksum_matches": true,
+    "zero_fill_used": false,
+    "sha256": "f36a88d611d3b906ae858f377e21853b40b214b2bea99cb2f988e380698e6ce9",
+    "same_as_importer": false
+  },
+  "tree": {
+    "corrected_sha256": "e7d96f79f886a71cf92b3eefa57a666edd3da955e767ee1ade68310343717aaf",
+    "old_nodes": 77,
+    "new_nodes": 77,
+    "common_occurrence_qualified_nodes": 76,
+    "changed_nodes": 76,
+    "duplicate_sibling_names_preserved": true
+  },
+  "comparison": {
+    "counts": {
+      "old_files": 3281,
+      "new_files": 12141,
+      "unchanged_file_content": 1279,
+      "changed_file_content": 1034,
+      "added_files": 9828,
+      "removed_files": 968,
+      "changed_types": 2,
+      "changed_mode_size_or_link": 926
+    },
+    "kernel_versions": [
+      "xnu-933.0.0.211",
+      "xnu-1357.5.30"
+    ],
+    "old_kernel_entry": "0xc00607ec",
+    "new_kernel_entry": "0xc0069040",
+    "prelinked_kexts": [
+      76,
+      103
+    ],
+    "shared_valued_symbols": 9180,
+    "same_numeric_values": 5,
+    "symbol_value_equality_does_not_prove_abi_compatibility": true,
+    "baseline_archive_fsck": {
+      "exit": 8,
+      "missing_HasFolderCount": 570,
+      "directory_folder_count_findings": 141,
+      "original_unchanged": true,
+      "repaired": false
+    }
+  },
+  "importer": {
+    "revision": "6f203ba550b49afadee008c7eb55373a838eed33",
+    "root_extraction_failed_despite_exit_0": true,
+    "kernel_diff_bytes": 18,
+    "tree_diff_bytes": 4,
+    "cause": "unaligned encrypted DATA tail copied without full padded-block CBC decryption",
+    "published_key_mismatch_confirmed": false,
+    "independent_corrected_outputs_used": true
+  },
+  "selector": {
+    "core": "original-C-model-renderer-backend-runner",
+    "visible_countdown_seconds": 12,
+    "newest_ready_version": true,
+    "manual_input_pauses": true,
+    "unready_3_1_3_disabled": true,
+    "recovery_reachable": true,
+    "wasm_sha256": "1df2d75d71f1472eeffbb1cccc77a3c13a83ce9260252589bfbbabf6ee7a5702",
+    "browser": {
+      "initial": {
+        "seconds": 12,
+        "selected": 1,
+        "choice": 0,
+        "status": "iPhone OS 1.1.4 \u2014 M68AP starts in 12 seconds."
+      },
+      "paused": {
+        "seconds": 0,
+        "selected": 2,
+        "choice": 0
+      },
+      "manual": 115,
+      "recovery": 1,
+      "mobile": {
+        "viewport": 390,
+        "scrollWidth": 375,
+        "canvasWidth": 331
+      },
+      "timer": {
+        "choice": 114,
+        "elapsedMs": 12049.899999976158,
+        "status": "Preview selected: iPhone OS 1.1.4 \u2014 M68AP."
+      },
+      "physicalExecuted": false
+    },
+    "a64_link_has_unresolved_symbols": false,
+    "physical_backend_implemented": false,
+    "physical_installed": false,
+    "actual_phone_boot_routing_executed": false
+  },
+  "checks": {
+    "ctests_passed": 47,
+    "python_tests_passed": 477,
+    "full_make_test_exit": 0,
+    "selector_asan_ubsan": "pass",
+    "repository_audit": {
+      "audit": "pass",
+      "source_files": 967,
+      "json_files": 188,
+      "markdown_files": 145,
+      "errors": [],
+      "limitations": "Not a comprehensive secret scan, copyright audit or hardware validation."
+    }
+  },
+  "not_executed": [
+    "3.1.3 kernel/Apple bootloader/userspace in any emulator",
+    "physical-device connection/staging/flashing",
+    "physical boot-selector display/input/return/router",
+    "activation services, DRM or signature bypass"
+  ],
+  "limitations": [
+    "Cached dylibs retained/indexed, not reconstructed as independent linkable images",
+    "Extraction/catalog modes do not reproduce ownership/xattrs/hardlink identities outside preserved HFS",
+    "XNU 1357 adapters and new isolated root/data boot layout unimplemented",
+    "Physical menu backend and guarded loader return contract remain open"
+  ],
+  "private_evidence": "work/iphone1,1-3.1.3-7E18-20261002-001",
+  "private_selector_evidence": "work/boot-selector-20261002-002",
+  "next_acceptance": "Exact XNU-1357 port contracts and read-only QEMU/recovery on new isolated volumes; independently prove real preboot panel/buttons/return-context, guarded profile routes and every protected storage hash before physical staging."
+}

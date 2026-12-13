@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-06",
+  "target": "physical PinePhone N45AP 4A102 isolated final-halt trial",
+  "physical_executed": true,
+  "owner_accepted": true,
+  "owner_statement": "All checks passed; back in Jumpdrive",
+  "checks": [
+    "battery and charging icon",
+    "normal lock/home behavior",
+    "Power-slider full physical poweroff"
+  ],
+  "production_changed": false,
+  "production_promotion_pending": true,
+  "data_writes": "32 MiB volatile COW; physical writes disabled",
+  "boot_watchdog_seconds": 16,
+  "runtime_deadline_seconds": null,
+  "uart": {
+    "continuous_during_hand_test": true,
+    "sha256": "4d6b846fac040a877ea0cf617e1bc4be63d3114f019c7b986dd6a235fb473e65",
+    "halt_marker": "CPU halted",
+    "native_drain_result": 0,
+    "remote_closed_acknowledged": true,
+    "capture_end": "owner returned to Jumpdrive; original capture receipt retained separately"
+  },
+  "recovery": {
+    "passed": true,
+    "region_count": 14,
+    "read_only": true,
+    "protected_nonboot_regions_byte_identical": true,
+    "m68_data_clean_bit": true,
+    "n45_data_clean_bit": true,
+    "n45_readonly_root_attributes": "0x800; unchanged accepted baseline, not repaired",
+    "7e18_fsck_root_exit": 0,
+    "7e18_fsck_data_exit": 0,
+    "automount_resumed": true
+  },
+  "evidence": {
+    "work/queued-candidates-20261006-001/n45-window1/owner-acceptance.json": "5ad9c6e64b7ff8c5854b609d927ca1045308ecb8d318e308f7e9c29beb86cf66",
+    "work/queued-candidates-20261006-001/n45-window1/report.json": "261a11d3449adf9b991254d313f9caedcf06410c99bc6ae0422fb940c8510ef9",
+    "work/queued-candidates-20261006-001/recovery-n45-1/report.json": "58f7e0355bedc818046cf7d66e6ec16f6259102ce585fd50ddf8492cd1d1f55e",
+    "work/queued-candidates-20261006-001/n45-trial-cow2/manifest.json": "4ceb2cc1db1fdfd88dc45872fcb97906615ea1d75555981e5e4429bcdbebb917"
+  }
+}

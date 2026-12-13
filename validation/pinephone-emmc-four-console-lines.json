@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "private_qemu_report": "work/native-xnu-console-fourlines-run-001/report.json",
+  "private_physical_observation": "work/native-xnu-console-fourlines-physical-001/attempt-002/observation.json",
+  "diagnostic": {
+    "kernel_sha256": "9014b11ac490e169e4e190f925669c9f5f610bb4c3b33cbb09f501a6ecb867a9",
+    "console_module_sha256": "722ccf26e779bdf208ee86567764a95138a1466a3d22f9ff4b53948687624c36",
+    "capture_limit_bytes": 512,
+    "terminal_after_newlines": 4,
+    "qemu_captured_bytes": 237,
+    "qemu_uart_bytes_matched": true,
+    "qemu_report_sha256": "943a249999fc1a1d722a0febb3bdf518afa7411e475f548aa35bf07a12e304d6"
+  },
+  "physical_observation": {
+    "camera_loader_frame_19_sha256": "500b97b52c7a1e00108fee0a24c86bc3eb358ad3a3c7ce8011caaec46888d5af",
+    "camera_later_frame_20_sha256": "0b3787aca25360c641a755c7a2b113256c3597706a10434d0ed1746112c9c0cf",
+    "loader_text_readable_in_frame_19": "AARCH32 KERNEL HANDOFF / ENTERING XNU",
+    "later_rows_consistent_with_loader_text": true,
+    "four_original_console_lines_observed": false,
+    "original_console_entry_proven": false,
+    "usb_export_absent_from_sample": 11,
+    "usb_export_returned_at_sample": 42,
+    "selector_marker_after": "D",
+    "observation_sha256": "5693323e8dcdee342274f20baf504b77e6ddadc37c1b6621c198338a7d1fb8cf"
+  },
+  "restoration": {
+    "kernel_sha256": "5b8e93c1df8573fa2029ac7aba7dca17a9a94b983c0e598b9693e9b223a3ab29",
+    "console_module_sha256": "30bd43589eda33ffb7702ad9c85d82a8045e6dd02a6189f3b4ed4b4e727a4411",
+    "all_host_partitions_unmounted": true,
+    "jumpdrive_returned": true
+  },
+  "interpretation": "The four-line diagnostic succeeds in QEMU. The phone camera instead retains the loader's two-line handoff view, so original physical console output remains unproven."
+}

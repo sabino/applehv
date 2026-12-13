@@ -1,0 +1,94 @@
+{
+  "date": "2026-10-07",
+  "issue": "AHV-036",
+  "kind": "Proven bulk OUT RXCSR read-only FIFOFull correction",
+  "passed": true,
+  "hardware_executed": true,
+  "hardware_acceptance_complete": false,
+  "profile": "iphone313-emmc-usb-rxcsr1",
+  "changes": [
+    "Clear only RXPKTRDY and read-only FIFOFull from consumed bulk OUT acknowledgement command",
+    "Preserve WZC fields, transfer ownership/backpressure/cancellation and strict native writable masks"
+  ],
+  "proven_fault": {
+    "prior_trial": "iphone313-emmc-usb-tail1",
+    "sequence": 915,
+    "register": "RXCSR0x86",
+    "command": "0x0046",
+    "strict_allow_mask": "0x11fd",
+    "forbidden_read_only_bit": "0x0002",
+    "rejected_before_mmio": true,
+    "raw_RXCSR_and_payload_size_not_retained": true
+  },
+  "tests": {
+    "full_make_pass": true,
+    "ctests": 65,
+    "python_tests": 763,
+    "skips": 0,
+    "focused_python_tests": 7,
+    "actual_native_backend_pio_asan_ubsan_pass": true,
+    "old_source_fault_reproduced": true,
+    "short_packet_exactly_once_backpressure_cancellation": true,
+    "no_fake_in_ack": true,
+    "repository_audit_pass": true
+  },
+  "build": {
+    "manifest_sha256": "009ee7af19fdd2ad5c1128a66e3459f982b732bc5ba0d9a8d88957e2bee5979a",
+    "usb_bytes": 113113,
+    "usb_sha256": "ce8c8ed0b05379453f4ec44d7fc22d742eadc0fe96e6383ba99a34a711099dac",
+    "usb_slot_bytes": 131072,
+    "usb_slot_headroom": 17956,
+    "accepted_input_rebuilt_identically": true,
+    "kernel_delta_bytes_from_old_trace": 0,
+    "apple_userland_text_changes": 0,
+    "writes_volatile_only": true,
+    "runtime_cutoff_seconds": 120
+  },
+  "trial_safety": {
+    "early_watchdog_seconds": 16,
+    "finite_pet_seconds": 120,
+    "transport_cutoff_seconds": 80,
+    "RTC_T_F": true,
+    "RAM_only_guest_writes": true,
+    "production_watchdogs_unchanged": true
+  },
+  "physical_pending": [
+    "stable usbmuxd connection",
+    "local lockdownd pairing/info/syslog/AFC"
+  ],
+  "evidence": {
+    "work/usb-rxcsr-20261007-001/build-receipt.json": "e3693ae962497f91d221968226faa79dccabcd68223c6a98995724a382991107",
+    "work/usb-rxcsr-20261007-001/profile-build-receipt.json": "d7dc2aeae54e07aaf41a87856471f4513d70f2c009636593f206eef8397a3c7e",
+    "work/usb-rxcsr-20261007-001/frozen-receipt.json": "9c5845dce77647d1c66350295e9adef5dbbeea9d40027f6fdb820f20485a6a36",
+    "work/usb-rxcsr-20261007-001/fixture-receipt.json": "c6488f7722765931a35895cad9e64741a08f8829ada4a848685426be9cd4f81c",
+    "work/usb-rxcsr-20261007-001/make-test.log": "1ee58aef6f131f27c12671a7953878ebb6e154e4f638ef369579efd0ec6b82cb",
+    "work/usb-rxcsr-20261007-001/audit.json": "bf8920e810254fa94ee3cdbeca8180872b9a4fd34fba197708bde8d32e2f401a",
+    "work/usb-rxcsr-20261007-001/usb-rxcsr1-router1.json": "22da54c4009a6860688e21db7373a2e6dc8f1fd89baf4d583682736b6eb2a6b5",
+    "work/emmc-boot-20261006-001/recovery-usb-rxcsr1/report.json": "b8cdc75391af46008801024d21640779cf9389a3cdc75c8ca195bb76812b1b7b",
+    "work/emmc-boot-20261006-001/usb-rxcsr-run1/report.json": "ae18b04ef49577089e732f01cc329400241fb641b7a636a1f61bf6436705b096",
+    "work/usb-rxcsr-20261007-001/run1-analysis.json": "82b5774b1e20e2c2a7a5648856653cf6666a4375d31f89d0e9df34541d2c57fc",
+    "work/usb-rxcsr-20261007-001/run1-analysis.md": "e6b06ba750e8061edc6632b228c03fc1f227b82f883ae2bceb950dd11af7464f",
+    "work/usb-rxcsr-20261007-001/host-probe-run1/report.json": "66561fcbda39fc2648f51c41c16620469cb2f8692a0eb76bbc1b20aedd98b0dd"
+  },
+  "enumeration_acceptance_pass": true,
+  "physical_result": {
+    "host_lsusb_native_device": true,
+    "VID_PID": "05ac:1290",
+    "stock_usbmuxd_add_remove_microseconds": 11169,
+    "configuration_9_62_and_set_configuration_1_0_1": true,
+    "first_error_sequence": 946,
+    "first_error": -5,
+    "first_error_source": "STATE",
+    "bulk_operation_or_endpoint_not_retained": true,
+    "EP0_qualifier_stall_expected": true,
+    "late_probe_device_commands": 0,
+    "pairing_attempted": false,
+    "automatic_jumpdrive_recovery": true,
+    "protected_intervals": 12,
+    "verified_staged_files": 683,
+    "protected_regions_byte_identical": true,
+    "photos_preserved": true,
+    "filesystems_clean": true,
+    "automount_resumed": true
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "source": "work/iphone313-qemu-20261002-001/build_swp_integration.py",
+      "snapshot": "historical/build-sources/iphone313-qemu-20261002-001/build_swp_integration.py",
+      "source_sha256": "9b72a73b8eb2087fd096ace21bd1d9c3122f8a30b52112d3964b8c407ac445f0",
+      "snapshot_sha256": "9b72a73b8eb2087fd096ace21bd1d9c3122f8a30b52112d3964b8c407ac445f0",
+      "change": "Unmodified source snapshot."
+    },
+    {
+      "source": "work/iphone313-qemu-20261002-001/stage4-input-power1/bind_touch.py",
+      "snapshot": "historical/build-sources/iphone313-qemu-20261002-001/stage4-input-power1/bind_touch.py",
+      "source_sha256": "f15755f2cdda36f9f06cd9e1953825d6be5377a3141f4680c96e304d50acbc32",
+      "snapshot_sha256": "f15755f2cdda36f9f06cd9e1953825d6be5377a3141f4680c96e304d50acbc32",
+      "change": "Unmodified source snapshot."
+    },
+    {
+      "source": "work/iphone313-camera-20261003-001/build_camera_qemu12_clean.py",
+      "snapshot": "historical/build-sources/iphone313-camera-20261003-001/build_camera_qemu12_clean.py",
+      "source_sha256": "70d3d551f9c7e3cd4ad3d5770344daa597d06a9772d961b74946123cf7477258",
+      "snapshot_sha256": "70d3d551f9c7e3cd4ad3d5770344daa597d06a9772d961b74946123cf7477258",
+      "change": "Unmodified source snapshot."
+    },
+    {
+      "source": "work/iphone313-camera-20261003-001/build_profile16_native_halt.py",
+      "snapshot": "historical/build-sources/iphone313-camera-20261003-001/build_profile16_native_halt.py",
+      "source_sha256": "985befbd7715c65abc8a7e2bcc6d55423299e6fd08830dcfa8b52fc59cc823b4",
+      "snapshot_sha256": "985befbd7715c65abc8a7e2bcc6d55423299e6fd08830dcfa8b52fc59cc823b4",
+      "change": "Unmodified source snapshot."
+    },
+    {
+      "source": "work/iphone313-camera-20261003-001/input_builder.generated.py",
+      "snapshot": "historical/build-sources/iphone313-camera-20261003-001/input_builder.generated.py",
+      "source_sha256": "b949a6b467a1936f4e60385e50d6d578c5a9fe08692c9fb655ec88afeea49c95",
+      "snapshot_sha256": "0bbad6754955015c0c29e7a56436262efa66a7fdeb2759c15fb3f4a436f391d9",
+      "change": "Two absolute owner paths replaced with repository-relative paths."
+    },
+    {
+      "source": "work/owner-feedback-20261005-001/build_profile_trial5.py",
+      "snapshot": "historical/build-sources/owner-feedback-20261005-001/build_profile_trial5.py",
+      "source_sha256": "70a90d96bc30746e921f4498a8394fe6d00cce02c93b5df8590bd29b1938bdf3",
+      "snapshot_sha256": "70a90d96bc30746e921f4498a8394fe6d00cce02c93b5df8590bd29b1938bdf3",
+      "change": "Unmodified source snapshot."
+    },
+    {
+      "source": "work/owner-feedback-20261005-001/prepare_legacy_candidates2.py",
+      "snapshot": "historical/build-sources/owner-feedback-20261005-001/prepare_legacy_candidates2.py",
+      "source_sha256": "c4a5eca1ac81ad6f43cbb369c0719bf00cf2c1c9152e0bd5ffca5272e854245b",
+      "snapshot_sha256": "c4a5eca1ac81ad6f43cbb369c0719bf00cf2c1c9152e0bd5ffca5272e854245b",
+      "change": "Unmodified source snapshot."
+    },
+    {
+      "source": "work/owner-feedback-20261005-001/build_camera_manual2.py",
+      "snapshot": "historical/build-sources/owner-feedback-20261005-001/build_camera_manual2.py",
+      "source_sha256": "8a4bbf6d7f615a68a47c5cad62f4646134dcd5f14bc7287b2df387a97d7e09c4",
+      "snapshot_sha256": "8a4bbf6d7f615a68a47c5cad62f4646134dcd5f14bc7287b2df387a97d7e09c4",
+      "change": "Unmodified source snapshot."
+    },
+    {
+      "source": "work/queued-candidates-20261006-001/prepare_7e18_base1.py",
+      "snapshot": "historical/build-sources/queued-candidates-20261006-001/prepare_7e18_base1.py",
+      "source_sha256": "0c4b381e30a9ef03a72f6dd436336ee5340fb7796011b9edb283fa08ecfc0849",
+      "snapshot_sha256": "0c4b381e30a9ef03a72f6dd436336ee5340fb7796011b9edb283fa08ecfc0849",
+      "change": "Unmodified source snapshot."
+    },
+    {
+      "source": "work/queued-candidates-20261006-001/prepare_n45_trial2.py",
+      "snapshot": "historical/build-sources/queued-candidates-20261006-001/prepare_n45_trial2.py",
+      "source_sha256": "840fd3769c0475862ab3cddf27d93f069862aabdb0714489b69a1be1e6aeebf8",
+      "snapshot_sha256": "a30e7d9f467ce2aa9ea54ae68459eb8b3077736c7dcbc10c87197a18872df0bd",
+      "change": "Compare the legacy policy stub by SHA-256 instead of a byte literal."
+    },
+    {
+      "source": "work/queued-candidates-20261006-001/prepare_m68_profile2.py",
+      "snapshot": "historical/build-sources/queued-candidates-20261006-001/prepare_m68_profile2.py",
+      "source_sha256": "03262dfe6cebfaade0336347bf68533428c206ac393455af21492db85cd8f899",
+      "snapshot_sha256": "03262dfe6cebfaade0336347bf68533428c206ac393455af21492db85cd8f899",
+      "change": "Unmodified source snapshot."
+    },
+    {
+      "source": "work/emmc-boot-20261006-001/build_production313_v2.py",
+      "snapshot": "historical/build-sources/emmc-boot-20261006-001/build_production313_v2.py",
+      "source_sha256": "891a3c8d230fb4c5ec3e33e0c056020d3ffdfddce8556d35373d5a5b874aa2aa",
+      "snapshot_sha256": "891a3c8d230fb4c5ec3e33e0c056020d3ffdfddce8556d35373d5a5b874aa2aa",
+      "change": "Unmodified source snapshot."
+    },
+    {
+      "source": "work/emmc-boot-20261006-001/build_legacy_production.py",
+      "snapshot": "historical/build-sources/emmc-boot-20261006-001/build_legacy_production.py",
+      "source_sha256": "ce32848913c442834ff2140fdfbe2877354202d8fbdb7497c966f93a3091c5b4",
+      "snapshot_sha256": "ce32848913c442834ff2140fdfbe2877354202d8fbdb7497c966f93a3091c5b4",
+      "change": "Unmodified source snapshot."
+    },
+    {
+      "source": "work/emmc-boot-20261006-001/relink_camera_adopt1.py",
+      "snapshot": "historical/build-sources/emmc-boot-20261006-001/relink_camera_adopt1.py",
+      "source_sha256": "c06a76667980fbbee05a8a9c363c860beeb0471a8105cbf31547c840da757400",
+      "snapshot_sha256": "c06a76667980fbbee05a8a9c363c860beeb0471a8105cbf31547c840da757400",
+      "change": "Unmodified source snapshot."
+    },
+    {
+      "source": "work/emmc-boot-20261006-001/relink_camera_input.py",
+      "snapshot": "historical/build-sources/emmc-boot-20261006-001/relink_camera_input.py",
+      "source_sha256": "de3b935d0249841d36e6e55aed87f5887796801eced0681e6c72b54aea6aa047",
+      "snapshot_sha256": "de3b935d0249841d36e6e55aed87f5887796801eced0681e6c72b54aea6aa047",
+      "change": "Unmodified source snapshot."
+    },
+    {
+      "source": "work/emmc-boot-20261006-001/prepare_camera_adopt_trial1.py",
+      "snapshot": "historical/build-sources/emmc-boot-20261006-001/prepare_camera_adopt_trial1.py",
+      "source_sha256": "7d8b8ff4a029d2a0f8f10e1a38c9ae1ab75d002b482722a5ab8279aea7d02a2b",
+      "snapshot_sha256": "7d8b8ff4a029d2a0f8f10e1a38c9ae1ab75d002b482722a5ab8279aea7d02a2b",
+      "change": "Unmodified source snapshot."
+    },
+    {
+      "source": "work/daily-profiles-20261007-001/build_m68_camera_adopt.py",
+      "snapshot": "historical/build-sources/daily-profiles-20261007-001/build_m68_camera_adopt.py",
+      "source_sha256": "144e6e65b3b6ffff2726a20015d3dc9e4a5717ebf381320cf4c642d04ad08a5a",
+      "snapshot_sha256": "144e6e65b3b6ffff2726a20015d3dc9e4a5717ebf381320cf4c642d04ad08a5a",
+      "change": "Unmodified source snapshot."
+    },
+    {
+      "source": "work/daily-profiles-20261007-001/build_daily_profiles.py",
+      "snapshot": "historical/build-sources/daily-profiles-20261007-001/build_daily_profiles.py",
+      "source_sha256": "390369aede208abdc937adf957ee1c8844815e08741ca0422503dbe70c27ec87",
+      "snapshot_sha256": "390369aede208abdc937adf957ee1c8844815e08741ca0422503dbe70c27ec87",
+      "change": "Unmodified source snapshot."
+    }
+  ]
+}

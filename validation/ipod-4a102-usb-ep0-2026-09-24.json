@@ -1,0 +1,53 @@
+{
+  "date_utc": "2026-09-24",
+  "issue": "AHV-004",
+  "target": "N45AP iPod1,1, iPhone OS 1.1.4 build 4A102",
+  "external_qemu_branch": "applehv/4a102-usb",
+  "external_qemu_commit": "d0ce12644dd985d2fd79a2477cb9f124fd2c6530",
+  "external_qemu_tree": "fad2e1376a832c30632a06fc71cac1bbb41c43be",
+  "qemu_binary_sha256": "6f3e243e20b2bad28c916ffcea0d74f5a0111d568721a056f8e70ba9fa54f47f",
+  "synthetic_checks": {
+    "commands": [
+      "python3 scripts/check_qemu_usb_setup.py vendor/qemu-ios/build-applehv/qemu-system-arm",
+      "python3 scripts/check_qemu_usb_cable.py vendor/qemu-ios/build-applehv/qemu-system-arm",
+      "python3 scripts/check_qemu_power.py vendor/qemu-ios/build-applehv/qemu-system-arm"
+    ],
+    "all_passed": true,
+    "cpu_executed": false,
+    "setup_remaining_bytes": 56,
+    "guest_in_packet_bytes": 18,
+    "out_status_zero_length_accepted": true,
+    "out_data_dma_checked": true,
+    "unarmed_and_malformed_transfer_rejected": true,
+    "invalid_dma_rejected": true,
+    "interrupt_acknowledgment_checked": true
+  },
+  "real_guest_probe": {
+    "private_directory": "work/ipod-4a102-run-032",
+    "probe_sha256": "affc9102f8122e55af901136ca91659a0d8b86dc4f597dc75df3f538eec13434",
+    "trace_sha256": "8c8b14235514d889a8184dce4a3498a94d965f3821f928907ae2961ccba04ad6",
+    "serial_sha256": "1fbf7c4f5249c1eac52fcb89923fcbfe77861db666fc85559beb84d57e863907",
+    "qemu_exit_code": 0,
+    "host_bus_reset_handled": true,
+    "setup_packet": "8006000100001200",
+    "setup_interrupt_acknowledged": true,
+    "guest_in_transfer_size": 18,
+    "device_descriptor_length": 18,
+    "device_descriptor_first_four_bytes": "12010002",
+    "descriptor_synthesized_by_host": false,
+    "in_completion_acknowledged": true,
+    "out_zero_length_status_acknowledged": true,
+    "out_endpoint_zero_rearmed": true
+  },
+  "repository_checks": {
+    "make_test_python": "73 passed",
+    "make_test_ctest": "3 passed",
+    "audit_repo": "passed"
+  },
+  "usb_enumeration_completed": false,
+  "usb_mux_transport_completed": false,
+  "lockdown_exchange_completed": false,
+  "activation_state_changed": false,
+  "iphone_firmware_booted": false,
+  "pinephone_accessed": false
+}

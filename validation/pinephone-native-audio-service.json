@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-020",
+  "scope": "IOAudio2 publication and original media startup; no playback sink",
+  "source_sha256": {
+    "platform/native/pinephone-xnu-audio/service.c": "c4253bc71bc4b14c11805835a124cf49074b9078cf9ffa241d4913eaefc63216",
+    "platform/native/pinephone-xnu-audio/service.h": "d58bcbaa536868a9cabddac3cbe328a05c1b116fdfe7a7881757f1fe567042b8",
+    "platform/native/pinephone-xnu-audio/service-entry.S": "f505d56aae7d1631e68edc7c6e86e0cac88c0fcf9fa3f3c8ecb5af0930113739"
+  },
+  "object_sha256": "a561f0fa3083ce9a0a38dca32788b883a22f26ebba7834f1c8838ae94227e54b",
+  "public_service_run": {
+    "path": "work/native-audio-publication-run-002",
+    "elapsed_seconds": 81.42728596300003,
+    "exit_code": 0,
+    "inputs_unchanged": true,
+    "card_unchanged": true,
+    "uart_sha256": "726b9f60eb53ca117e6a06101ab61c2ed500f65213d7d965d66f5d0c0a6715b9",
+    "service_published": true,
+    "output_stream_mapped": true,
+    "mediaserverd_thread_count": 14,
+    "framebuffer": "console text"
+  },
+  "prototype_enumeration_run": {
+    "path": "work/native-audio-enumeration-002",
+    "elapsed_seconds": 47.78579908297979,
+    "inputs_unchanged": true,
+    "gdb_exit_code": 0,
+    "qemu_exit_code": 0,
+    "device_count": 1,
+    "device_list_bytes": 4,
+    "default_output_id": 257,
+    "query_status": 0,
+    "mecca_active_object_nonnull": true
+  },
+  "separate_display_capture": {
+    "path": "work/native-display-frame-capture-001/frame-04.png",
+    "sha256": "10f958f406e854aaa40588d5ee859a20fa7df030521cf17b003f8b9b42d578f0",
+    "observation": "original Connect to iTunes/setup graphic in one private QEMU frame; capture metadata identifies the default CoreSurface",
+    "physical_pinephone_executed": false,
+    "stable_graphical_boot": false,
+    "home_screen_or_touch_validated": false
+  },
+  "separate_graphical_boot_run": {
+    "path": "work/native-graphical-boot-run-001",
+    "elapsed_seconds": 110.46167233001324,
+    "qemu_exit_code": 0,
+    "inputs_unchanged": true,
+    "card_unchanged": true,
+    "observation": "externally preloaded Apple logo early, UART output continued after console claim, final framebuffer black",
+    "identified_failure": "default CoreSurface backing aliased scanout; black nondefault copy overwrote the shared buffer",
+    "correction": {
+      "state": "built and focused host regression passed",
+      "binding": "required page-aligned default_surface_physical_address, nonoverlapping with scanout",
+      "copy_policy": "copy every selected surface including the default",
+      "live_retest_path": "work/native-display-separated-run-001",
+      "live_retest_elapsed_seconds": 110.06331590600894,
+      "live_retest_qemu_exit_code": 0,
+      "live_retest_inputs_unchanged": true,
+      "live_retest_card_sha256_before_after": "678fed28339aac1d7c9322b4b1816f6e42272002d6155534068c8938b22d486e",
+      "live_retest_springboard": {
+        "pid": 15,
+        "thread_count": 7
+      },
+      "live_retest_mediaserverd": {
+        "pid": 24,
+        "thread_count": 14
+      },
+      "live_retest_final_framebuffer": "black",
+      "live_retest_in_progress": false,
+      "separately_requested_prototype_window_running": true,
+      "prototype_window_output_reviewed": false
+    }
+  },
+  "apple_executed": true,
+  "native_springboard_rendered": false,
+  "playback_sink_implemented": false,
+  "stream_start_exercised": false,
+  "physical_pinephone_executed": false,
+  "tests": {
+    "ctest": 9,
+    "python": 207,
+    "passed": true,
+    "log": "work/native-graphics-handoff-tests-002.log",
+    "log_sha256": "2744454a377130ecd6ad2f7af9f55362a1c95a145a7549831c7d680b676d6dfe"
+  },
+  "documentation": "docs/61-native-audio-provider.md",
+  "separate_mapped_scanout_capture": {
+    "path": "work/native-display-mapped-capture-001",
+    "elapsed_seconds": 57.77796668000519,
+    "gdb_exit_code": 0,
+    "qemu_exit_code": 0,
+    "inputs_unchanged": true,
+    "snapshot_card_sha256_before_after": "678fed28339aac1d7c9322b4b1816f6e42272002d6155534068c8938b22d486e",
+    "method": "the private copy maps the original IOMemoryDescriptor, obtains its virtual address, performs bounded copy, and releases the mapping; read-only GDB stops after the copy and QMP captures scanout plus default backing",
+    "observations": [
+      "sequences 1-2 show externally preloaded Apple logo on scanout",
+      "sequences 3-4 show original Connect to iTunes/setup pixels on scanout from nondefault surfaces while default backing retains logo bytes",
+      "sequences 5-8 show setup pixels on scanout; sequence 5 selects default surface and its backing then matches scanout bytes"
+    ],
+    "input_hashes_unchanged": true,
+    "physical_pinephone_executed": false,
+    "stable_graphical_boot": false,
+    "home_screen_or_touch_validated": false,
+    "scanout_screenshots": [
+      "work/native-display-mapped-capture-001/scanout-seq1.png",
+      "work/native-display-mapped-capture-001/scanout-seq3.png",
+      "work/native-display-mapped-capture-001/scanout-seq5.png",
+      "work/native-display-mapped-capture-001/scanout-seq8.png"
+    ]
+  },
+  "later_mapped_copy_black_transition": {
+    "path": "work/native-display-mapped-copy-run-001",
+    "observation": "near 80 seconds, current_surface becomes null and the guest submits opaque black; default backing still contains setup pixels, and all four sampled provider power fields equal 1",
+    "cause": "the reason for the guest blank submission is unknown; lock/sleep or another UI transition is not established",
+    "stable_graphical_boot": false
+  },
+  "current_prototype_window": {
+    "path": "work/native-graphical-visible-003",
+    "state": "QEMU intentionally paused at sequence 5 on the setup frame for inspection",
+    "qemu_alive_at_inspection": true,
+    "gdb_exit_code": 0,
+    "native_guest_input_implemented": false,
+    "interactive_session_established": false,
+    "physical_pinephone_executed": false,
+    "title": "AppleHV - Setup breakpoint (paused for inspection)"
+  }
+}

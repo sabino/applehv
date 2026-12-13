@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "private_stage_report": "work/native-xnu-uart-map-001/stage-report.json",
+  "private_qemu_report": "work/native-xnu-uart-map-run-001/report.json",
+  "private_physical_observation": "work/native-xnu-uart-map-physical-001/observation.json",
+  "diagnostic": {
+    "kernel_sha256": "1ec7f3a140e4147d144a61a0b5e450a0bb6dde7b9eb95eeae278d74f08e83930",
+    "console_module_sha256": "5d5ea4a0af0a0d69f255c8c1b77e054b69d66e7c967e719b78a7eb9299385ac3",
+    "purple_after_printf_init_rows": [96, 111],
+    "magenta_before_ml_io_map_rows": [144, 159],
+    "yellow_after_ml_io_map_rows": [176, 191],
+    "cyan_before_pe_init_kprintf_rows": [224, 239],
+    "lime_before_serial_init_rows": [304, 319],
+    "terminal_after_ml_io_map_return": true,
+    "qemu_five_markers": true,
+    "qemu_report_sha256": "bf1abba490cb1e5f621c22cb867ee1b2771b12d39b714f17d8b0635b4bc88d4d",
+    "stage_report_sha256": "290025d18261b4f798d9cf0657cd8864e473db08ce3de55fe2601d63394daa87"
+  },
+  "physical_observation": {
+    "camera_entry_frame_21_sha256": "72d4489c86301d566d6e92fae23916f6e90928930e374868f26a844ca58c6bf7",
+    "camera_entry_frame_25_sha256": "f12f8c85a1f98d1e7bfe96d7e0b6fa9a4d597abb41b9790d980b5dccda6f7797",
+    "purple_marker_observed": true,
+    "magenta_marker_observed": true,
+    "yellow_marker_observed": false,
+    "cyan_marker_observed": true,
+    "lime_marker_observed": true,
+    "original_ml_io_map_entry_supported": true,
+    "original_ml_io_map_return_supported": false,
+    "original_console_text_observed": false,
+    "usb_export_absent_at_sample": 8,
+    "usb_export_returned_at_sample": 40,
+    "selector_marker_after": "D",
+    "observation_sha256": "de0f094b0dfa18c3688ded7ca0dbfc15e20080637194e09ce01282b37f90b733"
+  },
+  "restoration": {
+    "kernel_sha256": "5b8e93c1df8573fa2029ac7aba7dca17a9a94b983c0e598b9693e9b223a3ab29",
+    "console_module_sha256": "30bd43589eda33ffb7702ad9c85d82a8045e6dd02a6189f3b4ed4b4e727a4411",
+    "all_host_partitions_unmounted": true,
+    "jumpdrive_returned": true
+  },
+  "interpretation": "Physical XNU enters original ml_io_map for the UART; its return was not observed. An internal checkpoint is needed to identify the failing subpath."
+}

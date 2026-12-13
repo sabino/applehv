@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "question": "Do first-print diagnostic rendering, direct console dispatch, log bypass or copied source bytes cause the physical undefined-instruction state?",
+  "method": "Cumulative private no-op callback controls, each QEMU-tested with normal and synthetic exception variants before a one-shot physical run. Same spatial vector recorder throughout.",
+  "decoder": {
+    "path": "work/native-xnu-firstprint-isolate-008/decode-physical.py",
+    "sha256": "38763a44e7101372c098b72a9fa047e4ee20b050b5cec5efce107019e770d590"
+  },
+  "stages": [
+    {
+      "stage": "006",
+      "change": "diagnostic capture-entry renderer replaced by Thumb bx lr; direct dispatch, log bypass and copied Darwin string remain",
+      "build": {
+        "path": "work/native-xnu-firstprint-isolate-006/build-report.json",
+        "sha256": "da899ad1e9dc9c8711e7969a12a18f9a556212b7625139f08ddcae7046362ff4"
+      },
+      "qemu_normal": {
+        "path": "work/native-xnu-firstprint-isolate-006/normal-qemu/report.json",
+        "sha256": "faa4cda7de1669c7182c84118857a2369bb359a2bd6736767b4c95788b758343"
+      },
+      "qemu_data_abort": {
+        "path": "work/native-xnu-firstprint-isolate-006/fault-qemu/report.json",
+        "sha256": "910a44e117c320e7544f123e33c5d4918a4ac716cc133c8943ccbeb73b5b7d30"
+      },
+      "qemu_thumb_undefined": {
+        "path": "work/native-xnu-firstprint-isolate-006/undef-qemu/report.json",
+        "sha256": "5e2b8f3cfc78a7dbcfbb3194a72978d72021d68d16ca19bfb3f286f865f01522"
+      },
+      "physical_observation": {
+        "path": "work/native-xnu-firstprint-isolate-physical-006/observation.json",
+        "sha256": "40e217b23740ceb32b801300e05d3e351db96ab1f530431c580afe4924a33ee1"
+      },
+      "physical_frame_18": {
+        "path": "work/native-xnu-firstprint-isolate-physical-006/frame-18.jpg",
+        "sha256": "84dfa57e1fa93d93c29b2ec75a27f18f84d698244a4f0f14853224ec9741190a"
+      },
+      "photo_decode": {
+        "path": "work/native-xnu-firstprint-isolate-physical-006/photo-decode.json",
+        "sha256": "831c6d2e4228b9579b5cde41177872efb05bc76b5d19281b302979c39a2b24ef"
+      },
+      "restoration": {
+        "path": "work/native-xnu-firstprint-isolate-physical-006/restoration.json",
+        "sha256": "d7b7ceae31d550a6f656339c1a7cfb5da7481f5efd59d4f39d85921f836d1c05"
+      },
+      "phone_vector_class": "undefined instruction, row32 only",
+      "raw_lr_und_camera_candidate": "0xc00e33fc",
+      "interrupted_svc_lr_camera_candidate": "0xc03e7bf4",
+      "decoded_frames": "10..20",
+      "jumpdrive_return_sample": 32
+    },
+    {
+      "stage": "007",
+      "change": "original _cnputc dispatch Thumb BL restored; no-op callback, log bypass and copied Darwin string remain",
+      "build": {
+        "path": "work/native-xnu-firstprint-isolate-007/build-report.json",
+        "sha256": "71da5a6b72319bd5050cf76d9d049153023477840cd4be4da7c0a1ee797b38ce"
+      },
+      "qemu_normal": {
+        "path": "work/native-xnu-firstprint-isolate-007/normal-qemu/report.json",
+        "sha256": "ab7a6fd63db5cb87151d156002b04ed55bd71d2ab3db982c5e17339837ff42da"
+      },
+      "qemu_data_abort": {
+        "path": "work/native-xnu-firstprint-isolate-007/fault-qemu/report.json",
+        "sha256": "1148861fdaf8fd041f1e18c1c22da270295bc31df300ff8b96a3011c4d442e3d"
+      },
+      "qemu_thumb_undefined": {
+        "path": "work/native-xnu-firstprint-isolate-007/undef-qemu/report.json",
+        "sha256": "41993176a9463966e83540de9475b92d39f0f1d6119abd04a715fbbba1c5b3c5"
+      },
+      "physical_observation": {
+        "path": "work/native-xnu-firstprint-isolate-physical-007/observation.json",
+        "sha256": "2a1da231b29b17ce1fa0d570a811bd06632725295c2fb492ee84bff3877d77f5"
+      },
+      "physical_frame_18": {
+        "path": "work/native-xnu-firstprint-isolate-physical-007/frame-18.jpg",
+        "sha256": "1d9308a298f9bb4c9f4059c9ecf53c71301b8efd2c682cb965d7b3d83a77be44"
+      },
+      "photo_decode": {
+        "path": "work/native-xnu-firstprint-isolate-physical-007/photo-decode.json",
+        "sha256": "4be93aa54696c0ddeda501447243df05b4af71bcb45575bbd07915b0b30fce35"
+      },
+      "restoration": {
+        "path": "work/native-xnu-firstprint-isolate-physical-007/restoration.json",
+        "sha256": "c64e2247a85bea49839068ce7def5a95186a1af0b6ff5086b22bef1dba033f57"
+      },
+      "phone_vector_class": "undefined instruction, row32 only",
+      "raw_lr_und_camera_candidate": "0xc00e33fc",
+      "interrupted_svc_lr_camera_candidate": "0xc03e7bf4",
+      "decoded_frames": "10..20",
+      "jumpdrive_return_sample": 32
+    },
+    {
+      "stage": "008",
+      "change": "original log-sink Thumb BL and original Darwin string pointer also restored; no-op callback remains",
+      "build": {
+        "path": "work/native-xnu-firstprint-isolate-008/build-report.json",
+        "sha256": "14100a3fb3ccbeebc192605f5f4cacf5bb6106ffd5665aa4e470806c9b5557ec"
+      },
+      "qemu_normal": {
+        "path": "work/native-xnu-firstprint-isolate-008/normal-qemu/report.json",
+        "sha256": "537407202f69071c5c9e0eddde382c68b7c7f239c1dc82ed37c3461a4d1c312b"
+      },
+      "qemu_data_abort": {
+        "path": "work/native-xnu-firstprint-isolate-008/fault-qemu/report.json",
+        "sha256": "170d19d705913b398c589a2e84956e27d5299537d0c9546e731858a0da629ef3"
+      },
+      "qemu_thumb_undefined": {
+        "path": "work/native-xnu-firstprint-isolate-008/undef-qemu/report.json",
+        "sha256": "e063e29a4f4d987bc71d021b4a210ae5176399e2018af2c11fab03a56e8ab44b"
+      },
+      "physical_observation": {
+        "path": "work/native-xnu-firstprint-isolate-physical-008/observation.json",
+        "sha256": "2572d913185c272e1fa606a1e0b4957ecadbf07e68eded387c6ef82b566901d0"
+      },
+      "physical_frame_18": {
+        "path": "work/native-xnu-firstprint-isolate-physical-008/frame-18.jpg",
+        "sha256": "8696f5cffd8725538ff6d6ba30475d11eb36b9a495d4ac5a9cae77ce69a14f64"
+      },
+      "photo_decode": {
+        "path": "work/native-xnu-firstprint-isolate-physical-008/photo-decode.json",
+        "sha256": "0794be079b41152fca87d56935911d799b03452ddefc389f8531eecb25a80f81"
+      },
+      "restoration": {
+        "path": "work/native-xnu-firstprint-isolate-physical-008/restoration.json",
+        "sha256": "65cd7f2cc5a760cc817395a51ce77b65dc043854fc1826bc6968d95c61bfb41d"
+      },
+      "phone_vector_class": "undefined instruction, row32 only",
+      "raw_lr_und_camera_candidate": "0xc00e33fc",
+      "interrupted_svc_lr_camera_candidate": "0xc03e7bf4",
+      "decoded_frames": "10..20",
+      "jumpdrive_return_sample": 32
+    }
+  ],
+  "phone_after_tests": {
+    "selector": "D",
+    "usb_jumpdrive_export_present": true,
+    "kernel_sha256": "5b8e93c1df8573fa2029ac7aba7dca17a9a94b983c0e598b9693e9b223a3ab29",
+    "console_sha256": "30bd43589eda33ffb7702ad9c85d82a8045e6dd02a6189f3b4ed4b4e727a4411",
+    "all_exported_host_partitions_unmounted": true
+  },
+  "interpretation": "The same physical undefined-instruction class and image-derived LR candidates persist when the diagnostic renderer is a no-op and the original console dispatch, log sink and Darwin string pointer are restored. These print-specific substitutions are not sufficient causes. The actual bad branch, deeper hooks, memory/cache state and unmodeled A64 behavior remain unresolved. QEMU normal runs eventually reach a terminal IRQ in this probe and are not a full boot.",
+  "next_control": "Trace the control-flow source and stack around the inferred Thumb fault site, or compare a less instrumented kernel with the same terminal exception recorder; do not patch the data island or claim native verbose boot."
+}

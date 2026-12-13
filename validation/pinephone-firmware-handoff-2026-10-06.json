@@ -1,0 +1,585 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-056",
+  "environment": "Physical complete eMMC Tow-Boot and SD U-Boot snapshots; eMMC Camera/Photos/full poweroff owner acceptance; original host preservation fixtures",
+  "capture_point": "booti-entry-before-native-initializer",
+  "source_checks": {
+    "make_test_exit": 0,
+    "ctests": 65,
+    "python_tests": 700,
+    "optional_skips": 0,
+    "audit": "pass",
+    "isolated_cpu_dependency": "Unicorn 2.1.4; ignored work directory only",
+    "camera_adapter_fresh_tests": 5
+  },
+  "probe": {
+    "passed": true,
+    "kind": "original-pinephone-handoff-snapshot",
+    "source_sha256": {
+      "platform/baremetal/pinephone-handoff-snapshot/start.S": "fc257b2c6cfc4cf6c3b1e0f67a27c951382795cb40d7cb51baa79310fb124abf",
+      "platform/baremetal/pinephone-handoff-snapshot/probe.c": "0d43654e9eb424c081dc5bdf4106c1cf461fe5e754aa8f49ab5611e6d0436f79",
+      "platform/common/pinephone-handoff/rsb_snapshot.c": "936cb9f48341c3ee837729d905fd1eb0de9dc4bd935c56664b924b5b9437f0df",
+      "platform/baremetal/pinephone-a32-kernel-handoff/trial_watchdog_entry.S": "5a048e0515dbe1cd91a6cf59d02e8764da62181e96d2d609641f8f5c03110cfb",
+      "platform/baremetal/pinephone-handoff-snapshot/link.ld": "a39729b82c6454e2c3d49d6ce7ab029a8c2750401a4088c8d5b0b61b66ab4acf",
+      "platform/common/pinephone-handoff/rsb_snapshot.h": "b721057ae6cd86e226e41b593fc31dfb458ba61690477e3b0feccda36119932a",
+      "applehv/firmware_handoff.py": "c4793f326e73992c12d3ee43e4d4e2f52dab936f14d92dd58eeb41d64940223d",
+      "scripts/build_pinephone_handoff_snapshot.py": "3220c35c2a09e265589389d8716fa883b39b57107ac73f46fcf1f328ab65da6a"
+    },
+    "image_bytes": 14928,
+    "load_address": "0x40080000",
+    "image_sha256": "e6cc7579773c7cc258575dd95ea61301a3c0d31d5720d7dc455566c385aefc07",
+    "plan_sha256": "9f0322cd2984c0e271ffac3e8c73fdebef435937977cf8a581c2b79c94df509c",
+    "capture_point": "booti-entry-before-native-initializer",
+    "mmio_count": 102,
+    "inner_clock_count": 5,
+    "pmic_count": 46,
+    "early_watchdog_seconds": 16,
+    "xnu_executed": false,
+    "hardware_executed": true,
+    "pmic_register_writes": true,
+    "cpu_clock_writes": false,
+    "pmic_power_register_writes": false,
+    "native_rsb_init": true,
+    "pmic_interface_mode": "RSB 0x7c; hardware 0x3a3 assigned runtime 0x2d",
+    "pmic_capture_point": "after-native-rsb-transport-init",
+    "clock_reset_mux_writes": false,
+    "storage_writes": false,
+    "rsb_transport": "Working native reset/mode/runtime-address sequence; RD8; idle configuration restore.",
+    "physical_staged": true
+  },
+  "physical_snapshots": [
+    {
+      "complete": true,
+      "loader": "Tow-Boot 2023.07 007 mmcboot",
+      "uart_sha256": "66506fec94e851eefa7700e3b26d0b64268dbd2df32f9ca9274c4cd68c8e9288",
+      "capture_point": "booti-entry-before-native-initializer",
+      "mmio_capture_point": "booti-entry-before-native-initializer-and-rsb-init",
+      "pmic_capture_point": "after-native-rsb-transport-init",
+      "mmio_records": 102,
+      "inner_clock_records": 5,
+      "inner_clock_available": 0,
+      "pmic_records": 46,
+      "pmic_errors": 0,
+      "rsb_native_init": true,
+      "rsb_idle_configuration_restored": true,
+      "rsb_receive_observation_restore_required": false,
+      "rsb_states": [
+        {
+          "phase": "before",
+          "gate": 137,
+          "reset": 8,
+          "reg00": 0,
+          "reg04": 259,
+          "reg08": 0,
+          "reg0c": 1,
+          "reg10": 62,
+          "reg1c": 121,
+          "reg28": 8142336,
+          "reg2c": 78,
+          "reg30": 2949120
+        },
+        {
+          "phase": "after_native_init",
+          "gate": 137,
+          "reset": 8,
+          "reg00": 0,
+          "reg04": 259,
+          "reg08": 0,
+          "reg0c": 0,
+          "reg10": 62,
+          "reg1c": 121,
+          "reg28": 8142336,
+          "reg2c": 232,
+          "reg30": 2950051
+        },
+        {
+          "phase": "after_reads",
+          "gate": 137,
+          "reset": 8,
+          "reg00": 0,
+          "reg04": 259,
+          "reg08": 0,
+          "reg0c": 0,
+          "reg10": 185,
+          "reg1c": 224,
+          "reg28": 8142336,
+          "reg2c": 139,
+          "reg30": 2949120
+        },
+        {
+          "phase": "after_restore",
+          "gate": 137,
+          "reset": 8,
+          "reg00": 0,
+          "reg04": 259,
+          "reg08": 0,
+          "reg0c": 0,
+          "reg10": 62,
+          "reg1c": 224,
+          "reg28": 8142336,
+          "reg2c": 232,
+          "reg30": 2950051
+        }
+      ],
+      "pmic_register_writes": true,
+      "pmic_power_register_writes": false,
+      "cpu_clock_writes": false,
+      "clock_reset_mux_writes": false,
+      "storage_writes": false,
+      "xnu_executed": false,
+      "sd_present": false,
+      "preceding_phone": "eMMC Jumpdrive 5.7.0+; warm reboot",
+      "automatic_jumpdrive_recovery": true,
+      "recovery_proof": "Full UART: early-WDOG wait, Tow-Boot SPL/router sticky F, Jumpdrive shell",
+      "uart_reader_released": true,
+      "automount_resumed_after_diagnostic": true,
+      "one_final_emmc_probe_budget_consumed": true,
+      "observer_wait_error": "Helper required absent WAIT_FOR_JUMPDRIVE_SHELL marker; capture separately proves recovery; no retry",
+      "camera_rail_state": {
+        "ALDO1": {
+          "enabled": true,
+          "selector": 11,
+          "programmed_millivolts": 1800,
+          "voltage_valid": true
+        },
+        "DLDO3": {
+          "enabled": true,
+          "selector": 21,
+          "programmed_millivolts": 2800,
+          "voltage_valid": true
+        },
+        "ELDO3": {
+          "enabled": false,
+          "selector": 0,
+          "programmed_millivolts": 700,
+          "voltage_valid": true
+        }
+      },
+      "post_run_protected_recovery": "passed: 12 intervals; all protected OS hashes unchanged; clean 7E18 and FAT; automount resumed"
+    },
+    {
+      "complete": true,
+      "loader": "U-Boot 2020.07 SD",
+      "capture_point": "booti-entry-before-native-initializer",
+      "mmio_capture_point": "booti-entry-before-native-initializer-and-rsb-init",
+      "pmic_capture_point": "after-native-rsb-transport-init",
+      "uart_sha256": "175774d943dadea88ccfddc021eca59f361bf208ea95b7a2a5eb380e4399b17e",
+      "mmio_records": 102,
+      "inner_clock_records": 5,
+      "inner_clock_available": 0,
+      "pmic_records": 46,
+      "pmic_errors": 0,
+      "rsb_native_init": true,
+      "rsb_idle_configuration_restored": true,
+      "pmic_power_register_writes": false,
+      "cpu_clock_writes": false,
+      "clock_reset_mux_writes": false,
+      "storage_writes": false,
+      "xnu_executed": false,
+      "sd_present": true,
+      "preceding_phone": "SD Jumpdrive 5.7.0+; warm reboot",
+      "source_count": 1,
+      "automatic_jumpdrive_recovery": true,
+      "seconds_since_source": 25.589,
+      "uart_reader_released": true,
+      "automount_resumed": true,
+      "single_sd_probe_budget_consumed": true,
+      "post_run_protected_recovery": "passed: 14 intervals, 265 boot files, unchanged protected OS/SD bytes and clean 7E18/FAT"
+    }
+  ],
+  "physical_diff": {
+    "path": "validation/pinephone-firmware-handoff-diff-2026-10-07.json",
+    "sha256": "3e73450d9bbc46d6183d415cd150c89a83ee00d92d55e2f2a353b237722707ab",
+    "changed_records": 26,
+    "pmic_changes": 14,
+    "mmio_changes": 12
+  },
+  "driver_normalization_executed": true,
+  "bootloader_written": false,
+  "cpu_clock_changed": false,
+  "protected_os_windows_written": false,
+  "microsd_written": false,
+  "signed_apple_text_changes": 0,
+  "receipts": {
+    "source_tests": {
+      "path": "work/emmc-boot-20261006-001/make-test-camera-adopt1.log",
+      "sha256": "764c159a11545fbeee4551b3bd672721a3f76108d5af191f341eb15d8bc11cab"
+    },
+    "build": {
+      "path": "work/emmc-boot-20261006-001/handoff-snapshot-native1/report.json",
+      "sha256": "138e3ce09839a09a9bd923d6406f04459e9e7e806265ad2b98adcb2a61eabece"
+    },
+    "primary_provenance": {
+      "path": "work/emmc-boot-20261006-001/handoff-primary1/provenance.json",
+      "sha256": "701d365fff6467067ed1e9854f93c3e686f3b94b0a89a6cc070065ec0d138b5b"
+    },
+    "host_stage_restore": {
+      "path": "work/emmc-boot-20261006-001/handoff-prepare2.json",
+      "sha256": "bc4868693b6b260e738e804907ad79e830066611af0b214dcaa8c71fd04d08bf"
+    },
+    "camera_diag_outcome": {
+      "path": "work/emmc-boot-20261006-001/camera-diag-hand1/outcome.json",
+      "sha256": "692e7fb74fb5a83ebce3849da2d9c91455328139423ab3d223febab217fe51df"
+    },
+    "camera_diag_recovery": {
+      "path": "work/emmc-boot-20261006-001/recovery-camera-diag1/report.json",
+      "sha256": "e6288c3e19bbc3c6af980c302733cfaee5fce5997c865f8030e55305ef16b14c"
+    },
+    "source_audit": {
+      "path": "work/emmc-boot-20261006-001/audit-camera-adopt-source1.json",
+      "sha256": "b7cc0becf27451b33481a6607852088e112c71d617650f6a56b2587336bc49f0"
+    },
+    "first_incomplete_probe": {
+      "path": "work/emmc-boot-20261006-001/handoff-emmc1/report.json",
+      "sha256": "0aef6d84f09e1aef5e92d1f6a1dab268936d6b71a86abe22d93a1a68b57cc8d5"
+    },
+    "first_probe_outcome": {
+      "path": "work/emmc-boot-20261006-001/handoff-emmc1/outcome.json",
+      "sha256": "29173c8561020f9ff07010f9f193c170abbbaf617ff8329a2138bee476eece7e"
+    },
+    "first_probe_recovery": {
+      "path": "work/emmc-boot-20261006-001/recovery-handoff2/report.json",
+      "sha256": "91c23b9a251b0a771ee9eecdf392ceea2b60210b50f31ed5486480dac7a500ee"
+    },
+    "cpu_fixture": {
+      "path": "work/emmc-boot-20261006-001/handoff-cpu2.log",
+      "sha256": "42986a1cc38fb69bb8872d081f169633f01c09d18d6c5b96d888399117b1d0d5"
+    },
+    "cpu_dependency_provenance": {
+      "path": "work/emmc-boot-20261006-001/handoff-testdeps2/provenance.json",
+      "sha256": "8a1c0546b44776e46b4f94a0c4f525b670fe59ed6ca4c987fcbd997bfd7c76ba"
+    },
+    "r_ccu_provenance": {
+      "path": "work/emmc-boot-20261006-001/handoff-primary1/r-ccu-provenance.json",
+      "sha256": "de925cb8a380275dbba81c3c4d0c563adfef2691d25095b87d45459ac1833e30"
+    },
+    "second_probe_outcome": {
+      "path": "work/emmc-boot-20261006-001/handoff-emmc2/outcome.json",
+      "sha256": "cec06a6cf489c1e6cbc42a957af753e1162c217b29edc00ef8843d8fa0f25fd5"
+    },
+    "second_probe_uart": {
+      "path": "work/emmc-boot-20261006-001/handoff-emmc2/report.json",
+      "sha256": "4e840a7cd001a232a3295f268604fddbc7465a0f0c67477ff172a5b36fd65ac0"
+    },
+    "second_probe_recovery": {
+      "path": "work/emmc-boot-20261006-001/recovery-handoff3/report.json",
+      "sha256": "634c8ffde353b2a1f9919c3aa9c90b0f12cb9cde28804fc87d56a80a1e512fcc"
+    },
+    "third_trial_host_stage_restore": {
+      "path": "work/emmc-boot-20261006-001/handoff-prepare3.json",
+      "sha256": "2067a2e1853c869bcc06304bd3a43d8a7582d8830e33a4a77ae8b08909498f8a"
+    },
+    "third_trial_stage": {
+      "path": "work/emmc-boot-20261006-001/stage-handoff3/report.json",
+      "sha256": "27d7eda0ff6e86129e8f2e820e49496945e0f9e54a3816d330f61da3a3ba0bb7"
+    },
+    "third_trial_rtc": {
+      "path": "work/emmc-boot-20261006-001/handoff-prepare-rtc3/report.json",
+      "sha256": "2bb9fde572fc1ba8e382f8f0d65b3143da8d0fb895c393d6bbc70fc8dec63aa3"
+    },
+    "third_probe_outcome": {
+      "path": "work/emmc-boot-20261006-001/handoff-emmc3/outcome.json",
+      "sha256": "cf49d7c3331fbd1c177c24ecb7744e3477d18373b0d6b9ab3a345000569347a1"
+    },
+    "third_probe_uart": {
+      "path": "work/emmc-boot-20261006-001/handoff-emmc3/report.json",
+      "sha256": "bfefacc9ca090838f748afe826631e0b2dc11063e4c99aece42daf332c8cdf5f"
+    },
+    "third_probe_recovery_incomplete": {
+      "path": "work/emmc-boot-20261006-001/recovery-handoff4/report.json",
+      "sha256": "9d2bb8a21e4c62ada5c3704373a13a809978d96d297491972cbf7bc1aab01a9d"
+    },
+    "uart_relay_recovery": {
+      "path": "work/emmc-boot-20261006-001/uart-recovery-retry1.json",
+      "sha256": "612d15c68a0bcba7332a8caeadb063ab3721a0a65cd8edcc02c250b2be1b7bf8"
+    },
+    "jumpdrive_retry_identity": {
+      "path": "work/emmc-boot-20261006-001/retry-discovery-summary1.json",
+      "sha256": "566b39dd9c069a0e48776894695673c0f53570482e9643e161a30bbe1064b112"
+    },
+    "post_third_probe_recovery": {
+      "path": "work/emmc-boot-20261006-001/recovery-handoff5/report.json",
+      "sha256": "a66fb89477bf92c8a33f56c35bcc79854829af3a3a2176401577a1208800196b"
+    },
+    "fourth_probe_uart": {
+      "path": "work/emmc-boot-20261006-001/handoff-emmc4/report.json",
+      "sha256": "a7c4230d4c12e89a20f92816c35a9f37558302bf5dc32238804b3067af2047d6"
+    },
+    "fourth_probe_outcome": {
+      "path": "work/emmc-boot-20261006-001/handoff-emmc4/outcome.json",
+      "sha256": "12662df61893ee0fb9e8b7822c63a62822ce047b6b064d5e6c35477c2140aa0f"
+    },
+    "fourth_probe_recovery": {
+      "path": "work/emmc-boot-20261006-001/recovery-handoff6/report.json",
+      "sha256": "0a4b9d938194801728a897881bf630ae281f672e9de1f39d88f594e71dbd6367"
+    },
+    "final_native_host_stage_restore": {
+      "path": "work/emmc-boot-20261006-001/handoff-native-prepare1.json",
+      "sha256": "da2959f6f2536b461524d9c17c1230648029cdb00062fac103d3f65b7c164c04"
+    },
+    "final_native_stage": {
+      "path": "work/emmc-boot-20261006-001/stage-handoff-native1/report.json",
+      "sha256": "51a40020adcefc1b521c7071f914d2ed781fdc2edbb8b6df1bafa532fd506e70"
+    },
+    "final_native_rtc": {
+      "path": "work/emmc-boot-20261006-001/handoff-native-rtc1/report.json",
+      "sha256": "248d1de97e31553bd5679cc48bf07c4ad078f94a68471204ff1ff2ed8175f469"
+    },
+    "final_native_uart": {
+      "path": "work/emmc-boot-20261006-001/handoff-emmc-native1/report.json",
+      "sha256": "78fe2b0ca140c0d42d8a3d457cbf688a038654f7a8d54bd6f342c1cb505300c5"
+    },
+    "final_native_snapshot": {
+      "path": "work/emmc-boot-20261006-001/handoff-emmc-native1/snapshot-final.json",
+      "sha256": "00b987e8df3301b0099c588637655487ab5b1c431bbb0c3a7137c89580d404cd"
+    },
+    "final_native_outcome": {
+      "path": "work/emmc-boot-20261006-001/handoff-emmc-native1/outcome.json",
+      "sha256": "0085334d7ffba2b85565bd9249b2a3dee153e3bb0c5d6937f0e165fda2a92fe6"
+    },
+    "final_native_observer": {
+      "path": "work/emmc-boot-20261006-001/handoff-emmc-native1/boot-outcome.json",
+      "sha256": "50cac7a579065b8bf19c1e44db3f738fe71e1fb16d3c4ae4a180a53536d9c30e"
+    },
+    "camera_adopt_build": {
+      "path": "work/emmc-boot-20261006-001/camera-adopt1/report.json",
+      "sha256": "4f0be5243a221cafe79e9a003f80bffeb2e90996b8e87592142bf78c9292c0f5"
+    },
+    "camera_adopt_input_relink": {
+      "path": "work/emmc-boot-20261006-001/input-camera-adopt1/report.json",
+      "sha256": "f917514f7bd1fee50c15c6ac98657175ec803ee95f0373e2359e2c4b08122f9e"
+    },
+    "camera_adopt_profile": {
+      "path": "work/emmc-boot-20261006-001/iphone313-emmc-camera-adopt1/manifest.json",
+      "sha256": "10ece42c9ef5f6bb574f9f1c55f0e50f93628691b3845137b769b287a0058752"
+    },
+    "camera_adopt_crosslink_tests": {
+      "path": "work/emmc-boot-20261006-001/camera-adopt-build-check1.log",
+      "sha256": "f2a0c07a525815d76d46b58975538446cbded86cd5548be0f9ebe522a82987a3"
+    },
+    "final_native_protected_recovery": {
+      "path": "work/emmc-boot-20261006-001/recovery-handoff-native1/report.json",
+      "sha256": "3027285019a295594b83532841e6720082f085235ac9f2b6388240533ce7921b"
+    },
+    "evidence_audit": {
+      "path": "work/emmc-boot-20261006-001/audit-camera-adopt-evidence1.json",
+      "sha256": "b7cc0becf27451b33481a6607852088e112c71d617650f6a56b2587336bc49f0"
+    },
+    "camera_adopt_stage": {
+      "path": "work/emmc-boot-20261006-001/stage-camera-adopt1/report.json",
+      "sha256": "c43c71138ea83de80984054012b3bcd766cce26cf30ac54877c74f5145973127"
+    },
+    "camera_adopt_router_host_stage_restore": {
+      "path": "work/emmc-boot-20261006-001/camera-adopt-router-prepare1.json",
+      "sha256": "da7fff8d73ca5dc8e4a0f3dcd22aa06fdaf622543ec603739f987f8dcf3041f8"
+    },
+    "camera_adopt_rtc": {
+      "path": "work/emmc-boot-20261006-001/camera-adopt-rtc1/report.json",
+      "sha256": "dc29a92eeab20fbb7c08625ec9e0370280f7e70f002d6e5bb4891b2e13e3121b"
+    },
+    "final_evidence_audit": {
+      "path": "work/emmc-boot-20261006-001/audit-camera-adopt-final1.json",
+      "sha256": "b7cc0becf27451b33481a6607852088e112c71d617650f6a56b2587336bc49f0"
+    },
+    "camera_adopt_hand_boot": {
+      "path": "work/emmc-boot-20261006-001/camera-adopt-hand1/owner-test-start.json",
+      "sha256": "3161515a3553f08cf9ff1ef7ad541ab79188963f2341636565a5dbf3dedb96ad"
+    },
+    "camera_adopt_boot_uart_prefix": {
+      "path": "work/emmc-boot-20261006-001/camera-adopt-hand1/owner-test-start.raw",
+      "sha256": "1cafcad55a79b4d58a247debc7fb2c8ae4fcd5beb63519641026da70b0d78a67"
+    },
+    "camera_adopt_owner_acceptance": {
+      "path": "work/emmc-boot-20261006-001/camera-adopt-hand1/owner-acceptance.json",
+      "sha256": "cb0694a20714cdaa4a8c63fa3e688abbc100eec674e7ea76ffc841b38302e749"
+    },
+    "camera_adopt_uart_closed": {
+      "path": "work/emmc-boot-20261006-001/camera-adopt-hand1/report.json",
+      "sha256": "03eeb6c3386adc69c403cd3635025ccf906d692278c524c527b7277597d643c4"
+    },
+    "camera_adopt_window_closed": {
+      "path": "work/emmc-boot-20261006-001/camera-adopt-window1/report.json",
+      "sha256": "020381db8ecdbf3fa700edcfbb15ca143548f4103d26b1bc8def80d3be2f8b88"
+    },
+    "camera_adopt_protected_recovery": {
+      "path": "work/emmc-boot-20261006-001/recovery-camera-adopt1/report.json",
+      "sha256": "9025a8952feb17a2174e13119eab70a159cad073c89dafbccd80fb7acddfb71c"
+    },
+    "handoff_diff_sd_snapshot": {
+      "path": "work/emmc-boot-20261006-001/handoff-sd-native1/snapshot-final.json",
+      "sha256": "b68aede1cc8d8603877f061d34277a5f52c393d9dcb393a676b0d24f9711df2e"
+    },
+    "handoff_diff_sd_execution": {
+      "path": "work/emmc-boot-20261006-001/handoff-sd-native1/report.json",
+      "sha256": "5989620c43dbff76bab3257bb645021d640e76beb335f31e1e67680b3a75c35e"
+    },
+    "handoff_diff_decoded_diff": {
+      "path": "work/emmc-boot-20261006-001/handoff-diff1.json",
+      "sha256": "e77fd9f50ac4ec0dc69009145ad85b222b36802695a0010627bef7019c8094a6"
+    },
+    "handoff_diff_post_sd_recovery": {
+      "path": "work/emmc-boot-20261006-001/recovery-handoff-sd1/report.json",
+      "sha256": "256f7fe4cf97f20e839350ebdd34fe0830817dc043bdb8425d959462fa53be6b"
+    },
+    "handoff_diff_source_tests": {
+      "path": "work/emmc-boot-20261006-001/make-test-handoff-diff1.log",
+      "sha256": "d9312b4960a74ba2b3a38141f04703af69607939b69103292e378d21a586d94f"
+    },
+    "committed_handoff_diff": {
+      "path": "validation/pinephone-firmware-handoff-diff-2026-10-07.json",
+      "sha256": "3e73450d9bbc46d6183d415cd150c89a83ee00d92d55e2f2a353b237722707ab"
+    },
+    "handoff_diff_audit": {
+      "path": "work/emmc-boot-20261006-001/audit-handoff-diff-final1.json",
+      "sha256": "cbfefb9a69ea448bc14bde55522c286a1a6ddb5496a6cc84311615775be9a2dd"
+    }
+  },
+  "incomplete_physical_probes": [
+    {
+      "complete": false,
+      "loader": "Tow-Boot 2023.07 007 mmcboot",
+      "capture_point": "booti-entry-before-native-initializer",
+      "uart_sha256": "a8bd5e50c4c29d8e937146de7a97f10474ac3d6cbd15999b997d31531f7b40b6",
+      "mmio_records": 95,
+      "inner_clock_records": 5,
+      "pmic_records": 0,
+      "failure": "zero-linked compiler callback table caused indirect branch to 0x00000b04",
+      "pmic_read_attempt_executed": false,
+      "pmic_register_writes": false,
+      "automatic_jumpdrive_recovery": true,
+      "reset_cause": "U-Boot synchronous-abort handler requested reset; watchdog also armed",
+      "uart_reader_released": true
+    },
+    {
+      "complete": false,
+      "loader": "Tow-Boot 2023.07 007 mmcboot",
+      "uart_sha256": "2366a992e32f7f9ebef187e15f03e200c524ca38b97269f2c34fa1b899cbf43a",
+      "mmio_records": 102,
+      "inner_clock_records": 5,
+      "pmic_error_records": 46,
+      "failure": "reader incorrectly required undefined R_APB0 reset bit 0; actual RSB reset bit 3 is released",
+      "r_apb0_gate": "0x89",
+      "r_apb0_reset": "0x08",
+      "clock_reset_mux_writes": false,
+      "pmic_register_writes": false,
+      "automatic_jumpdrive_recovery": true,
+      "uart_reader_released": true
+    },
+    {
+      "complete": false,
+      "loader": "Tow-Boot 2023.07 007 mmcboot",
+      "uart_sha256": "a7de94dd68679c75d84c63bb32a2cb58d62882ed13346b0ee805d914233a99a9",
+      "mmio_records": 102,
+      "inner_clock_records": 5,
+      "pmic_errors": 46,
+      "transport_restored": false,
+      "automatic_jumpdrive_recovery": true,
+      "last_observed_phone_state": "Jumpdrive shell prompt",
+      "rsb_failure_phase": "unknown; begin/control/transfer telemetry prepared",
+      "clock_reset_mux_writes": false,
+      "pmic_register_writes": false,
+      "xnu_executed": false,
+      "uart_reader_released": false,
+      "uart_release_acknowledged": false,
+      "post_run_recovery": "not completed: UART relay unreachable",
+      "automount_resumed": true
+    },
+    {
+      "complete": false,
+      "loader": "Tow-Boot 2023.07 007 mmcboot",
+      "uart_sha256": "ae46413c9d9f32e504a5f06aa0987e296f1dca440a21ae0501e964e9f566b530",
+      "mmio_records": 102,
+      "inner_clock_records": 5,
+      "pmic_errors": 46,
+      "rsb_begin_ready": true,
+      "rsb_states": {
+        "before": {
+          "gate": "0x00000089",
+          "reset": "0x00000008",
+          "reg00": "0x00000000",
+          "reg04": "0x00000103",
+          "reg08": "0x00000000",
+          "reg0c": "0x00000001",
+          "reg10": "0x0000003e",
+          "reg1c": "0x00000079",
+          "reg28": "0x007c3e00",
+          "reg2c": "0x0000004e",
+          "reg30": "0x002d0000"
+        },
+        "after_reads": {
+          "gate": "0x00000089",
+          "reset": "0x00000008",
+          "reg00": "0x00000000",
+          "reg04": "0x00000103",
+          "reg08": "0x00000000",
+          "reg0c": "0x00000100",
+          "reg10": "0x000000b9",
+          "reg1c": "0x000000ff",
+          "reg28": "0x007c3e00",
+          "reg2c": "0x0000008b",
+          "reg30": "0x002d0000"
+        },
+        "after_restore": {
+          "gate": "0x00000089",
+          "reset": "0x00000008",
+          "reg00": "0x00000000",
+          "reg04": "0x00000103",
+          "reg08": "0x00000000",
+          "reg0c": "0x00000100",
+          "reg10": "0x0000003e",
+          "reg1c": "0x000000ff",
+          "reg28": "0x007c3e00",
+          "reg2c": "0x0000004e",
+          "reg30": "0x002d0000"
+        }
+      },
+      "transport_restored": false,
+      "automatic_jumpdrive_recovery": true,
+      "last_observed_phone_state": "Jumpdrive shell prompt",
+      "rsb_failure_phase": "RD8 transfers fail; bus idle before/after; DATA readback differs after attempted restore",
+      "clock_reset_mux_writes": false,
+      "pmic_register_writes": false,
+      "xnu_executed": false,
+      "uart_reader_released": true,
+      "post_run_recovery": "running; recovery-handoff6",
+      "automount_paused_by_capture": false
+    }
+  ],
+  "hardware_pause": null,
+  "next_gate": "AHV-055 daily production promotion and legacy SD-free menu acceptance; AHV-036 native USB board-power/controller admission then enumeration",
+  "owner_sequence": "Use exact native RSB initialization for at most one further eMMC probe (consumed), Camera analog adoption/hand test, then one SD/U-Boot comparison",
+  "camera_adoption_candidate": {
+    "built": true,
+    "hand_accepted": true,
+    "hardware_executed": true,
+    "kernel_build_guard": "7E18; stock-kernel SHA f36a88d611d3b906ae858f377e21853b40b214b2bea99cb2f988e380698e6ce9",
+    "bytes": 32180,
+    "sha256": "1539b8129a2d0efad112b46c672a4331171d6fb1fadbd43a1093148f7c5ca2e3",
+    "manifest_sha256": "10ece42c9ef5f6bb574f9f1c55f0e50f93628691b3845137b769b287a0058752",
+    "policy": "Verify/adopt DLDO3 only at programmed 2.8 V; ELDO3 starts off; enabled ALDO1 already 1.8 V; masked restoration",
+    "apple_userland_text_words_modified": 0,
+    "physical_writes_enabled": false,
+    "trial_new_photos": "RAM-only",
+    "runtime_cutoff_seconds": null,
+    "physical_staged": true,
+    "stock_display_touch_started": true,
+    "uart_capture": "closed after owner reply; remote acknowledgement verified",
+    "automount_pause": "resumed; both hand and post-SD protected recovery windows closed",
+    "owner_accepted_checks": [
+      "eMMC Camera live preview",
+      "shutter and thumbnail",
+      "photo opened in Photos",
+      "Power-slider complete backlight-off poweroff stays off"
+    ],
+    "physical_poweroff_accepted": true,
+    "protected_recovery": "passed: 14 intervals, 265 boot files; clean 7E18/FAT; protected OS and SD bytes unchanged",
+    "production_promoted": false
+  },
+  "driver_normalization_scope": [
+    "7E18 Camera: verify/adopt inherited 2.8 V analog rail; digital starts off; shared I/O verified; masked rollback"
+  ],
+  "other_driver_normalization_executed": false,
+  "other_driver_handoff_review_completed": true,
+  "additional_runtime_driver_changes_after_comparison": false,
+  "driver_policy_receipt": "validation/pinephone-firmware-handoff-diff-2026-10-07.json"
+}

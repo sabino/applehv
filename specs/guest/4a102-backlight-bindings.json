@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "build": "4A102",
+  "provenance": "Local original kernel Ghidra ABI inspection; hashes only, no firmware bytes",
+  "virtual_base": "0xc0000000",
+  "methods": {
+    "safeMetaCast": {
+      "address": "0xc0121f0a",
+      "prefix_bytes": 16,
+      "sha256": "c33948b8dbce3bfb4675710e5a402e124bf9fd75fb22dde7d01490e4016794a7"
+    },
+    "dictionaryWithCapacity": {
+      "address": "0xc0124c40",
+      "prefix_bytes": 16,
+      "sha256": "df0e1e833472dd605f4630dd390113b8ea04fb2c1edf317b83d9c95810815327"
+    },
+    "dictionarySetCString": {
+      "address": "0xc01250e2",
+      "prefix_bytes": 16,
+      "sha256": "eb76156fa715173e0377d5138c96e7ae9806561b387224a8e8b63e28c8f38208"
+    },
+    "dictionaryGetCString": {
+      "address": "0xc0125136",
+      "prefix_bytes": 16,
+      "sha256": "63c255b0265e1f71c3ebd44f22bbd9aba3e78d1d471d3c71f2ac4d582987c404"
+    },
+    "numberWithValue": {
+      "address": "0xc0125934",
+      "prefix_bytes": 16,
+      "sha256": "789edf7fe07dfaaa95a0c9dd75e473b2dd170d26c320574763712b5ddb2ce2dc"
+    },
+    "numberUInt32": {
+      "address": "0xc01259c0",
+      "prefix_bytes": 16,
+      "sha256": "9fd04a8d75dab715c224d210fcf8d3d1392dfdc1fdabc1c4af28bfa2477c7969"
+    },
+    "numberSetValue": {
+      "address": "0xc0125a1e",
+      "prefix_bytes": 16,
+      "sha256": "fbac97f878a929b48b56da70fb5f0edf4c156e7f2cd5a03f3a2acaf6f36aa4b0"
+    },
+    "registrySetObject": {
+      "address": "0xc0130de6",
+      "prefix_bytes": 16,
+      "sha256": "99acc6966e769de5743862165e1746a63a7433a65cbb5d4152edd8c8121e1d2a"
+    },
+    "registrySetBoolean": {
+      "address": "0xc0130e50",
+      "prefix_bytes": 16,
+      "sha256": "d3d366ae4db4fd2fa3c2917bb0cf1785b62de127dd06ccf01d85e88ea1685fe5"
+    },
+    "registerService": {
+      "address": "0xc01339f8",
+      "prefix_bytes": 16,
+      "sha256": "6bfaed4dc32965fd6e4979b95a207c86a221a4ad72bc021fe7d1e9e4e31e797a"
+    },
+    "legacyDisplaySetProperties": {
+      "address": "0xc037c8a0",
+      "prefix_bytes": 16,
+      "sha256": "3b471324f0320def38eaa54ff45dc985f8e478587e5c5801d8ddd28b010c5892"
+    }
+  },
+  "metaclasses": {
+    "OSDictionary": "0xc01cf094",
+    "OSNumber": "0xc01cf0c4"
+  },
+  "display_vtable_offset": "0x38512c",
+  "set_properties_slot": "0xc8",
+  "set_properties_original": "0xc037c8a0",
+  "number_set_value_abi": "r0=this, r1=low32, r2=high32 (original Apple ARM ABI)"
+}

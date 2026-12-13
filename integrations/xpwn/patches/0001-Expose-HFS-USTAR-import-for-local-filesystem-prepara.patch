@@ -1,0 +1,79 @@
+From 1d6e718fe8a7487ae32ce4de1822774689bf3961 Mon Sep 17 00:00:00 2001
+From: sabino <982190+sabino@users.noreply.github.com>
+Date: Wed, 23 Sep 2026 20:18:31 -0300
+Subject: [PATCH] Expose HFS USTAR import for local filesystem preparation
+
+
+diff --git a/hfs/hfs.c b/hfs/hfs.c
+index e3ceaa3..03e2fff 100644
+--- a/hfs/hfs.c
++++ b/hfs/hfs.c
+@@ -271,7 +271,7 @@ int main(int argc, const char *argv[]) {
+ 	TestByteOrder();
+ 	
+ 	if(argc < 3) {
+-		printf("usage: %s <image-file> <ls|cat|mv|mkdir|add|rm|chmod|extract|extractall|rmall|addall|debug> <arguments>\n", argv[0]);
++		printf("usage: %s <image-file> <ls|cat|mv|mkdir|add|rm|chmod|extract|extractall|rmall|addall|untar|debug> <arguments>\n", argv[0]);
+ 		return 0;
+ 	}
+ 	
+@@ -291,6 +291,12 @@ int main(int argc, const char *argv[]) {
+ 	if(argc > 1) {
+ 		if(strcmp(argv[2], "ls") == 0) {
+ 			cmd_ls(volume, argc - 2, argv + 2);
++		} else if(strcmp(argv[2], "untar") == 0 && argc == 4) {
++			FILE *input = fopen(argv[3], "rb");
++			if (!input) { perror("tar input"); closeVolume(volume); CLOSE(io); return 1; }
++			AbstractFile *archive = createAbstractFileFromFile(input);
++			hfs_untar(volume, archive);
++			archive->close(archive);
+ 		} else if(strcmp(argv[2], "cat") == 0) {
+ 			cmd_cat(volume, argc - 2, argv + 2);
+ 		} else if(strcmp(argv[2], "mv") == 0) {
+diff --git a/test_hfs_untar.py b/test_hfs_untar.py
+new file mode 100644
+index 0000000..aa58617
+--- /dev/null
++++ b/test_hfs_untar.py
+@@ -0,0 +1,41 @@
++"""Exercise untar with an original synthetic volume and trusted USTAR input."""
++import io
++from pathlib import Path
++import re
++import subprocess
++import sys
++import tarfile
++import tempfile
++
++tool = Path(__file__).with_name('hfsplus').resolve()
++formatter = Path(sys.argv[1]).resolve(strict=True)
++with tempfile.TemporaryDirectory(prefix='xpwn-hfs-test-') as temp:
++    root = Path(temp)
++    volume = root/'data.hfs'
++    with volume.open('xb') as stream: stream.truncate(64 * 1024**2)
++    subprocess.run([str(formatter), '-s', '-v', 'Synthetic', '-U', '0', '-G', '0', '-M', '0755', str(volume)], check=True, capture_output=True)
++    archive = root/'seed.tar'
++    with tarfile.open(archive, 'w', format=tarfile.USTAR_FORMAT) as tar:
++        directory = tarfile.TarInfo('mobile/')
++        directory.type = tarfile.DIRTYPE
++        directory.uid = directory.gid = 501
++        directory.mode = 0o750
++        tar.addfile(directory)
++        entry = tarfile.TarInfo('mobile/message')
++        entry.uid = entry.gid = 501
++        entry.mode = 0o640
++        content = b'original synthetic HFS fixture\n'
++        entry.size = len(content)
++        tar.addfile(entry, io.BytesIO(content))
++    def run(*args):
++        return subprocess.run([str(tool), str(volume), *args], capture_output=True, check=True)
++    run('untar', str(archive))
++    listing = run('ls', '/').stdout.decode()
++    assert re.search(r'040750\s+501\s+501.*mobile', listing), listing
++    listing = run('ls', '/mobile').stdout.decode()
++    assert re.search(r'100640\s+501\s+501.*message', listing), listing
++    assert run('cat', '/mobile/message').stdout == content
++    missing = subprocess.run([str(tool), str(volume), 'untar', str(root/'missing.tar')], capture_output=True)
++    assert missing.returncode == 1 and b'tar input' in missing.stderr
++    assert run('cat', '/mobile/message').stdout == content
++print('PASS: USTAR directories, file content, uid/gid/modes and missing-input failure')

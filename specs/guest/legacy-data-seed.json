@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "build": "4A102",
+  "directories": [
+    {"path": "root", "uid": 0, "gid": 0, "mode": "0750"},
+    {"path": "root/Library", "uid": 0, "gid": 0, "mode": "0755"},
+    {"path": "root/Library/Preferences", "uid": 0, "gid": 0, "mode": "0755"},
+    {"path": "mobile", "uid": 501, "gid": 501, "mode": "0755"},
+    {"path": "mobile/Library", "uid": 501, "gid": 501, "mode": "0755"},
+    {"path": "mobile/Library/Preferences", "uid": 501, "gid": 501, "mode": "0755"},
+    {"path": "mobile/Library/Caches", "uid": 501, "gid": 501, "mode": "0755"},
+    {"path": "mobile/Media", "uid": 501, "gid": 501, "mode": "0755"},
+    {"path": "run", "uid": 0, "gid": 0, "mode": "0755"},
+    {"path": "tmp", "uid": 0, "gid": 0, "mode": "1777"},
+    {"path": "log", "uid": 0, "gid": 0, "mode": "0755"},
+    {"path": "db", "uid": 0, "gid": 0, "mode": "0755"},
+    {"path": "db/lockdown", "uid": 0, "gid": 0, "mode": "0700"},
+    {"path": "db/dyld", "uid": 0, "gid": 0, "mode": "0755"},
+    {"path": "Keychains", "uid": 0, "gid": 0, "mode": "0755"},
+    {"path": "empty", "uid": 0, "gid": 0, "mode": "0755"}
+  ],
+  "files": [],
+  "activation_records": false
+}

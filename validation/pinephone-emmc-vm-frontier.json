@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "qemu_direct_handoff": {
+    "latest_stage": 120,
+    "meaning": "VM mapping loop reached the cache helper; diagnostic parked before cache maintenance",
+    "used_physical_initializer": false,
+    "original_xnu_console_observed": false,
+    "private_report": "work/native-xnu-vm-physical-frontier-run-003/report.json"
+  },
+  "physical_emmc_attempt": {
+    "jumpdrive_return_observed": true,
+    "one_shot_marker_after": "D",
+    "sram_a1_header_after_recovery": "0x00014003",
+    "journal_retained": false,
+    "physical_vm_stage_observed": false,
+    "original_xnu_console_observed": false,
+    "kernel_restored_sha256": "5b8e93c1df8573fa2029ac7aba7dca17a9a94b983c0e598b9693e9b223a3ab29",
+    "console_restored_sha256": "30bd43589eda33ffb7702ad9c85d82a8045e6dd02a6189f3b4ed4b4e727a4411",
+    "private_report": "work/native-xnu-vm-physical-run-001/result.json"
+  },
+  "conclusion": "The recovery firmware overwrote the retained journal, so the phone boot does not locate the XNU VM stop."
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-06",
+  "scope": "original legacy production button-start watchdog stores only",
+  "physical_executed": false,
+  "production_installed": false,
+  "apple_text_modified": false,
+  "prepared_mapping_preserved": true,
+  "final_drained_reset_fallback_preserved": true,
+  "runtime_arm_stores_removed": 3,
+  "legacy_builds": [
+    "M68AP 4A102",
+    "N45AP 4A102"
+  ],
+  "candidate_timer_sha256": {
+    "m68": "e2f248c2f6578098693ddbc7ed6c54abfe0798f5707e8ecb39e2a534fc66e8d3",
+    "n45": "edab2d6ee81de9199e69e81110ecdcb96a31dfa7385f0b8b548b97cb4cf9bf30"
+  },
+  "cpu_tests": {
+    "passed": true,
+    "tests": 4,
+    "optional_skips": 0
+  },
+  "full_suite": {
+    "passed": true,
+    "ctests": 64,
+    "python_tests": 663,
+    "system_python_optional_skips": 3
+  },
+  "qemu": {
+    "scope": "M68 production button-start block, manual Camera and halt bridge with virtual COW transport; trial timer adapter present but inactive, no real initializer executed",
+    "physical_executed": false,
+    "button_start_block_matches_production_timer": true,
+    "production_watchdog_mode_zero": true,
+    "long_watchdog_armed": false,
+    "boot_time": true,
+    "stock_mach_reboot": true,
+    "manual_camera_policy": true,
+    "ui_replay": false,
+    "card_unchanged": true,
+    "panic": false,
+    "uart_sha256": "3dd342f308ba49984f324ea0e6833e35746f60fedb84d7f94fba41905d1c56b7",
+    "timer_cow_sha256": "4a1c5026f9bac50d4732dac34c769783cd8067e84d6e9043dda643970a2642e9",
+    "passed": true
+  },
+  "source_sha256": {
+    "applehv/legacy_runtime_watchdog.py": "0a3874dc703ced14eb8895330bf68a7876a86143366a888166beb018c372e06c",
+    "scripts/build_pinephone_legacy_production_timer.py": "ef816af9b0caf165a80c0dc5a4aca42ee4f00ebca8547776a9890cb2b7739159",
+    "specs/guest/4a102-runtime-watchdog-bindings.json": "413c6da77de004c60d3d1d4eb7816a783d3e199e22abe309736c3fd319909c75",
+    "tests/test_legacy_runtime_watchdog.py": "3b9d25cde325c3dadc774221eeba5267cc9b0d20ff39361c28fcef37c9895a3e"
+  },
+  "records": {
+    "m68-production-timer1/report.json": {
+      "path": "work/queued-candidates-20261006-001/m68-production-timer1/report.json",
+      "sha256": "8a97e2a7805502e3e0d5b289b8a2b308d0127e7a131ad234125ad0d02d9344a5"
+    },
+    "n45-production-timer1/report.json": {
+      "path": "work/queued-candidates-20261006-001/n45-production-timer1/report.json",
+      "sha256": "e3eaecc5d7c99263d8b411f98c9219ccca2f2d0aa3aaabb3b96ff0584e4a87c3"
+    },
+    "legacy-production-cpu-tests1.log": {
+      "path": "work/queued-candidates-20261006-001/legacy-production-cpu-tests1.log",
+      "sha256": "b7c7d5e91eb5f53e52ec8ec197f74d8e47145c30be895d3df3dd483a2414c15e"
+    },
+    "legacy-production-off-qemu-scoped1.json": {
+      "path": "work/queued-candidates-20261006-001/legacy-production-off-qemu-scoped1.json",
+      "sha256": "c9e4e293682b5c015c3b8c71fc27c6b8c03e19eb8683a4efdfc28b12d5c576bb"
+    },
+    "make-test4.log": {
+      "path": "work/queued-candidates-20261006-001/make-test4.log",
+      "sha256": "39c6e650be1fc6861eea863cb6518dc28f6be6f40c3358bf793a4eefe8ad4681"
+    },
+    "audit8.log": {
+      "path": "work/queued-candidates-20261006-001/audit8.log",
+      "sha256": "f4e45edc0c2581422dd27dd799019c7b9be67ef0ea5b1863da842c65d4c08df8"
+    }
+  },
+  "pending": [
+    "loader clears inherited watchdog enable before production booti",
+    "install and verify production watchdog-off profiles"
+  ]
+}

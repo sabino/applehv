@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "kind": "physical-pinephone-7e18-restart-localization",
+  "partial_acceptance": true,
+  "final_restart_accepted": false,
+  "physical_trial3": {
+    "mode": "kernel worker boot reproduction",
+    "concurrent_bsd_callers": 2,
+    "init_skipped_sync_unmount": true,
+    "host_reboot_entered": true,
+    "final_reset_observed": false,
+    "uart": {
+      "path": "work/usb-device-7e18-20261005-001/physical5/run1/uart-live.raw",
+      "sha256": "e52bb169c42027311c54f2fded129f9c9b9514bba38f1fd01f74b3ba6aa87375"
+    },
+    "close_receipt": {
+      "path": "work/usb-device-7e18-20261005-001/physical5/run1/report.json",
+      "sha256": "96a3b07790c9da0ab82168d967242e99c5090b2ee0cd18a3324710c59dae9d96"
+    },
+    "recovery": {
+      "path": "work/usb-device-7e18-20261005-001/physical6/recovery/recovery-report.json",
+      "sha256": "aa4776f06d64f657c7f02e55e92b1e2a7d2e74d31c4b5d571fef9a1ded9b4571"
+    }
+  },
+  "physical_trial4": {
+    "mode": "launchd-directed request",
+    "concurrent_bsd_callers": 1,
+    "stock_sync_returned": true,
+    "stock_unmount_returned": true,
+    "busy_buffers": 0,
+    "host_reboot_entered": true,
+    "final_reset_observed": false,
+    "owner_manual_reset": true,
+    "uart": {
+      "path": "work/usb-device-7e18-20261005-001/physical7/run1/uart-live.raw",
+      "sha256": "799de761e3c100661f282c8e308c2243ade1ed63ebaad1273ccd80d1430129ff"
+    },
+    "close_receipt": {
+      "path": "work/usb-device-7e18-20261005-001/physical7/run1/report.json",
+      "sha256": "d178c2281a70c6d8dc33ec1f25cd59d1bb51a2f0bfb446947b3299bdae58f741"
+    },
+    "stage": {
+      "path": "work/usb-device-7e18-20261005-001/physical7/stage1/report.json",
+      "sha256": "b73d47eb5b4d245a6fa5ae5cb5ceb3d59d68accdd140248224bafacf3b237fdb"
+    }
+  },
+  "recovery": {
+    "path": "work/usb-device-7e18-20261005-001/physical8/recovery/recovery-report.json",
+    "sha256": "15e5479498b9ea93758517a9b4d7ea29efe9ab47af89ccb1b8ea0198fa4800d1"
+  },
+  "full_7e18_sha256": "629b6f97555ddb68e80fc2b1f78de4c685b570ce884e98cfc6146c14d7595e42",
+  "root_data_clean": true,
+  "data_unchanged": true,
+  "protected_intervals_matched": 13,
+  "intentional_changed_region": "AHVBOOT separate diagnostic profile",
+  "automount": {
+    "path": "work/usb-device-7e18-20261005-001/physical8/recovery-preflight/automount-verified.json",
+    "sha256": "2a2d49cc6439a278c37d8a13f60653aeec7b4ac142c2671f605344e3c58e8e5d"
+  },
+  "mpu": {
+    "identity": "0x68",
+    "actual_sample": {
+      "X": 888,
+      "Y": -2160,
+      "Z": 57504
+    },
+    "following_result": -3,
+    "following_result_meaning": "retryable data not ready; last-byte telemetry pending",
+    "cleanup_returned_zero": true,
+    "stock_rotation_accepted": false
+  },
+  "next_native_trace": {
+    "profile": {
+      "path": "work/usb-device-7e18-20261005-001/profile7/manifest.json",
+      "sha256": "178cd926911cda2e31a7c89fcef94014bbb67e0279d65863424c0461015b16af"
+    },
+    "native_policy": {
+      "path": "work/usb-device-7e18-20261005-001/restart-trace-006/plan.json",
+      "sha256": "02d4c39cea727e5a6b9638274f223b9f8c956882efb218fae78ca6b9d7e2d039"
+    },
+    "hardware_executed": false,
+    "scope": "Original native drain/reset wrappers plus CPU-mode/state markers; accepted normal profile untouched"
+  },
+  "tests": {
+    "ctest_passed": 60,
+    "python_passed": 604,
+    "log": {
+      "path": "work/usb-device-7e18-20261005-001/make-test-008.log",
+      "sha256": "1dd4cda0805e2de89588dcd969c6cd7b0f3c568457c7199c312c2c3489024cd1"
+    },
+    "legacy": {
+      "path": "work/usb-device-7e18-20261005-001/legacy-regression-003-scoped.json",
+      "sha256": "f82ad67d7f4e340e28103b7c082b665ec76c4757f1cfa9ce2b0665d93bac06d2"
+    },
+    "repository_audit": {
+      "passed": true,
+      "path": "work/usb-device-7e18-20261005-001/audit-009.log",
+      "sha256": "68202a805c2fc6151b302e8da10925c6c9214672e92fe0fd250126300105c246"
+    }
+  },
+  "normal_watchdog_enabled": false,
+  "apple_userland_words_modified": 0,
+  "signature_bypass": false,
+  "cpu_clock_changed": false,
+  "gpt_changed": false,
+  "hardware_paused_in_jumpdrive": true
+}

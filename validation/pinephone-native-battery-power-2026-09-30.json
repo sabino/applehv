@@ -1,0 +1,211 @@
+{
+  "date": "2026-09-30",
+  "scope": "Original 4A102 IOPMPowerSource publication and physical read-only AXP803 measurements",
+  "pmic_configuration_writes": false,
+  "cpu_clock_changes": false,
+  "native_temperature_available": false,
+  "nominal_vbus_limit_ma": 500,
+  "power_units": "battery-side net mW; positive charges battery",
+  "physical_power_groups": {
+    "bright_lock": {
+      "samples": 13,
+      "ms_range": [
+        40832,
+        57630
+      ],
+      "net_ma_range": [
+        -59,
+        -40
+      ],
+      "median_net_ma": -55,
+      "median_battery_mw": -206.965
+    },
+    "wake_full_brightness": {
+      "samples": 12,
+      "ms_range": [
+        95147,
+        163902
+      ],
+      "net_ma_range": [
+        26,
+        105
+      ],
+      "median_net_ma": 29.5,
+      "median_battery_mw": 111.362
+    },
+    "blank_idle": {
+      "samples": 64,
+      "ms_range": [
+        80133,
+        193386
+      ],
+      "net_ma_range": [
+        78,
+        169
+      ],
+      "median_net_ma": 166.0,
+      "median_battery_mw": 630.385
+    }
+  },
+  "source_uart_sha256": "2bae15df056fbde901116c39c4aa3dbccd96ece50c8ed9a4316910b35b604334",
+  "source_uart": "work/native-touch-gate0-20260929-001/phone-native-battery-measure-run11/uart-live.raw",
+  "temperature_limit": "Native read-only THS validity checks did not yield a sample. Linux recovery temperatures are separate observations.",
+  "usb_conclusion": "USB sustained dimmed idle and the two short wake animations; full-brightness initial lockscreen discharged at a median 55 mA. Continuous heavier UI load is not proven sustainable.",
+  "consumer_validation": {
+    "valid_original_code_observations": [
+      {
+        "log": "work/native-touch-gate0-20260929-001/qemu-native-battery-consumer-5/gdb.txt",
+        "pct": 37,
+        "charging": 1,
+        "external": 1,
+        "receiver": "0x1390a0",
+        "pc": "0xc638"
+      },
+      {
+        "log": "work/native-touch-gate0-20260929-001/qemu-native-battery-consumer-5/gdb.txt",
+        "pct": 37,
+        "charging": 1,
+        "external": 1,
+        "receiver": "0x1390a0",
+        "pc": "0xc668"
+      },
+      {
+        "log": "work/native-touch-gate0-20260929-001/qemu-native-battery-consumer-5/gdb.txt",
+        "pct": 37,
+        "charging": 1,
+        "external": 1,
+        "receiver": "0x1390a0",
+        "pc": "0xc6b4"
+      },
+      {
+        "log": "work/native-touch-gate0-20260929-001/qemu-native-battery-notifications-6/gdb-discharge.txt",
+        "pct": 36,
+        "charging": 0,
+        "external": 0,
+        "receiver": "0x1390a0",
+        "pc": "0xc6e8",
+        "r0": 0
+      },
+      {
+        "log": "work/native-touch-gate0-20260929-001/qemu-native-battery-notifications-6/gdb-full.txt",
+        "pct": 100,
+        "charging": 0,
+        "external": 1,
+        "receiver": "0x1390a0",
+        "pc": "0xc638",
+        "r0": 0
+      },
+      {
+        "log": "work/native-touch-gate0-20260929-001/qemu-native-battery-notifications-6/gdb-full.txt",
+        "pct": 100,
+        "charging": 0,
+        "external": 1,
+        "receiver": "0x1390a0",
+        "pc": "0xc6e8",
+        "r0": 0
+      }
+    ],
+    "synthetic_qemu_samples": true
+  },
+  "integrity_runs": [
+    {
+      "run": "post-native-battery-power-run10",
+      "time_utc": "2026-09-30T16:11:05.806718+00:00",
+      "source": "Jumpdrive UART with HFS partitions unmounted",
+      "data_sha256": "8a0dc7c9d962ca67117faa60b0f8248d64a8376a211da5ec484beeaf6daa4dac",
+      "root_sha256": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+      "data_attributes": "0x80000100",
+      "data_clean_bit": true,
+      "data_fsck_exit": 0,
+      "bytes": 536870912,
+      "metadata": "\n38\n3776000\nCharging\ngAABAA==\na2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c  /dev/mmcblk2p1\n8a0dc7c9d962ca67117faa60b0f8248d64a8376a211da5ec484beeaf6daa4dac  /dev/mmcblk2p2\n"
+    },
+    {
+      "run": "post-native-battery-measure-run11",
+      "time_utc": "2026-09-30T16:26:51.153420+00:00",
+      "source": "Jumpdrive UART with HFS partitions unmounted",
+      "data_sha256": "770f80a96000531fb26f60d0f61ac096a1dfab140d7e7195f019ce5b798e1c31",
+      "root_sha256": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+      "data_attributes": "0x80000100",
+      "data_clean_bit": true,
+      "data_fsck_exit": 0,
+      "bytes": 536870912,
+      "metadata": "\n38\n3775000\nCharging\ngAABAA==\na2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c  /dev/mmcblk2p1\n770f80a96000531fb26f60d0f61ac096a1dfab140d7e7195f019ce5b798e1c31  /dev/mmcblk2p2\n"
+    },
+    {
+      "run": "post-native-battery-production-run12",
+      "time_utc": "2026-09-30T16:36:08.858452+00:00",
+      "source": "Jumpdrive UART with HFS partitions unmounted",
+      "data_sha256": "39d2bc542db27e6ce6de97fbb4713425e681dcebe4f1aa632e91079526b74e0f",
+      "root_sha256": "a2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c",
+      "data_attributes": "0x80000100",
+      "data_clean_bit": true,
+      "data_fsck_exit": 0,
+      "bytes": 536870912,
+      "metadata": "\n38\n3774000\nCharging\ngAABAA==\na2a4776df7602d41cd6e83e7b873ae4cfc0db30cff87303b6d608e520c01e17c  /dev/mmcblk2p1\n39d2bc542db27e6ce6de97fbb4713425e681dcebe4f1aa632e91079526b74e0f  /dev/mmcblk2p2\n"
+    }
+  ],
+  "tests": {
+    "ctest_passed": 30,
+    "python_passed": 441,
+    "audit": "pass",
+    "log": "work/native-battery-power-20260930-001/make-test-final.log"
+  },
+  "qemu_production": {
+    "successful_run": "qemu-native-battery-production-10",
+    "report": {
+      "elapsed_seconds": 54.32,
+      "markers": {
+        "armed": 0.6,
+        "client": 25.05,
+        "token_sent": 35.07,
+        "reboot": 43.09
+      },
+      "exit_code": 0,
+      "uart_bytes": 41731,
+      "data_attributes": "0x80000100",
+      "data_clean": true,
+      "pass": true
+    },
+    "preceding_startup_resets": [
+      "qemu-native-battery-production-8",
+      "qemu-native-battery-production-9"
+    ],
+    "reset_cause": "unresolved; no framebuffer attachment or clean data bit in those disposable copies"
+  },
+  "production_hashes": {
+    "kernel.bin": "436f536041acc76960117974d848f738abc041d64dc806a0cc65da6a8e827292",
+    "timer.bin": "5f8782f07c60f601b94857f951576bcf9d1c9e437e2d33f789ebf1aeb62b0e97"
+  },
+  "production_physical_run": {
+    "utc": "2026-09-30T16:33:11.717814+00:00",
+    "elapsed_seconds": 113.6,
+    "markers": {
+      "watchdog_arm": 5.0,
+      "battery": 6.0,
+      "battery_service": 6.0,
+      "z2_ack": 8.0,
+      "z2_source": 8.0,
+      "gt_config": 12.0,
+      "touch_gate": 18.0,
+      "client": 37.1,
+      "client_gate": 57.1,
+      "blank": 65.6,
+      "reboot_started": 94.1,
+      "mach_reboot": 95.6,
+      "jumpdrive": 109.6
+    },
+    "token_sent_seconds": [
+      90.2
+    ],
+    "uart_bytes": 86556,
+    "queue_full": 0,
+    "request_failed": 0,
+    "panic_count": 0,
+    "diagnostic_wake_pulses": false
+  },
+  "auto_lock_persisted": {
+    "SBAutoLockTime": -1,
+    "SBAutoDimTime": -1
+  }
+}

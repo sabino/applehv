@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "machine": "applehv-pinephone-contract",
+  "qemu_local_commit": "a51fe1817472a671813f8001bb0fa89f17b5d699",
+  "qemu_sha256": "e47689a76d4873cbcb62605378952858c2e07eb7d7db41df0497804fb828d65e",
+  "dtb_sha256": "48067a76594bf8689d29af8e9ed2dbdab1308b19d8f8d0a190e4216d9171526a",
+  "probe_sha256": "4225ef20f81ef4342b17f8d0abcbb31e99109c4c823e8725ddb185c2a0604fa5",
+  "negative_probe_sha256": "7a4feb90025d59c9122374ae9567dcb7cdcbbbae49d5068d3ff6e9ab19852bc9",
+  "secure_off_passed": true,
+  "secure_on_passed": true,
+  "observed_words_hex": ["0x00000000", "0x00000000", "0x00000009", "0x00000009", "0x00000008", "0x00000001", "0x00000008", "0x5052434d"],
+  "unsupported_read_faults": true,
+  "unsupported_read_negative_modes_passed": ["nonsecure", "secure"],
+  "complete_r_prcm_emulation": false,
+  "full_nuttx_reached_up_fbinitialize": true,
+  "full_nuttx_next_abort_far": "0x01f02c04",
+  "full_nuttx_next_abort_elr": "0x400b961c",
+  "full_nuttx_next_register": "R_PIO PL8-15 mux, before backlight stage 56",
+  "fb_register_completed": false,
+  "physical_device_used": false,
+  "private_evidence": "work/qemu-a64-display-review-001/prcm-evidence-002/report.json"
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "private_stage_report": "work/native-xnu-pmap-clean-continue-013/stage-report.json",
+  "private_qemu_report": "work/native-xnu-pmap-clean-continue-run-013/report.json",
+  "private_physical_observation": "work/native-xnu-pmap-clean-continue-physical-013/observation.json",
+  "diagnostic": {
+    "kernel_sha256": "9d1182044ea09cf34b0aca91ea1ac04ab4abb5f770efa546ca6dbba60e9498f7",
+    "console_module_sha256": "5af1d87b0c7a695146f69e5eaec49b597f962de467521507c88f65272c02b05d",
+    "stage_report_sha256": "10a1a35eecf6a2e5ff8491851c2ae8c9f00c5743e0f7f88fca724a0245c9ea84",
+    "qemu_report_sha256": "8c430b3b6be0c62001ccc40059e9f066988745d31f6e9b59f7d92a9d51258afe",
+    "qemu_original_darwin_line_bytes": 111,
+    "qemu_original_darwin_line_complete": true,
+    "qemu_progress_pixels": 7104,
+    "only_source_pointer_and_module_copy_differ_from_previous_control": true
+  },
+  "physical_observation": {
+    "camera_frame_18_sha256": "4cf703adba7bd2b4fe266bd5860409caa113219ea6f2452d6b80c10b3d827132",
+    "observation_sha256": "be809724edc8bcc7f8cc2cb9d272653dc7ff5041d4cc6c5e4f073c3e00de494f",
+    "partial_original_line_progress_visible": true,
+    "complete_original_darwin_line_visible": false,
+    "first_usb_export_absent_sample": 1,
+    "usb_export_returned_sample": 32
+  },
+  "restoration": {
+    "selector_after": "D",
+    "original_kernel_sha256": "5b8e93c1df8573fa2029ac7aba7dca17a9a94b983c0e598b9693e9b223a3ab29",
+    "original_console_module_sha256": "30bd43589eda33ffb7702ad9c85d82a8045e6dd02a6189f3b4ed4b4e727a4411",
+    "all_host_partitions_unmounted": true
+  },
+  "interpretation": "Moving the exact 110-byte Darwin source string and NUL terminator to a mapped module VA left the physical first-line stop. The original source mapping alone is not sufficient to explain the result; formatter/caller execution state or an asynchronous event remains unresolved."
+}

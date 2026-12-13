@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "private_stage_report": "work/native-xnu-pmap-map-bd-001/stage-report.json",
+  "private_qemu_report": "work/native-xnu-pmap-map-bd-run-001/report.json",
+  "private_physical_observation": "work/native-xnu-pmap-map-bd-physical-001/observation.json",
+  "diagnostic": {
+    "kernel_sha256": "c4f7359c6205930c79c29cf031edd2f235d9c3ff17001a1feb19560ebff16569",
+    "console_module_sha256": "6d193b73c395cb67a2edba99e267d9200d47b81d93a5fda884a07902d8eaf1f0",
+    "progress_rows": {
+      "entry": [16, 31],
+      "pte_lookup_entry": [48, 63],
+      "pte_lookup_return": [80, 95],
+      "pte_store": [112, 127],
+      "cache_clean_entry": [144, 159],
+      "cache_clean_return": [176, 191],
+      "tlb_flush_entry": [208, 223],
+      "tlb_flush_return": [240, 255],
+      "pmap_return": [336, 351]
+    },
+    "qemu_all_markers": true,
+    "qemu_report_sha256": "025c6a7c3bfdde433c930bdfa2d3301a3b5351090b297dd6c0f4c1a67813bd8c",
+    "stage_report_sha256": "bb39fb45f673f33ef53b547e84da4591a4e56adef7afa3fb841d51e547f376f3"
+  },
+  "physical_observation": {
+    "camera_progress_frame_23_sha256": "2f9cf74f974c3e25df857feb9fd0f7e9aa7a19f52b4554f1daa5446d5875d48b",
+    "camera_progress_frame_25_sha256": "1f6a86f095e0dfcc4fb40cbbbdc5d7fdcc43c20671ef6e63f66afb260d2523b8",
+    "first_five_markers_observed": true,
+    "cache_clean_return_observed": false,
+    "tlb_flush_markers_observed": false,
+    "original_cache_clean_entry_supported": true,
+    "original_cache_clean_return_supported": false,
+    "original_console_text_observed": false,
+    "usb_export_absent_at_sample": 16,
+    "usb_export_returned_at_sample": 49,
+    "selector_marker_after": "D",
+    "observation_sha256": "1b43f52e09d0c5a51ef3450ef5f9db27eecd3dead5d45a6e9ea543d3c7bf0b63"
+  },
+  "restoration": {
+    "kernel_sha256": "5b8e93c1df8573fa2029ac7aba7dca17a9a94b983c0e598b9693e9b223a3ab29",
+    "console_module_sha256": "30bd43589eda33ffb7702ad9c85d82a8045e6dd02a6189f3b4ed4b4e727a4411",
+    "all_host_partitions_unmounted": true,
+    "jumpdrive_returned": true
+  },
+  "interpretation": "The phone reaches original clean_mmu_dcache_region after storing the UART PTE, but its return was not observed. The exact instruction causing nonreturn is not yet established."
+}

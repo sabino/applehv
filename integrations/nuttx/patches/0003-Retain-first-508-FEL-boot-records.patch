@@ -1,0 +1,21 @@
+--- a/arch/arm64/src/a64/a64_boottrace.h
++++ b/arch/arm64/src/a64/a64_boottrace.h
+@@ -23,6 +23,18 @@
+     }
+ 
+   seq = j[3];
++  if (seq >= A64_BOOTTRACE_CAPACITY)
++    {
++      /* Keep the first records, but still expose the farthest boot stage. */
++
++      if (kind == 1)
++        {
++          j[5] = payload;
++        }
++
++      return;
++    }
++
+   slot = seq % A64_BOOTTRACE_CAPACITY;
+ 
+   /* A torn record is rejected by the host decoder. */

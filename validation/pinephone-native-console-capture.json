@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-020",
+  "classification": "original console tee integrated privately with real XNU on partial PinePhone QEMU TCG machine",
+  "source_sha256": {
+    "platform/native/pinephone-xnu-console/console.c": "d92b0e80054d6dbc97bf337b93b2991464bf7946376e7ecf9c4ef9d7fbfb2111",
+    "platform/native/pinephone-xnu-console/console.h": "dce777e849d64437405ce6e0bf2149ddc46c104617009a3412ccc8e2e74a4fd3",
+    "platform/native/pinephone-xnu-console/entry.S": "94205694782fde5b8c576a53d62ca1bc4905944b1d04c8fa9079f7f44c70e541"
+  },
+  "builder_sha256": "0854cd934abd38a70ca372e403a640de00358d21bd2ce2b804114b0e40c5dbd9",
+  "object_sha256": "44c991e75a592b7c71131804f6e3be4244261edc5f4d980b3afc7639c90fab23",
+  "object_bytes": 1248,
+  "cross_build_passed": true,
+  "native_object_matches_revised_builder": true,
+  "qemu_commit": "497e1f81f860cdfee308f72e0814231aa62d0180",
+  "native_runs": [
+    {
+      "private_evidence_directory": "work/native-xnu-console-run-001",
+      "elapsed_seconds": 90.0766575190064,
+      "exit_code": 0,
+      "qemu_sha256": "8116e007c2fae9b524882ed6f0e7f749500c933fb90813c1baa4688160cef0eb",
+      "kernel_sha256": "e59a0ae60eff902823038756cdd7014bf3c6f9871dc73e0c7fe469928f74af64",
+      "module_sha256": "8f1cce994e0f8fb4f41f609daea665498e3dbc2499aa246a2b1ca56ca237b94b",
+      "card_mode": "snapshot",
+      "card_unchanged": true,
+      "card_sha256": "678fed28339aac1d7c9322b4b1816f6e42272002d6155534068c8938b22d486e",
+      "all_inputs_unchanged": true,
+      "uart_bytes": 40792,
+      "uart_sha256": "73157bce1ddcb7966c4575c3864e8f0274a8d6081b409b50d6abc5e136371fec",
+      "normalized_log_sha256": "f7746923774418d01e11e45fc725219393803ecb8affa88cac49183f1f45e14a",
+      "framebuffer_ppm_sha256": "cc5339821642dab69e47ab38feedb853b58a4317722bd0efb774eca5aa808929",
+      "markers": {
+        "darwin_banner": true,
+        "root_mount": true,
+        "data_mount": true,
+        "launchd_boot_time": true,
+        "mach_init_warning": true,
+        "btserver_log_warning": true
+      },
+      "exception_counts_unclassified": {
+        "6 [FIQ]": 19077,
+        "5 [IRQ]": 2922,
+        "4 [Data Abort]": 20920,
+        "1 [Undefined Instruction]": 1482
+      }
+    },
+    {
+      "private_evidence_directory": "work/native-xnu-console-run-002",
+      "elapsed_seconds": 91.4236354890163,
+      "exit_code": 0,
+      "qemu_sha256": "8116e007c2fae9b524882ed6f0e7f749500c933fb90813c1baa4688160cef0eb",
+      "kernel_sha256": "e59a0ae60eff902823038756cdd7014bf3c6f9871dc73e0c7fe469928f74af64",
+      "module_sha256": "8f1cce994e0f8fb4f41f609daea665498e3dbc2499aa246a2b1ca56ca237b94b",
+      "card_mode": "snapshot",
+      "card_unchanged": true,
+      "card_sha256": "678fed28339aac1d7c9322b4b1816f6e42272002d6155534068c8938b22d486e",
+      "all_inputs_unchanged": true,
+      "uart_bytes": 40793,
+      "uart_sha256": "fc4568d5a7cf1c48a055916bec45b22148ad830547cd72278fce9987d52e8847",
+      "normalized_log_sha256": "9c94ccf98e50b49d0dd2b10edd5397686a67715f2ffe739541ea3c8e1f135811",
+      "framebuffer_ppm_sha256": "068d38434a3a4795445c451961ecb992f68f170eb95db4cdf0babf9e5690c674",
+      "markers": {
+        "darwin_banner": true,
+        "root_mount": true,
+        "data_mount": true,
+        "launchd_boot_time": true,
+        "mach_init_warning": true,
+        "btserver_log_warning": true
+      },
+      "exception_counts_unclassified": {
+        "6 [FIQ]": 19083,
+        "5 [IRQ]": 2634,
+        "4 [Data Abort]": 20876,
+        "1 [Undefined Instruction]": 1585
+      }
+    }
+  ],
+  "private_integration_provenance": {
+    "work/native-xnu-console-tee-001/stage.py": "52c4d073ae8145dbe7fc08a17fb2f7e9d62061e06b0276ef8c2298321683fa64",
+    "work/native-xnu-console-tee-001/console-bindings.c": "990ebbc2b8ad0e94019e466964b76b505ce1955322316a0678a0d4cd60933da9",
+    "work/native-xnu-console-tee-001/module.elf": "af82c50f26534660fc3cedb6af39fb9ca590c39521519fd9131dbb73d3416d6b",
+    "work/native-xnu-console-tee-001/stage-report.json": "7d75925ebd7c164aec2f244dc626fb721941ee643e0f82114acdbadddc277494"
+  },
+  "private_integration_provenance_note": "Hashes recorded at checkpoint; the original stage-report object_sha256 field describes the MMC object, not the console object.",
+  "process_inspection": {
+    "snapshot_sha256": "5dc116d828ddc397707a547e360e14e315691698d953e3ac4ac67fa6d8c92e3a",
+    "paused_consistent_snapshot": true,
+    "guest_helpers_called": false,
+    "springboard_pid": 15,
+    "springboard_threads": 5,
+    "main_thread": "pthread_cond_wait through semaphore syscall; owner/caller unresolved",
+    "worker_thread": "AppleISL29003 ambient-light sensor synchronous I2C wait",
+    "graphical_session_validated": false
+  },
+  "checks": {
+    "ctest_cases": 7,
+    "python_tests": 187,
+    "make_test_passed": true,
+    "test_log_sha256": "4c28809b350966853fc6ef6799cf4b7069d810f327fc7b8dd75132fd097faad2",
+    "test_scope": "original-source host checks and freestanding builds, separate from two private native runs"
+  },
+  "limitations": [
+    "Partial QEMU machine; no physical PinePhone execution or writes",
+    "Selected console path, not all syslog files or all output paths",
+    "Callback newline expansion and concurrent character interleaving remain",
+    "Minor HFS repair warnings observed; filesystem integrity not established",
+    "Quiet MMC suppresses routine write records; this run does not validate write correlation",
+    "Exception counts are not a classification of individual paging/VFP or fault events",
+    "No native graphical session, GPU acceleration or touchscreen validated"
+  ]
+}

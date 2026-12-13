@@ -1,0 +1,2130 @@
+{
+  "schema_version": 1,
+  "issue": "AHV-056",
+  "environment": "Physical PinePhone, two retained bootloaders; original host driver fixtures",
+  "comparison_complete": true,
+  "probe_image_identical": true,
+  "snapshot_image_sha256": "e6cc7579773c7cc258575dd95ea61301a3c0d31d5720d7dc455566c385aefc07",
+  "capture_point": "booti-entry-before-native-initializer",
+  "mmio_capture_point": "booti-entry-before-native-initializer-and-rsb-init",
+  "pmic_capture_point": "after-native-rsb-transport-init",
+  "captures": {
+    "emmc": {
+      "loader": "emmc-tow-boot-2023.07-007",
+      "sd_present": false,
+      "preceding_phone": "eMMC Jumpdrive 5.7.0+; warm reboot",
+      "uart_sha256": "66506fec94e851eefa7700e3b26d0b64268dbd2df32f9ca9274c4cd68c8e9288",
+      "raw_pmic": {
+        "0x00": 162,
+        "0x01": 48,
+        "0x03": 81,
+        "0x10": 55,
+        "0x12": 249,
+        "0x13": 236,
+        "0x14": 72,
+        "0x15": 26,
+        "0x16": 11,
+        "0x17": 21,
+        "0x18": 11,
+        "0x19": 22,
+        "0x1a": 0,
+        "0x1b": 0,
+        "0x1c": 10,
+        "0x1d": 8,
+        "0x20": 17,
+        "0x21": 188,
+        "0x22": 188,
+        "0x23": 188,
+        "0x24": 164,
+        "0x25": 178,
+        "0x28": 11,
+        "0x29": 11,
+        "0x2a": 23,
+        "0x2c": 1,
+        "0x30": 1,
+        "0x32": 67,
+        "0x33": 197,
+        "0x34": 69,
+        "0x35": 24,
+        "0x3b": 8,
+        "0x78": 234,
+        "0x79": 3,
+        "0x7a": 0,
+        "0x7b": 0,
+        "0x7c": 19,
+        "0x7d": 14,
+        "0x82": 225,
+        "0x83": 0,
+        "0x84": 246,
+        "0x90": 7,
+        "0x91": 26,
+        "0x92": 7,
+        "0x93": 26,
+        "0xb9": 224
+      },
+      "raw_mmio": {
+        "0x01c20000": {
+          "name": "pll_cpux",
+          "value": 2415923249
+        },
+        "0x01c20008": {
+          "name": "pll_audio",
+          "value": 218388
+        },
+        "0x01c20010": {
+          "name": "pll_video0",
+          "value": 50356743
+        },
+        "0x01c20018": {
+          "name": "pll_ve",
+          "value": 50356743
+        },
+        "0x01c20020": {
+          "name": "pll_ddr0",
+          "value": 4096
+        },
+        "0x01c20028": {
+          "name": "pll_periph0",
+          "value": 2416187409
+        },
+        "0x01c2002c": {
+          "name": "pll_periph1",
+          "value": 268305
+        },
+        "0x01c20030": {
+          "name": "pll_video1",
+          "value": 50356743
+        },
+        "0x01c20038": {
+          "name": "pll_gpu",
+          "value": 50356743
+        },
+        "0x01c20040": {
+          "name": "pll_mipi",
+          "value": 1301
+        },
+        "0x01c20044": {
+          "name": "pll_hsic",
+          "value": 50336512
+        },
+        "0x01c20048": {
+          "name": "pll_de",
+          "value": 50356743
+        },
+        "0x01c2004c": {
+          "name": "pll_ddr1",
+          "value": 2415930624
+        },
+        "0x01c20050": {
+          "name": "cpux_axi",
+          "value": 131842
+        },
+        "0x01c20054": {
+          "name": "ahb1_apb1",
+          "value": 12672
+        },
+        "0x01c20058": {
+          "name": "apb2",
+          "value": 16777216
+        },
+        "0x01c2005c": {
+          "name": "ahb2",
+          "value": 1
+        },
+        "0x01c20060": {
+          "name": "bus_gate0",
+          "value": 18176
+        },
+        "0x01c20064": {
+          "name": "bus_gate1",
+          "value": 2097153
+        },
+        "0x01c20068": {
+          "name": "bus_gate2",
+          "value": 32
+        },
+        "0x01c2006c": {
+          "name": "bus_gate3",
+          "value": 65536
+        },
+        "0x01c20070": {
+          "name": "bus_gate4",
+          "value": 0
+        },
+        "0x01c20088": {
+          "name": "mmc0_clk",
+          "value": 2147483648
+        },
+        "0x01c2008c": {
+          "name": "mmc1_clk",
+          "value": 2147483648
+        },
+        "0x01c20090": {
+          "name": "mmc2_clk",
+          "value": 2164260875
+        },
+        "0x01c200cc": {
+          "name": "usb_phy_clk",
+          "value": 0
+        },
+        "0x01c200f4": {
+          "name": "dram_clk",
+          "value": 2148532224
+        },
+        "0x01c200fc": {
+          "name": "mbus_reset",
+          "value": 2147483648
+        },
+        "0x01c20100": {
+          "name": "dram_gate",
+          "value": 0
+        },
+        "0x01c20104": {
+          "name": "de_clk",
+          "value": 0
+        },
+        "0x01c20118": {
+          "name": "tcon0_clk",
+          "value": 0
+        },
+        "0x01c2011c": {
+          "name": "tcon1_clk",
+          "value": 0
+        },
+        "0x01c20130": {
+          "name": "csi_misc_clk",
+          "value": 0
+        },
+        "0x01c20134": {
+          "name": "csi_clk",
+          "value": 0
+        },
+        "0x01c20168": {
+          "name": "dsi_dphy_clk",
+          "value": 0
+        },
+        "0x01c202c0": {
+          "name": "bus_reset0",
+          "value": 18176
+        },
+        "0x01c202c4": {
+          "name": "bus_reset1",
+          "value": 2097153
+        },
+        "0x01c202c8": {
+          "name": "bus_reset2",
+          "value": 0
+        },
+        "0x01c202d0": {
+          "name": "bus_reset3",
+          "value": 0
+        },
+        "0x01c202d8": {
+          "name": "bus_reset4",
+          "value": 65536
+        },
+        "0x01f0140c": {
+          "name": "r_apb0_clk",
+          "value": 0
+        },
+        "0x01f01428": {
+          "name": "r_apb0_gate",
+          "value": 137
+        },
+        "0x01f014b0": {
+          "name": "r_apb0_reset",
+          "value": 8
+        },
+        "0x01c20824": {
+          "name": "PB_cfg0",
+          "value": 2004318071
+        },
+        "0x01c20828": {
+          "name": "PB_cfg1",
+          "value": 68
+        },
+        "0x01c20834": {
+          "name": "PB_dat",
+          "value": 0
+        },
+        "0x01c20838": {
+          "name": "PB_drive0",
+          "value": 349525
+        },
+        "0x01c2083c": {
+          "name": "PB_drive1",
+          "value": 0
+        },
+        "0x01c20840": {
+          "name": "PB_pull0",
+          "value": 262144
+        },
+        "0x01c20844": {
+          "name": "PB_pull1",
+          "value": 0
+        },
+        "0x01c20848": {
+          "name": "PC_cfg0",
+          "value": 1933014903
+        },
+        "0x01c2084c": {
+          "name": "PC_cfg1",
+          "value": 858993459
+        },
+        "0x01c20850": {
+          "name": "PC_cfg2",
+          "value": 1907
+        },
+        "0x01c20858": {
+          "name": "PC_dat",
+          "value": 0
+        },
+        "0x01c2085c": {
+          "name": "PC_drive0",
+          "value": 2863294805
+        },
+        "0x01c20860": {
+          "name": "PC_drive1",
+          "value": 22
+        },
+        "0x01c20864": {
+          "name": "PC_pull0",
+          "value": 1431655744
+        },
+        "0x01c20868": {
+          "name": "PC_pull1",
+          "value": 21
+        },
+        "0x01c2086c": {
+          "name": "PD_cfg0",
+          "value": 2004316535
+        },
+        "0x01c20870": {
+          "name": "PD_cfg1",
+          "value": 2004318071
+        },
+        "0x01c20874": {
+          "name": "PD_cfg2",
+          "value": 2003898743
+        },
+        "0x01c20878": {
+          "name": "PD_cfg3",
+          "value": 7
+        },
+        "0x01c2087c": {
+          "name": "PD_dat",
+          "value": 786432
+        },
+        "0x01c20880": {
+          "name": "PD_drive0",
+          "value": 1431655765
+        },
+        "0x01c20884": {
+          "name": "PD_drive1",
+          "value": 87381
+        },
+        "0x01c20888": {
+          "name": "PD_pull0",
+          "value": 0
+        },
+        "0x01c2088c": {
+          "name": "PD_pull1",
+          "value": 0
+        },
+        "0x01c20890": {
+          "name": "PE_cfg0",
+          "value": 2004318071
+        },
+        "0x01c20894": {
+          "name": "PE_cfg1",
+          "value": 2004318071
+        },
+        "0x01c20898": {
+          "name": "PE_cfg2",
+          "value": 119
+        },
+        "0x01c208a0": {
+          "name": "PE_dat",
+          "value": 0
+        },
+        "0x01c208a4": {
+          "name": "PE_drive0",
+          "value": 1431655765
+        },
+        "0x01c208a8": {
+          "name": "PE_drive1",
+          "value": 5
+        },
+        "0x01c208ac": {
+          "name": "PE_pull0",
+          "value": 0
+        },
+        "0x01c208b0": {
+          "name": "PE_pull1",
+          "value": 0
+        },
+        "0x01c208b4": {
+          "name": "PF_cfg0",
+          "value": 2236962
+        },
+        "0x01c208c4": {
+          "name": "PF_dat",
+          "value": 64
+        },
+        "0x01c208c8": {
+          "name": "PF_drive0",
+          "value": 6826
+        },
+        "0x01c208cc": {
+          "name": "PF_drive1",
+          "value": 0
+        },
+        "0x01c208d0": {
+          "name": "PF_pull0",
+          "value": 5461
+        },
+        "0x01c208d4": {
+          "name": "PF_pull1",
+          "value": 0
+        },
+        "0x01c208d8": {
+          "name": "PG_cfg0",
+          "value": 1998725666
+        },
+        "0x01c208dc": {
+          "name": "PG_cfg1",
+          "value": 7829367
+        },
+        "0x01c208e8": {
+          "name": "PG_dat",
+          "value": 0
+        },
+        "0x01c208ec": {
+          "name": "PG_drive0",
+          "value": 89479850
+        },
+        "0x01c208f0": {
+          "name": "PG_drive1",
+          "value": 0
+        },
+        "0x01c208f4": {
+          "name": "PG_pull0",
+          "value": 1365
+        },
+        "0x01c208f8": {
+          "name": "PG_pull1",
+          "value": 0
+        },
+        "0x01c208fc": {
+          "name": "PH_cfg0",
+          "value": 2004318071
+        },
+        "0x01c20900": {
+          "name": "PH_cfg1",
+          "value": 30583
+        },
+        "0x01c2090c": {
+          "name": "PH_dat",
+          "value": 0
+        },
+        "0x01c20910": {
+          "name": "PH_drive0",
+          "value": 5592405
+        },
+        "0x01c20914": {
+          "name": "PH_drive1",
+          "value": 0
+        },
+        "0x01c20918": {
+          "name": "PH_pull0",
+          "value": 0
+        },
+        "0x01c2091c": {
+          "name": "PH_pull1",
+          "value": 0
+        },
+        "0x01f02c00": {
+          "name": "PL_cfg0",
+          "value": 2004317986
+        },
+        "0x01f02c04": {
+          "name": "PL_cfg1",
+          "value": 489335
+        },
+        "0x01f02c10": {
+          "name": "PL_dat",
+          "value": 0
+        },
+        "0x01f02c14": {
+          "name": "PL_drive0",
+          "value": 22369626
+        },
+        "0x01f02c18": {
+          "name": "PL_drive1",
+          "value": 0
+        },
+        "0x01f02c1c": {
+          "name": "PL_pull0",
+          "value": 5
+        },
+        "0x01f02c20": {
+          "name": "PL_pull1",
+          "value": 0
+        },
+        "0x01000000": {
+          "name": "de2_core_gate",
+          "value": null
+        },
+        "0x01000004": {
+          "name": "de2_bus_gate",
+          "value": null
+        },
+        "0x01000008": {
+          "name": "de2_reset",
+          "value": null
+        },
+        "0x0100000c": {
+          "name": "de2_divider",
+          "value": null
+        },
+        "0x01c0c044": {
+          "name": "tcon0_dclk",
+          "value": null
+        }
+      },
+      "decoded": {
+        "regulators": {
+          "DCDC1": {
+            "enabled": true,
+            "selector": 17,
+            "programmed_millivolts": 3300,
+            "voltage_valid": true
+          },
+          "DCDC2": {
+            "enabled": true,
+            "selector": 60,
+            "programmed_millivolts": 1100,
+            "voltage_valid": true
+          },
+          "DCDC3": {
+            "enabled": true,
+            "selector": 60,
+            "programmed_millivolts": 1100,
+            "voltage_valid": true
+          },
+          "DCDC4": {
+            "enabled": false,
+            "selector": 60,
+            "programmed_millivolts": 1100,
+            "voltage_valid": true
+          },
+          "DCDC5": {
+            "enabled": true,
+            "selector": 36,
+            "programmed_millivolts": 1200,
+            "voltage_valid": true
+          },
+          "DCDC6": {
+            "enabled": true,
+            "selector": 50,
+            "programmed_millivolts": 1100,
+            "voltage_valid": true
+          },
+          "ALDO1": {
+            "enabled": true,
+            "selector": 11,
+            "programmed_millivolts": 1800,
+            "voltage_valid": true
+          },
+          "ALDO2": {
+            "enabled": true,
+            "selector": 11,
+            "programmed_millivolts": 1800,
+            "voltage_valid": true
+          },
+          "ALDO3": {
+            "enabled": true,
+            "selector": 23,
+            "programmed_millivolts": 3000,
+            "voltage_valid": true
+          },
+          "DLDO1": {
+            "enabled": true,
+            "selector": 26,
+            "programmed_millivolts": 3300,
+            "voltage_valid": true
+          },
+          "DLDO2": {
+            "enabled": true,
+            "selector": 11,
+            "programmed_millivolts": 1800,
+            "voltage_valid": true
+          },
+          "DLDO3": {
+            "enabled": true,
+            "selector": 21,
+            "programmed_millivolts": 2800,
+            "voltage_valid": true
+          },
+          "DLDO4": {
+            "enabled": true,
+            "selector": 11,
+            "programmed_millivolts": 1800,
+            "voltage_valid": true
+          },
+          "ELDO1": {
+            "enabled": true,
+            "selector": 22,
+            "programmed_millivolts": 1800,
+            "voltage_valid": true
+          },
+          "ELDO2": {
+            "enabled": false,
+            "selector": 0,
+            "programmed_millivolts": 700,
+            "voltage_valid": true
+          },
+          "ELDO3": {
+            "enabled": false,
+            "selector": 0,
+            "programmed_millivolts": 700,
+            "voltage_valid": true
+          },
+          "FLDO1": {
+            "enabled": true,
+            "selector": 10,
+            "programmed_millivolts": 1200,
+            "voltage_valid": true
+          },
+          "FLDO2": {
+            "enabled": true,
+            "selector": 8,
+            "programmed_millivolts": 1100,
+            "voltage_valid": true
+          },
+          "LDO_IO0": {
+            "enabled": false,
+            "selector": 26,
+            "programmed_millivolts": 3300,
+            "voltage_valid": true
+          },
+          "LDO_IO1": {
+            "enabled": false,
+            "selector": 26,
+            "programmed_millivolts": 3300,
+            "voltage_valid": true
+          },
+          "DC1SW": {
+            "enabled": true,
+            "programmed_millivolts": 3300,
+            "parent": "DCDC1",
+            "voltage_valid": true
+          },
+          "RTC_LDO": {
+            "enabled": "fixed-not-switchable-in-source-table",
+            "programmed_millivolts": 3000,
+            "measured": false,
+            "voltage_valid": true
+          }
+        },
+        "clocks": {
+          "MMC0": {
+            "bus_gated": false,
+            "reset_asserted": false,
+            "module_gated": false,
+            "parent_selector": 0,
+            "m_divisor": 1,
+            "n_divisor": 1
+          },
+          "MMC1": {
+            "bus_gated": false,
+            "reset_asserted": false,
+            "module_gated": false,
+            "parent_selector": 0,
+            "m_divisor": 1,
+            "n_divisor": 1
+          },
+          "MMC2": {
+            "bus_gated": false,
+            "reset_asserted": false,
+            "module_gated": false,
+            "parent_selector": 1,
+            "m_divisor": 12,
+            "n_divisor": 1
+          },
+          "MUSB": {
+            "bus_gated": true,
+            "reset_asserted": true
+          },
+          "EHCI0": {
+            "bus_gated": true,
+            "reset_asserted": true
+          },
+          "OHCI0": {
+            "bus_gated": true,
+            "reset_asserted": true
+          },
+          "EHCI1": {
+            "bus_gated": true,
+            "reset_asserted": true
+          },
+          "OHCI1": {
+            "bus_gated": true,
+            "reset_asserted": true
+          },
+          "CSI": {
+            "bus_gated": true,
+            "reset_asserted": true,
+            "mclk_gated": true,
+            "sclk_gated": true
+          },
+          "DE2": {
+            "bus_gated": true,
+            "reset_asserted": true
+          },
+          "TCON0": {
+            "bus_gated": true,
+            "reset_asserted": true
+          },
+          "TCON1": {
+            "bus_gated": true,
+            "reset_asserted": true
+          },
+          "DSI": {
+            "bus_gated": true,
+            "reset_asserted": true
+          },
+          "TWI0": {
+            "bus_gated": true,
+            "reset_asserted": true
+          },
+          "TWI1": {
+            "bus_gated": true,
+            "reset_asserted": true
+          },
+          "TWI2": {
+            "bus_gated": true,
+            "reset_asserted": true
+          },
+          "USB_PHY0": {
+            "clock_gated": true,
+            "reset_asserted": true
+          },
+          "USB_PHY1": {
+            "clock_gated": true,
+            "reset_asserted": true
+          },
+          "DE2_mixer0": {
+            "registers_accessible": false
+          },
+          "DE2_mixer1": {
+            "registers_accessible": false
+          },
+          "DE2_writeback": {
+            "registers_accessible": false
+          },
+          "DE2_rotation": {
+            "registers_accessible": false
+          }
+        },
+        "pio_muxes": {
+          "PB0": 7,
+          "PB1": 7,
+          "PB2": 7,
+          "PB3": 7,
+          "PB4": 7,
+          "PB5": 7,
+          "PB6": 7,
+          "PB7": 7,
+          "PB8": 4,
+          "PB9": 4,
+          "PC0": 7,
+          "PC1": 7,
+          "PC2": 7,
+          "PC3": 7,
+          "PC4": 7,
+          "PC5": 3,
+          "PC6": 3,
+          "PC7": 7,
+          "PC8": 3,
+          "PC9": 3,
+          "PC10": 3,
+          "PC11": 3,
+          "PC12": 3,
+          "PC13": 3,
+          "PC14": 3,
+          "PC15": 3,
+          "PC16": 3,
+          "PD0": 7,
+          "PD1": 7,
+          "PD2": 1,
+          "PD3": 7,
+          "PD4": 7,
+          "PD5": 7,
+          "PD6": 7,
+          "PD7": 7,
+          "PD8": 7,
+          "PD9": 7,
+          "PD10": 7,
+          "PD11": 7,
+          "PD12": 7,
+          "PD13": 7,
+          "PD14": 7,
+          "PD15": 7,
+          "PD16": 7,
+          "PD17": 7,
+          "PD18": 1,
+          "PD19": 1,
+          "PD20": 1,
+          "PD21": 7,
+          "PD22": 7,
+          "PD23": 7,
+          "PD24": 7,
+          "PE0": 7,
+          "PE1": 7,
+          "PE2": 7,
+          "PE3": 7,
+          "PE4": 7,
+          "PE5": 7,
+          "PE6": 7,
+          "PE7": 7,
+          "PE8": 7,
+          "PE9": 7,
+          "PE10": 7,
+          "PE11": 7,
+          "PE12": 7,
+          "PE13": 7,
+          "PE14": 7,
+          "PE15": 7,
+          "PE16": 7,
+          "PE17": 7,
+          "PF0": 2,
+          "PF1": 2,
+          "PF2": 2,
+          "PF3": 2,
+          "PF4": 2,
+          "PF5": 2,
+          "PG0": 2,
+          "PG1": 2,
+          "PG2": 2,
+          "PG3": 2,
+          "PG4": 2,
+          "PG5": 2,
+          "PG6": 7,
+          "PG7": 7,
+          "PG8": 7,
+          "PG9": 7,
+          "PG10": 7,
+          "PG11": 7,
+          "PG12": 7,
+          "PG13": 7,
+          "PH0": 7,
+          "PH1": 7,
+          "PH2": 7,
+          "PH3": 7,
+          "PH4": 7,
+          "PH5": 7,
+          "PH6": 7,
+          "PH7": 7,
+          "PH8": 7,
+          "PH9": 7,
+          "PH10": 7,
+          "PH11": 7,
+          "PL0": 2,
+          "PL1": 2,
+          "PL2": 7,
+          "PL3": 7,
+          "PL4": 7,
+          "PL5": 7,
+          "PL6": 7,
+          "PL7": 7,
+          "PL8": 7,
+          "PL9": 7,
+          "PL10": 7,
+          "PL11": 7,
+          "PL12": 7
+        },
+        "power": {
+          "input_status": "0xa2",
+          "mode_status": "0x30",
+          "vbus_present": true,
+          "vbus_in_use": false,
+          "battery_present": true,
+          "charging": false,
+          "charger_enabled": true,
+          "bc_enabled": true,
+          "usb_input_limit_ma": 500,
+          "charger_control1": "0xc5",
+          "charger_control2": "0x45",
+          "usb_input_control": "0x01",
+          "limit_control": "0x18"
+        }
+      }
+    },
+    "sd": {
+      "loader": "sd-u-boot-2020.07",
+      "sd_present": true,
+      "preceding_phone": "SD Jumpdrive 5.7.0+; warm reboot",
+      "uart_sha256": "175774d943dadea88ccfddc021eca59f361bf208ea95b7a2a5eb380e4399b17e",
+      "raw_pmic": {
+        "0x00": 163,
+        "0x01": 48,
+        "0x03": 81,
+        "0x10": 55,
+        "0x12": 217,
+        "0x13": 232,
+        "0x14": 72,
+        "0x15": 26,
+        "0x16": 11,
+        "0x17": 21,
+        "0x18": 26,
+        "0x19": 22,
+        "0x1a": 0,
+        "0x1b": 22,
+        "0x1c": 10,
+        "0x1d": 8,
+        "0x20": 17,
+        "0x21": 182,
+        "0x22": 188,
+        "0x23": 188,
+        "0x24": 164,
+        "0x25": 178,
+        "0x28": 11,
+        "0x29": 11,
+        "0x2a": 23,
+        "0x2c": 1,
+        "0x30": 1,
+        "0x32": 67,
+        "0x33": 197,
+        "0x34": 69,
+        "0x35": 24,
+        "0x3b": 8,
+        "0x78": 235,
+        "0x79": 6,
+        "0x7a": 0,
+        "0x7b": 0,
+        "0x7c": 14,
+        "0x7d": 1,
+        "0x82": 225,
+        "0x83": 0,
+        "0x84": 246,
+        "0x90": 4,
+        "0x91": 26,
+        "0x92": 3,
+        "0x93": 11,
+        "0xb9": 226
+      },
+      "raw_mmio": {
+        "0x01c20000": {
+          "name": "pll_cpux",
+          "value": 2415923249
+        },
+        "0x01c20008": {
+          "name": "pll_audio",
+          "value": 218388
+        },
+        "0x01c20010": {
+          "name": "pll_video0",
+          "value": 50356743
+        },
+        "0x01c20018": {
+          "name": "pll_ve",
+          "value": 50356743
+        },
+        "0x01c20020": {
+          "name": "pll_ddr0",
+          "value": 4096
+        },
+        "0x01c20028": {
+          "name": "pll_periph0",
+          "value": 2416187409
+        },
+        "0x01c2002c": {
+          "name": "pll_periph1",
+          "value": 268305
+        },
+        "0x01c20030": {
+          "name": "pll_video1",
+          "value": 50356743
+        },
+        "0x01c20038": {
+          "name": "pll_gpu",
+          "value": 50356743
+        },
+        "0x01c20040": {
+          "name": "pll_mipi",
+          "value": 1301
+        },
+        "0x01c20044": {
+          "name": "pll_hsic",
+          "value": 50336512
+        },
+        "0x01c20048": {
+          "name": "pll_de",
+          "value": 50356743
+        },
+        "0x01c2004c": {
+          "name": "pll_ddr1",
+          "value": 2415930624
+        },
+        "0x01c20050": {
+          "name": "cpux_axi",
+          "value": 131330
+        },
+        "0x01c20054": {
+          "name": "ahb1_apb1",
+          "value": 12672
+        },
+        "0x01c20058": {
+          "name": "apb2",
+          "value": 16777216
+        },
+        "0x01c2005c": {
+          "name": "ahb2",
+          "value": 1
+        },
+        "0x01c20060": {
+          "name": "bus_gate0",
+          "value": 18240
+        },
+        "0x01c20064": {
+          "name": "bus_gate1",
+          "value": 1
+        },
+        "0x01c20068": {
+          "name": "bus_gate2",
+          "value": 32
+        },
+        "0x01c2006c": {
+          "name": "bus_gate3",
+          "value": 65536
+        },
+        "0x01c20070": {
+          "name": "bus_gate4",
+          "value": 0
+        },
+        "0x01c20088": {
+          "name": "mmc0_clk",
+          "value": 2147483648
+        },
+        "0x01c2008c": {
+          "name": "mmc1_clk",
+          "value": 2147483648
+        },
+        "0x01c20090": {
+          "name": "mmc2_clk",
+          "value": 2164260875
+        },
+        "0x01c200cc": {
+          "name": "usb_phy_clk",
+          "value": 0
+        },
+        "0x01c200f4": {
+          "name": "dram_clk",
+          "value": 2148532224
+        },
+        "0x01c200fc": {
+          "name": "mbus_reset",
+          "value": 2147483648
+        },
+        "0x01c20100": {
+          "name": "dram_gate",
+          "value": 0
+        },
+        "0x01c20104": {
+          "name": "de_clk",
+          "value": 0
+        },
+        "0x01c20118": {
+          "name": "tcon0_clk",
+          "value": 0
+        },
+        "0x01c2011c": {
+          "name": "tcon1_clk",
+          "value": 0
+        },
+        "0x01c20130": {
+          "name": "csi_misc_clk",
+          "value": 0
+        },
+        "0x01c20134": {
+          "name": "csi_clk",
+          "value": 0
+        },
+        "0x01c20168": {
+          "name": "dsi_dphy_clk",
+          "value": 0
+        },
+        "0x01c202c0": {
+          "name": "bus_reset0",
+          "value": 18240
+        },
+        "0x01c202c4": {
+          "name": "bus_reset1",
+          "value": 1
+        },
+        "0x01c202c8": {
+          "name": "bus_reset2",
+          "value": 0
+        },
+        "0x01c202d0": {
+          "name": "bus_reset3",
+          "value": 0
+        },
+        "0x01c202d8": {
+          "name": "bus_reset4",
+          "value": 65536
+        },
+        "0x01f0140c": {
+          "name": "r_apb0_clk",
+          "value": 0
+        },
+        "0x01f01428": {
+          "name": "r_apb0_gate",
+          "value": 137
+        },
+        "0x01f014b0": {
+          "name": "r_apb0_reset",
+          "value": 8
+        },
+        "0x01c20824": {
+          "name": "PB_cfg0",
+          "value": 2004318071
+        },
+        "0x01c20828": {
+          "name": "PB_cfg1",
+          "value": 68
+        },
+        "0x01c20834": {
+          "name": "PB_dat",
+          "value": 0
+        },
+        "0x01c20838": {
+          "name": "PB_drive0",
+          "value": 349525
+        },
+        "0x01c2083c": {
+          "name": "PB_drive1",
+          "value": 0
+        },
+        "0x01c20840": {
+          "name": "PB_pull0",
+          "value": 262144
+        },
+        "0x01c20844": {
+          "name": "PB_pull1",
+          "value": 0
+        },
+        "0x01c20848": {
+          "name": "PC_cfg0",
+          "value": 1933014903
+        },
+        "0x01c2084c": {
+          "name": "PC_cfg1",
+          "value": 858993459
+        },
+        "0x01c20850": {
+          "name": "PC_cfg2",
+          "value": 1907
+        },
+        "0x01c20858": {
+          "name": "PC_dat",
+          "value": 0
+        },
+        "0x01c2085c": {
+          "name": "PC_drive0",
+          "value": 2863294805
+        },
+        "0x01c20860": {
+          "name": "PC_drive1",
+          "value": 22
+        },
+        "0x01c20864": {
+          "name": "PC_pull0",
+          "value": 1431655744
+        },
+        "0x01c20868": {
+          "name": "PC_pull1",
+          "value": 21
+        },
+        "0x01c2086c": {
+          "name": "PD_cfg0",
+          "value": 2004318071
+        },
+        "0x01c20870": {
+          "name": "PD_cfg1",
+          "value": 2004318071
+        },
+        "0x01c20874": {
+          "name": "PD_cfg2",
+          "value": 2004318071
+        },
+        "0x01c20878": {
+          "name": "PD_cfg3",
+          "value": 7
+        },
+        "0x01c2087c": {
+          "name": "PD_dat",
+          "value": 0
+        },
+        "0x01c20880": {
+          "name": "PD_drive0",
+          "value": 1431655765
+        },
+        "0x01c20884": {
+          "name": "PD_drive1",
+          "value": 87381
+        },
+        "0x01c20888": {
+          "name": "PD_pull0",
+          "value": 0
+        },
+        "0x01c2088c": {
+          "name": "PD_pull1",
+          "value": 0
+        },
+        "0x01c20890": {
+          "name": "PE_cfg0",
+          "value": 2004318071
+        },
+        "0x01c20894": {
+          "name": "PE_cfg1",
+          "value": 2004318071
+        },
+        "0x01c20898": {
+          "name": "PE_cfg2",
+          "value": 119
+        },
+        "0x01c208a0": {
+          "name": "PE_dat",
+          "value": 0
+        },
+        "0x01c208a4": {
+          "name": "PE_drive0",
+          "value": 1431655765
+        },
+        "0x01c208a8": {
+          "name": "PE_drive1",
+          "value": 5
+        },
+        "0x01c208ac": {
+          "name": "PE_pull0",
+          "value": 0
+        },
+        "0x01c208b0": {
+          "name": "PE_pull1",
+          "value": 0
+        },
+        "0x01c208b4": {
+          "name": "PF_cfg0",
+          "value": 2236962
+        },
+        "0x01c208c4": {
+          "name": "PF_dat",
+          "value": 0
+        },
+        "0x01c208c8": {
+          "name": "PF_drive0",
+          "value": 6826
+        },
+        "0x01c208cc": {
+          "name": "PF_drive1",
+          "value": 0
+        },
+        "0x01c208d0": {
+          "name": "PF_pull0",
+          "value": 5461
+        },
+        "0x01c208d4": {
+          "name": "PF_pull1",
+          "value": 0
+        },
+        "0x01c208d8": {
+          "name": "PG_cfg0",
+          "value": 2004318071
+        },
+        "0x01c208dc": {
+          "name": "PG_cfg1",
+          "value": 7829367
+        },
+        "0x01c208e8": {
+          "name": "PG_dat",
+          "value": 0
+        },
+        "0x01c208ec": {
+          "name": "PG_drive0",
+          "value": 89478485
+        },
+        "0x01c208f0": {
+          "name": "PG_drive1",
+          "value": 0
+        },
+        "0x01c208f4": {
+          "name": "PG_pull0",
+          "value": 0
+        },
+        "0x01c208f8": {
+          "name": "PG_pull1",
+          "value": 0
+        },
+        "0x01c208fc": {
+          "name": "PH_cfg0",
+          "value": 2004318071
+        },
+        "0x01c20900": {
+          "name": "PH_cfg1",
+          "value": 30583
+        },
+        "0x01c2090c": {
+          "name": "PH_dat",
+          "value": 0
+        },
+        "0x01c20910": {
+          "name": "PH_drive0",
+          "value": 5592405
+        },
+        "0x01c20914": {
+          "name": "PH_drive1",
+          "value": 0
+        },
+        "0x01c20918": {
+          "name": "PH_pull0",
+          "value": 0
+        },
+        "0x01c2091c": {
+          "name": "PH_pull1",
+          "value": 0
+        },
+        "0x01f02c00": {
+          "name": "PL_cfg0",
+          "value": 2004317986
+        },
+        "0x01f02c04": {
+          "name": "PL_cfg1",
+          "value": 489335
+        },
+        "0x01f02c10": {
+          "name": "PL_dat",
+          "value": 0
+        },
+        "0x01f02c14": {
+          "name": "PL_drive0",
+          "value": 22369626
+        },
+        "0x01f02c18": {
+          "name": "PL_drive1",
+          "value": 0
+        },
+        "0x01f02c1c": {
+          "name": "PL_pull0",
+          "value": 5
+        },
+        "0x01f02c20": {
+          "name": "PL_pull1",
+          "value": 0
+        },
+        "0x01000000": {
+          "name": "de2_core_gate",
+          "value": null
+        },
+        "0x01000004": {
+          "name": "de2_bus_gate",
+          "value": null
+        },
+        "0x01000008": {
+          "name": "de2_reset",
+          "value": null
+        },
+        "0x0100000c": {
+          "name": "de2_divider",
+          "value": null
+        },
+        "0x01c0c044": {
+          "name": "tcon0_dclk",
+          "value": null
+        }
+      },
+      "decoded": {
+        "regulators": {
+          "DCDC1": {
+            "enabled": true,
+            "selector": 17,
+            "programmed_millivolts": 3300,
+            "voltage_valid": true
+          },
+          "DCDC2": {
+            "enabled": true,
+            "selector": 54,
+            "programmed_millivolts": 1040,
+            "voltage_valid": true
+          },
+          "DCDC3": {
+            "enabled": true,
+            "selector": 60,
+            "programmed_millivolts": 1100,
+            "voltage_valid": true
+          },
+          "DCDC4": {
+            "enabled": false,
+            "selector": 60,
+            "programmed_millivolts": 1100,
+            "voltage_valid": true
+          },
+          "DCDC5": {
+            "enabled": true,
+            "selector": 36,
+            "programmed_millivolts": 1200,
+            "voltage_valid": true
+          },
+          "DCDC6": {
+            "enabled": true,
+            "selector": 50,
+            "programmed_millivolts": 1100,
+            "voltage_valid": true
+          },
+          "ALDO1": {
+            "enabled": true,
+            "selector": 11,
+            "programmed_millivolts": 1800,
+            "voltage_valid": true
+          },
+          "ALDO2": {
+            "enabled": true,
+            "selector": 11,
+            "programmed_millivolts": 1800,
+            "voltage_valid": true
+          },
+          "ALDO3": {
+            "enabled": true,
+            "selector": 23,
+            "programmed_millivolts": 3000,
+            "voltage_valid": true
+          },
+          "DLDO1": {
+            "enabled": true,
+            "selector": 26,
+            "programmed_millivolts": 3300,
+            "voltage_valid": true
+          },
+          "DLDO2": {
+            "enabled": true,
+            "selector": 11,
+            "programmed_millivolts": 1800,
+            "voltage_valid": true
+          },
+          "DLDO3": {
+            "enabled": false,
+            "selector": 21,
+            "programmed_millivolts": 2800,
+            "voltage_valid": true
+          },
+          "DLDO4": {
+            "enabled": true,
+            "selector": 26,
+            "programmed_millivolts": 3300,
+            "voltage_valid": true
+          },
+          "ELDO1": {
+            "enabled": true,
+            "selector": 22,
+            "programmed_millivolts": 1800,
+            "voltage_valid": true
+          },
+          "ELDO2": {
+            "enabled": false,
+            "selector": 0,
+            "programmed_millivolts": 700,
+            "voltage_valid": true
+          },
+          "ELDO3": {
+            "enabled": false,
+            "selector": 22,
+            "programmed_millivolts": 1800,
+            "voltage_valid": true
+          },
+          "FLDO1": {
+            "enabled": false,
+            "selector": 10,
+            "programmed_millivolts": 1200,
+            "voltage_valid": true
+          },
+          "FLDO2": {
+            "enabled": true,
+            "selector": 8,
+            "programmed_millivolts": 1100,
+            "voltage_valid": true
+          },
+          "LDO_IO0": {
+            "enabled": false,
+            "selector": 26,
+            "programmed_millivolts": 3300,
+            "voltage_valid": true
+          },
+          "LDO_IO1": {
+            "enabled": true,
+            "selector": 11,
+            "programmed_millivolts": 1800,
+            "voltage_valid": true
+          },
+          "DC1SW": {
+            "enabled": true,
+            "programmed_millivolts": 3300,
+            "parent": "DCDC1",
+            "voltage_valid": true
+          },
+          "RTC_LDO": {
+            "enabled": "fixed-not-switchable-in-source-table",
+            "programmed_millivolts": 3000,
+            "measured": false,
+            "voltage_valid": true
+          }
+        },
+        "clocks": {
+          "MMC0": {
+            "bus_gated": false,
+            "reset_asserted": false,
+            "module_gated": false,
+            "parent_selector": 0,
+            "m_divisor": 1,
+            "n_divisor": 1
+          },
+          "MMC1": {
+            "bus_gated": false,
+            "reset_asserted": false,
+            "module_gated": false,
+            "parent_selector": 0,
+            "m_divisor": 1,
+            "n_divisor": 1
+          },
+          "MMC2": {
+            "bus_gated": false,
+            "reset_asserted": false,
+            "module_gated": false,
+            "parent_selector": 1,
+            "m_divisor": 12,
+            "n_divisor": 1
+          },
+          "MUSB": {
+            "bus_gated": true,
+            "reset_asserted": true
+          },
+          "EHCI0": {
+            "bus_gated": true,
+            "reset_asserted": true
+          },
+          "OHCI0": {
+            "bus_gated": true,
+            "reset_asserted": true
+          },
+          "EHCI1": {
+            "bus_gated": true,
+            "reset_asserted": true
+          },
+          "OHCI1": {
+            "bus_gated": true,
+            "reset_asserted": true
+          },
+          "CSI": {
+            "bus_gated": true,
+            "reset_asserted": true,
+            "mclk_gated": true,
+            "sclk_gated": true
+          },
+          "DE2": {
+            "bus_gated": true,
+            "reset_asserted": true
+          },
+          "TCON0": {
+            "bus_gated": true,
+            "reset_asserted": true
+          },
+          "TCON1": {
+            "bus_gated": true,
+            "reset_asserted": true
+          },
+          "DSI": {
+            "bus_gated": true,
+            "reset_asserted": true
+          },
+          "TWI0": {
+            "bus_gated": true,
+            "reset_asserted": true
+          },
+          "TWI1": {
+            "bus_gated": true,
+            "reset_asserted": true
+          },
+          "TWI2": {
+            "bus_gated": true,
+            "reset_asserted": true
+          },
+          "USB_PHY0": {
+            "clock_gated": true,
+            "reset_asserted": true
+          },
+          "USB_PHY1": {
+            "clock_gated": true,
+            "reset_asserted": true
+          },
+          "DE2_mixer0": {
+            "registers_accessible": false
+          },
+          "DE2_mixer1": {
+            "registers_accessible": false
+          },
+          "DE2_writeback": {
+            "registers_accessible": false
+          },
+          "DE2_rotation": {
+            "registers_accessible": false
+          }
+        },
+        "pio_muxes": {
+          "PB0": 7,
+          "PB1": 7,
+          "PB2": 7,
+          "PB3": 7,
+          "PB4": 7,
+          "PB5": 7,
+          "PB6": 7,
+          "PB7": 7,
+          "PB8": 4,
+          "PB9": 4,
+          "PC0": 7,
+          "PC1": 7,
+          "PC2": 7,
+          "PC3": 7,
+          "PC4": 7,
+          "PC5": 3,
+          "PC6": 3,
+          "PC7": 7,
+          "PC8": 3,
+          "PC9": 3,
+          "PC10": 3,
+          "PC11": 3,
+          "PC12": 3,
+          "PC13": 3,
+          "PC14": 3,
+          "PC15": 3,
+          "PC16": 3,
+          "PD0": 7,
+          "PD1": 7,
+          "PD2": 7,
+          "PD3": 7,
+          "PD4": 7,
+          "PD5": 7,
+          "PD6": 7,
+          "PD7": 7,
+          "PD8": 7,
+          "PD9": 7,
+          "PD10": 7,
+          "PD11": 7,
+          "PD12": 7,
+          "PD13": 7,
+          "PD14": 7,
+          "PD15": 7,
+          "PD16": 7,
+          "PD17": 7,
+          "PD18": 7,
+          "PD19": 7,
+          "PD20": 7,
+          "PD21": 7,
+          "PD22": 7,
+          "PD23": 7,
+          "PD24": 7,
+          "PE0": 7,
+          "PE1": 7,
+          "PE2": 7,
+          "PE3": 7,
+          "PE4": 7,
+          "PE5": 7,
+          "PE6": 7,
+          "PE7": 7,
+          "PE8": 7,
+          "PE9": 7,
+          "PE10": 7,
+          "PE11": 7,
+          "PE12": 7,
+          "PE13": 7,
+          "PE14": 7,
+          "PE15": 7,
+          "PE16": 7,
+          "PE17": 7,
+          "PF0": 2,
+          "PF1": 2,
+          "PF2": 2,
+          "PF3": 2,
+          "PF4": 2,
+          "PF5": 2,
+          "PG0": 7,
+          "PG1": 7,
+          "PG2": 7,
+          "PG3": 7,
+          "PG4": 7,
+          "PG5": 7,
+          "PG6": 7,
+          "PG7": 7,
+          "PG8": 7,
+          "PG9": 7,
+          "PG10": 7,
+          "PG11": 7,
+          "PG12": 7,
+          "PG13": 7,
+          "PH0": 7,
+          "PH1": 7,
+          "PH2": 7,
+          "PH3": 7,
+          "PH4": 7,
+          "PH5": 7,
+          "PH6": 7,
+          "PH7": 7,
+          "PH8": 7,
+          "PH9": 7,
+          "PH10": 7,
+          "PH11": 7,
+          "PL0": 2,
+          "PL1": 2,
+          "PL2": 7,
+          "PL3": 7,
+          "PL4": 7,
+          "PL5": 7,
+          "PL6": 7,
+          "PL7": 7,
+          "PL8": 7,
+          "PL9": 7,
+          "PL10": 7,
+          "PL11": 7,
+          "PL12": 7
+        },
+        "power": {
+          "input_status": "0xa3",
+          "mode_status": "0x30",
+          "vbus_present": true,
+          "vbus_in_use": false,
+          "battery_present": true,
+          "charging": false,
+          "charger_enabled": true,
+          "bc_enabled": true,
+          "usb_input_limit_ma": 500,
+          "charger_control1": "0xc5",
+          "charger_control2": "0x45",
+          "usb_input_control": "0x01",
+          "limit_control": "0x18"
+        }
+      }
+    }
+  },
+  "changed_records": [
+    {
+      "group": "pmic",
+      "address": "0x00",
+      "before": 162,
+      "after": 163,
+      "xor": 1,
+      "name": null
+    },
+    {
+      "group": "pmic",
+      "address": "0x12",
+      "before": 249,
+      "after": 217,
+      "xor": 32,
+      "name": null
+    },
+    {
+      "group": "pmic",
+      "address": "0x13",
+      "before": 236,
+      "after": 232,
+      "xor": 4,
+      "name": null
+    },
+    {
+      "group": "pmic",
+      "address": "0x18",
+      "before": 11,
+      "after": 26,
+      "xor": 17,
+      "name": null
+    },
+    {
+      "group": "pmic",
+      "address": "0x1b",
+      "before": 0,
+      "after": 22,
+      "xor": 22,
+      "name": null
+    },
+    {
+      "group": "pmic",
+      "address": "0x21",
+      "before": 188,
+      "after": 182,
+      "xor": 10,
+      "name": null
+    },
+    {
+      "group": "pmic",
+      "address": "0x78",
+      "before": 234,
+      "after": 235,
+      "xor": 1,
+      "name": null
+    },
+    {
+      "group": "pmic",
+      "address": "0x79",
+      "before": 3,
+      "after": 6,
+      "xor": 5,
+      "name": null
+    },
+    {
+      "group": "pmic",
+      "address": "0x7c",
+      "before": 19,
+      "after": 14,
+      "xor": 29,
+      "name": null
+    },
+    {
+      "group": "pmic",
+      "address": "0x7d",
+      "before": 14,
+      "after": 1,
+      "xor": 15,
+      "name": null
+    },
+    {
+      "group": "pmic",
+      "address": "0x90",
+      "before": 7,
+      "after": 4,
+      "xor": 3,
+      "name": null
+    },
+    {
+      "group": "pmic",
+      "address": "0x92",
+      "before": 7,
+      "after": 3,
+      "xor": 4,
+      "name": null
+    },
+    {
+      "group": "pmic",
+      "address": "0x93",
+      "before": 26,
+      "after": 11,
+      "xor": 17,
+      "name": null
+    },
+    {
+      "group": "pmic",
+      "address": "0xb9",
+      "before": 224,
+      "after": 226,
+      "xor": 2,
+      "name": null
+    },
+    {
+      "group": "mmio",
+      "address": "0x01c20050",
+      "before": 131842,
+      "after": 131330,
+      "xor": 512,
+      "name": "cpux_axi"
+    },
+    {
+      "group": "mmio",
+      "address": "0x01c20060",
+      "before": 18176,
+      "after": 18240,
+      "xor": 64,
+      "name": "bus_gate0"
+    },
+    {
+      "group": "mmio",
+      "address": "0x01c20064",
+      "before": 2097153,
+      "after": 1,
+      "xor": 2097152,
+      "name": "bus_gate1"
+    },
+    {
+      "group": "mmio",
+      "address": "0x01c202c0",
+      "before": 18176,
+      "after": 18240,
+      "xor": 64,
+      "name": "bus_reset0"
+    },
+    {
+      "group": "mmio",
+      "address": "0x01c202c4",
+      "before": 2097153,
+      "after": 1,
+      "xor": 2097152,
+      "name": "bus_reset1"
+    },
+    {
+      "group": "mmio",
+      "address": "0x01c2086c",
+      "before": 2004316535,
+      "after": 2004318071,
+      "xor": 1536,
+      "name": "PD_cfg0"
+    },
+    {
+      "group": "mmio",
+      "address": "0x01c20874",
+      "before": 2003898743,
+      "after": 2004318071,
+      "xor": 419328,
+      "name": "PD_cfg2"
+    },
+    {
+      "group": "mmio",
+      "address": "0x01c2087c",
+      "before": 786432,
+      "after": 0,
+      "xor": 786432,
+      "name": "PD_dat"
+    },
+    {
+      "group": "mmio",
+      "address": "0x01c208c4",
+      "before": 64,
+      "after": 0,
+      "xor": 64,
+      "name": "PF_dat"
+    },
+    {
+      "group": "mmio",
+      "address": "0x01c208d8",
+      "before": 1998725666,
+      "after": 2004318071,
+      "xor": 5592405,
+      "name": "PG_cfg0"
+    },
+    {
+      "group": "mmio",
+      "address": "0x01c208ec",
+      "before": 89479850,
+      "after": 89478485,
+      "xor": 4095,
+      "name": "PG_drive0"
+    },
+    {
+      "group": "mmio",
+      "address": "0x01c208f4",
+      "before": 1365,
+      "after": 0,
+      "xor": 1365,
+      "name": "PG_pull0"
+    }
+  ],
+  "changed_record_count": 26,
+  "pmic_changed_count": 14,
+  "mmio_changed_count": 12,
+  "changed_regulators": [
+    "DCDC2",
+    "DLDO3",
+    "DLDO4",
+    "ELDO3",
+    "FLDO1",
+    "LDO_IO1"
+  ],
+  "clock_consumers_equal": true,
+  "driver_policies": [
+    {
+      "driver": "7E18 Camera",
+      "policy": "Verify/adopt DLDO3 only at 2.8 V; digital starts off; enabled ALDO1 at 1.8 V; normalize owned digital/enable/mux fields; quiesce CSI/DMA and restore owned masks.",
+      "verification": "Physical eMMC owner Camera/Photos/full poweroff acceptance; compiled fixtures use both captured PMIC/GPIO states.",
+      "runtime_change_after_comparison": false
+    },
+    {
+      "driver": "Display initializer and touch",
+      "policy": "Existing AXP chip-ID-gated panel/touch initialization enables LDO_IO0 at 3.3 V; touch rejects an unconfirmed rail. Masked TCON gate/reset preserves message-box bit 21; touch PH0/1 and TWI0 own only their fields.",
+      "verification": "Installed eMMC display/touch accepted; raw LDO_IO0 is off under both loaders and its selector matches. Relevant display/TWI clocks and owned pins match.",
+      "runtime_change_after_comparison": false
+    },
+    {
+      "driver": "MMC2",
+      "policy": "Require verified supply/ownership; bounded host reset and OSC24M identification/data-clock normalization; preserve unowned DMA gate/reset bit 6 and GPIO fields.",
+      "verification": "Compiled fixtures from both captured 0x4700/0x4740 shared gate/reset and 0x8100000b module-clock states; physical protected recovery.",
+      "runtime_change_after_comparison": false
+    },
+    {
+      "driver": "MUSB clock lease",
+      "policy": "Reject active OTG/host conflicts; acquire only OTG gate/reset bit 23 and PHY0 gate/reset bits 8/0 using serialized masked readback; retain uncertain ownership on failure.",
+      "verification": "Both captured owned clock/reset baselines match; compiled lease fixtures preserve the differing DMA/MMC fields. No XNU hardware enumeration acceptance.",
+      "runtime_change_after_comparison": false
+    },
+    {
+      "driver": "TWI1 sensor backend",
+      "policy": "Require existing 24 MHz APB2; own TWI1 gate/reset bit 1 and PH2/3 only; accept input/TWI/disabled, reject conflicts; bounded serialized transfer/readback/restore.",
+      "verification": "Captured APB2/TWI1/PH2/3 baselines match; existing host fixtures cover admission and cleanup. Stock rotation remains unaccepted.",
+      "runtime_change_after_comparison": false
+    },
+    {
+      "driver": "Battery/USB input",
+      "policy": "Read actual dynamic PMIC state through working RSB; keep the existing reviewed bounded input-current lease and its cleanup. Never equalize charge/status/ADC samples.",
+      "verification": "Charger, BC and input controls match; both input limits are 500 mA before XNU. Earlier and eMMC owner battery acceptance remain separate.",
+      "runtime_change_after_comparison": false
+    },
+    {
+      "driver": "Future Wi-Fi",
+      "policy": "Unimplemented: verify actual module/board voltage requirements before ownership of DLDO4 and PG0..5/MMC1. Preserve these inherited fields now.",
+      "verification": "Snapshot only: DLDO4 1.8 V versus 3.3 V and SDIO pin differences; no radio acceptance."
+    },
+    {
+      "driver": "Future USB Type-C/HSIC power",
+      "policy": "No new rail owner installed: preserve LDO_IO1 and FLDO1. Before native USB publication, distinguish Type-C/standard USB from the separate HSIC supply and verify any needed supply before bounded admission.",
+      "verification": "Snapshot only: Type-C LDO_IO1 and HSIC FLDO1 differ; MUSB clocks alone do not prove board power or enumeration."
+    },
+    {
+      "driver": "Future vibration/LED consumers",
+      "policy": "Vibrator GPIO backend uninstalled: establish supply and idle-low PD2 ownership, latch low before output; preserve Camera PD3 and PD18/19/20 LEDs.",
+      "verification": "Snapshot only; no vibration acceptance."
+    },
+    {
+      "driver": "Unowned CPU/DMA/message-box state",
+      "policy": "Preserve DCDC2, CPUX/AXI bit 9, DMA and message-box state; no CPU clock or voltage changes. Pinned CCU fields do not decode bit 9 into a frequency.",
+      "verification": "Static ownership review and the captured-state preservation fixtures; no CPU tuning."
+    }
+  ],
+  "primary_sources": [
+    {
+      "name": "axp20x-regulator.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/drivers/regulator/axp20x-regulator.c",
+      "path": "work/emmc-boot-20261006-001/handoff-primary1/axp20x-regulator.c",
+      "bytes": 64301,
+      "sha256": "c8e6ad1b4a533e92b9982b2f47016b4d750183f130376008a048ce47f1200ce1"
+    },
+    {
+      "name": "axp20x.h",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/include/linux/mfd/axp20x.h",
+      "path": "work/emmc-boot-20261006-001/handoff-primary1/axp20x.h",
+      "bytes": 25585,
+      "sha256": "4b0582d272b2ba3965f22593edde4413126d8728bb2bd9795bb0fe34304b7c4d"
+    },
+    {
+      "name": "ccu-sun50i-a64.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/drivers/clk/sunxi-ng/ccu-sun50i-a64.c",
+      "path": "work/emmc-boot-20261006-001/handoff-primary1/ccu-sun50i-a64.c",
+      "bytes": 32125,
+      "sha256": "cc63632165229ba3618c7dbf3daa95578e6b0a81cfeb570e9f7b7c1c3febd74a"
+    },
+    {
+      "name": "pinctrl-sun50i-a64.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/drivers/pinctrl/sunxi/pinctrl-sun50i-a64.c",
+      "path": "work/emmc-boot-20261006-001/handoff-primary1/pinctrl-sun50i-a64.c",
+      "bytes": 23390,
+      "sha256": "4c4da0c109ec97d1404a7fa3ca83056e880a8c49a23f1963983d458ca0067573"
+    },
+    {
+      "name": "pinctrl-sun50i-a64-r.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/drivers/pinctrl/sunxi/pinctrl-sun50i-a64-r.c",
+      "path": "work/emmc-boot-20261006-001/handoff-primary1/pinctrl-sun50i-a64-r.c",
+      "bytes": 4270,
+      "sha256": "f2fef0caa273978f0ec999f1d424dabe6b775e26c46ed5382f6935fcf429c861"
+    },
+    {
+      "name": "ccu-sun8i-de2.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/drivers/clk/sunxi-ng/ccu-sun8i-de2.c",
+      "path": "work/emmc-boot-20261006-001/handoff-primary1/ccu-sun8i-de2.c",
+      "bytes": 9668,
+      "sha256": "2fe32eaadf7747d1310515d00ccde9e634620c383281b470885d27bd7d51180e"
+    },
+    {
+      "name": "sunxi-rsb.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/drivers/bus/sunxi-rsb.c",
+      "path": "work/emmc-boot-20261006-001/handoff-primary1/sunxi-rsb.c",
+      "bytes": 21485,
+      "sha256": "37d2cd4fb04c11bc3877578c481797147b292645bbcb967675c4054250ca63c1"
+    },
+    {
+      "name": "ccu-sun8i-r.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/drivers/clk/sunxi-ng/ccu-sun8i-r.c",
+      "path": "work/emmc-boot-20261006-001/handoff-primary1/ccu-sun8i-r.c",
+      "bytes": 7515,
+      "sha256": "d3b3a5150b7ebab4f5d0082b19a8be1b7d38fefe87d0064a51a0a6e3eb159a4d"
+    },
+    {
+      "path": "work/camera-viewfinder-20261001-001/reference/sun50i-a64-pinephone.dtsi",
+      "bytes": 10460,
+      "sha256": "6ae5e9848c4faff4401620c3c257497515bfb63ed8f90f74187074e591af233c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/arch/arm64/boot/dts/allwinner/sun50i-a64-pinephone.dtsi"
+    }
+  ],
+  "probe_limits": [
+    "Programmed selectors are not voltage measurements.",
+    "Five parent-gated/reset inner display words are unavailable under both loaders.",
+    "Prior Jumpdrive state and SD presence are recorded; dynamic source/ADC/pad values cannot be attributed solely to the loader.",
+    "RSB interface mode/address assignment is the only PMIC configuration write in either probe.",
+    "No new runtime driver change follows the comparison; USB enumeration, stock rotation, vibration and Wi-Fi have not been accepted.",
+    "Exact 4A102 Camera bindings retain their stricter rail policy; daily legacy eMMC Camera admission needs separate qualification."
+  ],
+  "probe_budget": {
+    "final_emmc": "consumed",
+    "single_sd": "consumed"
+  },
+  "sd_automatic_recovery_seconds_since_source": 25.589,
+  "bootloader_written": false,
+  "cpu_clock_or_voltage_changed": false,
+  "protected_os_windows_written": false,
+  "microsd_written": false,
+  "apple_userland_text_words_modified": 0,
+  "protected_recovery": {
+    "passed": true,
+    "intervals": 14,
+    "boot_files": 265,
+    "protected_regions_byte_identical": true,
+    "clean_7e18_hfs_and_fat": true,
+    "unchanged_n45_root_baseline_dirty_bit": true,
+    "automount_resumed": true,
+    "uart_reader_released": true
+  },
+  "source_checks": {
+    "make_test_exit": 0,
+    "ctests": 65,
+    "python_tests": 700,
+    "optional_skips": 0,
+    "audit": "pass"
+  },
+  "receipts": {
+    "emmc_snapshot": {
+      "path": "work/emmc-boot-20261006-001/handoff-emmc-native1/snapshot-final.json",
+      "sha256": "00b987e8df3301b0099c588637655487ab5b1c431bbb0c3a7137c89580d404cd"
+    },
+    "sd_snapshot": {
+      "path": "work/emmc-boot-20261006-001/handoff-sd-native1/snapshot-final.json",
+      "sha256": "b68aede1cc8d8603877f061d34277a5f52c393d9dcb393a676b0d24f9711df2e"
+    },
+    "sd_execution": {
+      "path": "work/emmc-boot-20261006-001/handoff-sd-native1/report.json",
+      "sha256": "5989620c43dbff76bab3257bb645021d640e76beb335f31e1e67680b3a75c35e"
+    },
+    "decoded_diff": {
+      "path": "work/emmc-boot-20261006-001/handoff-diff1.json",
+      "sha256": "e77fd9f50ac4ec0dc69009145ad85b222b36802695a0010627bef7019c8094a6"
+    },
+    "post_sd_recovery": {
+      "path": "work/emmc-boot-20261006-001/recovery-handoff-sd1/report.json",
+      "sha256": "256f7fe4cf97f20e839350ebdd34fe0830817dc043bdb8425d959462fa53be6b"
+    },
+    "source_tests": {
+      "path": "work/emmc-boot-20261006-001/make-test-handoff-diff1.log",
+      "sha256": "d9312b4960a74ba2b3a38141f04703af69607939b69103292e378d21a586d94f"
+    },
+    "camera_owner_acceptance": {
+      "path": "work/emmc-boot-20261006-001/camera-adopt-hand1/owner-acceptance.json",
+      "sha256": "cb0694a20714cdaa4a8c63fa3e688abbc100eec674e7ea76ffc841b38302e749"
+    },
+    "source_audit": {
+      "path": "work/emmc-boot-20261006-001/audit-handoff-diff-final1.json",
+      "sha256": "cbfefb9a69ea448bc14bde55522c286a1a6ddb5496a6cc84311615775be9a2dd"
+    }
+  }
+}

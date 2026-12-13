@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "issue": "AHV-024",
+  "private_build_report": "work/native-xnu-firstprint-state-001/build-report.json",
+  "private_qemu_normal_report": "work/native-xnu-firstprint-state-001/normal-qemu/report.json",
+  "private_qemu_fault_report": "work/native-xnu-firstprint-state-001/fault-qemu/report.json",
+  "private_physical_observation": "work/native-xnu-firstprint-state-physical-001/observation.json",
+  "diagnostic": {
+    "normal_kernel_sha256": "2fe7c69679f0b8ce04ce66312bc75c2327fd2a23b2198d649f7441fb018f5613",
+    "console_module_sha256": "9d1ddbe9e5bcf7d935b370d5940dffc9de64a7e5caef2031d265c0804222a2ab",
+    "build_report_sha256": "be385c6f10d63e193f072e8f9bd5f460c2a0d8e8a0603bbd18f3104df1876288",
+    "qemu_normal_report_sha256": "bcc84517def6e729368eb89a981be1bc05e54e28a0857723c2f613f1aec1ed32",
+    "qemu_fault_report_sha256": "b57242fae55b075f682ba1fe8f2464ab9ba7781cd45a8255ecf334555df743e1",
+    "qemu_normal_first_line_complete": true,
+    "qemu_synthetic_data_abort_control_passed": true,
+    "qemu_synthetic_fault_kernel_staged_physically": false
+  },
+  "physical_observation": {
+    "camera_frame_10_sha256": "c0a9a1dc44642b62cc41e36daa990f4ec4d985a48306d104c008786043ad8c6a",
+    "camera_frame_18_sha256": "8cb9e332311dd9747bf45dde018b31cf43b03faf3731cba1607916ddb1ea12de",
+    "camera_frame_20_sha256": "6134ae57c25e15c215fa745dbef2c0a807b28cf5d02218fdbbdff127ae849b5c",
+    "observation_sha256": "8ec6b1ebd1f9d976efa806ffc1b5e52bc75bad84b08a2e689609c44f9f8c5226",
+    "new_exception_strip_visible": true,
+    "exception_class_decoded": false,
+    "raw_lr_decoded": false,
+    "raw_fsr_decoded": false,
+    "first_usb_export_absent_sample": 1,
+    "usb_export_returned_sample": 32
+  },
+  "restoration": {
+    "selector_after": "D",
+    "original_kernel_sha256": "5b8e93c1df8573fa2029ac7aba7dca17a9a94b983c0e598b9693e9b223a3ab29",
+    "original_console_module_sha256": "30bd43589eda33ffb7702ad9c85d82a8045e6dd02a6189f3b4ed4b4e727a4411",
+    "restoration_record_sha256": "ce3119836e7298a060a9e008bb02799b6c83d8427eccf4cd61ff608a71d49108",
+    "all_host_partitions_unmounted": true
+  },
+  "interpretation": "The physical A53 entered an instrumented original XNU exception or IRQ vector during the first-print window. The saturated camera image proves the vector marker was painted but cannot distinguish exception class or recover LR/FSR reliably."
+}
