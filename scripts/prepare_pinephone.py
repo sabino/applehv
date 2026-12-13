@@ -27,6 +27,7 @@ from scripts.prepare_public import PROFILES, DEFAULT_PROFILE
 WORK = ROOT / 'work'
 SETUP = WORK / 'public-setup'
 GIB = 1024 ** 3
+IMAGE_TOOLS = ('mkfs.fat', 'fsck.fat', 'mcopy', 'mmd')
 SOFTWARE_SHA = 'cd86af7b7531c025ddb410f14481427415cdf54691616c9fa8f3f1cdce247636'
 NAMES = {'3': 'iphone313', 'M': 'm68ap', 'N': 'n45ap'}
 FILES = json.loads((ROOT / 'specs/daily-boot-files.json').read_text())['files']
@@ -100,11 +101,11 @@ def seed(selected, archive):
                 '--root', source, '--out', out, *common)
 
 
-def boot_tree(parent, tree):
+def boot_tree(inputs, tree):
     """Copy only known files. Regenerate the router without a diagnostic trial."""
     tree.mkdir()
     for name, pin in FILES.items():
-        src = private(parent / pin['source'])
+        src = private(inputs[name])
         target = tree / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(checked_input(src, pin))
@@ -123,11 +124,11 @@ def boot_tree(parent, tree):
     (tree / 'boot.scr').write_bytes(router)
 
 
-def assemble(parent, out, sectors):
+def assemble(payloads, out, sectors):
     if sectors <= 8388608 + disk.GPT_ENTRY_SECTORS or sectors > 0xffffffff:
         raise ValueError('Capacity cannot fit the five partitions and backup GPT')
     private(out)
-    for binary in ('mkfs.fat', 'fsck.fat', 'mcopy', 'mmd'):
+    for binary in IMAGE_TOOLS:
         if not shutil.which(binary):
             raise ValueError(f'Missing {binary}. Install dosfstools and mtools.')
     inputs = {}
@@ -150,7 +151,7 @@ def assemble(parent, out, sectors):
         subprocess.run([checker, '-dfn', data], check=True)
         inputs[name] = root, data
     out.mkdir(parents=True, exist_ok=False)
-    boot_tree(parent, out / 'tree')
+    boot_tree(payloads, out / 'tree')
     fat.pack(out / 'tree', out / 'fat')
     reserved = uuid.UUID('8da63339-0007-60c0-c436-083ac8230908')
     volumes = []
@@ -210,7 +211,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['plan', 'seed', 'image'])
     parser.add_argument('--profile', choices=[*PROFILES, 'all'])
-    parser.add_argument('--parents', type=Path, default=WORK)
+    location = parser.add_mutually_exclusive_group()
+    location.add_argument('--parents', type=Path, help='Historical input directory under work/')
+    location.add_argument('--boot-tree', type=Path, help='Local selector, jumpdrive and profiles tree under work/')
     parser.add_argument('--out', type=Path, default=WORK / 'emmc-candidate')
     parser.add_argument('--sectors', type=int, help='Exact eMMC user-area capacity in 512-byte sectors')
     parser.add_argument('--hfs-archive', type=Path)
@@ -218,19 +221,26 @@ def main():
     if not __debug__:
         parser.error('Python assertions must be enabled')
     if args.action == 'seed':
+        if args.boot_tree or args.parents:
+            parser.error('Boot input directories apply only to plan and image.')
         seed(PROFILES if args.profile == 'all' else [args.profile or DEFAULT_PROFILE], args.hfs_archive)
         return
     if args.profile and args.profile != 'all':
         parser.error('The daily selector requires all three profiles. Use --profile with seed.')
-    parent = private(args.parents)
+    parent = private(args.boot_tree or args.parents or WORK)
+    payloads = {}
     missing = []
     for name, pin in FILES.items():
-        path = private(parent / pin['source'])
+        relative = name if args.boot_tree else pin['source']
+        path = private(parent / relative)
+        payloads[name] = path
         if not path.is_file() or path.stat().st_size != pin['bytes'] or sha(path) != pin['sha256']:
-            missing.append(pin['source'])
+            missing.append(relative)
     if args.action == 'plan':
         print(json.dumps(dict(default_profile=DEFAULT_PROFILE, profiles=list(PROFILES),
                               boot_files_required=len(FILES), missing_or_changed=missing,
+                              assembly_tools_missing=[binary for binary in IMAGE_TOOLS
+                                                      if not shutil.which(binary)],
                               recovery='Tow-Boot in boot0 and separate Jumpdrive recovery microSD',
                               warning='Writing an eMMC image can erase all existing phone data.',
                               physical_install_verified=False), indent=2))
@@ -239,7 +249,7 @@ def main():
     elif not args.sectors:
         parser.error('Supply --sectors for the target capacity')
     else:
-        assemble(parent, args.out, args.sectors)
+        assemble(payloads, args.out, args.sectors)
 
 
 if __name__ == '__main__':

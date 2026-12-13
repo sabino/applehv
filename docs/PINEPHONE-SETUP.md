@@ -50,14 +50,26 @@ The initial 7E18 preferences can differ from the English research handset.
 
 ## Assemble an offline candidate
 
-Only proceed with locally built inputs matching the plan. The paths in
+For a portable layout, use the keys under `files` in the manifest as paths
+beneath `work/boot-inputs/`. Place the selector in `selector/`, the three
+recovery files in `jumpdrive/` and all three daily directories in `profiles/`.
+Run this first to list the exact paths and missing tools.
+
+```sh
+python3 scripts/prepare_pinephone.py plan --boot-tree work/boot-inputs
+```
+
+Only proceed if both `missing_or_changed` and `assembly_tools_missing` are
+empty and all three seeds exist. The boot directory must contain regular files
+without symlinks. The assembler checks size and SHA-256 and regenerates
+`boot.scr` itself. Without `--boot-tree`, the historical paths in
 `source` are relative to `work/` or a private directory supplied with
 `--parents` beneath it. The [source map](PUBLIC-REPRODUCTION.md) describes
 which earlier stages still depend on historical builds. No Apple payloads,
 device readbacks or firmware keys are included in Git.
 
 ```sh
-python3 scripts/prepare_pinephone.py image --sectors 61071360 --out work/emmc-candidate
+python3 scripts/prepare_pinephone.py image --boot-tree work/boot-inputs --sectors 61071360 --out work/emmc-candidate
 ```
 
 The number above is the research handset's user-area sector count. Use the
